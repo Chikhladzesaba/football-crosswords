@@ -35,6 +35,7 @@
       "Words run straight: across, down or diagonally. The harder words can also be backwards.",
       "Stuck? “Show a hint” marks the first letter of one word. It counts as help in your final result.",
       "Names are written without spaces and accents: Bernabéu is BERNABEU.",
+      "Your best time is saved in this browser. A win with fewer hints counts as better.",
     ],
     hintMsg: "One first letter is marked.",
     wrong: "Not a word on the list.",
@@ -44,6 +45,7 @@
     lostTitle: "Not this time",
     lostText: (f, t) => (f ? `You found ${f} of ${t}. The rest are marked in the grid.` : "You didn't find any this time. The words are marked in the grid."),
     perfect: "⭐ With no help!",
+    best: (b) => `Your record: ${b}`, newBest: "New record! 🎉",
     share: "Share", againWon: "New game", againLost: "Try again", seeGrid: "See the grid",
     copied: "Copied! Paste it anywhere to share.",
     shareTitle: "⚽ Word Search",
@@ -74,6 +76,7 @@
       <div class="ws-modal-card" role="dialog" aria-modal="true" aria-labelledby="wsModalTitle">
         <h2 id="wsModalTitle"></h2>
         <p id="wsModalText"></p>
+        <p class="ws-best" id="wsBest" hidden></p>
         <p class="win-perfect" id="wsPerfect" hidden>${TEXT.perfect}</p>
         <button class="primary" id="wsShare" type="button">${TEXT.share}</button>
         <button id="wsAgain" type="button"></button>
@@ -116,6 +119,16 @@
       out = out.concat(shuffle(fresh).slice(0, MIX[lvl]));
     }
     return out;
+  }
+
+  // Personal best, saved in this browser. Only wins count. Better means fewer hints first, then less time.
+  const BEST_KEY = "kp-wordsearch-best-" + (document.documentElement.lang === "ka" ? "ka" : "en");
+  function updateBest(result) {
+    let old;
+    try { old = JSON.parse(localStorage.getItem(BEST_KEY)) || undefined; } catch (e) {}
+    if (old && !(result.hints < old.hints || (result.hints === old.hints && result.time < old.time))) return { best: old, isNew: false };
+    try { localStorage.setItem(BEST_KEY, JSON.stringify(result)); } catch (e) { return { best: undefined, isNew: false }; }
+    return old ? { best: result, isNew: true } : { best: undefined, isNew: false }; // first win: nothing to compare with yet
   }
 
   // How many times does a word appear in the grid (any direction, also backwards)? It must be exactly once.
@@ -317,15 +330,19 @@
     $("wsHint").disabled = true; $("wsGive").disabled = true;
     if (!won) placed.forEach((p, i) => { if (!found[i]) p.cells.forEach(([r, c]) => cellEl(r, c).classList.add("missed")); });
     timeSec = Math.floor((Date.now() - startTs) / 1000); timeText = clock(timeSec);
+    record = won ? updateBest({ time: timeSec, hints }) : { best: undefined, isNew: false };
     setTimeout(() => modal(won), won ? 700 : 500);
   }
-  let timeText = "0:00", timeSec = 0;
+  let timeText = "0:00", timeSec = 0, record = { best: undefined, isNew: false };
 
   function modal(won) {
     const n = found.filter(Boolean).length;
-    track("game_complete", { result: won ? "win" : "lose", found: n, total: placed.length, hints_used: hints, duration_sec: timeSec });
+    track("game_complete", { result: record.isNew ? "record" : won ? "win" : "lose", found: n, total: placed.length, hints_used: hints, duration_sec: timeSec });
     $("wsModalTitle").textContent = won ? TEXT.wonTitle : TEXT.lostTitle;
     $("wsModalText").textContent = won ? TEXT.wonText(timeText, hints, placed.length) : TEXT.lostText(n, placed.length);
+    const { best, isNew } = record;
+    $("wsBest").hidden = !best;
+    if (best) $("wsBest").textContent = isNew ? TEXT.newBest : TEXT.best(clock(best.time) + (best.hints ? ` · ${TEXT.shareHelp(best.hints)}` : ""));
     // Won: Share is the main button. Gave up: "Try again" is the main button and Share comes second.
     const share = $("wsShare"), again = $("wsAgain");
     again.textContent = won ? TEXT.againWon : TEXT.againLost;
