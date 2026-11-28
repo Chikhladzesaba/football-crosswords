@@ -337,7 +337,7 @@
 
   function modal(won) {
     const n = found.filter(Boolean).length;
-    track("game_complete", { result: record.isNew ? "record" : won ? "win" : "lose", found: n, total: placed.length, hints_used: hints, duration_sec: timeSec });
+    if (began) track("game_complete", { result: record.isNew ? "record" : won ? "win" : "lose", found: n, total: placed.length, hints_used: hints, duration_sec: timeSec });
     $("wsModalTitle").textContent = won ? TEXT.wonTitle : TEXT.lostTitle;
     $("wsModalText").textContent = won ? TEXT.wonText(timeText, hints, placed.length) : TEXT.lostText(n, placed.length);
     const { best, isNew } = record;
