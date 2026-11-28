@@ -11,7 +11,7 @@
   const TEXT = Object.assign({
     backHref: "/en/", back: "← All games",
     h1: "Guess the <em>Top 5</em>",
-    intro: "Name the players or clubs in the Top 5. Every correct name in 3 lists is a point.",
+    intro: "Name the players, clubs or teams in the Top 5. Every correct name in 3 lists is a point.",
     kicker: (r, total) => `Round ${r} of ${total}`,
     asOf: (d) => `Numbers as of ${d}`,
     found: (f, t) => `${f} of ${t} found`,
@@ -23,7 +23,7 @@
       "One game is 3 lists. You play all three, and every correct name is 1 point.",
       "You see a list, for example the top scorers in a competition. The names are hidden.",
       "Type a name and press Guess. If it is in the list, it jumps into its place and shows its number. You can guess in any order.",
-      "A wrong name costs a life. You get 3 lives for each list. Out of lives, or giving up, shows the answers and you move on to the next list.",
+      "A wrong name costs a life. You get 3 lives for each list. If you run out of lives or give up, the answers appear and you move on to the next list.",
       "Stuck? Click the bulb on any empty slot. The first letter of its name shows up, and every new click adds one more letter. You can do it as many times as you like. It counts as help in your final result.",
       "Surnames are fine. Small typing mistakes and accents do not matter.",
     ],
