@@ -75,3 +75,14 @@
   .sc-game .actions button { flex: 1 1 0; padding: 12px 8px; }
 }
 @media (min-width: 900px) { main.narrow:has(.sc-game) { max-width: 1000px; } }
+
+/* Clock, personal best and skipped names */
+.sc-game .meta { justify-content: space-between; }
+.sc-time { font-size: 13px; font-variant-numeric: tabular-nums; }
+.sc-end .sc-result-time { margin-bottom: 6px; }
+.sc-end .sc-best { font-weight: 600; color: var(--ink); }
+.sc-missed { margin: 4px 0 14px; max-width: 420px; }
+.sc-missed[hidden] { display: none; }
+.sc-missed h3 { font-size: 14px; margin: 0 0 8px; }
+.sc-missed ul { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; list-style: none; margin: 0; padding: 0; }
+.sc-missed li { font-size: 13px; padding: 4px 10px; border: 1.5px solid var(--ink); border-radius: 999px; }

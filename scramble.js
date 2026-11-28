@@ -18,11 +18,12 @@
     endTitle: "გილოცავ! 🏆", endTitleMid: "კარგი შედეგია!", endTitleLow: "ამჯერად არ გამოგივიდა",
     endText: (s, n) => (s === n ? `${n}-ვე გვარი გამოიცანი!` : `${n} გვარიდან ${s} გამოიცანი.`),
     perfect: "⭐ დახმარების გამოყენების გარეშე!", help: (h) => `ასოს ჩვენება ${h}-ჯერ გამოიყენე.`,
+    time: (t) => `დრო: ${t}`, best: (b) => `შენი რეკორდი: ${b}`, newBest: "ახალი რეკორდი! 🎉", missed: "გამოტოვებული გვარები",
     share: "გააზიარე", againWon: "ახალი თამაში", againLost: "კიდევ სცადე", crosswords: "საფეხბურთო კროსვორდი",
-    shareText: (s, n, h) => `⚽ დალაგობანა\n✅ ${s}/${n} · ${h ? h + " ასო ნაჩვენები" : "დახმარების გარეშე"}`,
+    shareText: (s, n, h, t) => `⚽ დალაგობანა\n✅ ${s}/${n} · ${t} წუთი · ${h ? h + " ასო ნაჩვენები" : "დახმარების გარეშე"}`,
     copied: "დაკოპირდა! ჩასვი სადაც გინდა.",
     rulesTitle: "თამაშის წესები",
-    rules: ["დაწყებამდე შეგიძლია აირჩიო გვარის მინიმალური სიგრძე. გვარები ყოველ ჯერზე შემთხვევით ირჩევა. ასოები არეულია: დაალაგე ისინი სწორი თანმიმდევრობით და გამოიცანი ფეხბურთელი.", "შეცდი? „წაშლა“ ბოლო ასოს წაშლის. ჩასმულ ასოზე დაკლიკებითაც შეგიძლია მისი დაბრუნება.", "ვერ იხსენებ? „ასოს ჩვენება“ ერთ ასოს გაჩვენებს, „გამოტოვება“ კი შემდეგ გვარზე გადაგიყვანს.", "რაუნდის ბოლოს შენს შედეგს ნახავ. თუ მოგწონა თამაში, შეგიძლია შენი სტატისტიკა მეგობრებსაც გაუზიარო."],
+    rules: ["დაწყებამდე შეგიძლია აირჩიო გვარის მინიმალური სიგრძე. გვარები ყოველ ჯერზე შემთხვევით ირჩევა. ასოები არეულია: დაალაგე ისინი სწორი თანმიმდევრობით და გამოიცანი ფეხბურთელი.", "თუ პასუხი არასწორია, სწორ ადგილზე ჩასმული ასოები რჩება.", "დრო პირველი ასოს არჩევისას ირთვება. შენი საუკეთესო შედეგი ამ ბრაუზერში ინახება.", "შეცდი? „წაშლა“ ბოლო ასოს წაშლის. ჩასმულ ასოზე დაკლიკებითაც შეგიძლია მისი დაბრუნება.", "ვერ იხსენებ? „ასოს ჩვენება“ ერთ ასოს გაჩვენებს, „გამოტოვება“ კი შემდეგ გვარზე გადაგიყვანს.", "რაუნდის ბოლოს შენს შედეგს ნახავ. თუ მოგწონა თამაში, შეგიძლია შენი სტატისტიკა მეგობრებსაც გაუზიარო."],
   } : {
     back: "← All games", title: "Name <em>Scramble</em>",
     intro: "The letters of a famous player's name are mixed up. Tap them in the right order.",
@@ -32,11 +33,12 @@
     endTitle: "You did it! 🏆", endTitleMid: "Nice result!", endTitleLow: "Not this time",
     endText: (s, n) => (s === n ? `You got all ${n} names!` : `You got ${s} of ${n} names.`),
     perfect: "⭐ With no help!", help: (h) => `You used ${h} letter hint${h === 1 ? "" : "s"}.`,
+    time: (t) => `Time: ${t}`, best: (b) => `Your record: ${b}`, newBest: "New record! 🎉", missed: "Names you skipped",
     share: "Share", againWon: "New game", againLost: "Try again", crosswords: "Football crosswords",
-    shareText: (s, n, h) => `⚽ Name Scramble\n✅ ${s}/${n} · ${h ? h + " letter hint" + (h === 1 ? "" : "s") : "no help"}`,
+    shareText: (s, n, h, t) => `⚽ Name Scramble\n✅ ${s}/${n} · ${t} · ${h ? h + " letter hint" + (h === 1 ? "" : "s") : "no help"}`,
     copied: "Copied! Paste it anywhere to share.",
     rulesTitle: "How to play",
-    rules: ["Before you start, you can choose the minimum name length. Names are picked at random every time. The letters are mixed up: put them in the right order to guess the player.", "Made a mistake? “Delete” removes the last letter. You can also tap a placed letter to take it back.", "Stuck? “Show letter” reveals one letter, and “Skip” moves on to the next name.", "At the end of the round you see your result and can share it with friends."],
+    rules: ["Before you start, you can choose the minimum name length. Names are picked at random every time. The letters are mixed up: put them in the right order to guess the player.", "If your answer is wrong, the letters that are in the right place stay.", "The clock starts with your first letter. Your best result is saved in this browser.", "Made a mistake? “Delete” removes the last letter. You can also tap a placed letter to take it back.", "Stuck? “Show letter” reveals one letter, and “Skip” moves on to the next name.", "At the end of the round you see your result and can share it with friends."],
   };
 
   root.innerHTML = `
@@ -44,7 +46,7 @@
       <div class="page-head"><div class="ph-text"><h1>${T.title}</h1><p class="intro">${T.intro}</p></div><span class="pill" data-pill id="scProgress"></span></div>
       <div class="sc-filter"><div class="sc-label">${T.lenLabel}</div><div class="sc-chips" id="scLen"></div></div>
       <div class="sc-game" id="scGame">
-        <div class="meta"><div class="count" id="scScore"></div></div>
+        <div class="meta"><div class="sc-time" id="scTime">0:00</div><div class="count" id="scScore"></div></div>
         <div class="sc-row sc-slots" id="scSlots" aria-label="Answer"></div>
         <div class="sc-row sc-tiles" id="scTiles" aria-label="Letters"></div>
         <div class="actions">
@@ -58,6 +60,9 @@
         <p id="scEndText"></p>
         <p class="win-perfect" id="scPerfect" hidden>${T.perfect}</p>
         <p id="scHelp" hidden></p>
+        <p class="sc-result-time" id="scResultTime"></p>
+        <p class="sc-best" id="scBest" hidden></p>
+        <div class="sc-missed" id="scMissed" hidden><h3>${T.missed}</h3><ul></ul></div>
         <button class="primary" id="scShare" type="button">${T.share}</button>
         <button id="scAgain" type="button"></button>
         <p class="share-note" id="scNote" hidden></p>
@@ -88,7 +93,28 @@
   // Every event carries: which game, which puzzle, which language. "began" makes game_start fire once per game, on the player's first real action.
   const track = (name, extra) => { if (window.kpTrack) kpTrack(name, Object.assign({ game: "scramble", puzzle_id: "random", site_lang: document.documentElement.lang === "ka" ? "ka" : "en" }, extra)); };
   let began = false;
-  const begin = () => { if (!began) { began = true; track("game_start"); } };
+  const begin = () => { if (!began) { began = true; startClock(); track("game_start"); } };
+
+  // ---- Clock: starts on the player's first real action, stops when the round ends ----
+  let startTs = 0, tick = null, missed = [];
+  const clock = (s) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`;
+  const seconds = () => (startTs ? Math.floor((Date.now() - startTs) / 1000) : 0);
+  function startClock() { startTs = Date.now(); tick = setInterval(() => ($("scTime").textContent = clock(seconds())), 500); }
+  function resetClock() { clearInterval(tick); startTs = 0; $("scTime").textContent = clock(0); }
+
+  // ---- Personal best, saved in this browser, one for each name-length choice ----
+  // Better = more names guessed; if equal, fewer letter hints; if still equal, less time.
+  const BEST_KEY = "kp-scramble-best-" + (KA ? "ka" : "en");
+  const better = (a, b) => (a.score !== b.score ? a.score > b.score : a.hints !== b.hints ? a.hints < b.hints : a.time < b.time);
+  function updateBest(result) { // returns { best, isNew }
+    let all = {};
+    try { all = JSON.parse(localStorage.getItem(BEST_KEY)) || {}; } catch (e) {}
+    const old = all[minLen];
+    if (!result.score || (old && !better(result, old))) return { best: old, isNew: false };
+    all[minLen] = result;
+    try { localStorage.setItem(BEST_KEY, JSON.stringify(all)); } catch (e) { return { best: undefined, isNew: false }; }
+    return old ? { best: result, isNew: true } : { best: undefined, isNew: false }; // first result: nothing to compare with yet
+  }
 
   // ---- Filter: minimum name length (chips above the game). Choosing one starts a new round. ----
   let minLen = 0;
@@ -130,7 +156,8 @@
     const pool = ALL.filter((n) => [...word_of(n)].length >= minLen);
     names = shuffle(freshNames(pool)).slice(0, ROUND).map(word_of);
     saveRound(names);
-    index = 0; score = 0; hints = 0; began = false;
+    index = 0; score = 0; hints = 0; began = false; missed = [];
+    resetClock();
     $("scEnd").hidden = true; $("scGame").hidden = false;
     drawFilter();
     nextWord();
@@ -188,19 +215,24 @@
     if (busy) return;
     for (let i = slots.length - 1; i >= 0; i--) if (slots[i] && !slots[i].locked) { takeBack(i); break; }
   }
-  function clearAll() {
-    if (busy) return;
-    slots.forEach((tile, i) => { if (tile && !tile.locked) { slots[i] = null; tile.slot = -1; } });
-    draw();
-  }
-
   function check() {
     if (slots.includes(null)) return;
     busy = true;
     const right = slots.map((t) => t.letter).join("") === word;
     $("scSlots").classList.add(right ? "right" : "wrong");
     if (right) { score++; $("scScore").textContent = T.score(score); setTimeout(() => { index++; nextWord(); }, 900); }
-    else setTimeout(() => { busy = false; clearAll(); }, 800);
+    else setTimeout(() => { busy = false; keepRight(); }, 800);
+  }
+
+  // After a wrong answer the letters in the right place stay (and are fixed there); the others go back
+  function keepRight() {
+    const letters = [...word];
+    slots.forEach((tile, i) => {
+      if (!tile) return;
+      if (tile.letter === letters[i]) tile.locked = true;
+      else { slots[i] = null; tile.slot = -1; tile.locked = false; }
+    });
+    draw();
   }
 
   // Show letter: puts the right letter into the first square that isn't right yet, and fixes it there
@@ -227,6 +259,7 @@
     if (busy) return;
     begin();
     busy = true;
+    missed.push(word);
     const s = $("scSlots");
     s.innerHTML = "";
     [...word].forEach((letter) => { const b = document.createElement("span"); b.className = "sc-slot filled"; b.textContent = letter; s.appendChild(b); });
@@ -237,7 +270,17 @@
   function finish() {
     $("scGame").hidden = true; $("scEnd").hidden = false;
     const all = score === names.length;
-    track("game_complete", { score, total: names.length, hints_used: hints, no_help: hints === 0 });
+    clearInterval(tick);
+    const time = seconds();
+    timeText = clock(time);
+    $("scResultTime").textContent = T.time(timeText);
+    const { best, isNew } = updateBest({ score, hints, time });
+    const result = isNew ? "record" : all ? "win" : "normal";
+    track("game_complete", { score, total: names.length, hints_used: hints, no_help: hints === 0, duration_sec: time, result });
+    $("scBest").hidden = !best;
+    if (best) $("scBest").textContent = isNew ? T.newBest : T.best(`${best.score}/${names.length} · ${clock(best.time)}`);
+    $("scMissed").hidden = !missed.length;
+    $("scMissed").querySelector("ul").innerHTML = missed.map((w) => `<li>${w}</li>`).join("");
     $("scEndTitle").textContent = all ? T.endTitle : score * 2 >= names.length ? T.endTitleMid : T.endTitleLow;
     // All correct: Share is the main button. Otherwise "Try again" is the main button and Share comes second.
     const share = $("scShare"), again = $("scAgain");
@@ -250,11 +293,13 @@
     $("scHelp").textContent = hints ? T.help(hints) : "";
   }
 
+  let timeText = "0:00";
+
   // Phones: opens the share menu. Computers: copies the text.
   async function share() {
     track("share", { method: "result" });
     const url = location.origin + location.pathname + "?utm_source=share&utm_medium=social&utm_campaign=scramble";
-    const text = T.shareText(score, names.length, hints);
+    const text = T.shareText(score, names.length, hints, timeText);
     const full = text + "\n" + url;
     const note = $("scNote");
     if (navigator.share && matchMedia("(pointer: coarse)").matches) {
