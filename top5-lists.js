@@ -1,5 +1,5 @@
 // Lists for the Top 5 game (English).
-// Rules for a list: the numbers must all be different (no ties), and the last place must be clearly ahead of the one just outside the list.
+// Rules for a list: tied names share a rank (rank: 5). The last place must be clearly ahead of the first name just outside the list.
 // name = what we show. alt = other ways a player can type it (surnames, nicknames), lowercase, no accents needed.
 // ambiguous = words that are too vague to count as a guess (no life lost).
 // asOf = when the numbers were checked. For lists with active players, update the numbers now and then.
@@ -358,8 +358,8 @@ window.TOP5_LISTS = [
   },
   {
     id: "wc-appearances",
-    title: "World Cup players with the most matches",
-    desc: "World Cup players with the most matches: the top 5.",
+    title: "World Cup all-time most appearances",
+    desc: "World Cup all-time most appearances: the top 5.",
     unit: "matches",
     asOf: "after the 2026 World Cup",
     note: "Maldini, Modrić and Neuer share 5th place.",
@@ -376,8 +376,8 @@ window.TOP5_LISTS = [
   },
   {
     id: "wc-oldest-players",
-    title: "Oldest players in World Cup history",
-    desc: "Oldest players in World Cup history: the top 5.",
+    title: "World Cup oldest players",
+    desc: "World Cup oldest players: the top 5.",
     unit: "",
     asOf: "after the 2026 World Cup",
     note: "Age on the day of the player's last World Cup match.",
@@ -392,8 +392,8 @@ window.TOP5_LISTS = [
   },
   {
     id: "wc-fastest-goals",
-    title: "Fastest goals in World Cup history",
-    desc: "Fastest goals in World Cup history: the top 5.",
+    title: "World Cup fastest goals",
+    desc: "World Cup fastest goals: the top 5.",
     unit: "seconds",
     asOf: "after the 2026 World Cup",
     note: "Time from kick-off.",
@@ -408,8 +408,8 @@ window.TOP5_LISTS = [
   },
   {
     id: "wc-final-appearances",
-    title: "Teams with the most World Cup finals",
-    desc: "Teams with the most World Cup finals: the top 5.",
+    title: "World Cup most finals by team",
+    desc: "World Cup most finals by team: the top 5.",
     unit: "finals",
     asOf: "after the 2026 World Cup",
     note: "1950 had no official final; the deciding Brazil v Uruguay match is counted.",
@@ -424,8 +424,8 @@ window.TOP5_LISTS = [
   },
   {
     id: "wc-youngest-scorers",
-    title: "Youngest goalscorers in World Cup history",
-    desc: "Youngest goalscorers in World Cup history: the top 5.",
+    title: "World Cup youngest goalscorers",
+    desc: "World Cup youngest goalscorers: the top 5.",
     unit: "",
     asOf: "after the 2026 World Cup",
     note: "Age on the day of the goal.",
@@ -434,14 +434,14 @@ window.TOP5_LISTS = [
       { name: "Pelé", alt: ["pele"], value: "17y 239d" },
       { name: "Manuel Rosas", alt: ["rosas"], value: "18y 93d" },
       { name: "Gavi", alt: ["pablo gavi"], value: "18y 110d" },
-      { name: "Ibrahim Mbaye", alt: ["mbaye", "ibrahim", "iliman mbaye"], value: "18y 143d" },
+      { name: "Ibrahim Mbaye", alt: ["mbaye", "ibrahim"], value: "18y 143d" },
       { name: "Michael Owen", alt: ["owen", "michael"], value: "18y 190d" },
     ],
   },
   {
     id: "wc-single-tournament-goals",
-    title: "Most goals at a single World Cup",
-    desc: "Most goals at a single World Cup: the top 5.",
+    title: "World Cup most goals in one tournament",
+    desc: "World Cup most goals in one tournament: the top 5.",
     unit: "goals",
     asOf: "after the 2026 World Cup",
     note: "Fontaine 1958, Kocsis 1954, Müller 1970, Mbappé 2026, Ademir 1950, Eusébio 1966.",
@@ -457,8 +457,8 @@ window.TOP5_LISTS = [
   },
   {
     id: "wc-most-losses",
-    title: "Teams with the most World Cup defeats",
-    desc: "Teams with the most World Cup defeats: the top 4.",
+    title: "World Cup most defeats by team",
+    desc: "World Cup most defeats by team: the top 4.",
     unit: "defeats",
     asOf: "after the 2026 World Cup",
     note: "Top 4: several teams share 22 defeats.",
@@ -472,8 +472,8 @@ window.TOP5_LISTS = [
   },
   {
     id: "wc-most-wins",
-    title: "Teams with the most World Cup wins",
-    desc: "Teams with the most World Cup wins: the top 5.",
+    title: "World Cup most wins by team",
+    desc: "World Cup most wins by team: the top 5.",
     unit: "wins",
     top: 5,
     asOf: "after the 2026 World Cup",
