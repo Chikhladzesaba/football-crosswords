@@ -4,127 +4,134 @@ window.PUZZLE = {
   "title": "Bayern Munich <em>History</em>",
   "intro": "From a Munich café in 1900 to eleven titles in a row. Very hard. Tap a square to start; tap it again to switch between across and down.",
   "note": "Unofficial fan game, not affiliated with FC Bayern. Names are written without accents or spaces.",
-  "rows": 17,
-  "cols": 12,
+  "rows": 15,
+  "cols": 15,
   "words": [
     {
-      "answer": "LEVERKUSEN",
-      "row": 0,
-      "col": 2,
-      "dir": "A",
-      "clue": "Ended Bayern's run of 11 straight Bundesliga titles in 2024, unbeaten."
-    },
-    {
-      "answer": "SABENER",
-      "row": 0,
-      "col": 9,
-      "dir": "D",
-      "clue": "___ Straße: the club's training ground."
-    },
-    {
-      "answer": "BARCELONA",
-      "row": 2,
-      "col": 0,
-      "dir": "D",
-      "clue": "Beaten 8–2 in a 2020 quarter-final in Lisbon."
-    },
-    {
-      "answer": "RUMMENIGGE",
-      "row": 2,
-      "col": 2,
-      "dir": "D",
-      "clue": "Two-time Ballon d'Or winner who later ran the club as chief executive."
-    },
-    {
       "answer": "ROBBEN",
-      "row": 2,
-      "col": 2,
-      "dir": "A",
+      "row": 0,
+      "col": 3,
+      "dir": "D",
       "clue": "Scored an 89th-minute winner at Wembley in 2013, a year after missing a penalty in a final."
     },
     {
-      "answer": "LEWANDOWSKI",
-      "row": 2,
-      "col": 11,
-      "dir": "D",
-      "clue": "Scored 41 Bundesliga goals in 2020–21, a new single-season record."
-    },
-    {
-      "answer": "COMAN",
-      "row": 5,
-      "col": 0,
-      "dir": "A",
-      "clue": "Scored the only goal of the 2020 final in Lisbon."
-    },
-    {
-      "answer": "GISELA",
-      "row": 5,
-      "col": 6,
-      "dir": "A",
-      "clue": "Café ___: the Munich café where the club was founded in 1900."
-    },
-    {
-      "answer": "MULLER",
-      "row": 6,
-      "col": 5,
-      "dir": "D",
-      "clue": "Gerd ___, whose 40-goal Bundesliga season stood as the record for 49 years."
-    },
-    {
-      "answer": "LANDAUER",
-      "row": 7,
-      "col": 0,
-      "dir": "A",
-      "clue": "Jewish president who led the club to its first title in 1932 and was forced out under the Nazis."
-    },
-    {
-      "answer": "HEYNCKES",
-      "row": 10,
-      "col": 4,
-      "dir": "A",
-      "clue": "Coach of the 2013 treble."
-    },
-    {
-      "answer": "KANE",
-      "row": 10,
-      "col": 9,
-      "dir": "D",
-      "clue": "English striker whose first career trophy came in the 2024–25 Bundesliga."
-    },
-    {
-      "answer": "MAIER",
-      "row": 12,
-      "col": 7,
-      "dir": "D",
-      "clue": "Sepp ___, goalkeeper of the three European Cups in a row from 1974 to 1976."
-    },
-    {
-      "answer": "BECKENBAUER",
-      "row": 13,
-      "col": 0,
-      "dir": "A",
-      "clue": "Captain of three European Cups in a row, from 1974 to 1976."
-    },
-    {
-      "answer": "KAHN",
-      "row": 13,
-      "col": 3,
-      "dir": "D",
-      "clue": "Saved three penalties in the 2001 shootout in Milan."
-    },
-    {
       "answer": "HOENESS",
-      "row": 15,
-      "col": 3,
+      "row": 0,
+      "col": 6,
       "dir": "A",
       "clue": "Uli ___, former player who became general manager at 27 and later president."
     },
     {
-      "answer": "JOHN",
-      "row": 16,
+      "answer": "SOLSKJAER",
+      "row": 0,
+      "col": 11,
+      "dir": "D",
+      "clue": "Scored the stoppage-time winner against Bayern in the 1999 final."
+    },
+    {
+      "answer": "GISELA",
+      "row": 2,
+      "col": 1,
+      "dir": "D",
+      "clue": "Café ___: the Munich café where the club was founded in 1900."
+    },
+    {
+      "answer": "FLICK",
+      "row": 2,
+      "col": 10,
+      "dir": "A",
+      "clue": "Coach whose side won six trophies in one season, from the 2020 Champions League to the 2021 Club World Cup."
+    },
+    {
+      "answer": "ALLIANZ",
+      "row": 3,
+      "col": 9,
+      "dir": "D",
+      "clue": "Stadium shared with 1860 Munich until 2017."
+    },
+    {
+      "answer": "LEWANDOWSKI",
+      "row": 4,
+      "col": 6,
+      "dir": "D",
+      "clue": "Scored 41 Bundesliga goals in 2020–21, a new single-season record."
+    },
+    {
+      "answer": "HEYNCKES",
+      "row": 5,
       "col": 0,
       "dir": "A",
+      "clue": "Coach of the 2013 treble."
+    },
+    {
+      "answer": "KOMPANY",
+      "row": 5,
+      "col": 14,
+      "dir": "D",
+      "clue": "Belgian coach appointed in 2024, straight after a relegation with Burnley."
+    },
+    {
+      "answer": "KANE",
+      "row": 7,
+      "col": 0,
+      "dir": "A",
+      "clue": "English striker whose first career trophy came in the 2024–25 Bundesliga."
+    },
+    {
+      "answer": "KAHN",
+      "row": 7,
+      "col": 0,
+      "dir": "D",
+      "clue": "Saved three penalties in the 2001 shootout in Milan."
+    },
+    {
+      "answer": "LANDAUER",
+      "row": 7,
+      "col": 5,
+      "dir": "A",
+      "clue": "Jewish president who led the club to its first title in 1932 and was forced out under the Nazis."
+    },
+    {
+      "answer": "MULLER",
+      "row": 9,
+      "col": 4,
+      "dir": "D",
+      "clue": "Gerd ___, whose 40-goal Bundesliga season stood as the record for 49 years."
+    },
+    {
+      "answer": "JOHN",
+      "row": 10,
+      "col": 8,
+      "dir": "D",
       "clue": "Franz ___, the club's first president."
+    },
+    {
+      "answer": "COMAN",
+      "row": 10,
+      "col": 10,
+      "dir": "A",
+      "clue": "Scored the only goal of the 2020 final in Lisbon."
+    },
+    {
+      "answer": "MAIER",
+      "row": 10,
+      "col": 12,
+      "dir": "D",
+      "clue": "Sepp ___, goalkeeper of the three European Cups in a row from 1974 to 1976."
+    },
+    {
+      "answer": "HOLLYWOOD",
+      "row": 11,
+      "col": 1,
+      "dir": "A",
+      "clue": "\"FC ___\": nickname for the dramatic, quarrelling Bayern of the 1990s."
+    },
+    {
+      "answer": "BECKENBAUER",
+      "row": 13,
+      "col": 3,
+      "dir": "A",
+      "clue": "Captain of three European Cups in a row, from 1974 to 1976."
     }
   ]
 };

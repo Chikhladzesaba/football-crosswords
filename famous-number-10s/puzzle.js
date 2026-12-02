@@ -4,113 +4,113 @@ window.PUZZLE = {
   "title": "Famous <em>Number 10s</em>",
   "intro": "Legends who made the number 10 shirt famous. Easy. Tap a square to start; tap it again to switch between across and down.",
   "note": "Unofficial fan game. Names are written without accents or spaces.",
-  "rows": 17,
-  "cols": 10,
+  "rows": 13,
+  "cols": 13,
   "words": [
     {
-      "answer": "BAGGIO",
+      "answer": "BERGKAMP",
       "row": 0,
-      "col": 7,
-      "dir": "D",
-      "clue": "Italy's number 10 with the ponytail at the 1994 World Cup."
-    },
-    {
-      "answer": "ZICO",
-      "row": 0,
-      "col": 9,
-      "dir": "D",
-      "clue": "Brazil's number 10 at the 1982 World Cup."
-    },
-    {
-      "answer": "PELE",
-      "row": 1,
-      "col": 4,
-      "dir": "D",
-      "clue": "Brazil's number 10 who won three World Cups."
-    },
-    {
-      "answer": "HAGI",
-      "row": 1,
-      "col": 6,
-      "dir": "A",
-      "clue": "Romania's number 10, known at home as \"Regele\" (the King), who starred at the 1994 World Cup."
-    },
-    {
-      "answer": "ROONEY",
-      "row": 2,
-      "col": 0,
-      "dir": "A",
-      "clue": "Manchester United's number 10, and the club's record scorer."
-    },
-    {
-      "answer": "DELPIERO",
-      "row": 4,
       "col": 1,
       "dir": "D",
-      "clue": "Juventus' number 10 for many years."
-    },
-    {
-      "answer": "MESSI",
-      "row": 4,
-      "col": 3,
-      "dir": "A",
-      "clue": "Barcelona and Argentina's number 10."
-    },
-    {
-      "answer": "MARADONA",
-      "row": 4,
-      "col": 3,
-      "dir": "D",
-      "clue": "Argentina's number 10 at the 1986 World Cup."
-    },
-    {
-      "answer": "RIVALDO",
-      "row": 6,
-      "col": 5,
-      "dir": "D",
-      "clue": "Brazil's number 10 when they won the 2002 World Cup."
-    },
-    {
-      "answer": "PLATINI",
-      "row": 7,
-      "col": 1,
-      "dir": "A",
-      "clue": "France's number 10 when they won Euro 1984."
-    },
-    {
-      "answer": "TOTTI",
-      "row": 10,
-      "col": 9,
-      "dir": "D",
-      "clue": "Roma's number 10 for his whole career."
-    },
-    {
-      "answer": "RONALDINHO",
-      "row": 11,
-      "col": 0,
-      "dir": "A",
-      "clue": "Barcelona's smiling Brazilian number 10."
+      "clue": "Arsenal's Dutch number 10."
     },
     {
       "answer": "NEYMAR",
-      "row": 11,
-      "col": 2,
-      "dir": "D",
+      "row": 1,
+      "col": 0,
+      "dir": "A",
       "clue": "Brazil's number 10 and record goalscorer."
     },
     {
       "answer": "MODRIC",
-      "row": 14,
-      "col": 2,
-      "dir": "A",
+      "row": 1,
+      "col": 3,
+      "dir": "D",
       "clue": "Croatia's number 10 and captain."
     },
     {
-      "answer": "BERGKAMP",
-      "row": 16,
+      "answer": "ROONEY",
+      "row": 1,
+      "col": 5,
+      "dir": "D",
+      "clue": "Manchester United's number 10, and the club's record scorer."
+    },
+    {
+      "answer": "ZICO",
+      "row": 1,
+      "col": 12,
+      "dir": "D",
+      "clue": "Brazil's number 10 at the 1982 World Cup."
+    },
+    {
+      "answer": "DELPIERO",
+      "row": 2,
+      "col": 7,
+      "dir": "D",
+      "clue": "Juventus' number 10 for many years."
+    },
+    {
+      "answer": "RIVALDO",
+      "row": 3,
+      "col": 9,
+      "dir": "D",
+      "clue": "Brazil's number 10 when they won the 2002 World Cup."
+    },
+    {
+      "answer": "RONALDINHO",
+      "row": 4,
+      "col": 3,
+      "dir": "A",
+      "clue": "Barcelona's smiling Brazilian number 10."
+    },
+    {
+      "answer": "HAGI",
+      "row": 5,
       "col": 0,
       "dir": "A",
-      "clue": "Arsenal's Dutch number 10."
+      "clue": "Romania's number 10, known at home as \"Regele\" (the King), who starred at the 1994 World Cup."
+    },
+    {
+      "answer": "PLATINI",
+      "row": 6,
+      "col": 12,
+      "dir": "D",
+      "clue": "France's number 10 when they won Euro 1984."
+    },
+    {
+      "answer": "MARADONA",
+      "row": 8,
+      "col": 5,
+      "dir": "A",
+      "clue": "Argentina's number 10 at the 1986 World Cup."
+    },
+    {
+      "answer": "MESSI",
+      "row": 8,
+      "col": 5,
+      "dir": "D",
+      "clue": "Barcelona and Argentina's number 10."
+    },
+    {
+      "answer": "PELE",
+      "row": 9,
+      "col": 2,
+      "dir": "A",
+      "clue": "Brazil's number 10 who won three World Cups."
+    },
+    {
+      "answer": "BAGGIO",
+      "row": 12,
+      "col": 1,
+      "dir": "A",
+      "clue": "Italy's number 10 with the ponytail at the 1994 World Cup."
+    },
+    {
+      "answer": "TOTTI",
+      "row": 12,
+      "col": 8,
+      "dir": "A",
+      "clue": "Roma's number 10 for his whole career."
     }
   ]
 };

@@ -4,134 +4,141 @@ window.PUZZLE = {
   "title": "Real Madrid <em>History</em>",
   "intro": "From Madrid FC in 1902 to the 2024 Wembley final. Hard. Tap a square to start; tap it again to switch between across and down.",
   "note": "Unofficial fan game, not affiliated with Real Madrid. Names are written without accents or spaces.",
-  "rows": 18,
-  "cols": 12,
+  "rows": 15,
+  "cols": 15,
   "words": [
     {
       "answer": "RAMOS",
       "row": 0,
-      "col": 2,
+      "col": 8,
       "dir": "D",
       "clue": "Defender whose late header saved the 2014 final."
     },
     {
-      "answer": "PEREZ",
+      "answer": "FIVE",
       "row": 0,
-      "col": 7,
+      "col": 11,
       "dir": "D",
-      "clue": "Florentino ___, president behind the star signings of the early 2000s."
-    },
-    {
-      "answer": "CASTILLA",
-      "row": 0,
-      "col": 9,
-      "dir": "D",
-      "clue": "Name of the club's reserve team."
-    },
-    {
-      "answer": "VALDEBEBAS",
-      "row": 1,
-      "col": 1,
-      "dir": "A",
-      "clue": "District where the club trains."
+      "clue": "European Cups won in a row from 1956 to 1960."
     },
     {
       "answer": "GLASGOW",
-      "row": 3,
-      "col": 0,
+      "row": 0,
+      "col": 13,
       "dir": "D",
       "clue": "City where they beat Eintracht Frankfurt 7–3 in the 1960 final."
     },
     {
-      "answer": "GENTO",
-      "row": 3,
+      "answer": "MBAPPE",
+      "row": 1,
+      "col": 1,
+      "dir": "D",
+      "clue": "French forward who joined in 2024."
+    },
+    {
+      "answer": "CASTILLA",
+      "row": 1,
+      "col": 7,
+      "dir": "A",
+      "clue": "Name of the club's reserve team."
+    },
+    {
+      "answer": "DISTEFANO",
+      "row": 2,
       "col": 6,
+      "dir": "D",
+      "clue": "Argentine-born star of the European Cups won from 1956 to 1960."
+    },
+    {
+      "answer": "GALACTICOS",
+      "row": 3,
+      "col": 0,
+      "dir": "A",
+      "clue": "Name for the club's star signings of the early 2000s."
+    },
+    {
+      "answer": "GENTO",
+      "row": 5,
+      "col": 3,
       "dir": "A",
       "clue": "Winger who won six European Cups."
     },
     {
       "answer": "LISBON",
-      "row": 4,
-      "col": 0,
+      "row": 5,
+      "col": 9,
       "dir": "A",
       "clue": "City of the 2014 Champions League final."
     },
     {
+      "answer": "BERNABEU",
+      "row": 7,
+      "col": 2,
+      "dir": "D",
+      "clue": "President whose name is on the stadium."
+    },
+    {
+      "answer": "PEREZ",
+      "row": 7,
+      "col": 4,
+      "dir": "D",
+      "clue": "Florentino ___, president behind the star signings of the early 2000s."
+    },
+    {
       "answer": "DECIMA",
-      "row": 5,
-      "col": 6,
+      "row": 7,
+      "col": 9,
       "dir": "D",
       "clue": "Nickname for the tenth European Cup, won in 2014."
     },
     {
-      "answer": "MBAPPE",
-      "row": 6,
-      "col": 2,
+      "answer": "ALFONSO",
+      "row": 7,
+      "col": 12,
       "dir": "D",
-      "clue": "French forward who joined in 2024."
+      "clue": "King ___ XIII, who gave the club its \"Real\" (royal) title in 1920."
+    },
+    {
+      "answer": "KYIV",
+      "row": 7,
+      "col": 14,
+      "dir": "D",
+      "clue": "City of the third title in a row, in 2018."
+    },
+    {
+      "answer": "YEYE",
+      "row": 8,
+      "col": 1,
+      "dir": "A",
+      "clue": "Nickname of the young 1966 European champions."
     },
     {
       "answer": "WEMBLEY",
-      "row": 6,
-      "col": 5,
+      "row": 8,
+      "col": 8,
       "dir": "A",
       "clue": "Stadium where they beat Dortmund in 2024."
     },
     {
-      "answer": "YEYE",
-      "row": 6,
-      "col": 11,
-      "dir": "D",
-      "clue": "Nickname of the young 1966 European champions."
-    },
-    {
-      "answer": "DISTEFANO",
-      "row": 8,
-      "col": 4,
-      "dir": "D",
-      "clue": "Argentine-born star of the European Cups won from 1956 to 1960."
-    },
-    {
       "answer": "ANCELOTTI",
-      "row": 9,
-      "col": 9,
-      "dir": "D",
+      "row": 10,
+      "col": 1,
+      "dir": "A",
       "clue": "Coach who won the Champions League with the club in 2014, 2022 and 2024."
     },
     {
       "answer": "PUSKAS",
-      "row": 10,
-      "col": 2,
+      "row": 12,
+      "col": 5,
       "dir": "A",
       "clue": "Hungarian who scored four goals in the 1960 final."
     },
     {
-      "answer": "BERNABEU",
-      "row": 12,
-      "col": 3,
-      "dir": "A",
-      "clue": "President whose name is on the stadium."
-    },
-    {
-      "answer": "GALACTICOS",
+      "answer": "BUTRAGUENO",
       "row": 14,
       "col": 1,
       "dir": "A",
-      "clue": "Name for the club's star signings of the early 2000s."
-    },
-    {
-      "answer": "ALFONSO",
-      "row": 16,
-      "col": 1,
-      "dir": "A",
-      "clue": "King ___ XIII, who gave the club its \"Real\" (royal) title in 1920."
-    },
-    {
-      "answer": "FIVE",
-      "row": 17,
-      "col": 8,
-      "dir": "A",
-      "clue": "European Cups won in a row from 1956 to 1960."
+      "clue": "\"The Vulture\", leader of a 1980s youth generation."
     }
   ]
 };

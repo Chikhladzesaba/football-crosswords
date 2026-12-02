@@ -1,8 +1,8 @@
 title: Famous <em>Number 10s</em>
 intro: Legends who made the number 10 shirt famous. Easy. Tap a square to start; tap it again to switch between across and down.
 note: Unofficial fan game. Names are written without accents or spaces.
-maxcols: 12
-maxrows: 18
+maxcols: 13
+maxrows: 13
 
 # ANSWER | clue  (one per line, answer = letters only; * = must include)
 *PELE | Brazil's number 10 who won three World Cups.

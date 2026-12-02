@@ -4,113 +4,113 @@ window.PUZZLE = {
   "title": "Chelsea <em>History</em>",
   "intro": "From 1905 to world champions in 2025. Medium. Tap a square to start; tap it again to switch between across and down.",
   "note": "Unofficial fan game. Names are written without accents or spaces.",
-  "rows": 17,
-  "cols": 12,
+  "rows": 14,
+  "cols": 14,
   "words": [
     {
-      "answer": "CLUBWORLDCUP",
-      "row": 0,
-      "col": 0,
-      "dir": "A",
-      "clue": "Won the first 32-team edition in 2025, beating PSG 3-0 in New Jersey."
-    },
-    {
-      "answer": "DROGBA",
-      "row": 0,
-      "col": 8,
-      "dir": "D",
-      "clue": "Scored the winning penalty in the 2012 Champions League final."
-    },
-    {
-      "answer": "ZOLA",
-      "row": 2,
-      "col": 7,
-      "dir": "A",
-      "clue": "Little Italian forward, a fan favourite from 1996 to 2003."
-    },
-    {
-      "answer": "MOURINHO",
-      "row": 4,
-      "col": 2,
-      "dir": "D",
-      "clue": "Called himself \"a special one\" when he arrived in 2004."
-    },
-    {
-      "answer": "PALMER",
-      "row": 4,
-      "col": 5,
-      "dir": "D",
-      "clue": "English forward who scored twice as Chelsea beat PSG 3-0 in July 2025."
-    },
-    {
-      "answer": "LAMPARD",
-      "row": 5,
-      "col": 4,
-      "dir": "A",
-      "clue": "Midfielder who is the club's record scorer, with 211 goals, and later managed the team."
-    },
-    {
-      "answer": "PENSIONERS",
-      "row": 5,
-      "col": 7,
-      "dir": "D",
-      "clue": "Old club nickname, after the retired soldiers of the Royal Hospital nearby."
-    },
-    {
-      "answer": "ABRAMOVICH",
-      "row": 7,
-      "col": 0,
-      "dir": "D",
-      "clue": "Russian owner who bought the club in 2003 and sold it in 2022."
-    },
-    {
-      "answer": "MUNICH",
-      "row": 7,
-      "col": 5,
-      "dir": "A",
-      "clue": "City where they won their first Champions League, in 2012."
-    },
-    {
-      "answer": "CONTE",
-      "row": 7,
-      "col": 9,
-      "dir": "D",
-      "clue": "Italian coach who won the Premier League in 2017."
-    },
-    {
-      "answer": "BRIDGE",
-      "row": 8,
-      "col": 0,
-      "dir": "A",
-      "clue": "Stamford ___, home ground since the club was founded in 1905."
-    },
-    {
       "answer": "TERRY",
-      "row": 10,
-      "col": 4,
+      "row": 0,
+      "col": 5,
       "dir": "D",
       "clue": "John ___, centre-back and long-time captain."
     },
     {
-      "answer": "PORTO",
-      "row": 10,
-      "col": 6,
+      "answer": "MUNICH",
+      "row": 0,
+      "col": 12,
+      "dir": "D",
+      "clue": "City where they won their first Champions League, in 2012."
+    },
+    {
+      "answer": "HAVERTZ",
+      "row": 1,
+      "col": 2,
       "dir": "A",
+      "clue": "Scored the only goal of the 2021 Champions League final."
+    },
+    {
+      "answer": "CLUBWORLDCUP",
+      "row": 2,
+      "col": 0,
+      "dir": "D",
+      "clue": "Won the first 32-team edition in 2025, beating PSG 3-0 in New Jersey."
+    },
+    {
+      "answer": "LAMPARD",
+      "row": 3,
+      "col": 0,
+      "dir": "A",
+      "clue": "Midfielder who is the club's record scorer, with 211 goals, and later managed the team."
+    },
+    {
+      "answer": "PORTO",
+      "row": 3,
+      "col": 9,
+      "dir": "D",
       "clue": "City where they beat Manchester City in the 2021 Champions League final."
     },
     {
+      "answer": "ZOLA",
+      "row": 4,
+      "col": 7,
+      "dir": "D",
+      "clue": "Little Italian forward, a fan favourite from 1996 to 2003."
+    },
+    {
+      "answer": "DROGBA",
+      "row": 5,
+      "col": 2,
+      "dir": "D",
+      "clue": "Scored the winning penalty in the 2012 Champions League final."
+    },
+    {
+      "answer": "MOURINHO",
+      "row": 5,
+      "col": 6,
+      "dir": "A",
+      "clue": "Called himself \"a special one\" when he arrived in 2004."
+    },
+    {
+      "answer": "PALMER",
+      "row": 6,
+      "col": 4,
+      "dir": "D",
+      "clue": "English forward who scored twice as Chelsea beat PSG 3-0 in July 2025."
+    },
+    {
+      "answer": "ABRAMOVICH",
+      "row": 7,
+      "col": 4,
+      "dir": "A",
+      "clue": "Russian owner who bought the club in 2003 and sold it in 2022."
+    },
+    {
+      "answer": "CONTE",
+      "row": 7,
+      "col": 12,
+      "dir": "D",
+      "clue": "Italian coach who won the Premier League in 2017."
+    },
+    {
       "answer": "DRAKE",
-      "row": 12,
-      "col": 3,
+      "row": 10,
+      "col": 0,
       "dir": "A",
       "clue": "Ted ___, manager when they won their first league title, in 1955."
     },
     {
-      "answer": "HAVERTZ",
-      "row": 16,
+      "answer": "BRIDGE",
+      "row": 11,
+      "col": 7,
+      "dir": "A",
+      "clue": "Stamford ___, home ground since the club was founded in 1905."
+    },
+    {
+      "answer": "PENSIONERS",
+      "row": 13,
       "col": 0,
       "dir": "A",
-      "clue": "Scored the only goal of the 2021 Champions League final."
+      "clue": "Old club nickname, after the retired soldiers of the Royal Hospital nearby."
     }
   ]
 };

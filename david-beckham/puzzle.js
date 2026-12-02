@@ -4,127 +4,127 @@ window.PUZZLE = {
   "title": "David <em>Beckham</em>",
   "intro": "From Leytonstone to Sir David, via Madrid, LA and Miami. Hard. Tap a square to start; tap it again to switch between across and down.",
   "note": "Unofficial fan game. Names are written without accents or spaces.",
-  "rows": 18,
-  "cols": 12,
+  "rows": 15,
+  "cols": 15,
   "words": [
     {
-      "answer": "PSG",
-      "row": 0,
-      "col": 3,
-      "dir": "D",
-      "clue": "His last club, in 2013."
-    },
-    {
-      "answer": "BOOT",
-      "row": 1,
-      "col": 8,
-      "dir": "D",
-      "clue": "Object that cut his eye in the dressing room in 2003."
-    },
-    {
-      "answer": "SAINTETIENNE",
-      "row": 1,
-      "col": 11,
-      "dir": "D",
-      "clue": "French city where he was sent off against Argentina at the 1998 World Cup."
-    },
-    {
-      "answer": "KNIGHTHOOD",
-      "row": 2,
-      "col": 0,
-      "dir": "A",
-      "clue": "Honour he received from King Charles in 2025."
-    },
-    {
-      "answer": "VICTORIA",
-      "row": 4,
-      "col": 1,
-      "dir": "D",
-      "clue": "His wife."
-    },
-    {
       "answer": "CAPTAIN",
-      "row": 4,
-      "col": 5,
+      "row": 0,
+      "col": 0,
       "dir": "A",
       "clue": "Role he held for England from 2000 to 2006."
     },
     {
-      "answer": "UNICEF",
-      "row": 6,
-      "col": 3,
-      "dir": "A",
-      "clue": "Charity he has served as goodwill ambassador."
+      "answer": "PSG",
+      "row": 0,
+      "col": 2,
+      "dir": "D",
+      "clue": "His last club, in 2013."
     },
     {
       "answer": "INTERMIAMI",
-      "row": 6,
+      "row": 0,
       "col": 5,
       "dir": "D",
       "clue": "Club he co-owns."
     },
     {
       "answer": "WIMBLEDON",
-      "row": 7,
+      "row": 1,
       "col": 9,
       "dir": "D",
       "clue": "Scored from his own half against them in 1996."
     },
     {
-      "answer": "BEND",
-      "row": 8,
-      "col": 3,
-      "dir": "D",
-      "clue": "___ It Like Beckham, a 2002 film named after him."
-    },
-    {
       "answer": "TBILISI",
-      "row": 8,
+      "row": 2,
       "col": 5,
       "dir": "A",
       "clue": "City where he first saw his future wife on TV, during an England trip in 1996."
     },
     {
-      "answer": "GREECE",
-      "row": 9,
-      "col": 0,
-      "dir": "A",
-      "clue": "Free kick against them sent England to the 2002 World Cup."
+      "answer": "LEYTONSTONE",
+      "row": 3,
+      "col": 12,
+      "dir": "D",
+      "clue": "Area of east London where he was born in 1975."
     },
     {
       "answer": "MILAN",
-      "row": 11,
-      "col": 7,
-      "dir": "A",
+      "row": 4,
+      "col": 2,
+      "dir": "D",
       "clue": "Italian club where he spent two loan spells."
     },
     {
-      "answer": "GALAXY",
-      "row": 12,
-      "col": 2,
+      "answer": "VICTORIA",
+      "row": 4,
+      "col": 14,
       "dir": "D",
+      "clue": "His wife."
+    },
+    {
+      "answer": "GALAXY",
+      "row": 5,
+      "col": 7,
+      "dir": "A",
       "clue": "Los Angeles club he joined in 2007."
     },
     {
+      "answer": "GREECE",
+      "row": 6,
+      "col": 0,
+      "dir": "D",
+      "clue": "Free kick against them sent England to the 2002 World Cup."
+    },
+    {
       "answer": "REALMADRID",
-      "row": 13,
+      "row": 7,
       "col": 0,
       "dir": "A",
       "clue": "Club he joined in 2003."
     },
     {
+      "answer": "BOOT",
+      "row": 7,
+      "col": 11,
+      "dir": "A",
+      "clue": "Object that cut his eye in the dressing room in 2003."
+    },
+    {
       "answer": "SIMEONE",
-      "row": 15,
+      "row": 9,
       "col": 4,
       "dir": "A",
       "clue": "Argentine he was sent off for kicking at in 1998."
     },
     {
-      "answer": "LEYTONSTONE",
-      "row": 17,
+      "answer": "BARCELONA",
+      "row": 11,
+      "col": 6,
+      "dir": "A",
+      "clue": "City of the 1999 final, where his corners set up both late goals."
+    },
+    {
+      "answer": "BEND",
+      "row": 11,
+      "col": 6,
+      "dir": "D",
+      "clue": "___ It Like Beckham, a 2002 film named after him."
+    },
+    {
+      "answer": "PRESTON",
+      "row": 13,
       "col": 0,
       "dir": "A",
-      "clue": "Area of east London where he was born in 1975."
+      "clue": "Club he joined on loan in 1995."
+    },
+    {
+      "answer": "UNICEF",
+      "row": 13,
+      "col": 8,
+      "dir": "A",
+      "clue": "Charity he has served as goodwill ambassador."
     }
   ]
 };

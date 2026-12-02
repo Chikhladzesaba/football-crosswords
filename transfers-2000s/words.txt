@@ -1,8 +1,8 @@
 title: Transfers of the <em>2000s</em>
 intro: Galacticos, oligarchs and deadline days. Hard. Tap a square to start; tap it again to switch between across and down.
 note: Unofficial fan game. Names are written without accents or spaces.
-maxcols: 12
-maxrows: 18
+maxcols: 15
+maxrows: 15
 
 # ANSWER | clue  (one per line, answer = letters only; * = must include)
 *FIGO | Crossed from Barcelona to Real Madrid in 2000.

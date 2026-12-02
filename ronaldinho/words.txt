@@ -1,8 +1,8 @@
 title: <em>Ronaldinho</em>
 intro: From Brazil to Barcelona, with a smile all the way. Medium. Tap a square to start; tap it again to switch between across and down.
 note: Unofficial fan game. Names are written without accents or spaces.
-maxcols: 12
-maxrows: 18
+maxcols: 14
+maxrows: 14
 
 # ANSWER | clue  (one per line, answer = letters only; * = must include)
 GAUCHO | Nickname used for him in Brazil, after people from his home state of Rio Grande do Sul.

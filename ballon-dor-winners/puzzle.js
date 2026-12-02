@@ -4,148 +4,148 @@ window.PUZZLE = {
   "title": "Ballon d'Or <em>Winners</em>",
   "intro": "Every winner from 1956 to 2025. Medium. Tap a square to start; tap it again to switch between across and down.",
   "note": "Unofficial fan game. Names are written without accents or spaces.",
-  "rows": 18,
-  "cols": 12,
+  "rows": 15,
+  "cols": 15,
   "words": [
     {
-      "answer": "BEST",
-      "row": 0,
-      "col": 1,
-      "dir": "A",
-      "clue": "Northern Irish winger who won it in 1968, the year his club won the European Cup."
-    },
-    {
-      "answer": "EUSEBIO",
-      "row": 0,
-      "col": 2,
-      "dir": "D",
-      "clue": "Benfica's \"Black Panther\", winner in 1965."
-    },
-    {
-      "answer": "SAMMER",
-      "row": 0,
-      "col": 9,
-      "dir": "D",
-      "clue": "German sweeper, winner in 1996."
-    },
-    {
-      "answer": "KEEGAN",
-      "row": 1,
-      "col": 5,
-      "dir": "A",
-      "clue": "Won it in 1978 and 1979 while playing for Hamburg."
-    },
-    {
-      "answer": "KAKA",
-      "row": 1,
-      "col": 5,
-      "dir": "D",
-      "clue": "Milan's Brazilian, the last winner before two players shared the next ten awards."
-    },
-    {
-      "answer": "DISTEFANO",
-      "row": 2,
-      "col": 11,
-      "dir": "D",
-      "clue": "Real Madrid's Argentine-born forward, winner in 1957 and 1959."
-    },
-    {
       "answer": "OWEN",
-      "row": 3,
-      "col": 0,
+      "row": 0,
+      "col": 7,
       "dir": "A",
       "clue": "Liverpool striker, winner in 2001."
     },
     {
+      "answer": "WEAH",
+      "row": 0,
+      "col": 8,
+      "dir": "D",
+      "clue": "The first African winner, in 1995, and later president of his country."
+    },
+    {
+      "answer": "PLATINI",
+      "row": 1,
+      "col": 5,
+      "dir": "D",
+      "clue": "Won it three years in a row, from 1983 to 1985."
+    },
+    {
+      "answer": "MESSI",
+      "row": 1,
+      "col": 11,
+      "dir": "D",
+      "clue": "Record eight-time winner."
+    },
+    {
       "answer": "MATTHEWS",
-      "row": 4,
+      "row": 3,
       "col": 4,
       "dir": "A",
       "clue": "Won the very first award in 1956, aged 41."
     },
     {
-      "answer": "MODRIC",
-      "row": 4,
-      "col": 4,
-      "dir": "D",
-      "clue": "Broke the Messi–Ronaldo run in 2018."
-    },
-    {
-      "answer": "FIGO",
-      "row": 5,
-      "col": 1,
-      "dir": "A",
-      "clue": "Won it in 2000, the year he moved from Barcelona to Real Madrid."
-    },
-    {
       "answer": "CRUYFF",
-      "row": 7,
-      "col": 6,
-      "dir": "A",
+      "row": 4,
+      "col": 1,
+      "dir": "D",
       "clue": "The first player to win it three times."
     },
     {
-      "answer": "YASHIN",
-      "row": 7,
-      "col": 9,
+      "answer": "CHARLTON",
+      "row": 4,
+      "col": 14,
       "dir": "D",
-      "clue": "The only goalkeeper ever to win it, in 1963."
+      "clue": "Manchester United forward who won it in 1966, the year his country won the World Cup."
     },
     {
       "answer": "RODRI",
-      "row": 8,
-      "col": 0,
+      "row": 5,
+      "col": 1,
       "dir": "A",
       "clue": "Midfielder who won it in 2024 while out injured."
     },
     {
-      "answer": "DEMBELE",
-      "row": 9,
+      "answer": "DISTEFANO",
+      "row": 5,
+      "col": 3,
+      "dir": "D",
+      "clue": "Real Madrid's Argentine-born forward, winner in 1957 and 1959."
+    },
+    {
+      "answer": "MODRIC",
+      "row": 5,
       "col": 7,
+      "dir": "A",
+      "clue": "Broke the Messi–Ronaldo run in 2018."
+    },
+    {
+      "answer": "DEMBELE",
+      "row": 5,
+      "col": 9,
       "dir": "D",
       "clue": "Won it in 2025 after a treble with PSG."
     },
     {
-      "answer": "PLATINI",
-      "row": 10,
-      "col": 2,
-      "dir": "D",
-      "clue": "Won it three years in a row, from 1983 to 1985."
+      "answer": "YASHIN",
+      "row": 7,
+      "col": 1,
+      "dir": "A",
+      "clue": "The only goalkeeper ever to win it, in 1963."
     },
     {
-      "answer": "WEAH",
-      "row": 10,
-      "col": 6,
+      "answer": "MULLER",
+      "row": 7,
+      "col": 9,
       "dir": "A",
-      "clue": "The first African winner, in 1995, and later president of his country."
+      "clue": "West German striker, winner in 1970."
+    },
+    {
+      "answer": "KEEGAN",
+      "row": 9,
+      "col": 7,
+      "dir": "A",
+      "clue": "Won it in 1978 and 1979 while playing for Hamburg."
     },
     {
       "answer": "NEDVED",
-      "row": 12,
-      "col": 0,
+      "row": 9,
+      "col": 12,
       "dir": "D",
       "clue": "Czech midfielder, winner in 2003."
     },
     {
-      "answer": "MESSI",
-      "row": 13,
-      "col": 5,
+      "answer": "KAKA",
+      "row": 10,
+      "col": 6,
       "dir": "D",
-      "clue": "Record eight-time winner."
+      "clue": "Milan's Brazilian, the last winner before two players shared the next ten awards."
     },
     {
       "answer": "VANBASTEN",
-      "row": 15,
-      "col": 0,
+      "row": 11,
+      "col": 2,
       "dir": "A",
       "clue": "Dutch striker who won it three times before an ankle injury ended his career early."
     },
     {
-      "answer": "RIVALDO",
-      "row": 17,
-      "col": 4,
+      "answer": "FIGO",
+      "row": 13,
+      "col": 0,
       "dir": "A",
-      "clue": "Barcelona's Brazilian, winner in 1999."
+      "clue": "Won it in 2000, the year he moved from Barcelona to Real Madrid."
+    },
+    {
+      "answer": "PAPIN",
+      "row": 13,
+      "col": 5,
+      "dir": "A",
+      "clue": "Marseille striker, winner in 1991."
+    },
+    {
+      "answer": "BEST",
+      "row": 13,
+      "col": 11,
+      "dir": "A",
+      "clue": "Northern Irish winger who won it in 1968, the year his club won the European Cup."
     }
   ]
 };

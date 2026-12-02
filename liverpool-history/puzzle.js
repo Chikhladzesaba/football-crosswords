@@ -4,120 +4,120 @@ window.PUZZLE = {
   "title": "Liverpool <em>History</em>",
   "intro": "From the 1892 founding to a 20th league title. Medium. Tap a square to start; tap it again to switch between across and down.",
   "note": "Unofficial fan game. Names are written without accents or spaces.",
-  "rows": 18,
-  "cols": 11,
+  "rows": 14,
+  "cols": 14,
   "words": [
     {
-      "answer": "ISTANBUL",
+      "answer": "MADRID",
       "row": 0,
-      "col": 1,
-      "dir": "D",
-      "clue": "City where they came back from 3-0 down to win the 2005 Champions League final."
-    },
-    {
-      "answer": "SALAH",
-      "row": 1,
-      "col": 4,
-      "dir": "D",
-      "clue": "Egyptian forward signed from Roma in 2017."
+      "col": 5,
+      "dir": "A",
+      "clue": "City where they beat Tottenham in the 2019 Champions League final."
     },
     {
       "answer": "DALGLISH",
-      "row": 3,
-      "col": 0,
-      "dir": "A",
+      "row": 0,
+      "col": 10,
+      "dir": "D",
       "clue": "Player-manager when they won the league and FA Cup double in 1986."
     },
     {
-      "answer": "SHANKLY",
+      "answer": "LIVERBIRD",
+      "row": 1,
+      "col": 3,
+      "dir": "D",
+      "clue": "Bird on the club badge."
+    },
+    {
+      "answer": "ISTANBUL",
+      "row": 2,
+      "col": 3,
+      "dir": "A",
+      "clue": "City where they came back from 3-0 down to win the 2005 Champions League final."
+    },
+    {
+      "answer": "EVERTON",
+      "row": 2,
+      "col": 13,
+      "dir": "D",
+      "clue": "Club whose move away in 1892 led to Liverpool being founded."
+    },
+    {
+      "answer": "TWENTY",
       "row": 3,
+      "col": 1,
+      "dir": "D",
+      "clue": "Number of English league titles after 2025, level with Manchester United."
+    },
+    {
+      "answer": "ALONE",
+      "row": 4,
+      "col": 9,
+      "dir": "A",
+      "clue": "\"You'll Never Walk ___\", the club's anthem."
+    },
+    {
+      "answer": "GERRARD",
+      "row": 5,
+      "col": 0,
+      "dir": "A",
+      "clue": "Captain who lifted the Champions League trophy in 2005."
+    },
+    {
+      "answer": "SLOT",
+      "row": 6,
+      "col": 10,
+      "dir": "A",
+      "clue": "Dutch manager who won the Premier League in his first season, 2024-25."
+    },
+    {
+      "answer": "SALAH",
+      "row": 7,
+      "col": 6,
+      "dir": "A",
+      "clue": "Egyptian forward signed from Roma in 2017."
+    },
+    {
+      "answer": "SHANKLY",
+      "row": 7,
       "col": 6,
       "dir": "D",
       "clue": "Scottish manager from 1959 to 1974 who built the modern club."
     },
     {
-      "answer": "ALONE",
-      "row": 5,
-      "col": 6,
-      "dir": "A",
-      "clue": "\"You'll Never Walk ___\", the club's anthem."
-    },
-    {
-      "answer": "EVERTON",
-      "row": 5,
-      "col": 10,
-      "dir": "D",
-      "clue": "Club whose move away in 1892 led to Liverpool being founded."
-    },
-    {
-      "answer": "KOP",
-      "row": 7,
-      "col": 0,
-      "dir": "D",
-      "clue": "Famous home end, named after a hill in a Boer War battle."
-    },
-    {
-      "answer": "KLOPP",
-      "row": 7,
-      "col": 0,
-      "dir": "A",
-      "clue": "German manager who ended a 30-year wait for the league title in 2020."
-    },
-    {
-      "answer": "PAISLEY",
-      "row": 9,
-      "col": 0,
-      "dir": "A",
-      "clue": "Manager who won three European Cups, in 1977, 1978 and 1981."
-    },
-    {
-      "answer": "ANFIELD",
-      "row": 9,
-      "col": 1,
-      "dir": "D",
-      "clue": "Home ground since the club was founded in 1892."
-    },
-    {
-      "answer": "SLOT",
-      "row": 9,
-      "col": 3,
-      "dir": "D",
-      "clue": "Dutch manager who won the Premier League in his first season, 2024-25."
-    },
-    {
-      "answer": "GERRARD",
-      "row": 11,
-      "col": 5,
-      "dir": "D",
-      "clue": "Captain who lifted the Champions League trophy in 2005."
-    },
-    {
-      "answer": "TWENTY",
-      "row": 12,
-      "col": 3,
-      "dir": "A",
-      "clue": "Number of English league titles after 2025, level with Manchester United."
-    },
-    {
-      "answer": "LIVERBIRD",
-      "row": 14,
-      "col": 1,
-      "dir": "A",
-      "clue": "Bird on the club badge."
-    },
-    {
       "answer": "RUSH",
-      "row": 16,
-      "col": 5,
+      "row": 8,
+      "col": 3,
       "dir": "A",
       "clue": "Ian ___, club record scorer with 346 goals."
     },
     {
-      "answer": "MADRID",
-      "row": 17,
+      "answer": "KLOPP",
+      "row": 8,
+      "col": 11,
+      "dir": "D",
+      "clue": "German manager who ended a 30-year wait for the league title in 2020."
+    },
+    {
+      "answer": "ANFIELD",
+      "row": 9,
+      "col": 6,
+      "dir": "A",
+      "clue": "Home ground since the club was founded in 1892."
+    },
+    {
+      "answer": "KOP",
+      "row": 12,
+      "col": 9,
+      "dir": "A",
+      "clue": "Famous home end, named after a hill in a Boer War battle."
+    },
+    {
+      "answer": "PAISLEY",
+      "row": 13,
       "col": 0,
       "dir": "A",
-      "clue": "City where they beat Tottenham in the 2019 Champions League final."
+      "clue": "Manager who won three European Cups, in 1977, 1978 and 1981."
     }
   ]
 };

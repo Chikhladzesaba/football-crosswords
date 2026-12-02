@@ -4,113 +4,113 @@ window.PUZZLE = {
   "title": "Thierry <em>Henry</em>",
   "intro": "From the Paris suburbs to Arsenal legend, and on to the dugout. Medium. Tap a square to start; tap it again to switch between across and down.",
   "note": "Unofficial fan game. Names are written without accents or spaces.",
-  "rows": 17,
-  "cols": 12,
+  "rows": 15,
+  "cols": 15,
   "words": [
     {
-      "answer": "BELGIUM",
+      "answer": "WENGER",
       "row": 0,
-      "col": 2,
-      "dir": "A",
-      "clue": "National team he helped as assistant coach at the 2018 World Cup."
+      "col": 0,
+      "dir": "D",
+      "clue": "Coach who signed him for Arsenal and turned him into a striker."
     },
     {
       "answer": "INVINCIBLES",
       "row": 0,
-      "col": 6,
+      "col": 11,
       "dir": "D",
       "clue": "Name for the Arsenal team that went unbeaten through the 2003-04 Premier League."
     },
     {
-      "answer": "LESULIS",
-      "row": 0,
-      "col": 11,
-      "dir": "D",
-      "clue": "Paris suburb where he grew up."
-    },
-    {
-      "answer": "OLYMPICS",
-      "row": 2,
-      "col": 1,
-      "dir": "D",
-      "clue": "France won silver at the 2024 edition, in Paris, with him as coach."
-    },
-    {
-      "answer": "IRELAND",
-      "row": 2,
-      "col": 9,
-      "dir": "D",
-      "clue": "Knocked out in the 2010 World Cup play-offs after his handball."
-    },
-    {
-      "answer": "MONTREAL",
-      "row": 4,
-      "col": 4,
-      "dir": "A",
-      "clue": "MLS club he managed in 2020."
-    },
-    {
-      "answer": "TITI",
-      "row": 6,
-      "col": 3,
-      "dir": "A",
-      "clue": "His short French nickname."
-    },
-    {
-      "answer": "BARCELONA",
-      "row": 8,
-      "col": 3,
-      "dir": "D",
-      "clue": "Club where he won the Champions League in 2009."
-    },
-    {
       "answer": "LEEDS",
-      "row": 8,
-      "col": 6,
-      "dir": "A",
+      "row": 1,
+      "col": 4,
+      "dir": "D",
       "clue": "Beaten by his goal in the FA Cup when he returned to Arsenal on loan in 2012."
     },
     {
-      "answer": "STATUE",
-      "row": 9,
-      "col": 1,
-      "dir": "A",
-      "clue": "Unveiled in his honour outside the Emirates Stadium in 2011."
-    },
-    {
       "answer": "JUVENTUS",
-      "row": 9,
-      "col": 11,
-      "dir": "D",
+      "row": 1,
+      "col": 7,
+      "dir": "A",
       "clue": "Italian club he left for Arsenal in 1999."
     },
     {
-      "answer": "NEWYORK",
-      "row": 10,
-      "col": 9,
-      "dir": "D",
-      "clue": "City of the Red Bulls, his MLS club from 2010 to 2014."
-    },
-    {
-      "answer": "WENGER",
-      "row": 12,
-      "col": 2,
-      "dir": "A",
-      "clue": "Coach who signed him for Arsenal and turned him into a striker."
-    },
-    {
       "answer": "GOLDENBOOT",
-      "row": 14,
-      "col": 2,
+      "row": 3,
+      "col": 0,
       "dir": "A",
       "clue": "Premier League top-scorer award he won four times."
     },
     {
-      "answer": "MONACO",
-      "row": 16,
-      "col": 0,
+      "answer": "BELGIUM",
+      "row": 3,
+      "col": 6,
+      "dir": "D",
+      "clue": "National team he helped as assistant coach at the 2018 World Cup."
+    },
+    {
+      "answer": "LESULIS",
+      "row": 5,
+      "col": 2,
       "dir": "A",
+      "clue": "Paris suburb where he grew up."
+    },
+    {
+      "answer": "TITI",
+      "row": 6,
+      "col": 10,
+      "dir": "A",
+      "clue": "His short French nickname."
+    },
+    {
+      "answer": "IRELAND",
+      "row": 6,
+      "col": 13,
+      "dir": "D",
+      "clue": "Knocked out in the 2010 World Cup play-offs after his handball."
+    },
+    {
+      "answer": "OLYMPICS",
+      "row": 7,
+      "col": 1,
+      "dir": "A",
+      "clue": "France won silver at the 2024 edition, in Paris, with him as coach."
+    },
+    {
+      "answer": "MONACO",
+      "row": 7,
+      "col": 4,
+      "dir": "D",
       "clue": "Club where he made his debut in 1994, and which he later managed."
+    },
+    {
+      "answer": "STATUE",
+      "row": 9,
+      "col": 2,
+      "dir": "D",
+      "clue": "Unveiled in his honour outside the Emirates Stadium in 2011."
+    },
+    {
+      "answer": "MONTREAL",
+      "row": 9,
+      "col": 6,
+      "dir": "A",
+      "clue": "MLS club he managed in 2020."
+    },
+    {
+      "answer": "BARCELONA",
+      "row": 11,
+      "col": 1,
+      "dir": "A",
+      "clue": "Club where he won the Champions League in 2009."
+    },
+    {
+      "answer": "NEWYORK",
+      "row": 14,
+      "col": 1,
+      "dir": "A",
+      "clue": "City of the Red Bulls, his MLS club from 2010 to 2014."
     }
   ]
 };

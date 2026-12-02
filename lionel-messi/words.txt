@@ -1,8 +1,8 @@
 title: Lionel <em>Messi</em>
 intro: From Rosario to Miami, with eight Ballon d'Ors on the way. Hard. Tap a square to start; tap it again to switch between across and down.
 note: Unofficial fan game. Names are written without accents or spaces.
-maxcols: 12
-maxrows: 18
+maxcols: 15
+maxrows: 15
 
 # ANSWER | clue  (one per line, answer = letters only; * = must include)
 *ROSARIO | Argentine city where he was born in 1987.

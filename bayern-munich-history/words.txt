@@ -1,8 +1,8 @@
 title: Bayern Munich <em>History</em>
 intro: From a Munich café in 1900 to eleven titles in a row. Very hard. Tap a square to start; tap it again to switch between across and down.
 note: Unofficial fan game, not affiliated with FC Bayern. Names are written without accents or spaces.
-maxcols: 12
-maxrows: 18
+maxcols: 15
+maxrows: 15
 
 # ANSWER | clue  (one per line, answer = letters only; * = must include)
 *GISELA | Café ___: the Munich café where the club was founded in 1900.

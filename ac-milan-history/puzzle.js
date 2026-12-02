@@ -4,141 +4,148 @@ window.PUZZLE = {
   "title": "AC Milan <em>History</em>",
   "intro": "From an Englishman's club in 1899 to the Scudetto of 2022. Very hard. Tap a square to start; tap it again to switch between across and down.",
   "note": "Unofficial fan game, not affiliated with AC Milan. Names are written without accents or spaces.",
-  "rows": 18,
-  "cols": 12,
+  "rows": 15,
+  "cols": 15,
   "words": [
     {
-      "answer": "KAKA",
+      "answer": "SHEVCHENKO",
       "row": 0,
-      "col": 2,
+      "col": 0,
       "dir": "D",
-      "clue": "Brazilian who won the Ballon d'Or in 2007, the year of the seventh European Cup."
+      "clue": "Scored the winning penalty at Old Trafford in 2003 and won the Ballon d'Or a year later."
     },
     {
-      "answer": "KILPIN",
+      "answer": "INZAGHI",
       "row": 0,
-      "col": 5,
+      "col": 3,
       "dir": "A",
-      "clue": "Englishman from Nottingham who co-founded the club in 1899 and was its first captain."
+      "clue": "Scored both goals in the 2007 final in Athens."
+    },
+    {
+      "answer": "GULLIT",
+      "row": 0,
+      "col": 7,
+      "dir": "D",
+      "clue": "Ballon d'Or winner in 1987, his first year at the club."
+    },
+    {
+      "answer": "PRATI",
+      "row": 0,
+      "col": 11,
+      "dir": "D",
+      "clue": "Scored a hat-trick against Ajax in the 1969 European Cup final."
+    },
+    {
+      "answer": "TOTONERO",
+      "row": 0,
+      "col": 14,
+      "dir": "D",
+      "clue": "Betting scandal that sent the club down to Serie B in 1980."
     },
     {
       "answer": "LEAO",
-      "row": 0,
-      "col": 7,
+      "row": 2,
+      "col": 5,
       "dir": "D",
       "clue": "Portuguese winger named Serie A's best player of the 2021–22 season."
     },
     {
-      "answer": "IBRAHIMOVIC",
-      "row": 0,
-      "col": 9,
-      "dir": "D",
-      "clue": "Returned at 38 and won the 2022 Scudetto, aged 40."
-    },
-    {
-      "answer": "PRATI",
-      "row": 1,
-      "col": 0,
-      "dir": "A",
-      "clue": "Scored a hat-trick against Ajax in the 1969 European Cup final."
-    },
-    {
-      "answer": "INZAGHI",
-      "row": 1,
-      "col": 11,
-      "dir": "D",
-      "clue": "Scored both goals in the 2007 final in Athens."
-    },
-    {
-      "answer": "ALTAFINI",
-      "row": 2,
-      "col": 5,
-      "dir": "D",
-      "clue": "Scored both goals in the 1963 final and 14 in that campaign, a record for decades."
-    },
-    {
-      "answer": "CAPELLO",
-      "row": 3,
-      "col": 1,
-      "dir": "A",
-      "clue": "Coach whose side went the whole 1991–92 Serie A season unbeaten."
-    },
-    {
-      "answer": "NORDAHL",
-      "row": 5,
-      "col": 2,
-      "dir": "D",
-      "clue": "Swedish centre-forward who remains the club's all-time top scorer."
-    },
-    {
-      "answer": "SACCHI",
-      "row": 5,
-      "col": 4,
-      "dir": "A",
-      "clue": "Coach who had never played professionally, yet won two European Cups in a row."
-    },
-    {
-      "answer": "BARESI",
-      "row": 7,
-      "col": 0,
-      "dir": "A",
-      "clue": "Captain whose number 6 shirt was retired."
-    },
-    {
-      "answer": "PIOLI",
-      "row": 7,
-      "col": 7,
-      "dir": "A",
-      "clue": "Coach of the 2022 Scudetto side."
-    },
-    {
       "answer": "WEAH",
-      "row": 9,
-      "col": 0,
+      "row": 2,
+      "col": 9,
       "dir": "A",
       "clue": "Won the Ballon d'Or in 1995, his first season at the club."
     },
     {
-      "answer": "ROCCO",
-      "row": 10,
-      "col": 6,
-      "dir": "A",
-      "clue": "Coach of the first European Cup win, at Wembley in 1963."
-    },
-    {
       "answer": "RIVERA",
-      "row": 10,
-      "col": 6,
+      "row": 3,
+      "col": 2,
       "dir": "D",
       "clue": "\"Golden Boy\" who became the first Italian-born winner of the Ballon d'Or."
     },
     {
-      "answer": "MALDINI",
+      "answer": "IBRAHIMOVIC",
+      "row": 4,
+      "col": 2,
+      "dir": "A",
+      "clue": "Returned at 38 and won the 2022 Scudetto, aged 40."
+    },
+    {
+      "answer": "ALTAFINI",
+      "row": 6,
+      "col": 6,
+      "dir": "D",
+      "clue": "Scored both goals in the 1963 final and 14 in that campaign, a record for decades."
+    },
+    {
+      "answer": "KAKA",
+      "row": 6,
+      "col": 9,
+      "dir": "D",
+      "clue": "Brazilian who won the Ballon d'Or in 2007, the year of the seventh European Cup."
+    },
+    {
+      "answer": "CAPELLO",
+      "row": 6,
+      "col": 12,
+      "dir": "D",
+      "clue": "Coach whose side went the whole 1991–92 Serie A season unbeaten."
+    },
+    {
+      "answer": "NORDAHL",
+      "row": 7,
+      "col": 0,
+      "dir": "A",
+      "clue": "Swedish centre-forward who remains the club's all-time top scorer."
+    },
+    {
+      "answer": "MASSARO",
+      "row": 7,
+      "col": 8,
+      "dir": "A",
+      "clue": "Scored twice in the 4–0 final against Barcelona in Athens."
+    },
+    {
+      "answer": "VANBASTEN",
+      "row": 9,
+      "col": 5,
+      "dir": "A",
+      "clue": "Scored twice in the 1989 final and won the Ballon d'Or three times while at the club."
+    },
+    {
+      "answer": "SACCHI",
+      "row": 9,
+      "col": 10,
+      "dir": "D",
+      "clue": "Coach who had never played professionally, yet won two European Cups in a row."
+    },
+    {
+      "answer": "BARESI",
       "row": 11,
+      "col": 1,
+      "dir": "A",
+      "clue": "Captain whose number 6 shirt was retired."
+    },
+    {
+      "answer": "ROCCO",
+      "row": 12,
+      "col": 8,
+      "dir": "A",
+      "clue": "Coach of the first European Cup win, at Wembley in 1963."
+    },
+    {
+      "answer": "MALDINI",
+      "row": 13,
       "col": 0,
       "dir": "A",
       "clue": "Played 902 official games for the club, and his number 3 is kept only for his family."
     },
     {
-      "answer": "MASSARO",
-      "row": 11,
-      "col": 0,
-      "dir": "D",
-      "clue": "Scored twice in the 4–0 final against Barcelona in Athens."
-    },
-    {
-      "answer": "SHEVCHENKO",
-      "row": 13,
-      "col": 0,
+      "answer": "KILPIN",
+      "row": 14,
+      "col": 9,
       "dir": "A",
-      "clue": "Scored the winning penalty at Old Trafford in 2003 and won the Ballon d'Or a year later."
-    },
-    {
-      "answer": "VANBASTEN",
-      "row": 15,
-      "col": 2,
-      "dir": "A",
-      "clue": "Scored twice in the 1989 final and won the Ballon d'Or three times while at the club."
+      "clue": "Englishman from Nottingham who co-founded the club in 1899 and was its first captain."
     }
   ]
 };

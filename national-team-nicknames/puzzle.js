@@ -4,99 +4,99 @@ window.PUZZLE = {
   "title": "National Team <em>Nicknames</em>",
   "intro": "What fans call their national teams. Easy. Tap a square to start; tap it again to switch between across and down.",
   "note": "Unofficial fan game. Names are written without accents or spaces.",
-  "rows": 18,
-  "cols": 12,
+  "rows": 14,
+  "cols": 14,
   "words": [
     {
-      "answer": "VATRENI",
+      "answer": "ATLASLIONS",
       "row": 0,
-      "col": 6,
+      "col": 4,
+      "dir": "A",
+      "clue": "Morocco, World Cup semi-finalists in 2022."
+    },
+    {
+      "answer": "SOCCEROOS",
+      "row": 0,
+      "col": 8,
+      "dir": "D",
+      "clue": "Australia."
+    },
+    {
+      "answer": "BLACKSTARS",
+      "row": 2,
+      "col": 0,
+      "dir": "D",
+      "clue": "Ghana."
+    },
+    {
+      "answer": "THREELIONS",
+      "row": 2,
+      "col": 5,
+      "dir": "D",
+      "clue": "England, after the lions on the badge."
+    },
+    {
+      "answer": "SUPEREAGLES",
+      "row": 3,
+      "col": 3,
+      "dir": "D",
+      "clue": "Nigeria."
+    },
+    {
+      "answer": "ALBICELESTE",
+      "row": 3,
+      "col": 10,
+      "dir": "D",
+      "clue": "Argentina, after their white and sky-blue shirts."
+    },
+    {
+      "answer": "AZZURRI",
+      "row": 4,
+      "col": 0,
+      "dir": "A",
+      "clue": "Italy, named after their blue shirts."
+    },
+    {
+      "answer": "SELECAO",
+      "row": 6,
+      "col": 2,
+      "dir": "A",
+      "clue": "Brazil, \"the Selection\"."
+    },
+    {
+      "answer": "VATRENI",
+      "row": 6,
+      "col": 12,
       "dir": "D",
       "clue": "Croatia, \"the Blazers\"."
     },
     {
       "answer": "LAROJA",
-      "row": 1,
-      "col": 1,
+      "row": 9,
+      "col": 2,
       "dir": "A",
       "clue": "Spain, \"the Red One\"."
     },
     {
-      "answer": "AZZURRI",
-      "row": 1,
-      "col": 2,
-      "dir": "D",
-      "clue": "Italy, named after their blue shirts."
-    },
-    {
-      "answer": "SELECAO",
-      "row": 3,
-      "col": 4,
-      "dir": "D",
-      "clue": "Brazil, \"the Selection\"."
-    },
-    {
-      "answer": "SUPEREAGLES",
-      "row": 4,
-      "col": 1,
-      "dir": "A",
-      "clue": "Nigeria."
-    },
-    {
-      "answer": "LESBLEUS",
-      "row": 4,
-      "col": 9,
-      "dir": "D",
-      "clue": "France, \"the Blues\"."
-    },
-    {
-      "answer": "THREELIONS",
-      "row": 6,
-      "col": 0,
-      "dir": "A",
-      "clue": "England, after the lions on the badge."
-    },
-    {
-      "answer": "SOCCEROOS",
-      "row": 7,
-      "col": 11,
-      "dir": "D",
-      "clue": "Australia."
-    },
-    {
-      "answer": "ATLASLIONS",
-      "row": 8,
-      "col": 1,
-      "dir": "D",
-      "clue": "Morocco, World Cup semi-finalists in 2022."
-    },
-    {
-      "answer": "ORANJE",
-      "row": 9,
-      "col": 4,
-      "dir": "A",
-      "clue": "The Netherlands, after their orange shirts."
-    },
-    {
-      "answer": "ALBICELESTE",
-      "row": 11,
-      "col": 1,
-      "dir": "A",
-      "clue": "Argentina, after their white and sky-blue shirts."
-    },
-    {
       "answer": "ELTRI",
-      "row": 11,
-      "col": 6,
-      "dir": "D",
+      "row": 9,
+      "col": 9,
+      "dir": "A",
       "clue": "Mexico, after their three-coloured flag."
     },
     {
-      "answer": "BLACKSTARS",
-      "row": 13,
-      "col": 0,
+      "answer": "LESBLEUS",
+      "row": 11,
+      "col": 3,
       "dir": "A",
-      "clue": "Ghana."
+      "clue": "France, \"the Blues\"."
+    },
+    {
+      "answer": "ORANJE",
+      "row": 13,
+      "col": 5,
+      "dir": "A",
+      "clue": "The Netherlands, after their orange shirts."
     }
   ]
 };

@@ -1,8 +1,8 @@
 title: Transfers of the <em>1990s</em>
 intro: Record fees, free transfers and the Bosman ruling. Hard. Tap a square to start; tap it again to switch between across and down.
 note: Unofficial fan game. Names are written without accents or spaces.
-maxcols: 12
-maxrows: 18
+maxcols: 15
+maxrows: 15
 
 # ANSWER | clue  (one per line, answer = letters only; * = must include)
 *BAGGIO | His 1990 move from Fiorentina to Juventus caused riots in Florence.

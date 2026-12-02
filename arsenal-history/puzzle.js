@@ -4,127 +4,134 @@ window.PUZZLE = {
   "title": "Arsenal <em>History</em>",
   "intro": "From Woolwich workers in 1886 to the Emirates. Very hard. Tap a square to start; tap it again to switch between across and down.",
   "note": "Unofficial fan game, not affiliated with Arsenal. Names are written without accents or spaces.",
-  "rows": 18,
-  "cols": 12,
+  "rows": 15,
+  "cols": 15,
   "words": [
     {
-      "answer": "THOMAS",
+      "answer": "WOOLWICH",
       "row": 0,
-      "col": 6,
+      "col": 2,
       "dir": "A",
-      "clue": "Michael ___, whose last-minute goal at Anfield won the 1989 title."
+      "clue": "South-east London district where the club was born, before moving north in 1913."
     },
     {
-      "answer": "HIGHBURY",
+      "answer": "LEHMANN",
       "row": 0,
-      "col": 7,
-      "dir": "D",
-      "clue": "Home from 1913 to 2006, famous for its marble halls."
-    },
-    {
-      "answer": "HORNBY",
-      "row": 1,
-      "col": 1,
-      "dir": "D",
-      "clue": "Author of \"Fever Pitch\", a memoir built around supporting the club."
-    },
-    {
-      "answer": "WENGER",
-      "row": 3,
-      "col": 9,
-      "dir": "D",
-      "clue": "Manager for 22 years, who arrived from Nagoya Grampus Eight."
-    },
-    {
-      "answer": "INVINCIBLES",
-      "row": 4,
-      "col": 0,
-      "dir": "A",
-      "clue": "The unbeaten 2003–04 champions."
-    },
-    {
-      "answer": "CHAPMAN",
-      "row": 4,
       "col": 5,
       "dir": "D",
-      "clue": "1930s manager who brought in the WM formation and got a Tube station renamed."
+      "clue": "Sent off in the 18th minute of the 2006 final in Paris."
     },
     {
-      "answer": "ASHBURTON",
-      "row": 5,
-      "col": 11,
+      "answer": "GILLESPIE",
+      "row": 0,
+      "col": 14,
       "dir": "D",
-      "clue": "___ Grove: the site where the new stadium was built."
+      "clue": "___ Road: the Tube station renamed \"Arsenal\" in 1932."
     },
     {
       "answer": "FABREGAS",
-      "row": 6,
-      "col": 4,
-      "dir": "A",
+      "row": 1,
+      "col": 12,
+      "dir": "D",
       "clue": "Spanish midfielder who debuted at 16 and was made captain at 21."
     },
     {
       "answer": "DIALSQUARE",
-      "row": 7,
+      "row": 2,
       "col": 0,
       "dir": "D",
       "clue": "Name of the works team formed in 1886, the club's very first."
     },
     {
-      "answer": "HENRY",
-      "row": 8,
-      "col": 3,
-      "dir": "D",
-      "clue": "Record scorer with 228 goals."
-    },
-    {
-      "answer": "ARTETA",
-      "row": 9,
-      "col": 0,
-      "dir": "A",
-      "clue": "Former captain who returned as manager in 2019."
-    },
-    {
       "answer": "SEAMAN",
-      "row": 10,
-      "col": 8,
-      "dir": "D",
+      "row": 3,
+      "col": 2,
+      "dir": "A",
       "clue": "Goalkeeper lobbed from near halfway in the 1995 Cup Winners' Cup final, yet a three-time league champion with the club."
     },
     {
       "answer": "GEORGE",
-      "row": 12,
-      "col": 6,
-      "dir": "D",
+      "row": 4,
+      "col": 9,
+      "dir": "A",
       "clue": "Charlie ___, long-haired scorer of the 1971 FA Cup final winner that completed a double."
     },
     {
+      "answer": "CHAPMAN",
+      "row": 5,
+      "col": 3,
+      "dir": "D",
+      "clue": "1930s manager who brought in the WM formation and got a Tube station renamed."
+    },
+    {
+      "answer": "HENRY",
+      "row": 6,
+      "col": 3,
+      "dir": "A",
+      "clue": "Record scorer with 228 goals."
+    },
+    {
+      "answer": "HORNBY",
+      "row": 7,
+      "col": 9,
+      "dir": "D",
+      "clue": "Author of \"Fever Pitch\", a memoir built around supporting the club."
+    },
+    {
+      "answer": "THOMAS",
+      "row": 8,
+      "col": 7,
+      "dir": "A",
+      "clue": "Michael ___, whose last-minute goal at Anfield won the 1989 title."
+    },
+    {
+      "answer": "ARTETA",
+      "row": 8,
+      "col": 11,
+      "dir": "D",
+      "clue": "Former captain who returned as manager in 2019."
+    },
+    {
+      "answer": "ADAMS",
+      "row": 9,
+      "col": 0,
+      "dir": "A",
+      "clue": "Captain who won league titles in three different decades."
+    },
+    {
+      "answer": "WENGER",
+      "row": 9,
+      "col": 6,
+      "dir": "D",
+      "clue": "Manager for 22 years, who arrived from Nagoya Grampus Eight."
+    },
+    {
       "answer": "PARMA",
-      "row": 13,
-      "col": 2,
+      "row": 10,
+      "col": 14,
       "dir": "D",
       "clue": "Beaten 1–0 in Copenhagen in the 1994 Cup Winners' Cup final."
     },
     {
-      "answer": "LEHMANN",
-      "row": 13,
-      "col": 5,
+      "answer": "INVINCIBLES",
+      "row": 11,
+      "col": 2,
       "dir": "A",
-      "clue": "Sent off in the 18th minute of the 2006 final in Paris."
+      "clue": "The unbeaten 2003–04 champions."
     },
     {
       "answer": "NAYIM",
       "row": 13,
       "col": 10,
-      "dir": "D",
+      "dir": "A",
       "clue": "Former Tottenham player who lobbed the keeper from near halfway in the 1995 final."
     },
     {
-      "answer": "ADAMS",
+      "answer": "HIGHBURY",
       "row": 14,
       "col": 0,
       "dir": "A",
-      "clue": "Captain who won league titles in three different decades."
+      "clue": "Home from 1913 to 2006, famous for its marble halls."
     }
   ]
 };

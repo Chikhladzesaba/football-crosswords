@@ -4,106 +4,106 @@ window.PUZZLE = {
   "title": "<em>Ronaldinho</em>",
   "intro": "From Brazil to Barcelona, with a smile all the way. Medium. Tap a square to start; tap it again to switch between across and down.",
   "note": "Unofficial fan game. Names are written without accents or spaces.",
-  "rows": 17,
-  "cols": 12,
+  "rows": 14,
+  "cols": 14,
   "words": [
     {
-      "answer": "RIJKAARD",
-      "row": 0,
-      "col": 9,
-      "dir": "D",
-      "clue": "Dutch coach at Barcelona when he won the Champions League in 2006."
-    },
-    {
-      "answer": "PORTOALEGRE",
-      "row": 1,
-      "col": 6,
-      "dir": "D",
-      "clue": "His home city in southern Brazil."
-    },
-    {
-      "answer": "PARIS",
-      "row": 1,
-      "col": 6,
-      "dir": "A",
-      "clue": "City where he played two seasons, from 2001 to 2003, before moving to Spain."
-    },
-    {
-      "answer": "ASSIS",
-      "row": 2,
-      "col": 11,
-      "dir": "D",
-      "clue": "Roberto de ___, his older brother and agent."
-    },
-    {
-      "answer": "EIGHTY",
-      "row": 4,
-      "col": 2,
-      "dir": "A",
-      "clue": "His shirt number in Italy, chosen after his birth year."
-    },
-    {
-      "answer": "FLAMENGO",
-      "row": 5,
-      "col": 0,
-      "dir": "D",
-      "clue": "Rio de Janeiro club he joined in 2011, back in Brazil."
-    },
-    {
       "answer": "LIBERTADORES",
-      "row": 6,
+      "row": 0,
       "col": 0,
-      "dir": "A",
+      "dir": "D",
       "clue": "South American cup he won with Atlético Mineiro in 2013."
     },
     {
-      "answer": "BERNABEU",
-      "row": 6,
-      "col": 2,
-      "dir": "D",
-      "clue": "Stadium where Real Madrid fans gave him a standing ovation in 2005."
-    },
-    {
-      "answer": "GAUCHO",
-      "row": 8,
-      "col": 4,
-      "dir": "D",
-      "clue": "Nickname used for him in Brazil, after people from his home state of Rio Grande do Sul."
-    },
-    {
-      "answer": "MILAN",
-      "row": 8,
-      "col": 10,
-      "dir": "D",
-      "clue": "Italian club he joined from Barcelona in 2008."
-    },
-    {
-      "answer": "GREMIO",
-      "row": 9,
-      "col": 6,
-      "dir": "A",
-      "clue": "Brazilian club where he started his career."
-    },
-    {
-      "answer": "CHELSEA",
-      "row": 11,
-      "col": 4,
-      "dir": "A",
-      "clue": "Conceded his famous toe-poke goal at Stamford Bridge in 2005."
-    },
-    {
       "answer": "SEAMAN",
-      "row": 11,
-      "col": 8,
+      "row": 0,
+      "col": 11,
       "dir": "D",
       "clue": "England goalkeeper beaten by his long free kick at the 2002 World Cup."
     },
     {
+      "answer": "GAUCHO",
+      "row": 0,
+      "col": 13,
+      "dir": "D",
+      "clue": "Nickname used for him in Brazil, after people from his home state of Rio Grande do Sul."
+    },
+    {
+      "answer": "PARIS",
+      "row": 1,
+      "col": 4,
+      "dir": "D",
+      "clue": "City where he played two seasons, from 2001 to 2003, before moving to Spain."
+    },
+    {
+      "answer": "BERNABEU",
+      "row": 3,
+      "col": 2,
+      "dir": "A",
+      "clue": "Stadium where Real Madrid fans gave him a standing ovation in 2005."
+    },
+    {
       "answer": "BALLONDOR",
-      "row": 16,
+      "row": 3,
+      "col": 7,
+      "dir": "D",
+      "clue": "Award from France Football that he won in 2005."
+    },
+    {
+      "answer": "FLAMENGO",
+      "row": 5,
+      "col": 6,
+      "dir": "A",
+      "clue": "Rio de Janeiro club he joined in 2011, back in Brazil."
+    },
+    {
+      "answer": "MILAN",
+      "row": 5,
+      "col": 9,
+      "dir": "D",
+      "clue": "Italian club he joined from Barcelona in 2008."
+    },
+    {
+      "answer": "PORTOALEGRE",
+      "row": 7,
       "col": 3,
       "dir": "A",
-      "clue": "Award from France Football that he won in 2005."
+      "clue": "His home city in southern Brazil."
+    },
+    {
+      "answer": "GREMIO",
+      "row": 7,
+      "col": 11,
+      "dir": "D",
+      "clue": "Brazilian club where he started his career."
+    },
+    {
+      "answer": "EIGHTY",
+      "row": 7,
+      "col": 13,
+      "dir": "D",
+      "clue": "His shirt number in Italy, chosen after his birth year."
+    },
+    {
+      "answer": "RIJKAARD",
+      "row": 9,
+      "col": 0,
+      "dir": "A",
+      "clue": "Dutch coach at Barcelona when he won the Champions League in 2006."
+    },
+    {
+      "answer": "ASSIS",
+      "row": 9,
+      "col": 5,
+      "dir": "D",
+      "clue": "Roberto de ___, his older brother and agent."
+    },
+    {
+      "answer": "CHELSEA",
+      "row": 13,
+      "col": 1,
+      "dir": "A",
+      "clue": "Conceded his famous toe-poke goal at Stamford Bridge in 2005."
     }
   ]
 };

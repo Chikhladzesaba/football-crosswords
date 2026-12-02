@@ -1,8 +1,8 @@
 title: Famous <em>Derbies</em>
 intro: The biggest rivalries in world football. Easy. Tap a square to start; tap it again to switch between across and down.
 note: Unofficial fan game. Names are written without accents or spaces.
-maxcols: 12
-maxrows: 18
+maxcols: 14
+maxrows: 14
 
 # ANSWER | clue  (one per line, answer = letters only; * = must include)
 CLASICO | Name for any match between Real Madrid and Barcelona.

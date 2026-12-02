@@ -1,8 +1,8 @@
 title: AC Milan <em>History</em>
 intro: From an Englishman's club in 1899 to the Scudetto of 2022. Very hard. Tap a square to start; tap it again to switch between across and down.
 note: Unofficial fan game, not affiliated with AC Milan. Names are written without accents or spaces.
-maxcols: 12
-maxrows: 18
+maxcols: 15
+maxrows: 15
 
 # ANSWER | clue  (one per line, answer = letters only; * = must include)
 *KILPIN | Englishman from Nottingham who co-founded the club in 1899 and was its first captain.

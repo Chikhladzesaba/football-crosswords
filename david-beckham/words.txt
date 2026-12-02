@@ -1,8 +1,8 @@
 title: David <em>Beckham</em>
 intro: From Leytonstone to Sir David, via Madrid, LA and Miami. Hard. Tap a square to start; tap it again to switch between across and down.
 note: Unofficial fan game. Names are written without accents or spaces.
-maxcols: 12
-maxrows: 18
+maxcols: 15
+maxrows: 15
 
 # ANSWER | clue  (one per line, answer = letters only; * = must include)
 *TBILISI | City where he first saw his future wife on TV, during an England trip in 1996.

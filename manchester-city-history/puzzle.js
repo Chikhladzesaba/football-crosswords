@@ -4,134 +4,141 @@ window.PUZZLE = {
   "title": "Manchester City <em>History</em>",
   "intro": "From St Mark's in 1880 to four titles in a row. Hard. Tap a square to start; tap it again to switch between across and down.",
   "note": "Unofficial fan game, not affiliated with Manchester City. Names are written without accents or spaces.",
-  "rows": 18,
-  "cols": 12,
+  "rows": 15,
+  "cols": 15,
   "words": [
     {
-      "answer": "FOUR",
+      "answer": "DICKOV",
       "row": 0,
-      "col": 5,
-      "dir": "D",
-      "clue": "League titles in a row from 2021 to 2024, a record."
-    },
-    {
-      "answer": "BELL",
-      "row": 1,
-      "col": 2,
-      "dir": "D",
-      "clue": "Colin ___, midfielder of the 1968 title-winning team."
-    },
-    {
-      "answer": "KOMPANY",
-      "row": 1,
-      "col": 8,
-      "dir": "D",
-      "clue": "Captain whose long-range goal beat Leicester in 2019."
-    },
-    {
-      "answer": "CENTURIONS",
-      "row": 2,
-      "col": 1,
-      "dir": "A",
-      "clue": "Nickname of the 2017–18 team that reached 100 points."
-    },
-    {
-      "answer": "QPR",
-      "row": 4,
-      "col": 7,
-      "dir": "A",
-      "clue": "Opponent on the final day of the 2011–12 season."
-    },
-    {
-      "answer": "MAINEROAD",
-      "row": 5,
-      "col": 6,
-      "dir": "D",
-      "clue": "Home ground from 1923 to 2003."
-    },
-    {
-      "answer": "KIPPAX",
-      "row": 5,
-      "col": 10,
-      "dir": "D",
-      "clue": "Famous standing terrace at the old ground."
-    },
-    {
-      "answer": "TRAUTMANN",
-      "row": 6,
       "col": 0,
-      "dir": "A",
-      "clue": "Goalkeeper who played on with a broken neck in the 1956 cup final."
+      "dir": "D",
+      "clue": "Scored the stoppage-time equaliser in the 1999 play-off final at Wembley."
     },
     {
-      "answer": "GUARDIOLA",
-      "row": 8,
-      "col": 1,
-      "dir": "D",
-      "clue": "Manager who arrived in 2016."
+      "answer": "GILLINGHAM",
+      "row": 0,
+      "col": 3,
+      "dir": "A",
+      "clue": "Beaten on penalties in the 1999 play-off final."
     },
     {
       "answer": "GORTON",
-      "row": 8,
-      "col": 1,
-      "dir": "A",
+      "row": 0,
+      "col": 9,
+      "dir": "D",
       "clue": "Area of east Manchester where the club's founding church stood."
     },
     {
-      "answer": "ETIHAD",
-      "row": 9,
-      "col": 6,
-      "dir": "A",
-      "clue": "The stadium's name since 2011."
-    },
-    {
       "answer": "MANSOUR",
-      "row": 10,
-      "col": 0,
-      "dir": "A",
+      "row": 0,
+      "col": 14,
+      "dir": "D",
       "clue": "Sheikh who bought the club in 2008."
     },
     {
-      "answer": "STMARKS",
-      "row": 10,
-      "col": 3,
-      "dir": "D",
-      "clue": "Church team, founded in 1880, that became the club."
-    },
-    {
       "answer": "HAALAND",
-      "row": 12,
-      "col": 5,
-      "dir": "A",
+      "row": 2,
+      "col": 11,
+      "dir": "D",
       "clue": "Norwegian with 36 goals in his first Premier League season."
     },
     {
+      "answer": "KOMPANY",
+      "row": 3,
+      "col": 0,
+      "dir": "A",
+      "clue": "Captain whose long-range goal beat Leicester in 2019."
+    },
+    {
       "answer": "AGUERO",
-      "row": 12,
-      "col": 9,
+      "row": 3,
+      "col": 4,
       "dir": "D",
       "clue": "Scored the 93rd-minute title winner in 2012."
     },
     {
+      "answer": "STMARKS",
+      "row": 3,
+      "col": 8,
+      "dir": "A",
+      "clue": "Church team, founded in 1880, that became the club."
+    },
+    {
+      "answer": "FOUR",
+      "row": 5,
+      "col": 2,
+      "dir": "A",
+      "clue": "League titles in a row from 2021 to 2024, a record."
+    },
+    {
+      "answer": "MERCER",
+      "row": 6,
+      "col": 1,
+      "dir": "D",
+      "clue": "Manager of the 1968 champions."
+    },
+    {
+      "answer": "GUARDIOLA",
+      "row": 6,
+      "col": 6,
+      "dir": "D",
+      "clue": "Manager who arrived in 2016."
+    },
+    {
+      "answer": "TRAUTMANN",
+      "row": 7,
+      "col": 3,
+      "dir": "A",
+      "clue": "Goalkeeper who played on with a broken neck in the 1956 cup final."
+    },
+    {
+      "answer": "KIPPAX",
+      "row": 9,
+      "col": 3,
+      "dir": "D",
+      "clue": "Famous standing terrace at the old ground."
+    },
+    {
+      "answer": "VIENNA",
+      "row": 9,
+      "col": 12,
+      "dir": "D",
+      "clue": "City where the club won the 1970 Cup Winners' Cup."
+    },
+    {
+      "answer": "ETIHAD",
+      "row": 10,
+      "col": 1,
+      "dir": "A",
+      "clue": "The stadium's name since 2011."
+    },
+    {
+      "answer": "QPR",
+      "row": 10,
+      "col": 8,
+      "dir": "D",
+      "clue": "Opponent on the final day of the 2011–12 season."
+    },
+    {
+      "answer": "BELL",
+      "row": 11,
+      "col": 11,
+      "dir": "A",
+      "clue": "Colin ___, midfielder of the 1968 title-winning team."
+    },
+    {
       "answer": "RODRI",
-      "row": 14,
-      "col": 0,
+      "row": 12,
+      "col": 5,
       "dir": "A",
       "clue": "Scored the only goal of the 2023 Champions League final."
     },
     {
-      "answer": "MERCER",
-      "row": 15,
+      "answer": "MAINEROAD",
+      "row": 14,
       "col": 5,
       "dir": "A",
-      "clue": "Manager of the 1968 champions."
-    },
-    {
-      "answer": "BLUEMOON",
-      "row": 17,
-      "col": 4,
-      "dir": "A",
-      "clue": "The fans' anthem."
+      "clue": "Home ground from 1923 to 2003."
     }
   ]
 };

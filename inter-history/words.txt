@@ -1,8 +1,8 @@
 title: Inter <em>History</em>
 intro: From the 1908 breakaway to two stars on the shirt. Hard. Tap a square to start; tap it again to switch between across and down.
 note: Unofficial fan game, not affiliated with Inter. Names are written without accents or spaces.
-maxcols: 12
-maxrows: 18
+maxcols: 15
+maxrows: 15
 
 # ANSWER | clue  (one per line, answer = letters only; * = must include)
 *MILAN | Club that Inter's founders broke away from in 1908.

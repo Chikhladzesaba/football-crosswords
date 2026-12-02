@@ -4,99 +4,99 @@ window.PUZZLE = {
   "title": "Club <em>Nicknames</em>",
   "intro": "Famous nicknames of English clubs. Easy. Tap a square to start; tap it again to switch between across and down.",
   "note": "Unofficial fan game. Names are written without spaces.",
-  "rows": 17,
+  "rows": 13,
   "cols": 12,
   "words": [
     {
-      "answer": "MAGPIES",
+      "answer": "WOLVES",
       "row": 0,
-      "col": 4,
+      "col": 0,
       "dir": "A",
+      "clue": "Wolverhampton Wanderers."
+    },
+    {
+      "answer": "VILLANS",
+      "row": 0,
+      "col": 3,
+      "dir": "D",
+      "clue": "Aston Villa."
+    },
+    {
+      "answer": "REDS",
+      "row": 1,
+      "col": 11,
+      "dir": "D",
+      "clue": "Liverpool, after their red shirts."
+    },
+    {
+      "answer": "HAMMERS",
+      "row": 2,
+      "col": 1,
+      "dir": "D",
+      "clue": "West Ham United, who have crossed hammers on their badge."
+    },
+    {
+      "answer": "MAGPIES",
+      "row": 2,
+      "col": 5,
+      "dir": "D",
       "clue": "Newcastle United, after their black and white stripes."
     },
     {
       "answer": "GUNNERS",
-      "row": 0,
-      "col": 6,
-      "dir": "D",
+      "row": 4,
+      "col": 5,
+      "dir": "A",
       "clue": "Arsenal, named after the weapons factory where the club began."
-    },
-    {
-      "answer": "SPURS",
-      "row": 0,
-      "col": 10,
-      "dir": "D",
-      "clue": "Tottenham Hotspur."
-    },
-    {
-      "answer": "FOXES",
-      "row": 1,
-      "col": 3,
-      "dir": "D",
-      "clue": "Leicester City, the 2016 champions."
-    },
-    {
-      "answer": "CITIZENS",
-      "row": 3,
-      "col": 8,
-      "dir": "D",
-      "clue": "Manchester City, often shortened to \"City\"."
     },
     {
       "answer": "REDDEVILS",
       "row": 4,
-      "col": 2,
-      "dir": "A",
+      "col": 10,
+      "dir": "D",
       "clue": "Manchester United, who have a devil on their badge."
     },
     {
       "answer": "SAINTS",
       "row": 6,
-      "col": 6,
+      "col": 3,
       "dir": "A",
       "clue": "Southampton, which began as a church team."
     },
     {
-      "answer": "REDS",
+      "answer": "TOFFEES",
+      "row": 6,
+      "col": 7,
+      "dir": "D",
+      "clue": "Everton, named after a local sweet shop."
+    },
+    {
+      "answer": "SPURS",
+      "row": 8,
+      "col": 1,
+      "dir": "A",
+      "clue": "Tottenham Hotspur."
+    },
+    {
+      "answer": "FOXES",
       "row": 8,
       "col": 7,
       "dir": "A",
-      "clue": "Liverpool, after their red shirts."
-    },
-    {
-      "answer": "HAMMERS",
-      "row": 9,
-      "col": 6,
-      "dir": "D",
-      "clue": "West Ham United, who have crossed hammers on their badge."
-    },
-    {
-      "answer": "VILLANS",
-      "row": 10,
-      "col": 2,
-      "dir": "A",
-      "clue": "Aston Villa."
+      "clue": "Leicester City, the 2016 champions."
     },
     {
       "answer": "BLUES",
-      "row": 12,
+      "row": 10,
       "col": 4,
-      "dir": "D",
+      "dir": "A",
       "clue": "Chelsea, after their blue shirts."
     },
     {
-      "answer": "WOLVES",
-      "row": 13,
-      "col": 2,
-      "dir": "A",
-      "clue": "Wolverhampton Wanderers."
-    },
-    {
-      "answer": "TOFFEES",
-      "row": 15,
+      "answer": "CITIZENS",
+      "row": 12,
       "col": 0,
       "dir": "A",
-      "clue": "Everton, named after a local sweet shop."
+      "clue": "Manchester City, often shortened to \"City\"."
     }
   ]
 };
