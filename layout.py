@@ -97,7 +97,7 @@ def build(order, rng):
     return (musts, len(placed), crosses, -(h * wd)), placed, min(rs), min(cs), h, wd
 
 
-best, rng = None, random.Random(1)     # fixed seed: same words.txt always gives the same grid
+best, rng = None, random.Random(int(meta.get("seed", 1)))   # fixed seed (change with "seed:" in words.txt): same words.txt always gives the same grid
 for _ in range(20000):
     must = [w for w in WORDS if w in MUST]; rest = [w for w in WORDS if w not in MUST]
     rng.shuffle(must); rng.shuffle(rest)
