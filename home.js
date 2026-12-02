@@ -1,7 +1,7 @@
 // Home page: draws one card per crossword from crosswords.js, plus the Difficulty and Topic filters.
 // You never need to edit this file to add a crossword — only crosswords.js.
 (function () {
-  // One script for both home pages: index.html (English) and ka/index.html (<html lang="ka">, Georgian)
+  // One script for both crosswords pages: crosswords/ (English) and ka/crosswords/ (<html lang="ka">, Georgian)
   const KA = document.documentElement.lang === "ka";
   const list = (window.CROSSWORDS || []).filter((c) => (c.lang || "en") === (KA ? "ka" : "en"));
   const BASE = "/"; // links start from the site root (this page is /crosswords/ or /ka/crosswords/)
