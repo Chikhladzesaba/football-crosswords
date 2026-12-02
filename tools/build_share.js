@@ -8,7 +8,7 @@
 // Georgian crosswords (lang: "ka" in crosswords.js) get Georgian texts and stay hidden from Google
 // (noindex, not in the sitemap) while KA_PUBLIC below is false.
 // The two home pages point to each other (hreflang) and have a language switch link.
-// When the site moves to its own domain, change SITE below and run it again.
+// If the site address ever changes, change SITE below and run it again.
 const fs = require("fs");
 const path = require("path");
 const { chromium } = require("playwright");
@@ -189,7 +189,7 @@ ${FONT_LINKS.replace(/\.\.\//g, "")}
   <link rel="preload" href="/fonts/FiraGO-Regular.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/FiraGO-Medium.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/nav.css?v=7">
-  <link rel="stylesheet" href="/crossword.css?v=26">
+  <link rel="stylesheet" href="/crossword.css?v=28">
   ${ANALYTICS}
 </head>
 <body>
@@ -275,15 +275,27 @@ const gapNote = (what, gap) => { if (gap < 24) console.log("  !! title is close 
   }
 
   // Sitemap + robots.txt (Georgian pages only once KA_PUBLIC is true)
+  // The sitemap is MERGED, not replaced: every address already in sitemap.xml stays, with its date
+  // (Top 5 lists, about/contact/privacy, the ball game, dgis-krosvordi ... were added by hand or by other tools).
+  // Only addresses that are missing get added at the end, with today's date.
   {
   const today = new Date().toISOString().slice(0, 10);
   const urls = [SITE, SITE + "en/", SITE + "crosswords/", SITE + "daily/", SITE + "scramble/", SITE + "top5/", SITE + "wordsearch/", ...(KA_PUBLIC ? [SITE + "ka/crosswords/", SITE + "gamoicani-pekhburtelebis-gvarebi/", SITE + "gamoicani-top5/", SITE + "skauti/"] : []), ...LIST.filter((c) => langOf(c) === "en" || KA_PUBLIC).map((c) => SITE + c.folder + "/")]; // daily/ is hand-made
-  write(path.join(ROOT, "sitemap.xml"),
+  const mapFile = path.join(ROOT, "sitemap.xml");
+  const old = fs.existsSync(mapFile) ? fs.readFileSync(mapFile, "utf8") : "";
+  const lines = [...old.matchAll(/^ *<url>.*<\/url> *$/gm)].map((m) => m[0].trim()); // the entries we already have, in their order
+  const have = new Set(lines.map((l) => (l.match(/<loc>(.*?)<\/loc>/) || [])[1]));
+  const added = urls.filter((u, i) => !have.has(u) && urls.indexOf(u) === i);
+  added.forEach((u) => lines.push(`<url><loc>${u}</loc><lastmod>${today}</lastmod></url>`));
+  write(mapFile,
     `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n` +
-    urls.map((u) => `  <url><loc>${u}</loc><lastmod>${today}</lastmod></url>`).join("\n") + `\n</urlset>\n`);
+    lines.map((l) => "  " + l).join("\n") + `\n</urlset>\n`);
+  console.log(`sitemap.xml: ${lines.length} addresses (${added.length} new${added.length ? ": " + added.join(" ") : ""})`);
   write(path.join(ROOT, "robots.txt"), `User-agent: *\nAllow: /\n\nSitemap: ${SITE}sitemap.xml\n`);
   }
 
   await browser.close();
+  // This script rewrote ka/crosswords/index.html without the plain list of links for Google; put it back.
+  if (!IMAGES_ONLY) require("child_process").execFileSync(process.execPath, [path.join(__dirname, "build_hub_links.js")], { stdio: "inherit" });
   console.log(ONLY === "ka" ? `Done: ${todo.length} Georgian pages + share images, home tags, sitemap.xml` : `Done: ${todo.length + 1} share images, ${todo.length + 1} pages tagged, sitemap.xml, robots.txt`);
 })();
