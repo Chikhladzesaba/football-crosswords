@@ -1671,3 +1671,36 @@ html[data-skin][data-game][data-game][data-game][data-game][data-game] body .ws-
   html[data-skin][data-game][data-game][data-game][data-game][data-game] body.phone-play .actions:has(#btnAuto) { width: 100% !important; align-self: stretch !important; box-sizing: border-box; }
   html[data-skin][data-game][data-game][data-game][data-game][data-game]:lang(ka) body.phone-play:has(#crossword) #crossword > main > h1 { font-size: 18px !important; line-height: 1.2 !important; }
 }
+
+/* ---- Phone crossword, fixed screen (like a newspaper crossword app) ----
+   One slim top row (back, title, time and progress), the clue bar with arrows for the previous and next clue,
+   the whole grid (sized by crossword.js so it always fits, nothing to scroll), and our keyboard, always open. */
+@media (max-width: 760px) {
+  html[data-skin][data-game][data-game][data-game][data-game][data-game][data-game] body.phone-play.own-kb:has(#crossword) .topbar { display: none !important; }
+  html[data-skin][data-game][data-game][data-game][data-game][data-game][data-game] body.phone-play.own-kb #crossword > main { grid-template-columns: auto minmax(0, 1fr) auto !important; grid-template-rows: auto minmax(0, 1fr) !important; column-gap: 8px !important; row-gap: 6px !important; padding-top: 4px !important; padding-bottom: 8px !important; }
+  html[data-skin][data-game][data-game][data-game][data-game][data-game][data-game] body.phone-play.own-kb #crossword > main > .back { display: inline-flex !important; align-items: center; justify-content: center; grid-column: 1 !important; grid-row: 1 !important; width: 44px; height: 44px; margin: 0 0 0 -10px !important; padding: 0 !important; }
+  html[data-skin][data-game][data-game][data-game][data-game][data-game][data-game] body.phone-play.own-kb #crossword > main > h1 { display: block !important; grid-column: 2 !important; grid-row: 1 !important; margin: 0 !important; font-size: 17px !important; line-height: 1.2 !important; font-weight: 400 !important; color: var(--ink) !important; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  html[data-skin][data-game][data-game][data-game][data-game][data-game][data-game] body.phone-play.own-kb #crossword > main > .meta { display: flex !important; grid-column: 3 !important; grid-row: 1 !important; width: auto !important; margin: 0 !important; gap: 10px !important; align-items: center !important; border: 0 !important; }
+  html[data-skin][data-game][data-game][data-game][data-game][data-game][data-game] body.phone-play.own-kb .meta:has(#timer) > :is(.timer, .count) { display: block !important; height: auto !important; min-height: 0 !important; padding: 0 !important; margin: 0 !important; border: 0 !important; background: none !important; box-shadow: none !important; font-size: 15px !important; line-height: 1 !important; white-space: nowrap; }
+  html[data-skin][data-game][data-game][data-game][data-game][data-game][data-game] body.phone-play.own-kb .meta:has(#timer) > .count { order: 2; border-left: 0 !important; padding-left: 0 !important; color: var(--muted) !important; font-size: 14px !important; }
+  html[data-skin][data-game][data-game][data-game][data-game][data-game][data-game] body.phone-play.own-kb .meta .play-count { display: none !important; }
+  html[data-skin][data-game][data-game][data-game][data-game][data-game][data-game] body.phone-play.own-kb #crossword > main > .board { grid-row: 2 !important; }
+  /* clue bar: ‹ clue › */
+  html[data-skin][data-game][data-game][data-game][data-game][data-game][data-game] body.phone-play.own-kb .clue-bar { display: flex !important; align-items: center !important; gap: 0 !important; height: 68px !important; min-height: 68px !important; padding: 0 !important; overflow: hidden; }
+  html[data-skin][data-game][data-game][data-game][data-game][data-game][data-game] body.phone-play.own-kb .clue-bar .bar-arrow { flex: 0 0 44px; height: 100%; display: flex; align-items: center; justify-content: center; padding: 0; margin: 0; border: 0 !important; border-radius: 0; background: none !important; box-shadow: none !important; color: var(--ink); }
+  html[data-skin][data-game][data-game][data-game][data-game][data-game][data-game] body.phone-play.own-kb .clue-bar .bar-arrow:active { background: rgba(0, 0, 0, .08) !important; }
+  html[data-skin][data-game][data-game][data-game][data-game][data-game][data-game] body.phone-play.own-kb .clue-bar .bar-text { flex: 1 1 auto; min-width: 0; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; font-size: 14px; line-height: 1.25; cursor: pointer; }
+  html[data-skin][data-game][data-game][data-game][data-game][data-game][data-game] body.phone-play.own-kb .clue-bar .bar-text b { margin-right: 6px; }
+  html[data-skin][data-game][data-game][data-game][data-game][data-game][data-game] body.phone-play.own-kb .clue-bar .bar-back { display: none !important; }
+  /* the grid takes all the space left and fills the width; a tall grid scrolls inside, following the selected word */
+  html[data-skin][data-game][data-game][data-game][data-game][data-game][data-game] body.phone-play.own-kb .play { flex: 1 1 0 !important; min-height: 0 !important; overflow-x: hidden !important; overflow-y: auto !important; scrollbar-width: none; overscroll-behavior: contain; display: flex !important; align-items: flex-start; justify-content: center; }
+  html[data-skin][data-game][data-game][data-game][data-game][data-game][data-game] body.phone-play.own-kb .cell input { font-size: calc(var(--cell) * .55) !important; }
+  /* keyboard: no close button, no Prev / Next row (they are in the clue bar) */
+  html[data-skin][data-game][data-game][data-game][data-game][data-game][data-game] body.phone-play.own-kb #kb .kbx { display: none !important; }
+  html[data-skin][data-game][data-game][data-game][data-game][data-game][data-game] body.phone-play.own-kb #kb { gap: 8px !important; padding-top: 10px !important; }
+  html[data-skin][data-game][data-game][data-game][data-game][data-game][data-game] body.phone-play.own-kb #kb .kl, html[data-skin][data-game][data-game][data-game][data-game][data-game][data-game] body.phone-play.own-kb #kb .kg { flex: 0 0 48px !important; max-width: 48px !important; font-size: 13px !important; }
+}
+@media (max-width: 760px) {
+  html[data-skin][data-game][data-game][data-game][data-game][data-game][data-game] body.phone-play.own-kb .meta > *, html[data-skin][data-game][data-game][data-game][data-game][data-game][data-game] body.phone-play.own-kb .meta > *::before, html[data-skin][data-game][data-game][data-game][data-game][data-game][data-game] body.phone-play.own-kb .meta > *::after, html[data-skin][data-game][data-game][data-game][data-game][data-game][data-game] body.phone-play.own-kb .meta::before, html[data-skin][data-game][data-game][data-game][data-game][data-game][data-game] body.phone-play.own-kb .meta::after { border: 0 !important; box-shadow: none !important; }
+  html[data-skin][data-game][data-game][data-game][data-game][data-game][data-game] body.phone-play.own-kb .meta::before, html[data-skin][data-game][data-game][data-game][data-game][data-game][data-game] body.phone-play.own-kb .meta::after { display: none !important; }
+}
