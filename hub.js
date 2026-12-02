@@ -131,7 +131,7 @@
     const ico = document.createElement("span"); ico.className = "kp-spot hub-ico"; ico.innerHTML = (window.KPNav && window.KPNav.ICON[id]) || "";
     const link = document.createElement("em"); link.className = "hub-name"; link.textContent = T.names[id];
     const all = document.createElement("a"); all.className = "hub-all"; all.href = BASE + PATH[id]; all.textContent = T.more;
-    h.append(ico, link, all);
+    h.append(ico, link); if (id === "crosswords") h.append(all); // Top 5, Scramble and Word search show all their boxes, so no "See more"
     const ul = document.createElement("ul"); ul.className = "list";
     const pair = d.cats.length === 2; // two categories: two big boxes side by side
     d.cats.forEach((c, i) => ul.appendChild(box(c, pair || i === 0, id === "crosswords")));

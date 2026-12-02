@@ -170,7 +170,7 @@
       if (vis.length < inTopic.length) { // some boxes are hidden: the link opens this topic on its own page (all of its crosswords)
         const more = document.createElement("a");
         more.className = "show-more"; more.href = location.pathname + "?topic=" + encodeURIComponent(t);
-        more.textContent = (KA ? "მეტის ნახვა" : "Show more");
+        more.textContent = (KA ? "მეტის ნახვა" : "See more");
         sec.appendChild(more);
       }
       groups.appendChild(sec);

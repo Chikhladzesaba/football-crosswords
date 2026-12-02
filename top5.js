@@ -100,7 +100,13 @@
     // On a phone the "found" count and the hearts share one row (count on the left, hearts on the right), so the list title gets the whole line above.
     const count = $("t5Count"), lives = $("t5Lives"), headBox = root.querySelector(".t5-cardhead"), status = document.createElement("div");
     status.className = "t5-status";
+    // "How to play" sits at the bottom of the right-hand column on a computer, and below the game on a phone
+    const rules = document.querySelector(".t5-rules"), rulesHome = rules && rules.parentNode, rulesNext = rules && rules.nextSibling;
     function place() {
+      if (rules) {
+        if (mq.matches) { if (rules.parentNode !== rulesHome) rulesHome.insertBefore(rules, rulesNext); }
+        else side.appendChild(rules);
+      }
       if (mq.matches) {
         status.append(count, lives);
         [...onPhone, status].forEach((el) => card.insertBefore(el, board));
@@ -167,7 +173,7 @@
 
   function start(l) {
     saveSeen(l.id);
-    list = l; list.items.forEach((it) => (it.shown = 0)); found = list.items.map(() => false); lives = LIVES; over = false;
+    list = l; list.items.forEach((it) => (it.shown = 0)); found = list.items.map(() => false); lives = LIVES; over = false; picked = -1;
     $("t5Game").hidden = false;
     $("t5Kicker").textContent = TEXT.kicker(round + 1, ROUNDS, topN());
     drawPips();
@@ -191,9 +197,18 @@
   }
 
   // lightbulb icon shown on rows whose first letter can still be revealed
-  const HINT_ICON = `<span class="t5-hint-ic" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2V16h5v-.1c0-.8.4-1.5 1-2A6 6 0 0 0 12 3z"/></svg></span>`;
+  const HINT_ICON = `<button type="button" class="t5-hint-ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2V16h5v-.1c0-.8.4-1.5 1-2A6 6 0 0 0 12 3z"/></svg></button>`;
 
+  // The row the player picked (-1 = none). Picking only helps the player focus: a guess still counts for whichever place it matches.
+  let picked = -1;
+  function pick(i) {
+    if (over || found[i]) return;
+    picked = i; drawBoard();
+    const inp = $("t5Input"); if (!inp.disabled) inp.focus();
+  }
   function drawBoard(reveal) {
+    if (picked >= 0 && (over || found[picked])) picked = found.findIndex((f) => !f);
+    if (over) picked = -1;
     const b = $("t5Board"); b.innerHTML = "";
     list.items.forEach((it, i) => {
       const li = document.createElement("li");
@@ -206,11 +221,19 @@
       else nm.classList.add("t5-blank");
       li.querySelector(".t5-val").textContent = show ? `${it.value} ${list.unit}` : "";
       // A hidden row can be clicked to show one more letter of its name each time (the last letter is never shown)
+      // A hidden row can be picked: it is highlighted and the name field gets the focus, ready to type a name for it
+      if (!show && !over) {
+        li.classList.add("pickable");
+        if (i === picked) li.classList.add("picked");
+        li.addEventListener("click", () => pick(i));
+      }
+      // Only the bulb gives a hint: every click shows one more letter of the name (the last letter is never shown)
       if (!show && !over && it.shown < maxHint(it)) {
         li.insertAdjacentHTML("beforeend", HINT_ICON);
-        li.classList.add("can-hint"); li.tabIndex = 0; li.setAttribute("role", "button"); li.setAttribute("aria-label", TEXT.hintAria);
-        li.addEventListener("click", () => hint(i));
-        li.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); hint(i); } });
+        li.classList.add("can-hint");
+        const bulb = li.querySelector(".t5-hint-ic");
+        bulb.setAttribute("aria-label", TEXT.hintAria);
+        bulb.addEventListener("click", (e) => { e.stopPropagation(); hint(i); });
       }
       b.appendChild(li);
     });
@@ -219,7 +242,7 @@
     $("t5Count").innerHTML = `<span class="c-full">${TEXT.found(nFound, nTotal)}</span><span class="c-short" aria-hidden="true">✓ ${nFound}/${nTotal}</span>`;
   }
   // Lives are hearts (a filled heart = a life left, an outline = a life lost). No word next to them.
-  const HEART = '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>';
+  const HEART = '<svg viewBox="0 0 7 6" width="21" height="18" shape-rendering="crispEdges" aria-hidden="true"><path class="px-full" d="M1 0h1v1h-1zM2 0h1v1h-1zM4 0h1v1h-1zM5 0h1v1h-1zM0 1h1v1h-1zM1 1h1v1h-1zM2 1h1v1h-1zM3 1h1v1h-1zM4 1h1v1h-1zM5 1h1v1h-1zM6 1h1v1h-1zM0 2h1v1h-1zM1 2h1v1h-1zM2 2h1v1h-1zM3 2h1v1h-1zM4 2h1v1h-1zM5 2h1v1h-1zM6 2h1v1h-1zM1 3h1v1h-1zM2 3h1v1h-1zM3 3h1v1h-1zM4 3h1v1h-1zM5 3h1v1h-1zM2 4h1v1h-1zM3 4h1v1h-1zM4 4h1v1h-1zM3 5h1v1h-1z"/><path class="px-line" d="M1 0h1v1h-1zM2 0h1v1h-1zM4 0h1v1h-1zM5 0h1v1h-1zM0 1h1v1h-1zM3 1h1v1h-1zM6 1h1v1h-1zM0 2h1v1h-1zM6 2h1v1h-1zM1 3h1v1h-1zM5 3h1v1h-1zM2 4h1v1h-1zM4 4h1v1h-1zM3 5h1v1h-1z"/></svg>'; // pixel heart: full when a life is left, outline when it is lost
   function drawLives() {
     const box = $("t5Lives"); box.innerHTML = "";
     box.setAttribute("role", "img"); box.setAttribute("aria-label", `${TEXT.ariaLives}: ${lives}/${LIVES}`);
@@ -336,6 +359,11 @@
   }
 
   $("t5Form").addEventListener("submit", guess);
+  // A tap anywhere outside the rows and the name field unpicks the row
+  document.addEventListener("click", (e) => {
+    if (picked < 0 || e.target.closest(".t5-row, #t5Form")) return;
+    picked = -1; drawBoard();
+  });
   $("t5Give").addEventListener("click", () => { if (!over) finish(); });
   $("t5Next").addEventListener("click", () => { if (over && round + 1 < ROUNDS) { round++; start(LISTS[run[round]]); window.scrollTo(0, 0); } });
   $("t5Share").addEventListener("click", share);

@@ -35,8 +35,8 @@
       (l || w) && "დახმარებით ნახე " + [l && `${l} ასო`, w && `${w} სიტყვა`].filter(Boolean).join(" და ") + ".",
       a && ((l || w) ? "ავტომატური შემოწმებაც ჩართული გქონდა." : "ავტომატური შემოწმება გქონდა ჩართული, მაგრამ არაუშავს!"),
     ].filter(Boolean).join(" "),
-    shareResult: "გაზიარება", across: "ჰორიზონტალურად", down: "ვერტიკალურად",
-    solved: (a, b) => `${a} / ${b} ამოხსნილი`,
+    shareResult: "გაზიარება", across: "თარაზულად", down: "შვეულად",
+    solved: (a, b) => `${a} / ${b}`,
     done: (n, t) => `${n}-ვე კითხვა ${t}-ში გამოიცანი!`,
     result: (n, t, h) => `⚽ ${P.shareName || plainTitle}\n✅ ${n}/${n} · ${t.replace(/^0(?=\d:)/, "")} წუთი · ${h}`, // 04:32 → 4:32 წუთი
     invite: (n) => P.invite || `⚽ შეძლებ ამოხსნა? საფეხბურთო კროსვორდი „${plainTitle}“, ${n} პასუხი.`,
@@ -60,7 +60,7 @@
     ],
     winTitle: "You did it! 🏆", perfect: "⭐ Solved with no help!", close: "Close",
     shareResult: "Share my result", across: "Across", down: "Down",
-    solved: (a, b) => `${a} of ${b} solved`,
+    solved: (a, b) => `${a} / ${b}`,
     done: (n, t, h) => `Full time! You got all ${n} answers in ${t}, with ${h}.`,
     result: (n, t, h) => `⚽ ${P.shareName || plainTitle + " crossword"}\n✅ ${n}/${n} in ${t} · ${h}`,
     invite: (n) => P.invite || `⚽ Can you solve the ${plainTitle} football crossword? ${n} answers.`,
@@ -95,7 +95,7 @@
           <div class="actions">
             <button class="primary" id="btnCheck" type="button">${T.check}</button>
             <span class="word-tools" id="wordTools">
-              <button id="btnLetter" type="button">${T.letter}</button>
+              <button id="btnLetter" class="hint-ic" type="button" aria-label="${T.letter}" title="${T.letter}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2V16h5v-.1c0-.8.4-1.5 1-2A6 6 0 0 0 12 3z"/></svg></button>
               <button id="btnReveal" type="button">${T.reveal}</button>
               <button class="quiet ibtn" id="btnClearWord" type="button" hidden title="${T.clearWord}" aria-label="${T.clearWord}"><svg class="ic" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 12.5h10L18 7M9 7V4.5h6V7"/></svg><span class="lbl">${T.clearWord}</span></button>
               <button class="quiet ibtn" id="btnClear" type="button" title="${T.clear}" aria-label="${T.clear}"><svg class="ic" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 12a8.5 8.5 0 1 0 2.7-6.2"/><path d="M3.5 4v5h5"/></svg><span class="lbl">${T.clear}</span></button>
@@ -121,8 +121,8 @@
       </div>
     </main>
     <div class="below">
-      <section class="more" id="next" hidden><h2>${T.more}</h2><div class="next-list" id="nextList"></div></section>
       <details class="howto"><summary>${T.howTo}</summary><ul>${T.howToItems.map((t) => `<li>${t}</li>`).join("")}</ul></details>
+      <section class="more" id="next" hidden><h2>${T.more}</h2><div class="next-list" id="nextList"></div></section>
     </div>
     <div class="win" id="win" role="dialog" aria-modal="true" aria-labelledby="winTitle" hidden>
       <div class="win-card">

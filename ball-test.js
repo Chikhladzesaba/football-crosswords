@@ -33,12 +33,14 @@
 
   // ---- Ground: striped pitch strip in the site's ink style ----
   let groundY = 0;
+  const SPK = ["#69D470", "#AAEDFD", "#E6F67C", "#DAAFFA"]; let spk = 0; // sparkles use the four site colours and shift one step at each "Good!" message
+  const sc = (i) => SPK[(spk + i) % 4];
   function star(c, x, y, s, fill) { c.save(); c.translate(x, y); c.scale(s, s); c.beginPath(); c.moveTo(0, -9); c.lineTo(2.2, -2.2); c.lineTo(9, 0); c.lineTo(2.2, 2.2); c.lineTo(0, 9); c.lineTo(-2.2, 2.2); c.lineTo(-9, 0); c.lineTo(-2.2, -2.2); c.closePath(); c.fillStyle = fill; c.fill(); c.restore(); }
   function drawField() {
     const ink = COL.ink, soft = COL.soft, c = bctx;
     c.clearRect(0, 0, W, H); c.lineWidth = 2; c.strokeStyle = ink; c.lineCap = c.lineJoin = "round";
-    c.fillStyle = COL.paper; c.fillRect(0, groundY, W, H - groundY);
-    const n = 4, bh = (H - groundY) / n; c.fillStyle = soft; for (let i = 1; i < n; i += 2) c.fillRect(0, groundY + i * bh, W, bh + 1); // mown stripes run across the pitch
+    c.fillStyle = "#E6F67C"; c.fillRect(0, groundY, W, H - groundY); // pitch: light green with green mown stripes
+    const n = 4, bh = (H - groundY) / n; c.fillStyle = "#69D470"; for (let i = 1; i < n; i += 2) c.fillRect(0, groundY + i * bh, W, bh + 1); // mown stripes run across the pitch
     // hand-drawn look without a screen filter (a filter on a full-screen canvas can slow phones down)
     let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647 * 2 - 1;
     const wob = (pts) => { c.beginPath(); pts.forEach(([x, y], i) => c[i ? "lineTo" : "moveTo"](x + rnd() * 1.6, y + rnd() * 1.6)); c.stroke(); };
@@ -56,7 +58,7 @@
     line(pxL, groundY, pxL - sl, groundY + sh); line(pxR, groundY, pxR + sl, groundY + sh); line(pxL - sl, groundY + sh, pxR + sl, groundY + sh);
     const sd = sh * .38; line(gx, groundY, gx, groundY + sd); line(gx + gw, groundY, gx + gw, groundY + sd); line(gx, groundY + sd, gx + gw, groundY + sd);
     c.fillStyle = ink; c.beginPath(); c.arc(W / 2, groundY + sh * .66, 2.5, 0, 7); c.fill();
-    const sy = Math.max(280, H * .36); star(c, W * .16, groundY - 150, 1.3, soft); star(c, W * .84, groundY - 260, 1, soft); star(c, W * .8, sy, 1.1, soft); star(c, W * .1, sy + 30, .9, soft);
+    const sy = Math.max(280, H * .36); star(c, W * .16, groundY - 150, 1.3, sc(0)); star(c, W * .84, groundY - 260, 1, sc(1)); star(c, W * .8, sy, 1.1, sc(2)); star(c, W * .1, sy + 30, .9, sc(3));
   }
   function size() {
     for (const k of [bgc, cv]) {
@@ -74,7 +76,7 @@
     ball.vy = -Math.sqrt(2 * gravity() * H * .4); // fly about 42% of the screen height up
     ball.vx = Math.max(-U * .9, Math.min(U * .9, (ball.x - px) / r * U * .28)); // tap the left side: it flies right
     sparks.push({ x: px, y: py, t: 0 }); score++;
-    const m = MILESTONES.indexOf(score); if (m > -1) pops.push({ text: T[lang].pops[m], t: 0 });
+    const m = MILESTONES.indexOf(score); if (m > -1) { pops.push({ text: T[lang].pops[m], t: 0 }); spk++; drawField(); }
   }
   const track = (name, extra) => { if (window.kpTrack) kpTrack(name, Object.assign({ game: "ball", puzzle_id: "ball", site_lang: lang }, extra)); };
   function end() { state = "over"; track("game_complete", { score: score, result: score > best ? "record" : "normal" }); if (score > best) { best = score; try { localStorage.setItem("kp-ball-best", best); } catch (e) {} } ui(); }
@@ -116,7 +118,7 @@
     ctx.fillStyle = ink; ctx.globalAlpha = .28 - hf * .15; ctx.beginPath(); ctx.ellipse(ball.x, groundY + (H - groundY) * .28, r * (1.1 - hf * .45), r * .3 * (1.1 - hf * .45), 0, 0, 7); ctx.fill(); ctx.globalAlpha = 1;
     drawBall(ctx, ball.x, ball.y, r, ball.rot);
     sparks = sparks.filter((o) => (o.t += dt * 2.6) < 1);
-    sparks.forEach((o) => { ctx.globalAlpha = 1 - o.t; star(ctx, o.x, o.y, 1.2 + o.t * 1.8, ink); star(ctx, o.x + 16, o.y - 14, .8 + o.t, soft); ctx.globalAlpha = 1; });
+    sparks.forEach((o) => { ctx.globalAlpha = 1 - o.t; star(ctx, o.x, o.y, 1.2 + o.t * 1.8, sc(0)); star(ctx, o.x + 16, o.y - 14, .8 + o.t, sc(1)); ctx.globalAlpha = 1; });
     pops = pops.filter((o) => (o.t += dt * .9) < 1);
     pops.forEach((o) => { ctx.globalAlpha = 1 - o.t; ctx.fillStyle = ink; ctx.font = "900 34px system-ui, sans-serif"; ctx.textAlign = "center"; ctx.fillText(o.text, W / 2, H * .3 - o.t * 40); ctx.globalAlpha = 1; });
   }
