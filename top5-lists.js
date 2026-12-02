@@ -2,10 +2,12 @@
 // Rules for a list: tied names share a rank (rank: 5). The last place must be clearly ahead of the first name just outside the list.
 // name = what we show. alt = other ways a player can type it (surnames, nicknames), lowercase, no accents needed.
 // ambiguous = words that are too vague to count as a guess (no life lost).
+// group = which box the list belongs to: "ucl" (Champions League), "leagues" (Domestic leagues) or "wc" (World Cup).
 // asOf = when the numbers were checked. For lists with active players, update the numbers now and then.
 window.TOP5_LISTS = [
   {
     id: "ucl-scorers",
+    group: "ucl",
     title: "Champions League all-time top scorers",
     desc: "Champions League all-time top scorers: the top 5.",
     unit: "goals",
@@ -22,6 +24,7 @@ window.TOP5_LISTS = [
   },
   {
     id: "pl-titles",
+    group: "leagues",
     title: "Premier League titles by club",
     desc: "Premier League titles by club: the top 5.",
     unit: "titles",
@@ -39,6 +42,7 @@ window.TOP5_LISTS = [
   },
   {
     id: "laliga-scorers",
+    group: "leagues",
     title: "La Liga all-time top scorers",
     desc: "La Liga all-time top scorers: the top 5.",
     unit: "goals",
@@ -55,6 +59,7 @@ window.TOP5_LISTS = [
   },
   {
     id: "pl-scorers",
+    group: "leagues",
     title: "Premier League all-time top scorers",
     desc: "Premier League all-time top scorers: the top 5.",
     unit: "goals",
@@ -71,6 +76,7 @@ window.TOP5_LISTS = [
   },
   {
     id: "bundesliga-scorers",
+    group: "leagues",
     title: "Bundesliga all-time top scorers",
     desc: "Bundesliga all-time top scorers: the top 5.",
     unit: "goals",
@@ -87,6 +93,7 @@ window.TOP5_LISTS = [
   },
   {
     id: "wc-scorers",
+    group: "wc",
     title: "World Cup all-time top scorers",
     desc: "World Cup all-time top scorers: the top 5.",
     unit: "goals",
@@ -104,6 +111,7 @@ window.TOP5_LISTS = [
   },
   {
     id: "seriea-scorers",
+    group: "leagues",
     title: "Serie A all-time top scorers",
     desc: "Serie A all-time top scorers: the top 5.",
     unit: "goals",
@@ -121,6 +129,7 @@ window.TOP5_LISTS = [
   },
   {
     id: "ucl-appearances",
+    group: "ucl",
     title: "Champions League all-time most appearances",
     desc: "Champions League all-time most appearances: the top 5.",
     unit: "matches",
@@ -138,6 +147,7 @@ window.TOP5_LISTS = [
   },
   {
     id: "laliga-titles",
+    group: "leagues",
     title: "La Liga titles by club",
     desc: "La Liga titles by club: the top 5.",
     unit: "titles",
@@ -155,6 +165,7 @@ window.TOP5_LISTS = [
   },
   {
     id: "ucl-penalties",
+    group: "ucl",
     title: "Champions League all-time most penalties scored",
     desc: "Champions League all-time most penalties scored: the top 5.",
     unit: "penalties",
@@ -173,6 +184,7 @@ window.TOP5_LISTS = [
   },
   {
     id: "ucl-minutes",
+    group: "ucl",
     title: "Champions League all-time most minutes played",
     desc: "Champions League all-time most minutes played: the top 5.",
     unit: "minutes",
@@ -190,6 +202,7 @@ window.TOP5_LISTS = [
   },
   {
     id: "ucl-assists",
+    group: "ucl",
     title: "Champions League all-time most assists",
     desc: "Champions League all-time most assists: the top 5.",
     unit: "assists",
@@ -208,6 +221,7 @@ window.TOP5_LISTS = [
   },
   {
     id: "ucl-clean-sheets",
+    group: "ucl",
     title: "Champions League goalkeepers with the most clean sheets",
     desc: "Champions League goalkeepers with the most clean sheets: the top 5.",
     unit: "clean sheets",
@@ -225,6 +239,7 @@ window.TOP5_LISTS = [
   },
   {
     id: "ucl-titles",
+    group: "ucl",
     title: "Champions League titles by club",
     desc: "Champions League titles by club: the top 5.",
     unit: "titles",
@@ -243,6 +258,7 @@ window.TOP5_LISTS = [
   },
   {
     id: "ucl-fastest-goals",
+    group: "ucl",
     title: "Champions League fastest goals",
     desc: "Champions League fastest goals: the top 5.",
     unit: "seconds",
@@ -261,6 +277,7 @@ window.TOP5_LISTS = [
   },
   {
     id: "pl-appearances",
+    group: "leagues",
     title: "Premier League all-time most appearances",
     desc: "Premier League all-time most appearances: the top 5.",
     unit: "matches",
@@ -278,6 +295,7 @@ window.TOP5_LISTS = [
   },
   {
     id: "seriea-appearances",
+    group: "leagues",
     title: "Serie A all-time most appearances",
     desc: "Serie A all-time most appearances: the top 5.",
     unit: "matches",
@@ -294,6 +312,7 @@ window.TOP5_LISTS = [
   },
   {
     id: "pl-assists",
+    group: "leagues",
     title: "Premier League all-time most assists",
     desc: "Premier League all-time most assists: the top 5.",
     unit: "assists",
@@ -310,6 +329,7 @@ window.TOP5_LISTS = [
   },
   {
     id: "ucl-club-goals",
+    group: "ucl",
     title: "Champions League most goals for one club",
     desc: "Champions League most goals for one club: the top 5.",
     unit: "goals",
@@ -326,6 +346,7 @@ window.TOP5_LISTS = [
   },
   {
     id: "ucl-hat-tricks",
+    group: "ucl",
     title: "Champions League most hat-tricks",
     desc: "Champions League most hat-tricks: the top 5.",
     unit: "hat-tricks",
@@ -342,6 +363,7 @@ window.TOP5_LISTS = [
   },
   {
     id: "ucl-coach-wins",
+    group: "ucl",
     title: "Champions League most wins as a coach",
     desc: "Champions League most wins as a coach: the top 5.",
     unit: "wins",
@@ -358,6 +380,7 @@ window.TOP5_LISTS = [
   },
   {
     id: "wc-appearances",
+    group: "wc",
     title: "World Cup all-time most appearances",
     desc: "World Cup all-time most appearances: the top 5.",
     unit: "matches",
@@ -376,6 +399,7 @@ window.TOP5_LISTS = [
   },
   {
     id: "wc-oldest-players",
+    group: "wc",
     title: "World Cup oldest players",
     desc: "World Cup oldest players: the top 5.",
     unit: "",
@@ -392,6 +416,7 @@ window.TOP5_LISTS = [
   },
   {
     id: "wc-fastest-goals",
+    group: "wc",
     title: "World Cup fastest goals",
     desc: "World Cup fastest goals: the top 5.",
     unit: "seconds",
@@ -408,6 +433,7 @@ window.TOP5_LISTS = [
   },
   {
     id: "wc-final-appearances",
+    group: "wc",
     title: "World Cup most finals by team",
     desc: "World Cup most finals by team: the top 5.",
     unit: "finals",
@@ -424,6 +450,7 @@ window.TOP5_LISTS = [
   },
   {
     id: "wc-youngest-scorers",
+    group: "wc",
     title: "World Cup youngest goalscorers",
     desc: "World Cup youngest goalscorers: the top 5.",
     unit: "",
@@ -440,6 +467,7 @@ window.TOP5_LISTS = [
   },
   {
     id: "wc-single-tournament-goals",
+    group: "wc",
     title: "World Cup most goals in one tournament",
     desc: "World Cup most goals in one tournament: the top 5.",
     unit: "goals",
@@ -457,6 +485,7 @@ window.TOP5_LISTS = [
   },
   {
     id: "wc-most-losses",
+    group: "wc",
     title: "World Cup most defeats by team",
     desc: "World Cup most defeats by team: the top 4.",
     unit: "defeats",
@@ -472,6 +501,7 @@ window.TOP5_LISTS = [
   },
   {
     id: "wc-most-wins",
+    group: "wc",
     title: "World Cup most wins by team",
     desc: "World Cup most wins by team: the top 5.",
     unit: "wins",

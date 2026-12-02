@@ -113,3 +113,12 @@ html:lang(ka) .t5-kicker { text-transform: none; letter-spacing: 0; }
 .t5-tip { font-size: 13px; color: var(--muted); margin: 0 0 8px; }
 .t5-hint-ic { display: flex; align-items: center; justify-content: center; width: 36px; height: 36px; margin-left: auto; border-radius: 10px; color: var(--accent); background: var(--accent-soft); flex: none; }
 @media (min-width: 641px) and (hover: hover){.t5-row.can-hint:hover .t5-hint-ic{ background: var(--accent); color: #fff; }}
+
+/* Group choice (dropdown): All, Champions League, Domestic leagues, World Cup. Between the answer box and Give up on a computer, above the game on a phone.
+   The look comes from the crosswords page filters (.filters .dd in paper.css). Tap targets at least 44px. */
+.t5-filter { display: flex; margin: 0 0 16px; }
+@media (min-width: 641px) { .t5-filter { margin: 0; } .t5-side > .t5-msg:empty { display: none; } }
+.t5-filter .dd-trigger { min-height: 44px; width: 100%; }
+.t5-filter .filter-group { width: 100%; }
+.t5-filter .dd .chips { width: 100%; }
+.t5-filter .dd .chip { min-height: 44px; }

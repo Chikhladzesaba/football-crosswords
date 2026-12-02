@@ -37,6 +37,7 @@
     resultText: "Points scored!", listLabel: (n) => `List ${n}`,
     hintsUsed: (h) => `You used ${h} letter hint${plural(h)}.`,
     perfect: "⭐ With no help!",
+    groupLabel: "Topic", groupAll: "All", groups: { ucl: "Champions League", leagues: "Domestic leagues", wc: "World Cup" }, ariaGroups: "Choose lists",
     share: "Share", again: "Play again", seeLast: "See the last list",
     copied: "Copied! Paste it anywhere to share.",
     shareTitle: "⚽ Guess the Top 5",
@@ -58,6 +59,10 @@
           <p class="t5-tip">${TEXT.hintTip}</p>
         </div>
         <div class="t5-side">
+        <div class="filters t5-filter" id="t5Filter"><div class="filter-group dd" id="t5Dd">
+          <button class="dd-trigger" id="t5DdBtn" type="button" aria-haspopup="true" aria-expanded="false"><span class="filter-label">${TEXT.groupLabel}</span><span class="dd-value" id="t5DdValue"></span><span class="dd-caret" aria-hidden="true"></span></button>
+          <div class="chips t5-groups" id="t5Groups" role="group" aria-label="${TEXT.ariaGroups}"></div>
+        </div></div>
         <div class="t5-lives" id="t5Lives" aria-label="${TEXT.ariaLives}"></div>
         <form class="t5-form" id="t5Form" autocomplete="off">
           <input class="t5-input" id="t5Input" type="text" placeholder="${TEXT.placeholder}" enterkeyhint="go" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="${TEXT.ariaGuess}">
@@ -102,7 +107,9 @@
     status.className = "t5-status";
     // "How to play" sits at the bottom of the right-hand column on a computer, and below the game on a phone
     const rules = document.querySelector(".t5-rules"), rulesHome = rules && rules.parentNode, rulesNext = rules && rules.nextSibling;
+    const filter = $("t5Filter"), game = $("t5Game");
     function place() {
+      if (mq.matches) game.parentNode.insertBefore(filter, game);
       if (rules) {
         if (mq.matches) { if (rules.parentNode !== rulesHome) rulesHome.insertBefore(rules, rulesNext); }
         else side.appendChild(rules);
@@ -115,6 +122,7 @@
         head.appendChild(lives);
         status.remove();
         onComputer.forEach((el) => side.insertBefore(el, side.querySelector(".actions")));
+        side.insertBefore(filter, side.querySelector(".actions")); // the topic choice sits between the answer box and "Give up"
       }
     }
     place();
@@ -158,15 +166,51 @@
     catch (e) { /* storage is blocked: the game still works, just without the memory */ }
   }
 
-  // A new game: pick 3 different lists at random, not recently seen ones first (?list=id puts that list first)
+  // Groups: the player picks All (lists mixed) or one group: Champions League, Domestic leagues or World Cup. Then one game stays in that group.
+  // The group starts from ?group=ucl / leagues / wc (the home page boxes link there), or from the opened list's own group. No group = All.
+  const GROUPS = ["ucl", "leagues", "wc"].filter((g) => LISTS.some((l) => l.group === g));
+  let useWanted = true;
+  let group = (() => {
+    const fromList = LISTS.find((l) => l.id === wanted);
+    if (fromList) return fromList.group || "";
+    const g = new URLSearchParams(location.search).get("group");
+    return GROUPS.includes(g) ? g : "";
+  })();
+  // The choice is a dropdown: the button shows the current group, the menu lists All + the 3 groups
+  const dd = $("t5Dd"), ddBtn = $("t5DdBtn");
+  const setOpen = (open) => { dd.classList.toggle("open", open); ddBtn.setAttribute("aria-expanded", String(open)); };
+  ddBtn.addEventListener("click", (e) => { e.stopPropagation(); setOpen(!dd.classList.contains("open")); });
+  document.addEventListener("click", () => setOpen(false));
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape") setOpen(false); });
+  function drawGroups() {
+    $("t5DdValue").textContent = group ? TEXT.groups[group] : TEXT.groupAll;
+    const box = $("t5Groups"); box.innerHTML = "";
+    ["", ...GROUPS].forEach((g) => {
+      const b = document.createElement("button");
+      b.type = "button"; b.className = "chip"; b.textContent = g ? TEXT.groups[g] : TEXT.groupAll;
+      b.setAttribute("aria-pressed", String(g === group));
+      b.onclick = () => {
+        setOpen(false);
+        if (g === group && !useWanted) return;
+        group = g; useWanted = false; // a new choice starts a fresh game of that group
+        try { const u = new URL(location.href); if (g) u.searchParams.set("group", g); else u.searchParams.delete("group"); u.searchParams.delete("list"); history.replaceState(null, "", u); } catch (e) {}
+        drawGroups(); newRun();
+      };
+      box.appendChild(b);
+    });
+  }
+
+  // A new game: pick 3 different lists of one group at random, not recently seen ones first (?list=id puts that list first)
   function newRun() {
     clearTimeout(timer);
     const recent = readRecent();
     const age = (i) => { const n = recent.indexOf(LISTS[i].id); return n < 0 ? Infinity : n; }; // bigger = seen longer ago
-    let idx = shuffle(LISTS.map((_, i) => i)).sort((a, b) => (age(a) === age(b) ? 0 : age(b) > age(a) ? 1 : -1));
-    const w = LISTS.findIndex((l) => l.id === wanted);
+    const w = useWanted ? LISTS.findIndex((l) => l.id === wanted) : -1;
+    let pool = LISTS.map((_, i) => i).filter((i) => !group || LISTS[i].group === group);
+    if (pool.length < ROUNDS) pool = LISTS.map((_, i) => i); // a group with too few lists: play from all lists
+    let idx = shuffle(pool).sort((a, b) => (age(a) === age(b) ? 0 : age(b) > age(a) ? 1 : -1));
     if (w >= 0) idx = [w, ...idx.filter((i) => i !== w)];
-    run = idx.slice(0, ROUNDS); round = 0; hints = 0; done = 0; points = []; began = false;
+    run = idx.slice(0, ROUNDS); useWanted = false; round = 0; hints = 0; done = 0; points = []; began = false;
     $("t5Modal").hidden = true;
     start(LISTS[run[0]]);
   }
@@ -371,5 +415,5 @@
   $("t5See").addEventListener("click", () => { $("t5Modal").hidden = true; });
   document.addEventListener("keydown", (e) => { if (e.key === "Escape") $("t5Modal").hidden = true; });
 
-  newRun();
+  drawGroups(); newRun();
 })();
