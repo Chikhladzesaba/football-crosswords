@@ -4,134 +4,141 @@ window.PUZZLE = {
   "title": "Champions League <em>2020s</em>",
   "intro": "Finals and big European nights from 2020 to 2026. Hard. Tap a square to start; tap it again to switch between across and down.",
   "note": "Unofficial fan game, not affiliated with UEFA. Names are written without accents or spaces.",
-  "rows": 18,
-  "cols": 12,
+  "rows": 15,
+  "cols": 15,
   "words": [
     {
-      "answer": "HAVERTZ",
-      "row": 0,
-      "col": 4,
-      "dir": "D",
-      "clue": "Scored in the 2021 final and again in the 2026 final, for two London clubs."
-    },
-    {
-      "answer": "HAALAND",
-      "row": 0,
-      "col": 4,
-      "dir": "A",
-      "clue": "Scored five goals against Leipzig in 2023."
-    },
-    {
-      "answer": "ANCELOTTI",
-      "row": 0,
-      "col": 6,
-      "dir": "D",
-      "clue": "Became the first coach to win the trophy five times."
-    },
-    {
-      "answer": "RODRI",
-      "row": 1,
-      "col": 0,
-      "dir": "D",
-      "clue": "Scored the only goal in Istanbul to complete a treble."
-    },
-    {
       "answer": "COMAN",
-      "row": 1,
+      "row": 0,
       "col": 2,
       "dir": "D",
       "clue": "Scored the only goal of the 2020 final against his boyhood club."
     },
     {
       "answer": "DEMBELE",
-      "row": 3,
-      "col": 0,
-      "dir": "A",
+      "row": 0,
+      "col": 4,
+      "dir": "D",
       "clue": "Equalised from the penalty spot in the 2026 final."
     },
     {
-      "answer": "DOUE",
-      "row": 3,
-      "col": 10,
-      "dir": "D",
-      "clue": "Scored twice and set up another in a 5–0 final."
-    },
-    {
-      "answer": "LISBON",
-      "row": 4,
-      "col": 6,
-      "dir": "A",
-      "clue": "Hosted the 2020 final tournament behind closed doors."
-    },
-    {
-      "answer": "TUCHEL",
-      "row": 6,
-      "col": 6,
-      "dir": "A",
-      "clue": "Won the trophy four months after taking over mid-season."
-    },
-    {
-      "answer": "VINICIUS",
-      "row": 7,
-      "col": 1,
-      "dir": "D",
-      "clue": "Scored the winner in 2022 and the second goal in 2024."
-    },
-    {
-      "answer": "MUNICH",
-      "row": 8,
-      "col": 3,
-      "dir": "A",
-      "clue": "Hosted the 2025 final."
-    },
-    {
-      "answer": "MAYULU",
-      "row": 8,
-      "col": 3,
-      "dir": "D",
-      "clue": "Academy graduate who came off the bench to score the fifth goal in 2025."
-    },
-    {
-      "answer": "CARVAJAL",
-      "row": 9,
-      "col": 10,
-      "dir": "D",
-      "clue": "Headed the opener at Wembley in 2024 and won his sixth title."
-    },
-    {
-      "answer": "RODRYGO",
-      "row": 10,
-      "col": 6,
-      "dir": "D",
-      "clue": "Scored twice in two minutes against City in the 2022 semi-final."
-    },
-    {
       "answer": "COURTOIS",
-      "row": 11,
-      "col": 1,
+      "row": 0,
+      "col": 6,
       "dir": "A",
       "clue": "Goalkeeper named player of the match in the 2022 final."
     },
     {
-      "answer": "SHERIFF",
-      "row": 11,
-      "col": 8,
+      "answer": "RODRI",
+      "row": 0,
+      "col": 9,
       "dir": "D",
-      "clue": "Moldovan debutants who won at the Bernabéu in 2021."
+      "clue": "Scored the only goal in Istanbul to complete a treble."
     },
     {
-      "answer": "ARSENAL",
-      "row": 13,
-      "col": 5,
+      "answer": "DOUE",
+      "row": 1,
+      "col": 1,
       "dir": "A",
-      "clue": "Lost the 2026 final on penalties."
+      "clue": "Scored twice and set up another in a 5–0 final."
+    },
+    {
+      "answer": "BUDAPEST",
+      "row": 2,
+      "col": 7,
+      "dir": "A",
+      "clue": "Hosted the 2026 final."
     },
     {
       "answer": "PORTO",
-      "row": 16,
-      "col": 2,
-      "dir": "A",
+      "row": 3,
+      "col": 6,
+      "dir": "D",
       "clue": "City that hosted the 2021 final after it was moved from Istanbul."
+    },
+    {
+      "answer": "ANCELOTTI",
+      "row": 4,
+      "col": 1,
+      "dir": "A",
+      "clue": "Became the first coach to win the trophy five times."
+    },
+    {
+      "answer": "TUCHEL",
+      "row": 4,
+      "col": 8,
+      "dir": "D",
+      "clue": "Won the trophy four months after taking over mid-season."
+    },
+    {
+      "answer": "RODRYGO",
+      "row": 4,
+      "col": 12,
+      "dir": "D",
+      "clue": "Scored twice in two minutes against City in the 2022 semi-final."
+    },
+    {
+      "answer": "BENZEMA",
+      "row": 4,
+      "col": 14,
+      "dir": "D",
+      "clue": "Scored hat-tricks against PSG and Chelsea in the 2022 knockout rounds."
+    },
+    {
+      "answer": "HAVERTZ",
+      "row": 7,
+      "col": 8,
+      "dir": "A",
+      "clue": "Scored in the 2021 final and again in the 2026 final, for two London clubs."
+    },
+    {
+      "answer": "VINICIUS",
+      "row": 7,
+      "col": 10,
+      "dir": "D",
+      "clue": "Scored the winner in 2022 and the second goal in 2024."
+    },
+    {
+      "answer": "ARSENAL",
+      "row": 8,
+      "col": 3,
+      "dir": "D",
+      "clue": "Lost the 2026 final on penalties."
+    },
+    {
+      "answer": "CARVAJAL",
+      "row": 9,
+      "col": 1,
+      "dir": "A",
+      "clue": "Headed the opener at Wembley in 2024 and won his sixth title."
+    },
+    {
+      "answer": "EZE",
+      "row": 11,
+      "col": 1,
+      "dir": "A",
+      "clue": "Drove his penalty wide in the 2026 shootout."
+    },
+    {
+      "answer": "SHERIFF",
+      "row": 12,
+      "col": 6,
+      "dir": "A",
+      "clue": "Moldovan debutants who won at the Bernabéu in 2021."
+    },
+    {
+      "answer": "HAALAND",
+      "row": 14,
+      "col": 0,
+      "dir": "A",
+      "clue": "Scored five goals against Leipzig in 2023."
+    },
+    {
+      "answer": "LISBON",
+      "row": 14,
+      "col": 8,
+      "dir": "A",
+      "clue": "Hosted the 2020 final tournament behind closed doors."
     }
   ]
 };

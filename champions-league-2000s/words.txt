@@ -1,8 +1,8 @@
 title: Champions League <em>2000s</em>
 intro: Finals, heroes and heartbreak from 2000 to 2009. Hard. Tap a square to start; tap it again to switch between across and down.
 note: Unofficial fan game, not affiliated with UEFA. Names are written without accents or spaces.
-maxcols: 12
-maxrows: 17
+maxcols: 15
+maxrows: 15
 
 # ANSWER | clue  (one per line, answer = letters only)
 KAHN | Bayern's goalkeeper saved three penalties in the 2001 shootout at San Siro.

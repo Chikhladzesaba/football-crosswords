@@ -1,8 +1,8 @@
 title: Real Madrid <em>History</em>
 intro: From Madrid FC in 1902 to the 2024 Wembley final. Hard. Tap a square to start; tap it again to switch between across and down.
 note: Unofficial fan game, not affiliated with Real Madrid. Names are written without accents or spaces.
-maxcols: 12
-maxrows: 18
+maxcols: 15
+maxrows: 15
 
 # ANSWER | clue  (one per line, answer = letters only; * = must include)
 *ALFONSO | King ___ XIII, who gave the club its "Real" (royal) title in 1920.

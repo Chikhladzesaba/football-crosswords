@@ -1,8 +1,8 @@
 title: Juventus <em>History</em>
 intro: From Turin students in 1897 to nine titles in a row. Hard. Tap a square to start; tap it again to switch between across and down.
 note: Unofficial fan game, not affiliated with Juventus. Names are written without accents or spaces.
-maxcols: 12
-maxrows: 18
+maxcols: 15
+maxrows: 15
 
 # ANSWER | clue  (one per line, answer = letters only; * = must include)
 *TURIN | City where students founded the club in 1897.

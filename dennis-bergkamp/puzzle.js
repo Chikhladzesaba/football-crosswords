@@ -4,120 +4,127 @@ window.PUZZLE = {
   "title": "Dennis <em>Bergkamp</em>",
   "intro": "Ajax, Inter, Arsenal and the Netherlands: the career of the Iceman. Very hard. Tap a square to start; tap it again to switch between across and down.",
   "note": "Unofficial fan game. Names are written without accents or spaces.",
-  "rows": 17,
-  "cols": 12,
+  "rows": 15,
+  "cols": 15,
   "words": [
     {
-      "answer": "SCHMEICHEL",
+      "answer": "KLUIVERT",
       "row": 0,
-      "col": 0,
-      "dir": "D",
-      "clue": "Saved his late penalty in the 1999 FA Cup semi-final replay."
-    },
-    {
-      "answer": "HENRY",
-      "row": 0,
-      "col": 7,
+      "col": 6,
       "dir": "A",
-      "clue": "French partner in a famous attacking duo."
+      "clue": "Dutchman who later broke his national scoring record."
     },
     {
       "answer": "EMIRATES",
       "row": 0,
-      "col": 8,
+      "col": 11,
       "dir": "D",
       "clue": "Stadium whose first match was his testimonial, and where his statue stands."
     },
     {
-      "answer": "NONFLYING",
+      "answer": "AYALA",
       "row": 1,
-      "col": 5,
+      "col": 2,
       "dir": "D",
-      "clue": "\"The ___ Dutchman\", because of his fear of planes."
-    },
-    {
-      "answer": "INTER",
-      "row": 3,
-      "col": 4,
-      "dir": "A",
-      "clue": "Italian club he joined in 1993."
+      "clue": "Argentine defender left behind by his touch for the last-minute winner at the 1998 World Cup."
     },
     {
       "answer": "MARSEILLE",
-      "row": 3,
-      "col": 10,
+      "row": 2,
+      "col": 4,
       "dir": "D",
       "clue": "City of his last-minute World Cup winner against Argentina in 1998."
     },
     {
-      "answer": "AJAX",
-      "row": 4,
-      "col": 8,
-      "dir": "A",
-      "clue": "Club whose academy he came through."
-    },
-    {
-      "answer": "AYALA",
-      "row": 5,
-      "col": 2,
-      "dir": "A",
-      "clue": "Argentine defender left behind by his touch for the last-minute winner at the 1998 World Cup."
-    },
-    {
       "answer": "DABIZAS",
-      "row": 7,
-      "col": 2,
+      "row": 2,
+      "col": 8,
       "dir": "A",
       "clue": "Newcastle defender he spun around in 2002."
     },
     {
-      "answer": "LAW",
-      "row": 9,
-      "col": 0,
-      "dir": "A",
-      "clue": "Scottish striker he was named after."
-    },
-    {
-      "answer": "WENGER",
-      "row": 9,
+      "answer": "AJAX",
+      "row": 3,
       "col": 2,
-      "dir": "D",
-      "clue": "Manager under whom he won three league titles."
-    },
-    {
-      "answer": "DEBOER",
-      "row": 9,
-      "col": 8,
-      "dir": "D",
-      "clue": "Frank ___, whose long pass set up his 1998 World Cup winner against Argentina."
+      "dir": "A",
+      "clue": "Club whose academy he came through."
     },
     {
       "answer": "RIOCH",
-      "row": 10,
-      "col": 4,
+      "row": 4,
+      "col": 6,
       "dir": "D",
       "clue": "Manager who signed him for Arsenal in 1995."
     },
     {
+      "answer": "UEFACUP",
+      "row": 4,
+      "col": 8,
+      "dir": "A",
+      "clue": "Trophy he won with his first two clubs, in 1992 and 1994."
+    },
+    {
       "answer": "INVINCIBLES",
-      "row": 11,
+      "row": 7,
       "col": 1,
       "dir": "A",
       "clue": "The unbeaten side he was part of in 2003–04."
     },
     {
+      "answer": "INTER",
+      "row": 7,
+      "col": 1,
+      "dir": "D",
+      "clue": "Italian club he joined in 1993."
+    },
+    {
+      "answer": "LAW",
+      "row": 7,
+      "col": 9,
+      "dir": "D",
+      "clue": "Scottish striker he was named after."
+    },
+    {
       "answer": "CRUYFF",
-      "row": 11,
-      "col": 6,
+      "row": 8,
+      "col": 14,
       "dir": "D",
       "clue": "Gave him his debut in 1986, at the club whose academy he came through."
     },
     {
-      "answer": "UEFACUP",
-      "row": 16,
-      "col": 4,
+      "answer": "DEBOER",
+      "row": 9,
+      "col": 7,
+      "dir": "D",
+      "clue": "Frank ___, whose long pass set up his 1998 World Cup winner against Argentina."
+    },
+    {
+      "answer": "WENGER",
+      "row": 9,
+      "col": 9,
       "dir": "A",
-      "clue": "Trophy he won with his first two clubs, in 1992 and 1994."
+      "clue": "Manager under whom he won three league titles."
+    },
+    {
+      "answer": "LEICESTER",
+      "row": 10,
+      "col": 0,
+      "dir": "A",
+      "clue": "His 1997 hat-trick against them took all top three Goal of the Month places."
+    },
+    {
+      "answer": "HENRY",
+      "row": 11,
+      "col": 10,
+      "dir": "A",
+      "clue": "French partner in a famous attacking duo."
+    },
+    {
+      "answer": "SCHMEICHEL",
+      "row": 13,
+      "col": 3,
+      "dir": "A",
+      "clue": "Saved his late penalty in the 1999 FA Cup semi-final replay."
     }
   ]
 };

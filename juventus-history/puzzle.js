@@ -4,148 +4,148 @@ window.PUZZLE = {
   "title": "Juventus <em>History</em>",
   "intro": "From Turin students in 1897 to nine titles in a row. Hard. Tap a square to start; tap it again to switch between across and down.",
   "note": "Unofficial fan game, not affiliated with Juventus. Names are written without accents or spaces.",
-  "rows": 18,
-  "cols": 12,
+  "rows": 15,
+  "cols": 15,
   "words": [
     {
-      "answer": "CALCIOPOLI",
-      "row": 0,
-      "col": 6,
-      "dir": "D",
-      "clue": "2006 scandal that sent the club down."
-    },
-    {
-      "answer": "CONTE",
-      "row": 0,
-      "col": 10,
-      "dir": "D",
-      "clue": "Coach who began a run of titles in 2012."
-    },
-    {
-      "answer": "PINK",
-      "row": 1,
-      "col": 1,
-      "dir": "A",
-      "clue": "Colour of the club's first shirts."
-    },
-    {
-      "answer": "NINE",
-      "row": 1,
-      "col": 3,
-      "dir": "D",
-      "clue": "League titles in a row, from 2012 to 2020."
-    },
-    {
-      "answer": "ALLIANZ",
-      "row": 2,
-      "col": 5,
-      "dir": "A",
-      "clue": "Name of the club's stadium since 2017."
-    },
-    {
-      "answer": "CARDIFF",
-      "row": 3,
-      "col": 0,
-      "dir": "D",
-      "clue": "City of the 2017 Champions League final, lost to Real Madrid."
-    },
-    {
-      "answer": "AGNELLI",
-      "row": 4,
-      "col": 0,
-      "dir": "A",
-      "clue": "Family that has controlled the club since 1923."
-    },
-    {
-      "answer": "SIVORI",
-      "row": 5,
-      "col": 8,
-      "dir": "D",
-      "clue": "Argentine-born forward who won the 1961 Ballon d'Or."
-    },
-    {
-      "answer": "LIPPI",
-      "row": 6,
-      "col": 4,
-      "dir": "A",
-      "clue": "Coach who won the 1996 Champions League with the club."
-    },
-    {
-      "answer": "DELLEALPI",
-      "row": 7,
-      "col": 11,
-      "dir": "D",
-      "clue": "Stadium the club used from 1990 to 2006."
-    },
-    {
-      "answer": "DELPIERO",
-      "row": 9,
-      "col": 2,
-      "dir": "A",
-      "clue": "Record appearance-maker who stayed in the lower division."
-    },
-    {
-      "answer": "PLATINI",
-      "row": 9,
-      "col": 5,
-      "dir": "D",
-      "clue": "French playmaker with three Ballon d'Ors in a row."
-    },
-    {
-      "answer": "AJAX",
-      "row": 11,
-      "col": 3,
-      "dir": "A",
-      "clue": "Beaten on penalties in the 1996 Champions League final."
-    },
-    {
-      "answer": "ZEBRA",
-      "row": 12,
-      "col": 7,
-      "dir": "A",
-      "clue": "Animal that is the club's mascot."
-    },
-    {
       "answer": "ZOFF",
-      "row": 12,
+      "row": 0,
       "col": 7,
       "dir": "D",
       "clue": "Goalkeeper who won six league titles with the club."
     },
     {
-      "answer": "BERLIN",
-      "row": 12,
-      "col": 9,
-      "dir": "D",
-      "clue": "City of the 2015 Champions League final, lost to Barcelona."
+      "answer": "ZEBRA",
+      "row": 1,
+      "col": 0,
+      "dir": "A",
+      "clue": "Animal that is the club's mascot."
     },
     {
-      "answer": "TURIN",
-      "row": 13,
-      "col": 1,
+      "answer": "BIANCONERI",
+      "row": 1,
+      "col": 2,
       "dir": "D",
-      "clue": "City where students founded the club in 1897."
+      "clue": "Nickname meaning \"the white-blacks\"."
     },
     {
       "answer": "BUFFON",
-      "row": 14,
-      "col": 0,
-      "dir": "A",
+      "row": 1,
+      "col": 11,
+      "dir": "D",
       "clue": "Goalkeeper who stayed with the club in Serie B in 2006–07."
     },
     {
-      "answer": "FIAT",
-      "row": 14,
-      "col": 3,
+      "answer": "NINE",
+      "row": 2,
+      "col": 5,
       "dir": "D",
-      "clue": "Car company whose founding family has controlled the club since 1923."
+      "clue": "League titles in a row, from 2012 to 2020."
+    },
+    {
+      "answer": "TURIN",
+      "row": 2,
+      "col": 10,
+      "dir": "A",
+      "clue": "City where students founded the club in 1897."
     },
     {
       "answer": "NOTTSCOUNTY",
-      "row": 17,
+      "row": 2,
+      "col": 14,
+      "dir": "D",
+      "clue": "English club whose shirts inspired the black and white stripes."
+    },
+    {
+      "answer": "CARDIFF",
+      "row": 3,
       "col": 1,
       "dir": "A",
-      "clue": "English club whose shirts inspired the black and white stripes."
+      "clue": "City of the 2017 Champions League final, lost to Real Madrid."
+    },
+    {
+      "answer": "FIAT",
+      "row": 4,
+      "col": 11,
+      "dir": "A",
+      "clue": "Car company whose founding family has controlled the club since 1923."
+    },
+    {
+      "answer": "DELPIERO",
+      "row": 5,
+      "col": 4,
+      "dir": "A",
+      "clue": "Record appearance-maker who stayed in the lower division."
+    },
+    {
+      "answer": "PLATINI",
+      "row": 5,
+      "col": 7,
+      "dir": "D",
+      "clue": "French playmaker with three Ballon d'Ors in a row."
+    },
+    {
+      "answer": "PINK",
+      "row": 7,
+      "col": 0,
+      "dir": "A",
+      "clue": "Colour of the club's first shirts."
+    },
+    {
+      "answer": "AJAX",
+      "row": 7,
+      "col": 5,
+      "dir": "A",
+      "clue": "Beaten on penalties in the 1996 Champions League final."
+    },
+    {
+      "answer": "AGNELLI",
+      "row": 7,
+      "col": 5,
+      "dir": "D",
+      "clue": "Family that has controlled the club since 1923."
+    },
+    {
+      "answer": "BERLIN",
+      "row": 9,
+      "col": 0,
+      "dir": "A",
+      "clue": "City of the 2015 Champions League final, lost to Barcelona."
+    },
+    {
+      "answer": "CONTE",
+      "row": 10,
+      "col": 10,
+      "dir": "D",
+      "clue": "Coach who began a run of titles in 2012."
+    },
+    {
+      "answer": "LIPPI",
+      "row": 10,
+      "col": 12,
+      "dir": "D",
+      "clue": "Coach who won the 1996 Champions League with the club."
+    },
+    {
+      "answer": "CALCIOPOLI",
+      "row": 11,
+      "col": 3,
+      "dir": "A",
+      "clue": "2006 scandal that sent the club down."
+    },
+    {
+      "answer": "ALLIANZ",
+      "row": 13,
+      "col": 2,
+      "dir": "A",
+      "clue": "Name of the club's stadium since 2017."
+    },
+    {
+      "answer": "SERIEB",
+      "row": 14,
+      "col": 9,
+      "dir": "A",
+      "clue": "Division they won in 2007 on the way back."
     }
   ]
 };

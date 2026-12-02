@@ -4,113 +4,120 @@ window.PUZZLE = {
   "title": "Zinedine <em>Zidane</em>",
   "intro": "From Marseille to Madrid, as player and as coach. Hard. Tap a square to start; tap it again to switch between across and down.",
   "note": "Unofficial fan game. Names are written without accents or spaces.",
-  "rows": 17,
-  "cols": 12,
+  "rows": 15,
+  "cols": 15,
   "words": [
+    {
+      "answer": "HAMPDEN",
+      "row": 0,
+      "col": 3,
+      "dir": "A",
+      "clue": "Glasgow stadium of his 2002 final volley."
+    },
     {
       "answer": "PANENKA",
       "row": 0,
-      "col": 0,
-      "dir": "A",
+      "col": 6,
+      "dir": "D",
       "clue": "Style of the chipped penalty he scored in the 2006 final."
     },
     {
-      "answer": "ALGERIA",
-      "row": 0,
-      "col": 1,
-      "dir": "D",
-      "clue": "Country his parents came from."
-    },
-    {
-      "answer": "KYIV",
-      "row": 0,
-      "col": 5,
-      "dir": "D",
-      "clue": "City where he won his third Champions League in a row as coach, in 2018."
-    },
-    {
-      "answer": "MARSEILLE",
-      "row": 0,
-      "col": 10,
-      "dir": "D",
-      "clue": "City where he was born in 1972."
-    },
-    {
-      "answer": "MATERAZZI",
-      "row": 1,
-      "col": 8,
-      "dir": "D",
-      "clue": "Italian defender he headbutted in the 2006 World Cup final."
-    },
-    {
-      "answer": "JUVENTUS",
-      "row": 3,
-      "col": 3,
-      "dir": "A",
-      "clue": "Italian club he joined in 1996."
-    },
-    {
-      "answer": "LIPPI",
-      "row": 5,
-      "col": 0,
-      "dir": "A",
-      "clue": "His coach in Turin."
-    },
-    {
-      "answer": "BERLIN",
-      "row": 5,
-      "col": 6,
-      "dir": "A",
-      "clue": "City of the 2006 World Cup final."
-    },
-    {
-      "answer": "THREE",
-      "row": 7,
-      "col": 0,
-      "dir": "D",
-      "clue": "Champions League titles in a row he won as a coach, from 2016 to 2018."
-    },
-    {
       "answer": "BRAZIL",
-      "row": 7,
-      "col": 5,
-      "dir": "A",
+      "row": 1,
+      "col": 11,
+      "dir": "D",
       "clue": "Scored two headers against them in the 1998 World Cup final."
     },
     {
       "answer": "BALLONDOR",
-      "row": 8,
-      "col": 2,
-      "dir": "D",
+      "row": 2,
+      "col": 1,
+      "dir": "A",
       "clue": "Award he won in 1998."
     },
     {
-      "answer": "REALMADRID",
-      "row": 9,
+      "answer": "BORDEAUX",
+      "row": 2,
+      "col": 1,
+      "dir": "D",
+      "clue": "Club he left for Italy in 1996."
+    },
+    {
+      "answer": "ROTTERDAM",
+      "row": 2,
+      "col": 9,
+      "dir": "D",
+      "clue": "City where France won the Euro 2000 final."
+    },
+    {
+      "answer": "CANNES",
+      "row": 2,
+      "col": 13,
+      "dir": "D",
+      "clue": "Club where he made his professional debut."
+    },
+    {
+      "answer": "THREE",
+      "row": 5,
+      "col": 3,
+      "dir": "D",
+      "clue": "Champions League titles in a row he won as a coach, from 2016 to 2018."
+    },
+    {
+      "answer": "MATERAZZI",
+      "row": 6,
+      "col": 5,
+      "dir": "D",
+      "clue": "Italian defender he headbutted in the 2006 World Cup final."
+    },
+    {
+      "answer": "MARSEILLE",
+      "row": 6,
+      "col": 5,
+      "dir": "A",
+      "clue": "City where he was born in 1972."
+    },
+    {
+      "answer": "JUVENTUS",
+      "row": 8,
       "col": 0,
+      "dir": "A",
+      "clue": "Italian club he joined in 1996."
+    },
+    {
+      "answer": "BERLIN",
+      "row": 8,
+      "col": 12,
+      "dir": "D",
+      "clue": "City of the 2006 World Cup final."
+    },
+    {
+      "answer": "REALMADRID",
+      "row": 10,
+      "col": 5,
       "dir": "A",
       "clue": "Club he joined in 2001 for a world-record fee."
     },
     {
-      "answer": "LEVERKUSEN",
-      "row": 11,
-      "col": 2,
-      "dir": "A",
-      "clue": "Opponent in the 2002 Champions League final, won by his volley."
+      "answer": "LIPPI",
+      "row": 10,
+      "col": 8,
+      "dir": "D",
+      "clue": "His coach in Turin."
     },
     {
       "answer": "ENZO",
-      "row": 11,
-      "col": 10,
-      "dir": "D",
+      "row": 12,
+      "col": 3,
+      "dir": "A",
       "clue": "His eldest son, a midfielder who retired from playing in 2024, aged 29."
     },
     {
-      "answer": "CANNES",
-      "row": 13,
-      "col": 0,
+      "answer": "KYIV",
+      "row": 12,
+      "col": 10,
       "dir": "A",
-      "clue": "Club where he made his professional debut."
+      "clue": "City where he won his third Champions League in a row as coach, in 2018."
     },
     {
       "answer": "ZIZOU",
@@ -118,13 +125,6 @@ window.PUZZLE = {
       "col": 7,
       "dir": "A",
       "clue": "His nickname."
-    },
-    {
-      "answer": "ROTTERDAM",
-      "row": 16,
-      "col": 2,
-      "dir": "A",
-      "clue": "City where France won the Euro 2000 final."
     }
   ]
 };

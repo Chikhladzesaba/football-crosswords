@@ -4,127 +4,127 @@ window.PUZZLE = {
   "title": "Barcelona <em>History</em>",
   "intro": "From Gamper's advert in 1899 to the sextuple and beyond. Hard. Tap a square to start; tap it again to switch between across and down.",
   "note": "Unofficial fan game, not affiliated with FC Barcelona. Names are written without accents or spaces.",
-  "rows": 18,
-  "cols": 12,
+  "rows": 15,
+  "cols": 15,
   "words": [
     {
-      "answer": "SAMPDORIA",
+      "answer": "GUARDIOLA",
       "row": 0,
       "col": 3,
-      "dir": "A",
-      "clue": "Italian club beaten 1–0 after extra time in the 1992 European Cup final."
+      "dir": "D",
+      "clue": "Coach of the 2009 sextuple."
     },
     {
-      "answer": "INIESTA",
+      "answer": "YAMAL",
       "row": 0,
-      "col": 10,
+      "col": 12,
       "dir": "D",
-      "clue": "Scored the late goal at Stamford Bridge in 2009."
+      "clue": "Teenager from the academy who starred for Spain at Euro 2024."
     },
     {
-      "answer": "FLICK",
-      "row": 1,
-      "col": 1,
+      "answer": "DREAMTEAM",
+      "row": 0,
+      "col": 14,
       "dir": "D",
-      "clue": "German coach who won the league in his first season, 2024–25."
-    },
-    {
-      "answer": "MONTJUIC",
-      "row": 2,
-      "col": 4,
-      "dir": "A",
-      "clue": "Hill where the club played while its stadium was rebuilt."
-    },
-    {
-      "answer": "BLAUGRANA",
-      "row": 3,
-      "col": 3,
-      "dir": "D",
-      "clue": "Name for the club's blue and deep red colours."
-    },
-    {
-      "answer": "CULES",
-      "row": 4,
-      "col": 1,
-      "dir": "A",
-      "clue": "Nickname for the club's fans."
+      "clue": "Nickname of the side that won four league titles in a row in the early 1990s."
     },
     {
       "answer": "KOEMAN",
-      "row": 5,
-      "col": 8,
+      "row": 1,
+      "col": 7,
       "dir": "D",
       "clue": "Scored the free kick that won the 1992 European Cup."
     },
     {
-      "answer": "GUARDIOLA",
-      "row": 6,
-      "col": 2,
+      "answer": "KUBALA",
+      "row": 1,
+      "col": 7,
       "dir": "A",
-      "clue": "Coach of the 2009 sextuple."
-    },
-    {
-      "answer": "WEMBLEY",
-      "row": 7,
-      "col": 0,
-      "dir": "D",
-      "clue": "Stadium of the 1992 and 2011 final wins."
-    },
-    {
-      "answer": "CRUYFF",
-      "row": 7,
-      "col": 11,
-      "dir": "D",
-      "clue": "Dutch star who returned to coach the club."
-    },
-    {
-      "answer": "GAMPER",
-      "row": 8,
-      "col": 6,
-      "dir": "A",
-      "clue": "Swiss founder who placed a newspaper advert in 1899."
+      "clue": "Hungarian-born star of the 1950s."
     },
     {
       "answer": "XAVI",
-      "row": 9,
+      "row": 2,
       "col": 2,
       "dir": "A",
       "clue": "Midfielder who later coached the club."
     },
     {
-      "answer": "LAMASIA",
-      "row": 11,
-      "col": 0,
+      "answer": "REMONTADA",
+      "row": 3,
+      "col": 6,
       "dir": "A",
+      "clue": "Name for the 6–1 comeback against PSG in 2017."
+    },
+    {
+      "answer": "INIESTA",
+      "row": 5,
+      "col": 1,
+      "dir": "A",
+      "clue": "Scored the late goal at Stamford Bridge in 2009."
+    },
+    {
+      "answer": "CRUYFF",
+      "row": 7,
+      "col": 6,
+      "dir": "D",
+      "clue": "Dutch star who returned to coach the club."
+    },
+    {
+      "answer": "GAMPER",
+      "row": 7,
+      "col": 9,
+      "dir": "D",
+      "clue": "Swiss founder who placed a newspaper advert in 1899."
+    },
+    {
+      "answer": "MONTJUIC",
+      "row": 7,
+      "col": 11,
+      "dir": "D",
+      "clue": "Hill where the club played while its stadium was rebuilt."
+    },
+    {
+      "answer": "BLAUGRANA",
+      "row": 8,
+      "col": 1,
+      "dir": "A",
+      "clue": "Name for the club's blue and deep red colours."
+    },
+    {
+      "answer": "LAMASIA",
+      "row": 8,
+      "col": 2,
+      "dir": "D",
       "clue": "The club's famous academy."
     },
     {
+      "answer": "WEMBLEY",
+      "row": 10,
+      "col": 0,
+      "dir": "A",
+      "clue": "Stadium of the 1992 and 2011 final wins."
+    },
+    {
       "answer": "SPOTIFY",
-      "row": 11,
-      "col": 4,
-      "dir": "D",
+      "row": 10,
+      "col": 8,
+      "dir": "A",
       "clue": "Company in the stadium's name since 2022."
     },
     {
-      "answer": "KUBALA",
-      "row": 12,
-      "col": 8,
+      "answer": "FLICK",
+      "row": 10,
+      "col": 13,
       "dir": "D",
-      "clue": "Hungarian-born star of the 1950s."
+      "clue": "German coach who won the league in his first season, 2024–25."
     },
     {
-      "answer": "RIJKAARD",
-      "row": 15,
-      "col": 3,
+      "answer": "SAMPDORIA",
+      "row": 14,
+      "col": 1,
       "dir": "A",
-      "clue": "Coach who won the 2006 Champions League in Paris."
-    },
-    {
-      "answer": "YAMAL",
-      "row": 17,
-      "col": 7,
-      "dir": "A",
-      "clue": "Teenager from the academy who starred for Spain at Euro 2024."
+      "clue": "Italian club beaten 1–0 after extra time in the 1992 European Cup final."
     }
   ]
 };

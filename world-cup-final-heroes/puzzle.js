@@ -4,141 +4,141 @@ window.PUZZLE = {
   "title": "World Cup <em>Final Heroes</em>",
   "intro": "Scorers, keepers and moments from World Cup finals, 1950 to 2026. Hard. Tap a square to start; tap it again to switch between across and down.",
   "note": "Unofficial fan game, not affiliated with FIFA. Names are written without accents or spaces.",
-  "rows": 18,
-  "cols": 12,
+  "rows": 15,
+  "cols": 15,
   "words": [
     {
-      "answer": "GHIGGIA",
+      "answer": "TARDELLI",
       "row": 0,
-      "col": 1,
-      "dir": "A",
-      "clue": "Scored the winner in the 1950 deciding match at the Maracanã."
-    },
-    {
-      "answer": "GOTZE",
-      "row": 0,
-      "col": 5,
+      "col": 4,
       "dir": "D",
-      "clue": "Came off the bench to score in extra time in 2014."
-    },
-    {
-      "answer": "HURST",
-      "row": 2,
-      "col": 1,
-      "dir": "A",
-      "clue": "Scored a hat-trick in the 1966 final."
-    },
-    {
-      "answer": "INIESTA",
-      "row": 2,
-      "col": 9,
-      "dir": "D",
-      "clue": "Scored in the 116th minute in 2010."
-    },
-    {
-      "answer": "ZIDANE",
-      "row": 3,
-      "col": 5,
-      "dir": "A",
-      "clue": "Scored in two finals and was sent off in the second."
+      "clue": "His screaming celebration became the image of the 1982 final."
     },
     {
       "answer": "MBAPPE",
-      "row": 4,
-      "col": 0,
+      "row": 0,
+      "col": 7,
       "dir": "A",
       "clue": "Scored a hat-trick in a final and still lost."
     },
     {
-      "answer": "MATERAZZI",
-      "row": 4,
-      "col": 0,
+      "answer": "BURRUCHAGA",
+      "row": 0,
+      "col": 8,
       "dir": "D",
-      "clue": "Scored and was headbutted in the 2006 final."
+      "clue": "Scored the 84th-minute winner in 1986."
+    },
+    {
+      "answer": "PETIT",
+      "row": 0,
+      "col": 10,
+      "dir": "D",
+      "clue": "Scored the third goal of the 1998 final."
     },
     {
       "answer": "FERRAN",
-      "row": 4,
-      "col": 11,
-      "dir": "D",
+      "row": 1,
+      "col": 0,
+      "dir": "A",
       "clue": "First name of the 2026 extra-time winner."
     },
     {
-      "answer": "PELE",
+      "answer": "HURST",
+      "row": 2,
+      "col": 6,
+      "dir": "A",
+      "clue": "Scored a hat-trick in the 1966 final."
+    },
+    {
+      "answer": "MONTIEL",
+      "row": 3,
+      "col": 2,
+      "dir": "D",
+      "clue": "Scored the winning penalty in 2022."
+    },
+    {
+      "answer": "BREHME",
+      "row": 3,
+      "col": 12,
+      "dir": "D",
+      "clue": "Scored the only goal of the 1990 final, from the penalty spot."
+    },
+    {
+      "answer": "BREITNER",
+      "row": 4,
+      "col": 0,
+      "dir": "D",
+      "clue": "Scored from the penalty spot in the 1974 final and from open play in 1982."
+    },
+    {
+      "answer": "MANDZUKIC",
+      "row": 4,
+      "col": 14,
+      "dir": "D",
+      "clue": "Scored an own goal and a goal in the 2018 final."
+    },
+    {
+      "answer": "RONALDO",
       "row": 5,
+      "col": 0,
+      "dir": "A",
+      "clue": "Scored both goals in the 2002 final."
+    },
+    {
+      "answer": "INIESTA",
+      "row": 7,
+      "col": 2,
+      "dir": "A",
+      "clue": "Scored in the 116th minute in 2010."
+    },
+    {
+      "answer": "GOTZE",
+      "row": 8,
+      "col": 8,
+      "dir": "A",
+      "clue": "Came off the bench to score in extra time in 2014."
+    },
+    {
+      "answer": "ZIDANE",
+      "row": 8,
+      "col": 11,
+      "dir": "D",
+      "clue": "Scored in two finals and was sent off in the second."
+    },
+    {
+      "answer": "KEMPES",
+      "row": 9,
+      "col": 6,
+      "dir": "D",
+      "clue": "Scored twice in the 1978 final and was the tournament's top scorer."
+    },
+    {
+      "answer": "RAHN",
+      "row": 11,
+      "col": 0,
+      "dir": "A",
+      "clue": "Scored the late winner in the \"Miracle of Bern\"."
+    },
+    {
+      "answer": "MATERAZZI",
+      "row": 11,
+      "col": 6,
+      "dir": "A",
+      "clue": "Scored and was headbutted in the 2006 final."
+    },
+    {
+      "answer": "PELE",
+      "row": 13,
       "col": 8,
       "dir": "A",
       "clue": "Scored twice in the 1958 final, aged 17."
     },
     {
-      "answer": "TARDELLI",
-      "row": 6,
-      "col": 0,
-      "dir": "A",
-      "clue": "His screaming celebration became the image of the 1982 final."
-    },
-    {
-      "answer": "BURRUCHAGA",
-      "row": 8,
-      "col": 2,
-      "dir": "A",
-      "clue": "Scored the 84th-minute winner in 1986."
-    },
-    {
-      "answer": "BAGGIO",
-      "row": 8,
-      "col": 2,
-      "dir": "D",
-      "clue": "Missed the last penalty of the 1994 final."
-    },
-    {
-      "answer": "BREITNER",
-      "row": 10,
-      "col": 5,
-      "dir": "D",
-      "clue": "Scored from the penalty spot in the 1974 final and from open play in 1982."
-    },
-    {
-      "answer": "KEMPES",
-      "row": 10,
-      "col": 9,
-      "dir": "D",
-      "clue": "Scored twice in the 1978 final and was the tournament's top scorer."
-    },
-    {
-      "answer": "BREHME",
-      "row": 11,
-      "col": 4,
-      "dir": "A",
-      "clue": "Scored the only goal of the 1990 final, from the penalty spot."
-    },
-    {
       "answer": "GROSSO",
-      "row": 12,
-      "col": 11,
-      "dir": "D",
-      "clue": "Scored the winning penalty in the 2006 shootout."
-    },
-    {
-      "answer": "MONTIEL",
-      "row": 13,
-      "col": 1,
-      "dir": "A",
-      "clue": "Scored the winning penalty in 2022."
-    },
-    {
-      "answer": "RAHN",
-      "row": 15,
+      "row": 14,
       "col": 2,
       "dir": "A",
-      "clue": "Scored the late winner in the \"Miracle of Bern\"."
-    },
-    {
-      "answer": "RONALDO",
-      "row": 17,
-      "col": 5,
-      "dir": "A",
-      "clue": "Scored both goals in the 2002 final."
+      "clue": "Scored the winning penalty in the 2006 shootout."
     }
   ]
 };

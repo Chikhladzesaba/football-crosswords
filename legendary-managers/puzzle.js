@@ -4,9 +4,16 @@ window.PUZZLE = {
   "title": "Legendary <em>Managers</em>",
   "intro": "The coaches behind football's greatest teams. Medium. Tap a square to start; tap it again to switch between across and down.",
   "note": "Unofficial fan game. Names are written without accents or spaces.",
-  "rows": 18,
-  "cols": 12,
+  "rows": 15,
+  "cols": 15,
   "words": [
+    {
+      "answer": "BECKENBAUER",
+      "row": 0,
+      "col": 2,
+      "dir": "D",
+      "clue": "Won the World Cup as captain in 1974 and as coach in 1990."
+    },
     {
       "answer": "BUSBY",
       "row": 0,
@@ -15,116 +22,116 @@ window.PUZZLE = {
       "clue": "Rebuilt Manchester United after the Munich air disaster and won the 1968 European Cup."
     },
     {
-      "answer": "SCOLARI",
-      "row": 0,
-      "col": 4,
-      "dir": "D",
-      "clue": "Coached Brazil to the 2002 World Cup."
-    },
-    {
-      "answer": "GUARDIOLA",
+      "answer": "PAISLEY",
       "row": 0,
       "col": 8,
       "dir": "D",
-      "clue": "Won trebles with two different clubs."
-    },
-    {
-      "answer": "SIMEONE",
-      "row": 2,
-      "col": 2,
-      "dir": "D",
-      "clue": "Argentine who has coached Atlético Madrid since 2011."
-    },
-    {
-      "answer": "PAISLEY",
-      "row": 3,
-      "col": 0,
-      "dir": "A",
       "clue": "Won three European Cups with Liverpool."
     },
     {
-      "answer": "POZZO",
-      "row": 3,
-      "col": 0,
-      "dir": "D",
-      "clue": "The only coach to win two World Cups."
-    },
-    {
       "answer": "HAPPEL",
-      "row": 4,
-      "col": 10,
+      "row": 1,
+      "col": 0,
       "dir": "D",
       "clue": "Won the European Cup with Feyenoord and Hamburg."
     },
     {
-      "answer": "KLOPP",
-      "row": 6,
-      "col": 6,
+      "answer": "WENGER",
+      "row": 1,
+      "col": 11,
+      "dir": "D",
+      "clue": "Managed the 2003–04 Invincibles."
+    },
+    {
+      "answer": "ANCELOTTI",
+      "row": 2,
+      "col": 0,
       "dir": "A",
-      "clue": "Gegenpressing coach of Dortmund and Liverpool."
+      "clue": "Won league titles in all five of Europe's top leagues."
+    },
+    {
+      "answer": "SHANKLY",
+      "row": 3,
+      "col": 8,
+      "dir": "A",
+      "clue": "Built Liverpool after arriving in 1959."
+    },
+    {
+      "answer": "SIMEONE",
+      "row": 5,
+      "col": 5,
+      "dir": "A",
+      "clue": "Argentine who has coached Atlético Madrid since 2011."
+    },
+    {
+      "answer": "DESCHAMPS",
+      "row": 5,
+      "col": 14,
+      "dir": "D",
+      "clue": "Won the World Cup as captain in 1998 and as coach in 2018."
     },
     {
       "answer": "FERGUSON",
-      "row": 7,
-      "col": 5,
+      "row": 6,
+      "col": 4,
       "dir": "D",
       "clue": "Won 13 league titles at Old Trafford."
     },
     {
-      "answer": "BECKENBAUER",
+      "answer": "MOURINHO",
+      "row": 7,
+      "col": 7,
+      "dir": "D",
+      "clue": "Won the Champions League with Porto and Inter."
+    },
+    {
+      "answer": "SACCHI",
+      "row": 7,
+      "col": 9,
+      "dir": "D",
+      "clue": "Built the great Milan side that won two European Cups in a row."
+    },
+    {
+      "answer": "GUARDIOLA",
       "row": 8,
       "col": 1,
       "dir": "A",
-      "clue": "Won the World Cup as captain in 1974 and as coach in 1990."
+      "clue": "Won trebles with two different clubs."
     },
     {
-      "answer": "GUTTMANN",
-      "row": 10,
+      "answer": "KLOPP",
+      "row": 9,
       "col": 0,
       "dir": "D",
-      "clue": "Left Benfica with a famous curse."
-    },
-    {
-      "answer": "ZAGALLO",
-      "row": 10,
-      "col": 3,
-      "dir": "A",
-      "clue": "Won the World Cup twice as a player and once as a coach."
+      "clue": "Gegenpressing coach of Dortmund and Liverpool."
     },
     {
       "answer": "CLOUGH",
-      "row": 11,
-      "col": 2,
-      "dir": "D",
+      "row": 9,
+      "col": 9,
+      "dir": "A",
       "clue": "Won back-to-back European Cups with Nottingham Forest."
     },
     {
       "answer": "MICHELS",
       "row": 11,
-      "col": 10,
-      "dir": "D",
+      "col": 6,
+      "dir": "A",
       "clue": "\"Total Football\" pioneer who won Euro 1988 with the Netherlands."
     },
     {
-      "answer": "SACCHI",
+      "answer": "POZZO",
       "row": 12,
-      "col": 5,
-      "dir": "A",
-      "clue": "Built the great Milan side that won two European Cups in a row."
-    },
-    {
-      "answer": "MOURINHO",
-      "row": 14,
       "col": 0,
       "dir": "A",
-      "clue": "Won the Champions League with Porto and Inter."
+      "clue": "The only coach to win two World Cups."
     },
     {
-      "answer": "HERRERA",
-      "row": 16,
-      "col": 2,
+      "answer": "SCOLARI",
+      "row": 14,
+      "col": 5,
       "dir": "A",
-      "clue": "Helenio, whose Inter won two European Cups with catenaccio."
+      "clue": "Coached Brazil to the 2002 World Cup."
     }
   ]
 };

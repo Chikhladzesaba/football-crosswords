@@ -1,8 +1,8 @@
 title: Harry <em>Kane</em>
 intro: From Chingford to Munich, with records broken on the way. Very hard. Tap a square to start; tap it again to switch between across and down.
 note: Unofficial fan game. Names are written without accents or spaces.
-maxcols: 12
-maxrows: 18
+maxcols: 15
+maxrows: 15
 
 # ANSWER | clue  (one per line, answer = letters only; * = must include)
 *CHINGFORD | Area of east London where he grew up.

@@ -1,8 +1,8 @@
 title: Champions League <em>Winners</em>
 intro: Clubs that have won the European Cup and Champions League, 1956 to 2026. Easy. Tap a square to start; tap it again to switch between across and down.
 note: Unofficial fan game, not affiliated with UEFA. Names are written without accents or spaces.
-maxcols: 12
-maxrows: 18
+maxcols: 14
+maxrows: 14
 
 # ANSWER | clue  (one per line, answer = letters only; * = must include)
 REALMADRID | Record 15-time winners, including the first five European Cups from 1956 to 1960.

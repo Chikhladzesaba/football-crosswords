@@ -4,132 +4,132 @@ window.PUZZLE = {
   "title": "Lionel <em>Messi</em>",
   "intro": "From Rosario to Miami, with eight Ballon d'Ors on the way. Hard. Tap a square to start; tap it again to switch between across and down.",
   "note": "Unofficial fan game. Names are written without accents or spaces.",
-  "rows": 18,
-  "cols": 12,
+  "rows": 15,
+  "cols": 15,
   "words": [
     {
-      "answer": "PULGA",
+      "answer": "MARACANA",
       "row": 0,
       "col": 0,
       "dir": "A",
-      "clue": "His nickname: \"La ___\", the flea."
+      "clue": "Won the 2021 Copa América final there, against Brazil."
     },
     {
-      "answer": "LEAGUESCUP",
+      "answer": "ROSARIO",
       "row": 0,
       "col": 2,
       "dir": "D",
-      "clue": "His first trophy in the United States, won in 2023."
+      "clue": "Argentine city where he was born in 1987."
     },
     {
-      "answer": "ROME",
-      "row": 1,
-      "col": 6,
+      "answer": "PULGA",
+      "row": 0,
+      "col": 12,
       "dir": "D",
-      "clue": "City where he headed a goal in the 2009 Champions League final."
+      "clue": "His nickname: \"La ___\", the flea."
     },
     {
-      "answer": "LAMASIA",
-      "row": 1,
+      "answer": "NAPKIN",
+      "row": 2,
       "col": 8,
       "dir": "D",
-      "clue": "Barcelona's academy, where he arrived at 13."
+      "clue": "Barcelona's first agreement with him was famously written on one."
+    },
+    {
+      "answer": "NEWELLS",
+      "row": 2,
+      "col": 8,
+      "dir": "A",
+      "clue": "___ Old Boys, his boyhood club in his home city."
     },
     {
       "answer": "GUARDIOLA",
-      "row": 2,
+      "row": 3,
       "col": 0,
       "dir": "A",
       "clue": "Coach who turned him into a false nine."
     },
     {
-      "answer": "GROWTH",
-      "row": 2,
-      "col": 0,
-      "dir": "D",
-      "clue": "As a child he was treated for a ___ hormone deficiency."
-    },
-    {
-      "answer": "REXACH",
-      "row": 4,
-      "col": 5,
-      "dir": "A",
-      "clue": "Barcelona director who signed his first agreement with the club in 2000."
-    },
-    {
       "answer": "INTERMIAMI",
-      "row": 5,
-      "col": 4,
+      "row": 3,
+      "col": 5,
       "dir": "D",
       "clue": "Club he joined in 2023."
     },
     {
-      "answer": "NAPKIN",
-      "row": 6,
-      "col": 4,
+      "answer": "PSG",
+      "row": 4,
+      "col": 8,
       "dir": "A",
-      "clue": "Barcelona's first agreement with him was famously written on one."
-    },
-    {
-      "answer": "NEWELLS",
-      "row": 9,
-      "col": 0,
-      "dir": "D",
-      "clue": "___ Old Boys, his boyhood club in his home city."
-    },
-    {
-      "answer": "ROSARIO",
-      "row": 9,
-      "col": 4,
-      "dir": "A",
-      "clue": "Argentine city where he was born in 1987."
-    },
-    {
-      "answer": "ANTONELA",
-      "row": 9,
-      "col": 7,
-      "dir": "D",
-      "clue": "His wife, whom he has known since childhood."
+      "clue": "Club he joined in 2021 after leaving Barcelona."
     },
     {
       "answer": "EIGHT",
-      "row": 11,
-      "col": 3,
+      "row": 5,
+      "col": 1,
       "dir": "A",
       "clue": "Number of Ballon d'Ors he has won, a record."
     },
     {
+      "answer": "REXACH",
+      "row": 6,
+      "col": 12,
+      "dir": "D",
+      "clue": "Barcelona director who signed his first agreement with the club in 2000."
+    },
+    {
+      "answer": "ANTONELA",
+      "row": 7,
+      "col": 7,
+      "dir": "A",
+      "clue": "His wife, whom he has known since childhood."
+    },
+    {
       "answer": "WEMBLEY",
-      "row": 11,
-      "col": 9,
+      "row": 8,
+      "col": 1,
       "dir": "D",
       "clue": "Scored in the 2011 Champions League final there."
     },
     {
-      "answer": "GETAFE",
-      "row": 11,
-      "col": 11,
+      "answer": "LAMASIA",
+      "row": 8,
+      "col": 3,
       "dir": "D",
+      "clue": "Barcelona's academy, where he arrived at 13."
+    },
+    {
+      "answer": "GETAFE",
+      "row": 9,
+      "col": 9,
+      "dir": "A",
       "clue": "Club he dribbled through from halfway in a famous 2007 cup goal."
     },
     {
-      "answer": "PSG",
-      "row": 13,
-      "col": 2,
+      "answer": "GROWTH",
+      "row": 11,
+      "col": 7,
+      "dir": "A",
+      "clue": "As a child he was treated for a ___ hormone deficiency."
+    },
+    {
+      "answer": "ROME",
+      "row": 11,
+      "col": 8,
       "dir": "D",
-      "clue": "Club he joined in 2021 after leaving Barcelona."
+      "clue": "City where he headed a goal in the 2009 Champions League final."
     },
     {
       "answer": "LUSAIL",
-      "row": 14,
-      "col": 0,
+      "row": 12,
+      "col": 1,
       "dir": "A",
       "clue": "Stadium where he finally won the World Cup, in 2022."
     },
     {
       "answer": "ALBACETE",
-      "row": 16,
-      "col": 4,
+      "row": 14,
+      "col": 3,
       "dir": "A",
       "clue": "Opponent when he scored his first official Barcelona goal, in 2005."
     }

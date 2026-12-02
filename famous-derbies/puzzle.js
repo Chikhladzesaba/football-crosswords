@@ -4,99 +4,99 @@ window.PUZZLE = {
   "title": "Famous <em>Derbies</em>",
   "intro": "The biggest rivalries in world football. Easy. Tap a square to start; tap it again to switch between across and down.",
   "note": "Unofficial fan game. Names are written without accents or spaces.",
-  "rows": 17,
-  "cols": 12,
+  "rows": 14,
+  "cols": 14,
   "words": [
     {
-      "answer": "OLDFIRM",
-      "row": 0,
-      "col": 3,
-      "dir": "A",
-      "clue": "Nickname of the Glasgow derby."
-    },
-    {
-      "answer": "LAZIO",
-      "row": 0,
-      "col": 4,
-      "dir": "D",
-      "clue": "Shares Rome's Stadio Olimpico with Roma."
-    },
-    {
-      "answer": "CLASICO",
-      "row": 2,
-      "col": 10,
-      "dir": "D",
-      "clue": "Name for any match between Real Madrid and Barcelona."
-    },
-    {
-      "answer": "TOTTENHAM",
-      "row": 4,
-      "col": 3,
-      "dir": "A",
-      "clue": "Arsenal's rivals in the North London derby."
-    },
-    {
-      "answer": "EVERTON",
-      "row": 4,
-      "col": 7,
-      "dir": "D",
-      "clue": "Liverpool's city rivals in the Merseyside derby."
-    },
-    {
-      "answer": "CELTIC",
-      "row": 6,
-      "col": 6,
-      "dir": "A",
-      "clue": "Green-and-white Glasgow club that faces Rangers."
-    },
-    {
-      "answer": "MANCHESTER",
-      "row": 7,
-      "col": 3,
-      "dir": "D",
-      "clue": "City and United meet in this city's derby."
-    },
-    {
-      "answer": "ATLETICO",
-      "row": 8,
-      "col": 3,
-      "dir": "A",
-      "clue": "Real Madrid's city rivals in the Madrid derby."
-    },
-    {
-      "answer": "ISTANBUL",
-      "row": 9,
-      "col": 11,
-      "dir": "D",
-      "clue": "City where Galatasaray and Fenerbahçe play the Intercontinental derby."
-    },
-    {
-      "answer": "BOCAJUNIORS",
-      "row": 10,
-      "col": 1,
-      "dir": "A",
-      "clue": "Plays River Plate in the biggest derby in Buenos Aires. Home ground: La Bombonera."
-    },
-    {
-      "answer": "INTER",
-      "row": 10,
-      "col": 8,
-      "dir": "D",
-      "clue": "AC Milan's city rivals in the Derby della Madonnina."
-    },
-    {
       "answer": "MARSEILLE",
-      "row": 13,
+      "row": 0,
       "col": 0,
       "dir": "A",
       "clue": "PSG's great rivals in Le Classique."
     },
     {
-      "answer": "DORTMUND",
-      "row": 16,
+      "answer": "ATLETICO",
+      "row": 0,
       "col": 1,
+      "dir": "D",
+      "clue": "Real Madrid's city rivals in the Madrid derby."
+    },
+    {
+      "answer": "EVERTON",
+      "row": 0,
+      "col": 8,
+      "dir": "D",
+      "clue": "Liverpool's city rivals in the Merseyside derby."
+    },
+    {
+      "answer": "OLDFIRM",
+      "row": 2,
+      "col": 0,
+      "dir": "A",
+      "clue": "Nickname of the Glasgow derby."
+    },
+    {
+      "answer": "TOTTENHAM",
+      "row": 4,
+      "col": 5,
+      "dir": "A",
+      "clue": "Arsenal's rivals in the North London derby."
+    },
+    {
+      "answer": "MANCHESTER",
+      "row": 4,
+      "col": 13,
+      "dir": "D",
+      "clue": "City and United meet in this city's derby."
+    },
+    {
+      "answer": "ISTANBUL",
+      "row": 5,
+      "col": 3,
+      "dir": "D",
+      "clue": "City where Galatasaray and Fenerbahçe play the Intercontinental derby."
+    },
+    {
+      "answer": "CELTIC",
+      "row": 6,
+      "col": 10,
+      "dir": "D",
+      "clue": "Green-and-white Glasgow club that faces Rangers."
+    },
+    {
+      "answer": "DORTMUND",
+      "row": 7,
+      "col": 0,
       "dir": "A",
       "clue": "Yellow-and-black club that faces Schalke in the Revierderby."
+    },
+    {
+      "answer": "LAZIO",
+      "row": 9,
+      "col": 6,
+      "dir": "D",
+      "clue": "Shares Rome's Stadio Olimpico with Roma."
+    },
+    {
+      "answer": "BOCAJUNIORS",
+      "row": 10,
+      "col": 3,
+      "dir": "A",
+      "clue": "Plays River Plate in the biggest derby in Buenos Aires. Home ground: La Bombonera."
+    },
+    {
+      "answer": "CLASICO",
+      "row": 12,
+      "col": 2,
+      "dir": "A",
+      "clue": "Name for any match between Real Madrid and Barcelona."
+    },
+    {
+      "answer": "INTER",
+      "row": 13,
+      "col": 9,
+      "dir": "A",
+      "clue": "AC Milan's city rivals in the Derby della Madonnina."
     }
   ]
 };

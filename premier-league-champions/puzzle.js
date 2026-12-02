@@ -4,106 +4,106 @@ window.PUZZLE = {
   "title": "Premier League <em>Champions</em>",
   "intro": "The clubs and managers who won the Premier League. Easy. Tap a square to start; tap it again to switch between across and down.",
   "note": "Unofficial fan game. Names are written without spaces.",
-  "rows": 18,
-  "cols": 12,
+  "rows": 14,
+  "cols": 14,
   "words": [
     {
-      "answer": "SLOT",
+      "answer": "KLOPP",
       "row": 0,
-      "col": 11,
-      "dir": "D",
-      "clue": "Dutch manager who won the title in his first season, 2024–25."
-    },
-    {
-      "answer": "GUARDIOLA",
-      "row": 1,
-      "col": 6,
-      "dir": "D",
-      "clue": "Spanish manager who won four titles in a row, from 2021 to 2024."
-    },
-    {
-      "answer": "CITY",
-      "row": 1,
-      "col": 8,
-      "dir": "D",
-      "clue": "Manchester club that reached 100 points in 2017–18."
-    },
-    {
-      "answer": "MOURINHO",
-      "row": 2,
-      "col": 4,
-      "dir": "A",
-      "clue": "Portuguese manager who won the title in 2005."
-    },
-    {
-      "answer": "UNITED",
-      "row": 3,
       "col": 3,
-      "dir": "D",
-      "clue": "Manchester club with the most Premier League titles."
-    },
-    {
-      "answer": "WENGER",
-      "row": 4,
-      "col": 1,
       "dir": "A",
-      "clue": "French manager of the unbeaten 2003–04 champions."
-    },
-    {
-      "answer": "BLACKBURN",
-      "row": 6,
-      "col": 0,
-      "dir": "D",
-      "clue": "Won the 1995 title with Alan Shearer scoring the goals."
-    },
-    {
-      "answer": "LIVERPOOL",
-      "row": 7,
-      "col": 0,
-      "dir": "A",
-      "clue": "Won their first Premier League title in 2020."
+      "clue": "German manager who won the 2020 title."
     },
     {
       "answer": "LEICESTER",
-      "row": 7,
-      "col": 8,
+      "row": 0,
+      "col": 4,
       "dir": "D",
       "clue": "Shock champions in 2016, at odds of 5000–1."
     },
     {
-      "answer": "RANIERI",
-      "row": 9,
-      "col": 5,
+      "answer": "CHELSEA",
+      "row": 0,
+      "col": 10,
+      "dir": "D",
+      "clue": "Won their first Premier League title in 2005."
+    },
+    {
+      "answer": "CITY",
+      "row": 0,
+      "col": 10,
       "dir": "A",
-      "clue": "Italian manager of the 2016 champions."
+      "clue": "Manchester club that reached 100 points in 2017–18."
+    },
+    {
+      "answer": "LIVERPOOL",
+      "row": 1,
+      "col": 8,
+      "dir": "D",
+      "clue": "Won their first Premier League title in 2020."
+    },
+    {
+      "answer": "UNITED",
+      "row": 2,
+      "col": 6,
+      "dir": "A",
+      "clue": "Manchester club with the most Premier League titles."
+    },
+    {
+      "answer": "BLACKBURN",
+      "row": 3,
+      "col": 12,
+      "dir": "D",
+      "clue": "Won the 1995 title with Alan Shearer scoring the goals."
+    },
+    {
+      "answer": "WENGER",
+      "row": 4,
+      "col": 0,
+      "dir": "A",
+      "clue": "French manager of the unbeaten 2003–04 champions."
     },
     {
       "answer": "ARSENAL",
-      "row": 11,
-      "col": 5,
-      "dir": "D",
+      "row": 5,
+      "col": 7,
+      "dir": "A",
       "clue": "Won the 2003–04 title without losing a game."
     },
     {
+      "answer": "SLOT",
+      "row": 6,
+      "col": 1,
+      "dir": "A",
+      "clue": "Dutch manager who won the title in his first season, 2024–25."
+    },
+    {
+      "answer": "MOURINHO",
+      "row": 6,
+      "col": 6,
+      "dir": "D",
+      "clue": "Portuguese manager who won the title in 2005."
+    },
+    {
       "answer": "FERGUSON",
-      "row": 12,
-      "col": 3,
+      "row": 8,
+      "col": 2,
       "dir": "A",
       "clue": "Scottish manager who won 13 titles."
     },
     {
-      "answer": "CHELSEA",
-      "row": 14,
-      "col": 3,
+      "answer": "RANIERI",
+      "row": 10,
+      "col": 0,
       "dir": "A",
-      "clue": "Won their first Premier League title in 2005."
+      "clue": "Italian manager of the 2016 champions."
     },
     {
-      "answer": "KLOPP",
-      "row": 17,
-      "col": 4,
+      "answer": "GUARDIOLA",
+      "row": 13,
+      "col": 0,
       "dir": "A",
-      "clue": "German manager who won the 2020 title."
+      "clue": "Spanish manager who won four titles in a row, from 2021 to 2024."
     }
   ]
 };

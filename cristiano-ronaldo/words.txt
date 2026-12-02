@@ -1,8 +1,8 @@
 title: Cristiano <em>Ronaldo</em>
 intro: From Madeira to Riyadh, with records broken everywhere. Hard. Tap a square to start; tap it again to switch between across and down.
 note: Unofficial fan game. Names are written without accents or spaces.
-maxcols: 12
-maxrows: 18
+maxcols: 15
+maxrows: 15
 
 # ANSWER | clue  (one per line, answer = letters only; * = must include)
 *MADEIRA | Portuguese island where he was born in 1985.

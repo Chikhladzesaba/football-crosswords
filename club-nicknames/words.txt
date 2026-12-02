@@ -1,8 +1,8 @@
 title: Club <em>Nicknames</em>
 intro: Famous nicknames of English clubs. Easy. Tap a square to start; tap it again to switch between across and down.
 note: Unofficial fan game. Names are written without spaces.
-maxcols: 12
-maxrows: 18
+maxcols: 13
+maxrows: 13
 
 # ANSWER | clue  (one per line, answer = letters only; * = must include)
 *GUNNERS | Arsenal, named after the weapons factory where the club began.

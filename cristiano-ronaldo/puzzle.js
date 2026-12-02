@@ -4,134 +4,134 @@ window.PUZZLE = {
   "title": "Cristiano <em>Ronaldo</em>",
   "intro": "From Madeira to Riyadh, with records broken everywhere. Hard. Tap a square to start; tap it again to switch between across and down.",
   "note": "Unofficial fan game. Names are written without accents or spaces.",
-  "rows": 18,
-  "cols": 12,
+  "rows": 15,
+  "cols": 15,
   "words": [
     {
-      "answer": "FERGUSON",
+      "answer": "PARIS",
       "row": 0,
-      "col": 4,
-      "dir": "D",
-      "clue": "Manager who signed him in 2003, after he starred against United in a friendly."
+      "col": 1,
+      "dir": "A",
+      "clue": "Went off injured in the Euro 2016 final, which Portugal still won."
     },
     {
-      "answer": "LISBON",
+      "answer": "ALNASSR",
       "row": 0,
-      "col": 6,
-      "dir": "A",
-      "clue": "Scored a penalty in the 2014 Champions League final there."
+      "col": 2,
+      "dir": "D",
+      "clue": "Saudi club he joined in 2023."
     },
     {
       "answer": "SPORTING",
       "row": 0,
-      "col": 8,
+      "col": 7,
       "dir": "D",
       "clue": "Club where he made his debut, in Portugal's capital."
     },
     {
-      "answer": "NATIONSLEAGUE",
-      "row": 1,
-      "col": 0,
-      "dir": "D",
-      "clue": "Portugal won its first edition at home in 2019."
-    },
-    {
-      "answer": "DAEI",
-      "row": 1,
-      "col": 2,
-      "dir": "A",
-      "clue": "Ali ___, the Iran striker he passed as men's top international scorer."
-    },
-    {
-      "answer": "MOSCOW",
-      "row": 2,
-      "col": 10,
-      "dir": "D",
-      "clue": "City where he scored in the 2008 Champions League final."
-    },
-    {
-      "answer": "REALMADRID",
-      "row": 3,
-      "col": 6,
-      "dir": "D",
-      "clue": "Club he joined in 2009 for a world-record fee."
-    },
-    {
-      "answer": "JUVENTUS",
-      "row": 4,
-      "col": 3,
-      "dir": "A",
-      "clue": "Club he joined in 2018."
-    },
-    {
-      "answer": "FIVE",
-      "row": 5,
-      "col": 2,
-      "dir": "D",
-      "clue": "Number of Ballon d'Ors he has won."
-    },
-    {
-      "answer": "SEVEN",
-      "row": 7,
-      "col": 0,
-      "dir": "A",
-      "clue": "Shirt number he made famous at Manchester United."
-    },
-    {
       "answer": "MADEIRA",
-      "row": 9,
-      "col": 3,
+      "row": 1,
+      "col": 9,
       "dir": "D",
       "clue": "Portuguese island where he was born in 1985."
     },
     {
-      "answer": "GEORGINA",
-      "row": 9,
+      "answer": "MOSCOW",
+      "row": 1,
       "col": 9,
+      "dir": "A",
+      "clue": "City where he scored in the 2008 Champions League final."
+    },
+    {
+      "answer": "SEVEN",
+      "row": 1,
+      "col": 11,
+      "dir": "D",
+      "clue": "Shirt number he made famous at Manchester United."
+    },
+    {
+      "answer": "REALMADRID",
+      "row": 3,
+      "col": 0,
+      "dir": "A",
+      "clue": "Club he joined in 2009 for a world-record fee."
+    },
+    {
+      "answer": "EDER",
+      "row": 4,
+      "col": 9,
+      "dir": "A",
+      "clue": "Substitute who scored the winner in the Euro 2016 final."
+    },
+    {
+      "answer": "BICYCLEKICK",
+      "row": 4,
+      "col": 14,
+      "dir": "D",
+      "clue": "His 2018 goal in Turin that home fans applauded."
+    },
+    {
+      "answer": "JUVENTUS",
+      "row": 5,
+      "col": 4,
+      "dir": "D",
+      "clue": "Club he joined in 2018."
+    },
+    {
+      "answer": "FERGUSON",
+      "row": 6,
+      "col": 0,
+      "dir": "A",
+      "clue": "Manager who signed him in 2003, after he starred against United in a friendly."
+    },
+    {
+      "answer": "FIVE",
+      "row": 6,
+      "col": 0,
+      "dir": "D",
+      "clue": "Number of Ballon d'Ors he has won."
+    },
+    {
+      "answer": "GEORGINA",
+      "row": 6,
+      "col": 12,
       "dir": "D",
       "clue": "His partner, ___ Rodriguez."
     },
     {
-      "answer": "NACIONAL",
-      "row": 9,
-      "col": 11,
+      "answer": "FUNCHAL",
+      "row": 8,
+      "col": 2,
       "dir": "D",
-      "clue": "Club from his home town he joined at ten."
+      "clue": "Capital of the Portuguese island where he was born, and his home town."
     },
     {
-      "answer": "ALNASSR",
+      "answer": "DAEI",
+      "row": 8,
+      "col": 10,
+      "dir": "D",
+      "clue": "Ali ___, the Iran striker he passed as men's top international scorer."
+    },
+    {
+      "answer": "NATIONSLEAGUE",
       "row": 10,
-      "col": 0,
+      "col": 2,
       "dir": "A",
-      "clue": "Saudi club he joined in 2023."
+      "clue": "Portugal won its first edition at home in 2019."
     },
     {
       "answer": "SIU",
-      "row": 13,
-      "col": 2,
+      "row": 12,
+      "col": 4,
       "dir": "A",
       "clue": "The shout that goes with his famous goal celebration."
     },
     {
-      "answer": "PARIS",
-      "row": 13,
-      "col": 7,
-      "dir": "D",
-      "clue": "Went off injured in the Euro 2016 final, which Portugal still won."
-    },
-    {
-      "answer": "EDER",
+      "answer": "LISBON",
       "row": 14,
-      "col": 5,
-      "dir": "D",
-      "clue": "Substitute who scored the winner in the Euro 2016 final."
-    },
-    {
-      "answer": "ANDORINHA",
-      "row": 15,
-      "col": 3,
+      "col": 2,
       "dir": "A",
-      "clue": "His first boyhood club."
+      "clue": "Scored a penalty in the 2014 Champions League final there."
     }
   ]
 };

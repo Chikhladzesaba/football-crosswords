@@ -4,141 +4,141 @@ window.PUZZLE = {
   "title": "Transfers of the <em>2000s</em>",
   "intro": "Galacticos, oligarchs and deadline days. Hard. Tap a square to start; tap it again to switch between across and down.",
   "note": "Unofficial fan game. Names are written without accents or spaces.",
-  "rows": 18,
-  "cols": 12,
+  "rows": 15,
+  "cols": 15,
   "words": [
     {
-      "answer": "ZIDANE",
-      "row": 0,
-      "col": 1,
-      "dir": "D",
-      "clue": "His 2001 move from Juventus to Real Madrid set a world record."
-    },
-    {
-      "answer": "RONALDO",
-      "row": 0,
-      "col": 3,
-      "dir": "D",
-      "clue": "Brazilian who left Inter for Real Madrid in 2002."
-    },
-    {
-      "answer": "BUFFON",
-      "row": 0,
-      "col": 5,
-      "dir": "D",
-      "clue": "Goalkeeper who joined Juventus from Parma in 2001."
-    },
-    {
-      "answer": "HENRY",
-      "row": 0,
-      "col": 7,
-      "dir": "A",
-      "clue": "Left Arsenal for Barcelona in 2007."
-    },
-    {
-      "answer": "ETOO",
-      "row": 0,
-      "col": 8,
-      "dir": "D",
-      "clue": "Cameroonian who left Barcelona for Inter in 2009."
-    },
-    {
-      "answer": "KAKA",
-      "row": 3,
-      "col": 0,
-      "dir": "A",
-      "clue": "Brazilian who left Milan for Real Madrid in 2009."
-    },
-    {
-      "answer": "FIGO",
-      "row": 3,
-      "col": 5,
-      "dir": "A",
-      "clue": "Crossed from Barcelona to Real Madrid in 2000."
-    },
-    {
-      "answer": "FERDINAND",
-      "row": 5,
-      "col": 0,
-      "dir": "A",
-      "clue": "Defender who moved from Leeds to Manchester United in 2002."
-    },
-    {
-      "answer": "ABRAMOVICH",
-      "row": 5,
-      "col": 6,
-      "dir": "D",
-      "clue": "Russian who bought Chelsea in 2003."
-    },
-    {
-      "answer": "DROGBA",
-      "row": 5,
-      "col": 8,
-      "dir": "D",
-      "clue": "Ivorian who joined Chelsea from Marseille in 2004."
-    },
-    {
-      "answer": "VERON",
-      "row": 6,
-      "col": 10,
-      "dir": "D",
-      "clue": "Argentine who joined Manchester United from Lazio in 2001."
-    },
-    {
-      "answer": "ROBINHO",
-      "row": 7,
-      "col": 0,
-      "dir": "D",
-      "clue": "Brazilian who joined Manchester City on deadline day in 2008."
-    },
-    {
-      "answer": "ROONEY",
-      "row": 7,
-      "col": 6,
-      "dir": "A",
-      "clue": "Teenager who moved from Everton to Manchester United in 2004."
-    },
-    {
-      "answer": "SHEVCHENKO",
-      "row": 8,
-      "col": 4,
-      "dir": "D",
-      "clue": "Ukrainian who left Milan for Chelsea in 2006."
-    },
-    {
-      "answer": "BECKHAM",
-      "row": 9,
-      "col": 0,
-      "dir": "A",
-      "clue": "Moved from Manchester United to Real Madrid in 2003."
-    },
-    {
-      "answer": "NEDVED",
-      "row": 12,
-      "col": 8,
-      "dir": "D",
-      "clue": "Czech signed from Lazio in 2001 to replace Juventus's French playmaker."
-    },
-    {
-      "answer": "TORRES",
-      "row": 12,
-      "col": 11,
-      "dir": "D",
-      "clue": "Spanish striker who joined Liverpool from Atletico Madrid in 2007."
-    },
-    {
       "answer": "CRESPO",
-      "row": 13,
-      "col": 6,
+      "row": 0,
+      "col": 8,
       "dir": "A",
       "clue": "Argentine whose 2000 move from Parma to Lazio set a world record."
     },
     {
-      "answer": "WALCOTT",
-      "row": 17,
+      "answer": "ROBINHO",
+      "row": 0,
+      "col": 9,
+      "dir": "D",
+      "clue": "Brazilian who joined Manchester City on deadline day in 2008."
+    },
+    {
+      "answer": "FERDINAND",
+      "row": 1,
+      "col": 7,
+      "dir": "D",
+      "clue": "Defender who moved from Leeds to Manchester United in 2002."
+    },
+    {
+      "answer": "KAKA",
+      "row": 2,
+      "col": 0,
+      "dir": "D",
+      "clue": "Brazilian who left Milan for Real Madrid in 2009."
+    },
+    {
+      "answer": "ZIDANE",
+      "row": 2,
+      "col": 3,
+      "dir": "D",
+      "clue": "His 2001 move from Juventus to Real Madrid set a world record."
+    },
+    {
+      "answer": "BERBATOV",
+      "row": 2,
+      "col": 6,
+      "dir": "A",
+      "clue": "Bulgarian who moved from Tottenham to Manchester United in 2008."
+    },
+    {
+      "answer": "FIGO",
+      "row": 3,
+      "col": 2,
+      "dir": "A",
+      "clue": "Crossed from Barcelona to Real Madrid in 2000."
+    },
+    {
+      "answer": "NEDVED",
+      "row": 4,
+      "col": 9,
+      "dir": "A",
+      "clue": "Czech signed from Lazio in 2001 to replace Juventus's French playmaker."
+    },
+    {
+      "answer": "ABRAMOVICH",
+      "row": 5,
       "col": 0,
       "dir": "A",
-      "clue": "Joined Arsenal from Southampton in 2006, aged 16."
+      "clue": "Russian who bought Chelsea in 2003."
+    },
+    {
+      "answer": "RONALDO",
+      "row": 6,
+      "col": 12,
+      "dir": "D",
+      "clue": "Brazilian who left Inter for Real Madrid in 2002."
+    },
+    {
+      "answer": "BECKHAM",
+      "row": 7,
+      "col": 2,
+      "dir": "A",
+      "clue": "Moved from Manchester United to Real Madrid in 2003."
+    },
+    {
+      "answer": "BUFFON",
+      "row": 7,
+      "col": 2,
+      "dir": "D",
+      "clue": "Goalkeeper who joined Juventus from Parma in 2001."
+    },
+    {
+      "answer": "EIGHTY",
+      "row": 7,
+      "col": 10,
+      "dir": "D",
+      "clue": "Million pounds Real Madrid paid Manchester United for their Portuguese winger in 2009."
+    },
+    {
+      "answer": "ETOO",
+      "row": 7,
+      "col": 10,
+      "dir": "A",
+      "clue": "Cameroonian who left Barcelona for Inter in 2009."
+    },
+    {
+      "answer": "HENRY",
+      "row": 8,
+      "col": 0,
+      "dir": "D",
+      "clue": "Left Arsenal for Barcelona in 2007."
+    },
+    {
+      "answer": "DROGBA",
+      "row": 9,
+      "col": 7,
+      "dir": "A",
+      "clue": "Ivorian who joined Chelsea from Marseille in 2004."
+    },
+    {
+      "answer": "VERON",
+      "row": 10,
+      "col": 4,
+      "dir": "D",
+      "clue": "Argentine who joined Manchester United from Lazio in 2001."
+    },
+    {
+      "answer": "ROONEY",
+      "row": 11,
+      "col": 0,
+      "dir": "A",
+      "clue": "Teenager who moved from Everton to Manchester United in 2004."
+    },
+    {
+      "answer": "TORRES",
+      "row": 13,
+      "col": 3,
+      "dir": "A",
+      "clue": "Spanish striker who joined Liverpool from Atletico Madrid in 2007."
     }
   ]
 };

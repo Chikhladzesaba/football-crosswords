@@ -4,134 +4,141 @@ window.PUZZLE = {
   "title": "Inter <em>History</em>",
   "intro": "From the 1908 breakaway to two stars on the shirt. Hard. Tap a square to start; tap it again to switch between across and down.",
   "note": "Unofficial fan game, not affiliated with Inter. Names are written without accents or spaces.",
-  "rows": 18,
-  "cols": 12,
+  "rows": 15,
+  "cols": 15,
   "words": [
     {
-      "answer": "BISCIONE",
+      "answer": "SUAREZ",
       "row": 0,
-      "col": 3,
-      "dir": "D",
-      "clue": "Snake that is the club's symbol."
-    },
-    {
-      "answer": "MORATTI",
-      "row": 0,
-      "col": 5,
-      "dir": "D",
-      "clue": "Family name of two club presidents, father and son."
-    },
-    {
-      "answer": "MAZZOLA",
-      "row": 0,
-      "col": 5,
-      "dir": "A",
-      "clue": "Sandro ___, scorer of two goals in the 1964 European Cup final."
-    },
-    {
-      "answer": "ISTANBUL",
-      "row": 1,
-      "col": 0,
-      "dir": "D",
-      "clue": "City where the club lost the 2023 final."
-    },
-    {
-      "answer": "SANSIRO",
-      "row": 2,
-      "col": 0,
-      "dir": "A",
-      "clue": "The stadium's more common name."
-    },
-    {
-      "answer": "HERRERA",
-      "row": 2,
-      "col": 11,
-      "dir": "D",
-      "clue": "Helenio ___, coach of the \"Grande Inter\" of the 1960s."
-    },
-    {
-      "answer": "NERAZZURRI",
-      "row": 4,
-      "col": 9,
-      "dir": "D",
-      "clue": "Nickname from the black and blue stripes."
-    },
-    {
-      "answer": "SNEIJDER",
-      "row": 6,
-      "col": 2,
-      "dir": "A",
-      "clue": "Dutch playmaker of the 2010 Champions League winners."
-    },
-    {
-      "answer": "MILAN",
-      "row": 8,
-      "col": 2,
-      "dir": "D",
-      "clue": "Club that Inter's founders broke away from in 1908."
-    },
-    {
-      "answer": "MOURINHO",
-      "row": 8,
-      "col": 6,
-      "dir": "D",
-      "clue": "Portuguese coach of the 2010 Champions League winners."
-    },
-    {
-      "answer": "MEAZZA",
-      "row": 8,
-      "col": 6,
-      "dir": "A",
-      "clue": "Forward whose name the stadium also carries."
-    },
-    {
-      "answer": "MILITO",
-      "row": 9,
       "col": 1,
-      "dir": "A",
-      "clue": "Scored both goals in the 2010 final."
-    },
-    {
-      "answer": "INZAGHI",
-      "row": 10,
-      "col": 0,
       "dir": "D",
-      "clue": "Simone ___, coach in two Champions League finals."
-    },
-    {
-      "answer": "ZANETTI",
-      "row": 12,
-      "col": 0,
-      "dir": "A",
-      "clue": "Argentine captain with the most appearances."
-    },
-    {
-      "answer": "TREBLE",
-      "row": 12,
-      "col": 4,
-      "dir": "D",
-      "clue": "League, cup and Champions League, all in 2010."
+      "clue": "Spanish playmaker signed from Barcelona in 1961."
     },
     {
       "answer": "STAR",
-      "row": 13,
-      "col": 11,
+      "row": 0,
+      "col": 6,
       "dir": "D",
       "clue": "Inter's 20th title, in 2024, earned a second one on the shirt."
     },
     {
-      "answer": "AMBROSIANA",
-      "row": 15,
-      "col": 2,
+      "answer": "SNEIJDER",
+      "row": 0,
+      "col": 6,
       "dir": "A",
-      "clue": "Name the club was forced to use in the 1930s."
+      "clue": "Dutch playmaker of the 2010 Champions League winners."
     },
     {
-      "answer": "CATENACCIO",
-      "row": 17,
-      "col": 1,
+      "answer": "MOURINHO",
+      "row": 1,
+      "col": 4,
+      "dir": "D",
+      "clue": "Portuguese coach of the 2010 Champions League winners."
+    },
+    {
+      "answer": "MAZZOLA",
+      "row": 2,
+      "col": 0,
       "dir": "A",
-      "clue": "Defensive system the \"Grande Inter\" of the 1960s was famous for."
+      "clue": "Sandro ___, scorer of two goals in the 1964 European Cup final."
+    },
+    {
+      "answer": "MEAZZA",
+      "row": 2,
+      "col": 10,
+      "dir": "D",
+      "clue": "Forward whose name the stadium also carries."
+    },
+    {
+      "answer": "MILAN",
+      "row": 2,
+      "col": 10,
+      "dir": "A",
+      "clue": "Club that Inter's founders broke away from in 1908."
+    },
+    {
+      "answer": "LAUTARO",
+      "row": 2,
+      "col": 12,
+      "dir": "D",
+      "clue": "Argentine captain of the 2024 title winners."
+    },
+    {
+      "answer": "ZANETTI",
+      "row": 4,
+      "col": 8,
+      "dir": "D",
+      "clue": "Argentine captain with the most appearances."
+    },
+    {
+      "answer": "MORATTI",
+      "row": 4,
+      "col": 14,
+      "dir": "D",
+      "clue": "Family name of two club presidents, father and son."
+    },
+    {
+      "answer": "NERAZZURRI",
+      "row": 5,
+      "col": 6,
+      "dir": "D",
+      "clue": "Nickname from the black and blue stripes."
+    },
+    {
+      "answer": "SANSIRO",
+      "row": 7,
+      "col": 0,
+      "dir": "D",
+      "clue": "The stadium's more common name."
+    },
+    {
+      "answer": "MILITO",
+      "row": 7,
+      "col": 2,
+      "dir": "D",
+      "clue": "Scored both goals in the 2010 final."
+    },
+    {
+      "answer": "HERRERA",
+      "row": 7,
+      "col": 4,
+      "dir": "A",
+      "clue": "Helenio ___, coach of the \"Grande Inter\" of the 1960s."
+    },
+    {
+      "answer": "BAYERN",
+      "row": 9,
+      "col": 11,
+      "dir": "D",
+      "clue": "Opponent beaten 2–0 in the 2010 Champions League final in Madrid."
+    },
+    {
+      "answer": "INZAGHI",
+      "row": 10,
+      "col": 8,
+      "dir": "A",
+      "clue": "Simone ___, coach in two Champions League finals."
+    },
+    {
+      "answer": "ISTANBUL",
+      "row": 11,
+      "col": 0,
+      "dir": "A",
+      "clue": "City where the club lost the 2023 final."
+    },
+    {
+      "answer": "TREBLE",
+      "row": 12,
+      "col": 9,
+      "dir": "A",
+      "clue": "League, cup and Champions League, all in 2010."
+    },
+    {
+      "answer": "BISCIONE",
+      "row": 14,
+      "col": 5,
+      "dir": "A",
+      "clue": "Snake that is the club's symbol."
     }
   ]
 };

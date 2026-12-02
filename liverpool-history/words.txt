@@ -1,8 +1,8 @@
 title: Liverpool <em>History</em>
 intro: From the 1892 founding to a 20th league title. Medium. Tap a square to start; tap it again to switch between across and down.
 note: Unofficial fan game. Names are written without accents or spaces.
-maxcols: 12
-maxrows: 18
+maxcols: 14
+maxrows: 14
 
 # ANSWER | clue  (one per line, answer = letters only; * = must include)
 ANFIELD | Home ground since the club was founded in 1892.

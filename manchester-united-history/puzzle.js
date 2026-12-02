@@ -4,134 +4,141 @@ window.PUZZLE = {
   "title": "Manchester United <em>History</em>",
   "intro": "From railway workers in 1878 to the Treble and beyond. Very hard. Tap a square to start; tap it again to switch between across and down.",
   "note": "Unofficial fan game, not affiliated with Manchester United. Names are written without accents or spaces.",
-  "rows": 18,
-  "cols": 12,
+  "rows": 15,
+  "cols": 15,
   "words": [
-    {
-      "answer": "DAVIES",
-      "row": 0,
-      "col": 3,
-      "dir": "D",
-      "clue": "John Henry ___, brewery owner who rescued the club and renamed it in 1902."
-    },
     {
       "answer": "MOSCOW",
       "row": 0,
-      "col": 10,
+      "col": 0,
       "dir": "D",
       "clue": "City of the 2008 Champions League final."
     },
     {
-      "answer": "CARRINGTON",
-      "row": 1,
-      "col": 2,
-      "dir": "A",
-      "clue": "The club's training ground since 2000."
-    },
-    {
-      "answer": "BUSBY",
-      "row": 3,
-      "col": 0,
-      "dir": "D",
-      "clue": "Survived the crash and won the European Cup ten years later."
-    },
-    {
-      "answer": "BENFICA",
-      "row": 3,
-      "col": 5,
-      "dir": "A",
-      "clue": "Beaten 4–1 at Wembley in the 1968 European Cup final."
-    },
-    {
       "answer": "FERGUSON",
-      "row": 3,
-      "col": 8,
-      "dir": "D",
+      "row": 0,
+      "col": 7,
+      "dir": "A",
       "clue": "Manager who won 13 league titles."
     },
     {
-      "answer": "SOLSKJAER",
-      "row": 5,
-      "col": 0,
-      "dir": "A",
-      "clue": "\"Baby-faced assassin\" who won the 1999 final in stoppage time."
-    },
-    {
-      "answer": "AMORIM",
-      "row": 5,
-      "col": 6,
+      "answer": "GLAZER",
+      "row": 0,
+      "col": 10,
       "dir": "D",
-      "clue": "Portuguese coach appointed in November 2024."
+      "clue": "Family that bought the club in 2005."
     },
     {
       "answer": "NEWTONHEATH",
-      "row": 7,
-      "col": 2,
+      "row": 0,
+      "col": 14,
       "dir": "D",
       "clue": "The railway workers' club the team began as in 1878."
     },
     {
-      "answer": "EDWARDS",
-      "row": 8,
-      "col": 2,
-      "dir": "A",
-      "clue": "Duncan ___, young star who died 15 days after the 1958 air crash, aged 21."
-    },
-    {
-      "answer": "LAW",
-      "row": 9,
-      "col": 0,
-      "dir": "A",
-      "clue": "Old Trafford hero whose backheel for City came in United's 1974 relegation season."
-    },
-    {
-      "answer": "MUNICH",
-      "row": 10,
-      "col": 6,
-      "dir": "A",
-      "clue": "City of the 1958 air disaster."
-    },
-    {
-      "answer": "CANTONA",
-      "row": 10,
-      "col": 10,
-      "dir": "D",
-      "clue": "Arrived from Leeds in 1992 and inspired four titles in five years."
-    },
-    {
       "answer": "ROONEY",
-      "row": 11,
-      "col": 0,
-      "dir": "A",
+      "row": 1,
+      "col": 6,
+      "dir": "D",
       "clue": "Club record scorer with 253 goals."
     },
     {
-      "answer": "GIGGS",
-      "row": 13,
+      "answer": "STRETFORD",
+      "row": 2,
       "col": 0,
+      "dir": "A",
+      "clue": "___ End: Old Trafford's most famous stand."
+    },
+    {
+      "answer": "BUSBY",
+      "row": 3,
+      "col": 12,
+      "dir": "D",
+      "clue": "Survived the crash and won the European Cup ten years later."
+    },
+    {
+      "answer": "GIGGS",
+      "row": 4,
+      "col": 4,
       "dir": "D",
       "clue": "Scored a solo extra-time winner in the 1999 FA Cup semi-final replay."
     },
     {
       "answer": "INEOS",
-      "row": 13,
-      "col": 4,
+      "row": 5,
+      "col": 2,
       "dir": "D",
       "clue": "Jim Ratcliffe's company, which bought a minority stake in 2024."
     },
     {
-      "answer": "GLAZER",
-      "row": 15,
-      "col": 0,
+      "answer": "EDWARDS",
+      "row": 5,
+      "col": 6,
       "dir": "A",
-      "clue": "Family that bought the club in 2005."
+      "clue": "Duncan ___, young star who died 15 days after the 1958 air crash, aged 21."
+    },
+    {
+      "answer": "AMORIM",
+      "row": 5,
+      "col": 9,
+      "dir": "D",
+      "clue": "Portuguese coach appointed in November 2024."
+    },
+    {
+      "answer": "DAVIES",
+      "row": 7,
+      "col": 7,
+      "dir": "D",
+      "clue": "John Henry ___, brewery owner who rescued the club and renamed it in 1902."
+    },
+    {
+      "answer": "SOLSKJAER",
+      "row": 8,
+      "col": 1,
+      "dir": "A",
+      "clue": "\"Baby-faced assassin\" who won the 1999 final in stoppage time."
     },
     {
       "answer": "KEANE",
-      "row": 15,
-      "col": 7,
-      "dir": "A",
+      "row": 8,
+      "col": 5,
+      "dir": "D",
       "clue": "Captain who missed the 1999 final through suspension."
+    },
+    {
+      "answer": "BENFICA",
+      "row": 8,
+      "col": 11,
+      "dir": "D",
+      "clue": "Beaten 4–1 at Wembley in the 1968 European Cup final."
+    },
+    {
+      "answer": "MUNICH",
+      "row": 10,
+      "col": 9,
+      "dir": "A",
+      "clue": "City of the 1958 air disaster."
+    },
+    {
+      "answer": "LAW",
+      "row": 11,
+      "col": 2,
+      "dir": "D",
+      "clue": "Old Trafford hero whose backheel for City came in United's 1974 relegation season."
+    },
+    {
+      "answer": "VANDERSAR",
+      "row": 12,
+      "col": 1,
+      "dir": "A",
+      "clue": "Saved Anelka's penalty to win the 2008 shootout."
+    },
+    {
+      "answer": "CANTONA",
+      "row": 14,
+      "col": 5,
+      "dir": "A",
+      "clue": "Arrived from Leeds in 1992 and inspired four titles in five years."
     }
   ]
 };

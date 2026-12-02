@@ -1,8 +1,8 @@
 title: Ballon d'Or <em>Winners</em>
 intro: Every winner from 1956 to 2025. Medium. Tap a square to start; tap it again to switch between across and down.
 note: Unofficial fan game. Names are written without accents or spaces.
-maxcols: 12
-maxrows: 18
+maxcols: 15
+maxrows: 15
 
 # ANSWER | clue  (one per line, answer = letters only)
 *MATTHEWS | Won the very first award in 1956, aged 41.
