@@ -1,5 +1,5 @@
 /* Ball Control Test page. Colours match the newspaper look. */
-.bt-wrap{--paper:#F0EFEC;--soft:#DAD8D3;--ink:#1c1a17;--muted:#5b5446;position:fixed;inset:0;z-index:1000;background:var(--paper);color:var(--ink);overflow:hidden;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
+.bt-wrap{--paper:#FFFFFF;--soft:#DAD8D3;--ink:#1c1a17;--muted:#5b5446;position:fixed;inset:0;z-index:1000;background:var(--paper);color:var(--ink);overflow:hidden;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
 body:has(.bt-wrap){overflow:hidden}
 html:has(.bt-wrap),body:has(.bt-wrap),.bt-wrap,.bt-wrap *{touch-action:manipulation} /* no double-tap zoom on phones */
 .bt-wrap canvas{touch-action:none}
@@ -14,7 +14,7 @@ body:has(.bt-wrap) :is(.topbar,.games-nav,.kp-subbar,.kp-menu,.kp-mast,.site-foo
 .bt-intro{position:absolute;left:50%;transform:translateX(-50%);width:min(100%,620px);top:78px;text-align:center;pointer-events:none;padding:8px 24px}
 .bt-intro h1{margin:0 0 8px;font-size:clamp(28px,4.2vw,46px);line-height:1.1;text-transform:uppercase}
 .bt-intro p{margin:0;font-size:clamp(14px,1.7vw,18px);line-height:1.45;color:var(--muted)}
-.bt-card{position:absolute;left:50%;top:42%;transform:translate(-50%,-50%);width:min(78%,300px);text-align:center;background:var(--paper);border:2px solid var(--ink);border-radius:6px;padding:18px 20px;box-shadow:5px 5px 0 var(--ink)}
+.bt-card{position:absolute;left:50%;top:42%;transform:translate(-50%,-50%);width:min(78%,300px);text-align:center;background:var(--paper);border:1.5px solid var(--ink);border-radius:6px;padding:18px 20px;box-shadow:5px 5px 0 var(--ink)}
 .bt-card h2{margin:0 0 6px;font-size:20px;font-weight:900}
 .bt-card .big{font-size:46px;font-weight:900;line-height:1.1}
 .bt-card .big span{font-size:18px;font-weight:600;color:var(--muted)}

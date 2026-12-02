@@ -63,7 +63,7 @@
         <p class="ws-msg" id="wsMsg" aria-live="polite"></p>
         <div class="ws-words" id="wsWords"></div>
         <div class="actions">
-          <button id="wsHint" type="button">${TEXT.hint}</button>
+          <button id="wsHint" class="ws-hint-ic" type="button" aria-label="${TEXT.hint}" title="${TEXT.hint}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2V16h5v-.1c0-.8.4-1.5 1-2A6 6 0 0 0 12 3z"/></svg></button>
           <button id="wsGive" type="button">${TEXT.give}</button>
         </div>
       </div>
@@ -272,7 +272,7 @@
     if (cells.length >= 2 && !tryWord(cells) && !over) {
       say(TEXT.wrong, "bad");
       cells.forEach(([r, c]) => cellEl(r, c).classList.add("nope"));
-      setTimeout(() => cells.forEach(([r, c]) => cellEl(r, c).classList.remove("nope")), 300);
+      setTimeout(() => cells.forEach(([r, c]) => cellEl(r, c).classList.remove("nope")), 1250);
     }
   }
 
@@ -314,6 +314,15 @@
   }
   grd.addEventListener("pointerup", (e) => endDrag(e, false));
   grd.addEventListener("pointercancel", (e) => endDrag(e, true));
+
+  // "How to play" sits at the bottom of the right-hand column on a computer, and below the game on a phone
+  (() => {
+    const rules = root.querySelector(".ws-rules"), game = $("wsGame"), home = rules && rules.parentNode, next = rules && rules.nextSibling;
+    if (!rules || !game) return;
+    const mq = matchMedia("(min-width: 900px)");
+    const place = () => { if (mq.matches) game.appendChild(rules); else if (rules.parentNode !== home) home.insertBefore(rules, next); };
+    place(); mq.addEventListener("change", place);
+  })();
 
   // ---- Hint, give up, finish ----
   function hint() {

@@ -4,8 +4,7 @@
 (function () {
   const KA = document.documentElement.lang === "ka";
   const root = document.documentElement;
-  let ink = "black";
-  try { const v = localStorage.getItem("kp:ink"); if (v === "red" || v === "blue") ink = v; } catch (e) {}
+  const ink = "black";
   root.setAttribute("data-skin", "bw"); root.setAttribute("data-ink", ink);
 
   // ---------- Drawings (all original, simple ink line art; colours come from CSS variables) ----------
@@ -17,13 +16,13 @@
   };
   const ART = {
     ball: SP(BALL(24, 24, 17)),
-    trophy: SP('<path d="M14 7h20v11a10 10 0 0 1-20 0z" fill="var(--sk-a)"/><path d="M14 10H7.5v3.5A6.5 6.5 0 0 0 14 20M34 10h6.5v3.5A6.5 6.5 0 0 1 34 20M24 28v7M18 35h12l1.5 6h-15z M13 42h22"/>' + STAR4(24, 16, .6, "var(--card)")),
+    trophy: SP('<path d="M14 7h20v11a10 10 0 0 1-20 0z" fill="var(--sk-a)"/><path d="M14 10H7.5v3.5A6.5 6.5 0 0 0 14 20M34 10h6.5v3.5A6.5 6.5 0 0 1 34 20M24 28v7M13 42h22"/><path d="M18 35h12l1.5 6h-15z" fill="var(--sk-a)"/>' + STAR4(24, 16, .6, "var(--card)")),
     globe: SP('<circle cx="24" cy="24" r="16" fill="var(--sk-a)"/><path d="M8 24h32M24 8c-8 7-8 25 0 32M24 8c8 7 8 25 0 32M10 15.5q14 5 28 0M10 32.5q14-5 28 0"/>'),
     shirt: SP('<path d="M17 6.5L5.5 12.5l4.5 9 5-2.3V41h18V19.2l5 2.3 4.5-9L31 6.5q-1.8 5-7 5t-7-5z" fill="var(--sk-a)"/><path d="M21 21v20M27 21v20"/>'),
     medal: SP('<path d="M15 4l9 15 9-15M19 4l5 8.5L29 4"/><circle cx="24" cy="30" r="11.5" fill="var(--sk-a)"/><path d="M24 23.5l2 4.2 4.6.6-3.3 3.2.8 4.6-4.1-2.2-4.1 2.2.8-4.6-3.3-3.2 4.6-.6z" fill="var(--card)"/>'),
     smiley: SP('<circle cx="24" cy="24" r="18" fill="var(--sk-a)"/><path d="M17 19v4.5M31 19v4.5M14.5 28.5q9.5 10 19 0"/>'),
     sparkle: SP(STAR4(24, 24, 2.1)),
-    pencil: SP('<g transform="rotate(40 24 24)"><path d="M19 6h10v26H19zM19 32l5 10 5-10M21.8 37.5h4.4"/><path d="M19 12h10" /><path d="M19 6V3.5h10V6" fill="var(--sk-a)"/></g>'),
+    pencil: SP('<g transform="rotate(40 24 24)"><path d="M19 6h10v26H19z" fill="var(--card)"/><path d="M19 32l5 10 5-10z" fill="var(--card)"/><path d="M21.8 37.5L24 42l2.2-4.5z" fill="currentColor"/><path d="M19 12h10" /><path d="M19 6V3.5h10V6" fill="var(--sk-a)"/></g>'),
     starman: SP('<path d="M24 4l5.4 11.5 12.3 1.6-9 8.6 2.3 12.4L24 32l-11 6.1 2.3-12.4-9-8.6 12.3-1.6z" fill="var(--sk-a)"/><path d="M14 20h8v4h-8zM26 20h8v4h-8zM22 21h4M18 29q6 4 12 0"/><path d="M18 38l-3 6h5M30 38l3 6h-5"/>', "0 0 48 48"),
   };
   const HERO = SP(
@@ -31,16 +30,15 @@
     '<g transform="translate(14 44)"><rect width="112" height="112" fill="var(--card)"/>' +
     [1, 2, 3, 4].map((i) => '<path d="M' + i * 22.4 + ' 0V112M0 ' + i * 22.4 + 'H112"/>').join("") +
     '<path d="M22.4 22.4h22.4v22.4H22.4zM67.2 0h22.4v22.4H67.2zM44.8 67.2h22.4v22.4H44.8zM89.6 44.8H112v22.4H89.6zM0 89.6h22.4V112H0z" fill="currentColor"/>' +
-    '<path d="M3 4.5h3M25 4.5h3M47 27h3M69 49.5h3M3 71.5h3" stroke-width="1.4"/><rect width="112" height="112"/></g>' +
+    '<rect width="112" height="112"/></g>' +
     // ball resting on the grid
     '<g transform="translate(150 118)"><circle r="42" fill="var(--card)"/><path d="M0-17.5l14.5 10.8-5.6 17.2H-8.9L-14.5-6.7z" fill="currentColor"/><path d="M0-17.5V-42M14.5-6.7L37-15M8.9 10.5L22 29M-8.9 10.5L-22 29M-14.5-6.7L-37-15"/>' +
-    '<path d="M-37-15q-3 14 4 26M37-15q3 14-4 26M-22 29q12 9 25 9" stroke-width="1.4"/></g>' +
+    '</g>' +
     // pencil
-    '<g transform="translate(222 26) rotate(32)"><rect x="0" y="0" width="15" height="92" fill="var(--sk-a)"/><path d="M5 0V92M10 6V92" stroke-width="1.2"/><path d="M0 92l7.5 20 7.5-20M4.5 104h6" /><path d="M0 0v-14h15V0" fill="var(--sk-b)"/><path d="M0-5h15"/></g>' +
-    // motion + sparkles
-    '<path d="M92 170q-18 5-34 1M96 182q-14 8-30 8M84 158q-16 0-28-6" stroke-width="1.8"/>' + STAR4(206, 150, 1.1) + STAR4(30, 24, 1.5, "var(--sk-b)") + STAR4(236, 172, .8, "var(--sk-b)") +
-    '<path d="M70 18l6 8-9 1M150 14l-3 10" stroke-width="1.6"/>',
-    "0 0 260 210"
+    '<g transform="translate(252 26) rotate(24)"><rect x="0" y="0" width="15" height="92" fill="var(--sk-a)"/><path d="M5 0V92M10 6V92" stroke-width="1.2"/><path d="M0 92l7.5 20 7.5-20z" fill="var(--sk-a)"/><path d="M4.5 104h6"/><path d="M0 0v-14h15V0" fill="var(--sk-b)"/><path d="M0-5h15"/></g>' +
+    // sparkles
+    STAR4(206, 150, 1.2) + STAR4(30, 24, 1.2, "var(--sk-b)") + STAR4(236, 172, 0.8, "var(--sk-b)"),
+    "0 0 278 210"
   );
   const SPOT = { International: "globe", "Champions League": "trophy", "Club football": "shirt", Legends: "medal" };
   // Big drawings for the highlighted card of each section (one per topic), built from the small icons above
@@ -49,10 +47,10 @@
   const SQ = (x, y, fill) => '<rect x="' + x + '" y="' + y + '" width="22" height="22" fill="' + (fill ? "currentColor" : "var(--card)") + '" stroke-width="2.6"/>';
   const ROW = (x, y) => SQ(x, y, 0) + SQ(x + 22, y, 1) + SQ(x + 44, y, 0) + SQ(x + 66, y - 22, 0) + SQ(x + 66, y, 0);
   const FEAT = {
-    International: BIG("globe", 82, 14, 3.3) + '<ellipse cx="150" cy="104" rx="128" ry="34" transform="rotate(-18 150 104)" stroke-width="2" stroke-dasharray="3 9"/>' + BALL(244, 150, 22) + STAR4(40, 36, 1.4) + STAR4(262, 52, 1, "var(--sk-b)") + ROW(14, 176),
-    "Champions League": BIG("trophy", 78, 8, 3.7) + BALL(244, 164, 22) + STAR4(40, 40, 1.5) + STAR4(258, 48, 1.1, "var(--sk-b)") + STAR4(50, 120, .8, "var(--sk-b)") + ROW(14, 176),
-    "Club football": BIG("shirt", 80, 10, 3.5) + BALL(244, 160, 22) + STAR4(40, 44, 1.4) + STAR4(262, 60, 1, "var(--sk-b)") + '<path d="M232 128q14-4 28 2M228 140q16 0 30 6" stroke-width="2"/>' + ROW(14, 176),
-    Legends: BIG("medal", 80, 10, 3.6) + STAR4(40, 40, 1.5) + STAR4(258, 44, 1.2, "var(--sk-b)") + STAR4(250, 150, .9) + STAR4(46, 130, .8, "var(--sk-b)") + BALL(236, 176, 18) + ROW(14, 176),
+    International: BIG("globe", 82, 14, 3.3) + '<ellipse cx="150" cy="104" rx="128" ry="34" transform="rotate(-18 150 104)" stroke-width="2" stroke-dasharray="3 9"/>' + BALL(244, 150, 22) + STAR4(40, 36, 1.2) + STAR4(262, 52, 1.2, "var(--sk-b)") + ROW(14, 176),
+    "Champions League": BIG("trophy", 78, 8, 3.7) + BALL(244, 164, 22) + STAR4(40, 40, 1.2) + STAR4(258, 48, 1.2, "var(--sk-b)") + STAR4(50, 120, 0.8, "var(--sk-b)") + ROW(14, 176),
+    "Club football": BIG("shirt", 80, 10, 3.5) + BALL(244, 160, 22) + STAR4(40, 44, 1.2) + STAR4(262, 60, 1.2, "var(--sk-b)") + ROW(14, 176),
+    Legends: BIG("medal", 80, 10, 3.6) + STAR4(40, 40, 1.2) + STAR4(258, 44, 1.2, "var(--sk-b)") + STAR4(250, 150, 0.8) + STAR4(46, 130, 0.8, "var(--sk-b)") + BALL(236, 176, 18) + ROW(14, 176),
   };
   // Zidane card: the "roulette" spin (ball with two curved arrows around it), a number 10 and a small crossword row
   FEAT.zidane = BALL(150, 98, 48) +
@@ -60,22 +58,22 @@
     '<path d="M201 140A68 68 0 0 0 201 56" stroke-width="3.2"/><path d="M216 63L201 55L208 41" stroke-width="3.2"/>' +
     '<ellipse cx="150" cy="166" rx="50" ry="7" stroke-width="2" stroke-dasharray="3 7"/>' +
     '<circle cx="250" cy="40" r="22" stroke-width="3"/>' + '<text x="250" y="48" text-anchor="middle" font-size="22" stroke="none" fill="currentColor" style="font-family:var(--display);font-weight:400">10</text>' +
-    STAR4(40, 40, 1.5) + STAR4(264, 138, 1, "var(--sk-b)") + STAR4(40, 130, .8, "var(--sk-b)") + ROW(14, 186);
+    STAR4(40, 40, 1.2) + STAR4(264, 138, 1.2, "var(--sk-b)") + STAR4(40, 130, 0.8, "var(--sk-b)") + ROW(14, 186);
   // Manchester United card: the Red Devils' pitchfork, a ball, sparkles and a small crossword row
   FEAT.united = '<path d="M114 78V46M186 78V46M150 90V34" stroke-width="3.4"/>' +
     '<path d="M106 48l8-16 8 16zM178 48l8-16 8 16zM142 36l8-16 8 16z" stroke-width="3" stroke-linejoin="round"/>' +
     '<path d="M114 78q0 16 36 16q36 0 36-16" stroke-width="3.4"/>' +
     '<path d="M150 94V182" stroke-width="3.6"/><path d="M138 182h24" stroke-width="3.6"/>' +
-    BALL(240, 150, 22) + STAR4(40, 40, 1.5) + STAR4(262, 48, 1.1, "var(--sk-b)") + STAR4(52, 120, .8, "var(--sk-b)") + ROW(14, 186);
+    BALL(240, 150, 22) + STAR4(40, 40, 1.2) + STAR4(262, 48, 1.2, "var(--sk-b)") + STAR4(52, 120, 0.8, "var(--sk-b)") + ROW(14, 186);
   // Champions League 2010s card: a ball inside a ring of stars (the competition's "starball" idea) and a "2010s" tag
-  FEAT.ucl2010s = BALL(150, 82, 36) + '<ellipse cx="150" cy="82" rx="84" ry="56" stroke-width="2" stroke-dasharray="3 9"/>' + STAR4(150, 26, 1.2, "var(--sk-a)") + STAR4(209, 42, 0.85, "var(--sk-b)") + STAR4(234, 82, 1.2, "var(--sk-a)") + STAR4(209, 122, 0.85, "var(--sk-b)") + STAR4(150, 138, 1.2, "var(--sk-a)") + STAR4(91, 122, 0.85, "var(--sk-b)") + STAR4(66, 82, 1.2, "var(--sk-a)") + STAR4(91, 42, 0.85, "var(--sk-b)") +
+  FEAT.ucl2010s = BALL(150, 82, 36) + '<ellipse cx="150" cy="82" rx="84" ry="56" stroke-width="2" stroke-dasharray="3 9"/>' + STAR4(150, 26, 1.2, "var(--sk-a)") + STAR4(209, 42, 0.8, "var(--sk-b)") + STAR4(234, 82, 1.2, "var(--sk-a)") + STAR4(209, 122, 0.8, "var(--sk-b)") + STAR4(150, 138, 1.2, "var(--sk-a)") + STAR4(91, 122, 0.8, "var(--sk-b)") + STAR4(66, 82, 1.2, "var(--sk-a)") + STAR4(91, 42, 0.8, "var(--sk-b)") +
     '<rect x="116" y="164" width="86" height="28" rx="14" stroke-width="3"/><text x="159" y="184" text-anchor="middle" font-size="19" stroke="none" fill="currentColor" style="font-family:var(--display);font-weight:400">2010s</text>' + ROW(14, 190);
   // Big drawings for the "All" page: one per game
   const TXT = (x, y, t, size, extra) => '<text x="' + x + '" y="' + y + '" text-anchor="middle" font-size="' + size + '" stroke="none" fill="currentColor" style="font-family:var(--display);font-weight:700"' + (extra || "") + ">" + t + "</text>";
   const GRID4 = () => {
     let o = '<g transform="translate(46 30) scale(1.55)">';
     for (let r = 0; r < 4; r++) for (let c = 0; c < 4; c++) o += SQ(c * 22, r * 22, ["0,3", "1,1", "2,2", "3,0"].includes(r + "," + c));
-    return o + '<path d="M3 4h3M25 26.5h3M47 48.5h3M69 4.5h3" stroke-width="1.3"/></g>';
+    return o + '</g>';
   };
   const STAIRS = () => {
     let o = "";
@@ -91,15 +89,15 @@
   const SEARCH = () => {
     const rows = KA ? ["ბგდვზ", "თკლნო", "მესიპ", "ჟრსტუ", "ფქღყშ"] : ["KDPUO", "ZRQAT", "MESSI", "BXHLV", "WYCJF"], hit = KA ? 4 : 5, c = 30, x0 = 38, y0 = 28;
     let o = '<rect x="' + x0 + '" y="' + y0 + '" width="' + 5 * c + '" height="' + 5 * c + '" fill="var(--card)"/>';
-    for (let i = 1; i < 5; i++) o += '<path d="M' + (x0 + i * c) + " " + y0 + "v" + 5 * c + "M" + x0 + " " + (y0 + i * c) + "h" + 5 * c + '" stroke-width="1" opacity=".45"/>';
+    for (let i = 1; i < 5; i++) o += '<path d="M' + (x0 + i * c) + " " + y0 + "v" + 5 * c + "M" + x0 + " " + (y0 + i * c) + "h" + 5 * c + '" stroke-width="1"/>';
     rows.forEach((r, ri) => [...r].forEach((ch, ci) => { o += TXT(x0 + ci * c + c / 2, y0 + ri * c + 21, ch, 19); }));
-    o += '<rect x="' + (x0 + 3) + '" y="' + (y0 + 2 * c + 3) + '" width="' + (hit * c - 6) + '" height="' + (c - 6) + '" rx="12" fill="var(--sk-a)" fill-opacity=".55" stroke-width="2.6"/>';
-    return o + '<circle cx="222" cy="150" r="30" fill="var(--card)" fill-opacity=".8" stroke-width="3"/><path d="M244 172l32 32" stroke-width="7"/>' + STAR4(262, 42, 1.2, "var(--sk-b)") + STAR4(30, 190, .9, "var(--sk-b)");
+    o += '<rect x="' + (x0 + 1) + '" y="' + (y0 + 2 * c + 3) + '" width="' + (hit * c - 2) + '" height="' + (c - 6) + '" rx="12" fill="none" stroke-width="2.6"/>';
+    return o + '<circle cx="222" cy="150" r="30" fill="var(--card)" stroke-width="3"/><circle cx="222" cy="150" r="23"/><rect x="250" y="146" width="36" height="9" rx="4.5" fill="var(--card)" transform="rotate(45 250 150)"/>' + STAR4(262, 42, 1.2, "var(--sk-b)") + STAR4(30, 190, 0.8, "var(--sk-b)");
   };
   Object.assign(FEAT, {
-    "hub:crosswords": GRID4() + BIG("pencil", 176, 52, 2.9) + BALL(244, 166, 22) + STAR4(272, 40, 1.2, "var(--sk-b)") + STAR4(28, 20, 1.2) + '<path d="M214 130q14-5 30 0" stroke-width="2"/>',
-    "hub:top5": STAIRS() + BIG("trophy", 36, 6, 1.45) + BALL(276, 172, 17) + STAR4(268, 40, 1.4) + STAR4(150, 40, .9, "var(--sk-b)"),
-    "hub:scramble": TILES() + STAR4(36, 120, 1, "var(--sk-b)") + STAR4(268, 110, 1.2),
+    "hub:crosswords": GRID4() + BIG("pencil", 176, 46, 2.9) + BALL(256, 176, 20) + STAR4(272, 40, 1.2, "var(--sk-b)") + STAR4(28, 20, 1.2),
+    "hub:top5": STAIRS() + BIG("trophy", 36, 6, 1.45) + BALL(276, 172, 17) + STAR4(268, 40, 1.2) + STAR4(150, 40, 0.8, "var(--sk-b)"),
+    "hub:scramble": TILES() + STAR4(36, 48, 0.8, "var(--sk-b)") + STAR4(264, 188, 1.2),
     "hub:wordsearch": SEARCH(),
   });
   window.KPArt = {
@@ -154,8 +152,9 @@
   function kpBall(mast, KA) {
     const cell = mast.querySelector(".kp-cell-l"), svg = cell && cell.querySelector("svg");
     if (!svg || (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches)) return;
-    cell.setAttribute("role", "button"); cell.tabIndex = 0; cell.style.cursor = "pointer";
-    cell.setAttribute("aria-label", KA ? "ბურთის ჩამოგდება" : "Drop the ball");
+    // Only the ball is clickable, not the whole box
+    svg.setAttribute("role", "button"); svg.setAttribute("tabindex", "0"); svg.style.cursor = "pointer";
+    svg.setAttribute("aria-label", KA ? "ბურთის ჩამოგდება" : "Drop the ball");
     let ball = null, raf = 0, asked = false;
     const G = 900, BOUNCE = 0.8; // gravity (px/s2) and how much speed is kept after each bounce: low numbers = slow, soft bounces
     function drop() {
@@ -163,7 +162,7 @@
       const r = svg.getBoundingClientRect(), size = r.width;
       ball = svg.cloneNode(true);
       ball.removeAttribute("class"); ball.setAttribute("class", "kp-art kp-ball-fly");
-      ball.style.cssText = "position:fixed;left:0;top:0;width:" + size + "px;height:" + size + "px;z-index:99999;cursor:grab;color:" + getComputedStyle(svg).color + ";filter:url(#kp-rough);touch-action:none;will-change:transform";
+      ball.style.cssText = "position:fixed;left:0;top:0;width:" + size + "px;height:" + size + "px;z-index:99999;cursor:grab;color:" + getComputedStyle(svg).color + ";touch-action:none;will-change:transform";
       document.body.appendChild(ball); svg.style.visibility = "hidden";
       let x = r.left, y = r.top, vx = (Math.random() < .5 ? -1 : 1) * (50 + Math.random() * 70), vy = -380, rot = 0, last = performance.now();
       const draw = () => { ball.style.transform = "translate(" + x + "px," + y + "px) rotate(" + rot + "deg)"; };
@@ -189,8 +188,8 @@
       };
       ball.addEventListener("pointerdown", caught);
     }
-    cell.addEventListener("click", drop);
-    cell.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); drop(); } });
+    svg.addEventListener("click", drop);
+    svg.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); drop(); } });
   }
   // BALL-END
 
@@ -231,21 +230,10 @@
   // MENU-END
   document.body.insertBefore(mast, document.body.firstChild);
   kpBall(mast, KA);
+  // The pencil in the masthead turns on drawing (draw.js)
+  const dj = document.createElement("script"); dj.src = "/draw.js?v=1"; document.head.appendChild(dj);
 
-  // ---------- Skin toggle, in the top-right corner next to the language switch ----------
-  const L = KA ? { black: "შავი", red: "წითელი", blue: "ლურჯი", label: "ფერი" } : { black: "Black", red: "Red", blue: "Blue", label: "Ink color" };
-  const tg = document.createElement("div");
-  tg.className = "kp-skin"; tg.setAttribute("role", "group"); tg.setAttribute("aria-label", L.label);
-  tg.innerHTML = ["black", "red", "blue"].map((c) => '<button type="button" data-s="' + c + '" title="' + L[c] + '" aria-label="' + L[c] + '"><span class="dot"></span></button>').join("");
-  const sync = () => tg.querySelectorAll("button").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.s === root.getAttribute("data-ink"))));
-  tg.addEventListener("click", (e) => {
-    const b = e.target.closest("button"); if (!b) return;
-    root.setAttribute("data-ink", b.dataset.s);
-    try { localStorage.setItem("kp:ink", b.dataset.s); } catch (err) {}
-    sync();
-  });
-  sync();
-  const tr = document.querySelector(".top-right");
-  if (tr) tr.insertBefore(tg, tr.firstChild); else document.body.appendChild(tg);
   kpMenu(KA);
+  // "How to play" opens in a popup (howto.js)
+  const hj = document.createElement("script"); hj.src = "/howto.js?v=1"; document.head.appendChild(hj);
 })();

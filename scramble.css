@@ -60,7 +60,7 @@
   --s: min(68px, calc((min(100vw - 96px, 556px) - (var(--sc-nd, 8) - 1) * 8px) / var(--sc-nd, 8)));
   height: calc(var(--s) * 1.14); border-radius: 14px; font-size: calc(var(--s) * .5);
 }
-.sc-slot { border: 2px solid var(--border); border-style: solid; background: var(--card); color: var(--head); }
+.sc-slot { border: 1.5px solid var(--border); border-style: solid; background: var(--card); color: var(--head); }
 .sc-slot.filled { background: var(--accent-soft); border-color: var(--line2); }
 .sc-tile { border: 1px solid var(--line2); color: var(--head); background: var(--card); }
 @media (min-width: 641px) and (hover: hover){.sc-tile:hover{ background: var(--accent-soft); color: var(--head); }}
