@@ -1,8 +1,8 @@
-# Kickoff Puzzles
+# Puzzles.ge
 
 Free football puzzles you can play on your phone or computer, in English and Georgian. No sign-up, no app to install.
 
-Play now: https://kickoffpuzzles.com/
+Play now: https://puzzles.ge/
 
 ## Why I built it
 

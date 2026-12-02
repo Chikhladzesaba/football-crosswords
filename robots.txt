@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://kickoffpuzzles.com/sitemap.xml
+Sitemap: https://puzzles.ge/sitemap.xml

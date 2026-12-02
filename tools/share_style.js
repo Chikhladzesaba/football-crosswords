@@ -3,7 +3,7 @@
 // draw their images with this file, so the old coloured look cannot come back by re-running a script.
 //
 // Style: paper background with a light grain, black ink only (grey #DAD8D3 for soft fills), hand-drawn outlines (rough filter),
-// small ball logo + "Kickoff Puzzles" top left, a big two-line title on the left, one illustration on the right. Nothing else.
+// small ball logo + "Puzzles.ge" top left, a big two-line title on the left, one illustration on the right. Nothing else.
 const fs = require("fs");
 const os = require("os");
 const path = require("path");
@@ -45,7 +45,7 @@ h1{position:absolute;left:64px;top:50%;transform:translateY(-50%);font:400 ${siz
 .art{position:absolute;right:64px;top:50%;transform:translateY(-50%);${artWidth ? "width:" + artWidth + "px;" : ""}}
 .art svg{display:block;overflow:visible;fill:none;stroke:${INK};stroke-width:3;stroke-linecap:round;stroke-linejoin:round;filter:url(#kp-rough)}
 </style></head><body>${ROUGH}
-<div class="brand">${BALL_LOGO}Kickoff Puzzles</div>
+<div class="brand">${BALL_LOGO}Puzzles.ge</div>
 <h1>${title.join("<br>")}</h1>
 <div class="art">${art}</div>
 </body></html>`;

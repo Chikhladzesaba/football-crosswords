@@ -9,7 +9,7 @@
 const fs = require("fs");
 const path = require("path");
 
-const SITE = "https://kickoffpuzzles.com";
+const SITE = "https://puzzles.ge";
 const GAMES = [
   { folder: "top5", lists: "top5-lists.js", ka: false },
   { folder: "gamoicani-top5", lists: "top5-lists-ka.js", ka: true },

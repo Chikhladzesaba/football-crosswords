@@ -19,8 +19,8 @@ const ROWS_KA = ["მესიბკ", "რალოზდ", "უგოტნა
   const browser = await chromium.launch();
   const site = await S.siteArt(browser);
   const GAMES = [
-    { out: "share.png", title: ["Kickoff", "Puzzles"], art: S.allArt(site.all.en) },
-    { out: "ka/share.png", title: ["Kickoff", "Puzzles"], art: S.allArt(site.all.ka) },
+    { out: "share.png", title: ["Puzzles.ge"], art: S.allArt(site.all.en) },
+    { out: "ka/share.png", title: ["Puzzles.ge"], art: S.allArt(site.all.ka) },
     { out: "top5/share.png", title: ["Guess the", "Top 5"], art: S.top5Art() },
     { out: "gamoicani-top5/share.png", title: ["გამოიცანი", "ტოპ 5"], art: S.top5Art() },
     { out: "scramble/share.png", title: ["Name", "Scramble"], art: S.scrambleArt("SEMIS") },
