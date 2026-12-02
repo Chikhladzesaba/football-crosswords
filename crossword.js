@@ -728,13 +728,10 @@
       const keys = (r) => [...rows[r]].map((ch) => btn("key", ch, ch, ch)).join("");
       const sh = lang === "ka" ? btn("shift", IC.shift(shift), TXT.shift).replace("<button", '<button class="fk" aria-pressed="' + shift + '"') : "";
       const act = (id) => $(id).hidden ? "" : '<button type="button" class="kba' + (id === "btnCheck" ? " main" : "") + '" data-a="act" data-id="' + id + '"' + (id === "btnAuto" ? ' aria-pressed="' + $(id).getAttribute("aria-pressed") + '"' : "") + (id === "btnAuto" || !$(id).querySelector("svg") ? ">" + $(id).textContent.trim() : ' aria-label="' + $(id).getAttribute("aria-label") + '">' + $(id).querySelector("svg").outerHTML.replace(/ (width|height)="22"/g, "")) + "</button>";
-      const top = '<div class="kbtop"><div class="kbscroll">' + ["btnLetter", "btnReveal", "btnClearWord", "btnClear", "btnAuto"].map(act).join("") + "</div>" + btn("close", IC.down, TXT.close).replace("<button", '<button class="kbx"') + "</div>";
+      const top = '<div class="kbtop"><div class="kbscroll">' + ["btnLetter", "btnReveal", "btnClearWord", "btnClear", "btnAuto"].map(act).join("") + "</div></div>";
       const ctl = '<div class="kbr ctl">' +
           btn("lang", IC.lang + "<span>" + TXT.lang[lang] + "</span>", TXT.lang[lang]).replace("<button", '<button class="w1"') +
-          btn("dir", state.dir === "D" ? IC.dirD : IC.dir, TXT.dir).replace("<button", '<button class="w2"') +
-          btn("list", showList ? IC.kbd : IC.list, showList ? TXT.keys : TXT.list).replace("<button", '<button class="w2' + (showList ? " on" : "") + '" aria-pressed="' + showList + '"') +
-          btn("prev", IC.prev + "<span>" + TXT.prev + "</span>", TXT.prev) +
-          btn("next", "<span>" + TXT.next + "</span>" + IC.next, TXT.next) +
+          btn("list", IC.kbd + "<span>" + TXT.keys + "</span>", TXT.keys).replace("<button", '<button class="on" aria-pressed="true"') +
         "</div>";
       if (showList) {
         const item = (w) => '<button type="button" data-a="clue" data-i="' + words.indexOf(w) + '" class="ci' + (state.cell && wordAt(state.cell, state.dir) === w ? " cur" : "") + (w.li.classList.contains("done") ? " done" : "") + '"><b>' + w.num + "</b><span>" + w.clue + "</span></button>";
@@ -743,10 +740,12 @@
         const cur = kb.querySelector(".ci.cur"); if (cur) kb.querySelector(".kbl").scrollTop = Math.max(0, cur.offsetTop - 44);
         return;
       }
+      const listKey = btn("list", IC.list, TXT.list).replace("<button", '<button class="fk kl" aria-pressed="false"');
+      const langKey = btn("lang", "<span>" + TXT.lang[lang] + "</span>", TXT.lang[lang]).replace("<button", '<button class="fk kg"');
       kb.innerHTML = top +
         '<div class="kbr">' + keys(0) + "</div>" +
-        '<div class="kbr">' + keys(1) + "</div>" +
-        '<div class="kbr">' + sh + keys(2) + btn("back", IC.back, TXT.back).replace("<button", '<button class="fk"') + "</div>" + ctl;
+        '<div class="kbr">' + keys(1) + listKey + "</div>" +
+        '<div class="kbr">' + (sh || langKey) + keys(2) + btn("back", IC.back, TXT.back).replace("<button", '<button class="fk"') + "</div>";
     }
     onDirChange = () => { const b = $("kb") && $("kb").querySelector('[data-a="dir"]'); if (b) b.innerHTML = state.dir === "D" ? IC.dirD : IC.dir; };
     onDelChange = () => { if (!showList) renderKb(); };
@@ -780,12 +779,19 @@
       requestAnimationFrame(keepVisible);
     };
     root.addEventListener("click", openKb); // a tap on a square (also when it is already the focused one)
-    root.addEventListener("focusin", (e) => { if (e.isTrusted && root.dataset.ready) openKb(e); });
-    root.addEventListener("focusout", () => setTimeout(() => {
-      const a = document.activeElement;
-      if (a && a.closest && a.closest("#grid")) return;
-      document.body.classList.remove("typing");
-    }, 60));
+    if (!state.done) document.body.classList.add("typing"); // the keyboard is always there while the puzzle is unsolved
+    // The clue bar: arrows for the previous and next clue, and a tap on the clue switches across / down
+    const arrow = (a, d, label) => { const b = document.createElement("button"); b.type = "button"; b.className = "bar-arrow"; b.dataset.a = a; b.setAttribute("aria-label", label); b.innerHTML = '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="' + d + '"/></svg>'; return b; };
+    const txt = document.createElement("span"); txt.className = "bar-text";
+    txt.append($("clueNum"), $("clueText"));
+    bar.append(arrow("prev", "m15 5-7 7 7 7", TXT.prev), txt, arrow("next", "m9 5 7 7-7 7", TXT.next));
+    bar.addEventListener("pointerdown", (e) => e.preventDefault());
+    bar.addEventListener("click", (e) => {
+      const b = e.target.closest(".bar-arrow"), c = state.cell;
+      if (!c || state.done) return;
+      if (b) { nextWord(b.dataset.a === "next" ? 1 : -1); if (showList) renderKb(); }
+      else if (e.target.closest(".bar-text") && c.words.A && c.words.D) select(c, other(state.dir));
+    });
     // Hint buttons shouldn't close the keyboard
     ["btnCheck", "btnClearWord", "btnAuto", "btnLetter", "btnReveal"].forEach((id) => $(id).addEventListener("mousedown", (e) => e.preventDefault()));
   }
@@ -831,6 +837,11 @@
   function fitGrid() {
     gridEl.style.gridTemplateColumns = "";
     if (!document.body.classList.contains("phone-play")) return;
+    if (document.body.classList.contains("own-kb")) { // the grid fills the screen width; a tall grid scrolls inside its box and follows the selected word by itself
+      const box = gridEl.parentElement, line = 4;
+      const c = Math.max(14, Math.min(48, Math.floor((box.clientWidth - line) / P.cols)));
+      document.body.style.setProperty("--cell", c + "px");
+    }
     const par = gridEl.parentElement, cs = getComputedStyle(par);
     const avail = Math.floor(par.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight));
     const cell = parseFloat(getComputedStyle(gridEl).gridTemplateColumns.split(" ")[0]);
@@ -845,4 +856,5 @@
   fitGrid();
   window.addEventListener("resize", fitGrid);
   new MutationObserver(fitGrid).observe(document.body, { attributes: true, attributeFilter: ["class"] });
+  if (window.ResizeObserver) new ResizeObserver(() => requestAnimationFrame(fitGrid)).observe(gridEl.parentElement);
 })();
