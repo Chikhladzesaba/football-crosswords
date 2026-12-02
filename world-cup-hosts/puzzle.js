@@ -4,134 +4,134 @@ window.PUZZLE = {
   "title": "World Cup <em>Hosts</em>",
   "intro": "Every country that has hosted the men's World Cup, 1930 to 2026. Medium. Tap a square to start; tap it again to switch between across and down.",
   "note": "Unofficial fan game, not affiliated with FIFA. Names are written without accents or spaces.",
-  "rows": 17,
-  "cols": 12,
+  "rows": 15,
+  "cols": 15,
   "words": [
     {
-      "answer": "MEXICO",
+      "answer": "QATAR",
       "row": 0,
-      "col": 2,
-      "dir": "D",
-      "clue": "First country to host the men's World Cup three times: 1970, 1986 and 2026."
-    },
-    {
-      "answer": "URUGUAY",
-      "row": 0,
-      "col": 5,
-      "dir": "A",
-      "clue": "Hosted the first World Cup, in 1930, and won it."
-    },
-    {
-      "answer": "RUSSIA",
-      "row": 0,
-      "col": 6,
-      "dir": "D",
-      "clue": "Hosted in 2018. The final was at the Luzhniki Stadium in Moscow."
-    },
-    {
-      "answer": "SWITZERLAND",
-      "row": 2,
       "col": 4,
       "dir": "D",
-      "clue": "Hosts in 1954. The final was played in Bern."
-    },
-    {
-      "answer": "SPAIN",
-      "row": 2,
-      "col": 6,
-      "dir": "A",
-      "clue": "Hosted in 1982, with an orange called Naranjito as the mascot."
-    },
-    {
-      "answer": "ARGENTINA",
-      "row": 4,
-      "col": 8,
-      "dir": "D",
-      "clue": "Hosted and won in 1978."
-    },
-    {
-      "answer": "JAPAN",
-      "row": 4,
-      "col": 11,
-      "dir": "D",
-      "clue": "Co-hosted in 2002 with South Korea. The final was in Yokohama."
-    },
-    {
-      "answer": "SOUTHAFRICA",
-      "row": 5,
-      "col": 1,
-      "dir": "A",
-      "clue": "Hosted the first World Cup in Africa, in 2010."
-    },
-    {
-      "answer": "SWEDEN",
-      "row": 7,
-      "col": 0,
-      "dir": "A",
-      "clue": "Hosts in 1958. The final was played at the Råsunda Stadium near Stockholm."
-    },
-    {
-      "answer": "FRANCE",
-      "row": 9,
-      "col": 2,
-      "dir": "D",
-      "clue": "Hosted in 1938 and 1998, winning the second time."
-    },
-    {
-      "answer": "GERMANY",
-      "row": 10,
-      "col": 0,
-      "dir": "A",
-      "clue": "Hosted in 1974, as West Germany, and in 2006."
+      "clue": "Hosted the first World Cup played in November and December, in 2022."
     },
     {
       "answer": "BRAZIL",
-      "row": 10,
-      "col": 10,
+      "row": 0,
+      "col": 12,
       "dir": "D",
       "clue": "Hosted in 1950 and 2014."
     },
     {
-      "answer": "CANADA",
-      "row": 12,
-      "col": 0,
-      "dir": "A",
-      "clue": "Hosted men's World Cup games for the first time in 2026, with two neighbours."
-    },
-    {
-      "answer": "CHILE",
-      "row": 12,
-      "col": 0,
+      "answer": "URUGUAY",
+      "row": 1,
+      "col": 2,
       "dir": "D",
-      "clue": "Hosted in 1962, two years after a huge earthquake hit the country."
-    },
-    {
-      "answer": "QATAR",
-      "row": 12,
-      "col": 7,
-      "dir": "A",
-      "clue": "Hosted the first World Cup played in November and December, in 2022."
+      "clue": "Hosted the first World Cup, in 1930, and won it."
     },
     {
       "answer": "USA",
-      "row": 14,
-      "col": 4,
-      "dir": "D",
+      "row": 1,
+      "col": 2,
+      "dir": "A",
       "clue": "Hosted in 1994 and co-hosted in 2026, the first World Cup with 48 teams."
     },
     {
-      "answer": "ITALY",
-      "row": 15,
+      "answer": "FRANCE",
+      "row": 1,
       "col": 7,
+      "dir": "D",
+      "clue": "Hosted in 1938 and 1998, winning the second time."
+    },
+    {
+      "answer": "RUSSIA",
+      "row": 2,
+      "col": 7,
+      "dir": "A",
+      "clue": "Hosted in 2018. The final was at the Luzhniki Stadium in Moscow."
+    },
+    {
+      "answer": "SOUTHAFRICA",
+      "row": 2,
+      "col": 10,
+      "dir": "D",
+      "clue": "Hosted the first World Cup in Africa, in 2010."
+    },
+    {
+      "answer": "GERMANY",
+      "row": 4,
+      "col": 2,
+      "dir": "A",
+      "clue": "Hosted in 1974, as West Germany, and in 2006."
+    },
+    {
+      "answer": "ITALY",
+      "row": 5,
+      "col": 9,
       "dir": "A",
       "clue": "Hosted in 1934 and again in 1990."
     },
     {
+      "answer": "JAPAN",
+      "row": 6,
+      "col": 1,
+      "dir": "A",
+      "clue": "Co-hosted in 2002 with South Korea. The final was in Yokohama."
+    },
+    {
+      "answer": "SPAIN",
+      "row": 7,
+      "col": 8,
+      "dir": "A",
+      "clue": "Hosted in 1982, with an orange called Naranjito as the mascot."
+    },
+    {
       "answer": "ENGLAND",
-      "row": 16,
+      "row": 8,
+      "col": 13,
+      "dir": "D",
+      "clue": "Hosted in 1966 and won the final at Wembley."
+    },
+    {
+      "answer": "CANADA",
+      "row": 9,
+      "col": 0,
+      "dir": "D",
+      "clue": "Hosted men's World Cup games for the first time in 2026, with two neighbours."
+    },
+    {
+      "answer": "SWITZERLAND",
+      "row": 9,
+      "col": 4,
+      "dir": "A",
+      "clue": "Hosts in 1954. The final was played in Bern."
+    },
+    {
+      "answer": "SWEDEN",
+      "row": 9,
+      "col": 4,
+      "dir": "D",
+      "clue": "Hosts in 1958. The final was played at the Råsunda Stadium near Stockholm."
+    },
+    {
+      "answer": "MEXICO",
+      "row": 11,
+      "col": 3,
+      "dir": "A",
+      "clue": "First country to host the men's World Cup three times: 1970, 1986 and 2026."
+    },
+    {
+      "answer": "CHILE",
+      "row": 11,
+      "col": 10,
+      "dir": "A",
+      "clue": "Hosted in 1962, two years after a huge earthquake hit the country."
+    },
+    {
+      "answer": "ARGENTINA",
+      "row": 14,
       "col": 0,
       "dir": "A",
-      "clue": "Hosted in 1966 and won the final at Wembley."
+      "clue": "Hosted and won in 1978."
     }
   ]
 };

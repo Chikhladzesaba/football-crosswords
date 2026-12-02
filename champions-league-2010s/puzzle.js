@@ -4,155 +4,148 @@ window.PUZZLE = {
   "title": "Champions League <em>2010s</em>",
   "intro": "Finals, comebacks and collapses from 2010 to 2019. Very hard. Tap a square to start; tap it again to switch between across and down.",
   "note": "Unofficial fan game, not affiliated with UEFA. Names are written without accents or spaces.",
-  "rows": 20,
-  "cols": 12,
+  "rows": 15,
+  "cols": 15,
   "words": [
+    {
+      "answer": "KARIUS",
+      "row": 0,
+      "col": 2,
+      "dir": "D",
+      "clue": "Goalkeeper whose two errors in Kyiv were later linked to a concussion."
+    },
     {
       "answer": "CARRASCO",
       "row": 0,
-      "col": 7,
+      "col": 4,
       "dir": "D",
       "clue": "Belgian winger who came off the bench to equalise in the 2016 final."
     },
     {
-      "answer": "MANOLAS",
+      "answer": "ZIDANE",
       "row": 0,
-      "col": 11,
-      "dir": "D",
-      "clue": "Greek defender whose header completed Roma's 3–0 comeback against Barcelona in 2018."
-    },
-    {
-      "answer": "CUADRADO",
-      "row": 1,
-      "col": 2,
+      "col": 7,
       "dir": "A",
-      "clue": "Colombian sent off for a second yellow card in the 2017 final."
+      "clue": "First coach to win three in a row in the Champions League era."
     },
     {
-      "answer": "HEYNCKES",
-      "row": 3,
-      "col": 4,
-      "dir": "D",
-      "clue": "Retired after a 2013 treble, then came back four years later as a caretaker."
-    },
-    {
-      "answer": "MORATA",
-      "row": 3,
+      "answer": "DROGBA",
+      "row": 0,
       "col": 9,
       "dir": "D",
-      "clue": "Scored against his former club in both legs of a 2015 semi-final, then again in the final."
-    },
-    {
-      "answer": "MULLER",
-      "row": 4,
-      "col": 0,
-      "dir": "A",
-      "clue": "Headed an 83rd-minute opener in a home final and still finished on the losing side."
+      "clue": "Headed an 88th-minute equaliser in Munich, then scored the winning penalty with his last kick before leaving."
     },
     {
       "answer": "MALAGA",
-      "row": 4,
-      "col": 0,
-      "dir": "D",
+      "row": 1,
+      "col": 1,
+      "dir": "A",
       "clue": "Debutants knocked out of the 2013 quarter-finals by two stoppage-time goals in Dortmund."
     },
     {
       "answer": "APOEL",
-      "row": 4,
-      "col": 7,
-      "dir": "A",
+      "row": 1,
+      "col": 6,
+      "dir": "D",
       "clue": "Cypriot club that reached the 2012 quarter-finals after knocking out Lyon on penalties."
     },
     {
-      "answer": "CARDIFF",
-      "row": 6,
-      "col": 2,
-      "dir": "D",
-      "clue": "Hosted the first final played under a closed roof."
-    },
-    {
-      "answer": "ANCELOTTI",
-      "row": 7,
-      "col": 2,
-      "dir": "A",
-      "clue": "Won his third title as a coach in Lisbon, seven years after his second."
-    },
-    {
-      "answer": "GODIN",
-      "row": 9,
-      "col": 7,
-      "dir": "D",
-      "clue": "Uruguayan defender whose header nearly won the 2014 final."
-    },
-    {
-      "answer": "MOURA",
-      "row": 9,
-      "col": 10,
-      "dir": "D",
-      "clue": "Completed a second-half hat-trick in the 96th minute in Amsterdam in 2019."
-    },
-    {
-      "answer": "SISSOKO",
-      "row": 10,
-      "col": 1,
-      "dir": "A",
-      "clue": "His handball gave away a penalty inside the first minute of the 2019 final."
-    },
-    {
-      "answer": "WIJNALDUM",
-      "row": 11,
-      "col": 0,
-      "dir": "D",
-      "clue": "Came on at half-time and scored twice in two minutes against Barcelona at Anfield."
-    },
-    {
-      "answer": "GUNDOGAN",
-      "row": 12,
-      "col": 5,
-      "dir": "D",
-      "clue": "Equalised from the penalty spot in the first all-German final."
-    },
-    {
-      "answer": "JUANFRAN",
-      "row": 13,
-      "col": 4,
-      "dir": "A",
-      "clue": "Hit the post with the only missed penalty of the 2016 shootout in Milan."
-    },
-    {
-      "answer": "ROBBEN",
-      "row": 13,
-      "col": 9,
-      "dir": "D",
-      "clue": "Had an extra-time penalty saved in one final, then scored an 89th-minute winner in the next."
-    },
-    {
       "answer": "ABIDAL",
-      "row": 15,
-      "col": 2,
-      "dir": "A",
+      "row": 1,
+      "col": 13,
+      "dir": "D",
       "clue": "Handed the armband by Puyol to lift the trophy at Wembley, less than three months after liver surgery."
     },
     {
       "answer": "ORIGI",
-      "row": 17,
-      "col": 2,
+      "row": 3,
+      "col": 6,
       "dir": "A",
       "clue": "Scored twice in a 4–0 semi-final comeback, then sealed the final in Madrid."
     },
     {
+      "answer": "MOURA",
+      "row": 4,
+      "col": 0,
+      "dir": "A",
+      "clue": "Completed a second-half hat-trick in the 96th minute in Amsterdam in 2019."
+    },
+    {
+      "answer": "MANOLAS",
+      "row": 5,
+      "col": 8,
+      "dir": "A",
+      "clue": "Greek defender whose header completed Roma's 3–0 comeback against Barcelona in 2018."
+    },
+    {
+      "answer": "MANDZUKIC",
+      "row": 5,
+      "col": 8,
+      "dir": "D",
+      "clue": "Scored in the 2013 final, and with an overhead kick in the 2017 final, for two different clubs."
+    },
+    {
+      "answer": "GUNDOGAN",
+      "row": 6,
+      "col": 0,
+      "dir": "D",
+      "clue": "Equalised from the penalty spot in the first all-German final."
+    },
+    {
+      "answer": "ROBBEN",
+      "row": 7,
+      "col": 3,
+      "dir": "A",
+      "clue": "Had an extra-time penalty saved in one final, then scored an 89th-minute winner in the next."
+    },
+    {
+      "answer": "MOURINHO",
+      "row": 7,
+      "col": 11,
+      "dir": "D",
+      "clue": "Won the 2010 final, then joined the club whose stadium had hosted it."
+    },
+    {
+      "answer": "MULLER",
+      "row": 9,
+      "col": 4,
+      "dir": "D",
+      "clue": "Headed an 83rd-minute opener in a home final and still finished on the losing side."
+    },
+    {
+      "answer": "GODIN",
+      "row": 9,
+      "col": 14,
+      "dir": "D",
+      "clue": "Uruguayan defender whose header nearly won the 2014 final."
+    },
+    {
+      "answer": "CUADRADO",
+      "row": 10,
+      "col": 7,
+      "dir": "A",
+      "clue": "Colombian sent off for a second yellow card in the 2017 final."
+    },
+    {
+      "answer": "ANCELOTTI",
+      "row": 12,
+      "col": 0,
+      "dir": "A",
+      "clue": "Won his third title as a coach in Lisbon, seven years after his second."
+    },
+    {
       "answer": "CECH",
-      "row": 17,
+      "row": 13,
       "col": 8,
       "dir": "A",
       "clue": "Saved an extra-time penalty, then two more in a shootout in the opponents' own stadium."
     },
     {
-      "answer": "MOURINHO",
-      "row": 19,
-      "col": 0,
+      "answer": "MORATA",
+      "row": 14,
+      "col": 2,
       "dir": "A",
-      "clue": "Won the 2010 final, then joined the club whose stadium had hosted it."
+      "clue": "Scored against his former club in both legs of a 2015 semi-final, then again in the final."
     }
   ]
 };

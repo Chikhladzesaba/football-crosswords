@@ -1,8 +1,9 @@
 title: World Cup <em>Hosts</em>
 intro: Every country that has hosted the men's World Cup, 1930 to 2026. Medium. Tap a square to start; tap it again to switch between across and down.
 note: Unofficial fan game, not affiliated with FIFA. Names are written without accents or spaces.
-maxcols: 12
-maxrows: 18
+maxcols: 15
+maxrows: 15
+seed: 2
 
 # ANSWER | clue  (one per line, answer = letters only; * = must include)
 URUGUAY | Hosted the first World Cup, in 1930, and won it.
