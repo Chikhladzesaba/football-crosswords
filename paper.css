@@ -1,4 +1,4 @@
-/* Kickoff Puzzles: newspaper art direction (visual test, local only).
+/* Puzzles.ge: newspaper art direction (visual test, local only).
    Two skins on <html data-skin="bw|color">. Loaded after every other stylesheet, so it only overrides.
    Delete the two lines at the top of nav.js and nothing of this runs. */
 

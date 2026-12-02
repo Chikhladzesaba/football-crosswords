@@ -60,10 +60,10 @@
                   : '<span aria-current="true">Eng</span><span class="sep">|</span><a href="' + alt + '" hreflang="ka" lang="ka" title="ქართული">Geo</a>';
   const top = document.createElement("div");
   top.className = "topbar";
-  top.innerHTML = '<a class="brand" href="' + root + (KA ? "" : "en/") + '">Kickoff Puzzles</a><span class="top-right"><span class="pill-slot"></span><nav class="lang-switch" aria-label="' + (KA ? "ენა" : "Language") + '">' + LANG + "</nav></span>";
+  top.innerHTML = '<a class="brand" href="' + root + (KA ? "" : "en/") + '">Puzzles.ge</a><span class="top-right"><span class="pill-slot"></span><nav class="lang-switch" aria-label="' + (KA ? "ენა" : "Language") + '">' + LANG + "</nav></span>";
   document.body.insertBefore(top, document.body.firstChild);
   document.documentElement.classList.add("with-top");
-  document.write('<script src="/paper.js?v=12"><\/script>'); // loads the live newspaper look (see line 4)
+  document.write('<script src="/paper.js?v=13"><\/script>'); // loads the live newspaper look (see line 4)
 
   // Footer with the About / Contact / Privacy links, added to every page. Hidden while playing a crossword on a phone (the page is a fixed-size app there).
   const FT = KA ? { about: "ჩვენ შესახებ", contact: "კონტაქტი", privacy: "კონფიდენციალურობა" }
@@ -73,7 +73,7 @@
     const f = document.createElement("footer");
     f.className = "site-footer";
     f.innerHTML = '<nav aria-label="' + (KA ? "საიტის ბმულები" : "Site links") + '"><a href="' + fbase + 'about/">' + FT.about + '</a><a href="' + fbase + 'contact/">' + FT.contact +
-      '</a><a href="' + fbase + 'privacy/">' + FT.privacy + "</a></nav><p>© 2026 Kickoff Puzzles</p>";
+      '</a><a href="' + fbase + 'privacy/">' + FT.privacy + "</a></nav><p>© 2026 Puzzles.ge</p>";
     document.body.appendChild(f);
   };
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", addFooter); else addFooter();
