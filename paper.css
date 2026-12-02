@@ -1532,7 +1532,7 @@ html[data-skin][data-game][data-game][data-game][data-game][data-game] body #scE
 
 /* Phone Crosswords page: the daily crossword and each section's first illustrated card are light blue */
 @media (max-width: 640px) {
-html[data-skin][data-game][data-game][data-game][data-game][data-game] body main a.daily-card.daily-card.daily-card.daily-card, html[data-skin][data-game][data-game][data-game][data-game][data-game] body main a.daily-card.daily-card.daily-card.is-solved, html[data-skin][data-game][data-game][data-game][data-game][data-game] body main .topic-group .list li.feature a, html[data-skin][data-game][data-game][data-game][data-game][data-game] body main .topic-group .list li.feature a.is-solved { background: #AAEDFD !important; border-color: #AAEDFD !important; }
+html[data-skin][data-game][data-game][data-game][data-game][data-game] body main:not(.hub) a.daily-card.daily-card.daily-card.daily-card, html[data-skin][data-game][data-game][data-game][data-game][data-game] body main:not(.hub) a.daily-card.daily-card.daily-card.is-solved, html[data-skin][data-game][data-game][data-game][data-game][data-game] body main:not(.hub) .topic-group .list li.feature a, html[data-skin][data-game][data-game][data-game][data-game][data-game] body main:not(.hub) .topic-group .list li.feature a.is-solved { background: #AAEDFD !important; border-color: #AAEDFD !important; }
 }
 
 /* Test: English UI titles in Poppins SemiBold instead of Ranchers. The logo and the illustrations keep Ranchers. */
