@@ -706,7 +706,6 @@
     const IC = {
       back: SVG('<path d="M21 6H9l-6 6 6 6h12a1 1 0 0 0 1-1V7a1 1 0 0 0-1-1z"/><path d="m12 9.5 5 5m0-5-5 5"/>'),
       shift: (on) => SVG('<path d="M12 4 3.5 12.5H8V19h8v-6.5h4.5z"/>', on ? "currentColor" : "none"),
-      lang: SVG('<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.6 3.9 5.6 3.9 9s-1.3 6.4-3.9 9c-2.6-2.6-3.9-5.6-3.9-9S9.4 5.6 12 3z"/>'),
       dir: SVG('<path d="M4 12h16m0 0-5-5m5 5-5 5"/>'),
       dirD: SVG('<path d="M12 4v16m0 0-5-5m5 5 5-5"/>'),
       prev: SVG('<path d="m15 5-7 7 7 7"/>'),
@@ -716,21 +715,22 @@
       list: SVG('<path d="M8 6h12M8 12h12M8 18h12M3.5 6h.01M3.5 12h.01M3.5 18h.01"/>'),
     };
     const TXT = KA
-      ? { prev: "წინა", next: "შემდეგი", back: "წაშლა", shift: "Shift", dir: "მიმართულების შეცვლა", lang: { ka: "ABC", en: "ქარ" }, list: "ყველა კითხვა", keys: "კლავიატურა", close: "კლავიატურის დამალვა", group: "კლავიატურა" }
-      : { prev: "Prev", next: "Next", back: "Delete", shift: "Shift", dir: "Switch direction", lang: { ka: "ABC", en: "ქარ" }, list: "All clues", keys: "Keyboard", close: "Hide keyboard", group: "Keyboard" };
-    let lang = KA ? "ka" : "en", shift = false, showList = false, listDir = "A";
+      ? { prev: "წინა", next: "შემდეგი", back: "წაშლა", shift: "Shift", dir: "მიმართულების შეცვლა", list: "ყველა კითხვა", keys: "კლავიატურა", close: "კლავიატურის დამალვა", group: "კლავიატურა" }
+      : { prev: "Prev", next: "Next", back: "Delete", shift: "Shift", dir: "Switch direction", list: "All clues", keys: "Keyboard", close: "Hide keyboard", group: "Keyboard" };
+    const lang = KA ? "ka" : "en"; // each crossword has one language, so there is no language switch
+    let shift = false, showList = false, listDir = "A";
     const kb = document.createElement("div");
     kb.id = "kb"; kb.setAttribute("role", "group"); kb.setAttribute("aria-label", TXT.group);
     document.body.appendChild(kb);
     const btn = (a, inner, label, k) => '<button type="button" data-a="' + a + '"' + (k ? ' data-k="' + k + '"' : "") + ' aria-label="' + label + '">' + inner + "</button>";
     function renderKb() {
+      const lb = bar.querySelector(".bar-list"); if (lb) lb.setAttribute("aria-pressed", showList);
       const rows = LAY[lang === "ka" && shift ? "kaShift" : lang];
       const keys = (r) => [...rows[r]].map((ch) => btn("key", ch, ch, ch)).join("");
       const sh = lang === "ka" ? btn("shift", IC.shift(shift), TXT.shift).replace("<button", '<button class="fk" aria-pressed="' + shift + '"') : "";
       const act = (id) => $(id).hidden ? "" : '<button type="button" class="kba' + (id === "btnCheck" ? " main" : "") + '" data-a="act" data-id="' + id + '"' + (id === "btnAuto" ? ' aria-pressed="' + $(id).getAttribute("aria-pressed") + '"' : "") + (id === "btnAuto" || !$(id).querySelector("svg") ? ">" + $(id).textContent.trim() : ' aria-label="' + $(id).getAttribute("aria-label") + '">' + $(id).querySelector("svg").outerHTML.replace(/ (width|height)="22"/g, "")) + "</button>";
       const top = '<div class="kbtop"><div class="kbscroll">' + ["btnLetter", "btnReveal", "btnClearWord", "btnClear", "btnAuto"].map(act).join("") + "</div></div>";
       const ctl = '<div class="kbr ctl">' +
-          btn("lang", IC.lang + "<span>" + TXT.lang[lang] + "</span>", TXT.lang[lang]).replace("<button", '<button class="w1"') +
           btn("list", IC.kbd + "<span>" + TXT.keys + "</span>", TXT.keys).replace("<button", '<button class="on" aria-pressed="true"') +
         "</div>";
       if (showList) {
@@ -740,12 +740,10 @@
         const cur = kb.querySelector(".ci.cur"); if (cur) kb.querySelector(".kbl").scrollTop = Math.max(0, cur.offsetTop - 44);
         return;
       }
-      const listKey = btn("list", IC.list, TXT.list).replace("<button", '<button class="fk kl" aria-pressed="false"');
-      const langKey = btn("lang", "<span>" + TXT.lang[lang] + "</span>", TXT.lang[lang]).replace("<button", '<button class="fk kg"');
       kb.innerHTML = top +
         '<div class="kbr">' + keys(0) + "</div>" +
-        '<div class="kbr">' + keys(1) + listKey + "</div>" +
-        '<div class="kbr">' + (sh || langKey) + keys(2) + btn("back", IC.back, TXT.back).replace("<button", '<button class="fk"') + "</div>";
+        '<div class="kbr">' + keys(1) + "</div>" +
+        '<div class="kbr">' + sh + keys(2) + btn("back", IC.back, TXT.back).replace("<button", '<button class="fk"') + "</div>";
     }
     onDirChange = () => { const b = $("kb") && $("kb").querySelector('[data-a="dir"]'); if (b) b.innerHTML = state.dir === "D" ? IC.dirD : IC.dir; };
     onDelChange = () => { if (!showList) renderKb(); };
@@ -757,7 +755,6 @@
       if (a === "key") { onKey({ key: b.dataset.k, metaKey: false, ctrlKey: false, preventDefault() {} }, c); if (shift) { shift = false; renderKb(); } }
       else if (a === "back") onKey({ key: "Backspace", preventDefault() {} }, c);
       else if (a === "shift") { shift = !shift; renderKb(); }
-      else if (a === "lang") { lang = lang === "ka" ? "en" : "ka"; shift = false; renderKb(); }
       else if (a === "dir") { if (c.words.A && c.words.D) select(c, other(state.dir)); }
       else if (a === "close") { showList = false; shift = false; renderKb(); document.body.classList.remove("typing"); if (document.activeElement && document.activeElement.blur) document.activeElement.blur(); }
       else if (a === "act") { $(b.dataset.id).click(); if (b.dataset.id === "btnAuto") b.setAttribute("aria-pressed", $("btnAuto").getAttribute("aria-pressed")); if (showList) { showList = false; renderKb(); } }
@@ -784,12 +781,15 @@
     const arrow = (a, d, label) => { const b = document.createElement("button"); b.type = "button"; b.className = "bar-arrow"; b.dataset.a = a; b.setAttribute("aria-label", label); b.innerHTML = '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="' + d + '"/></svg>'; return b; };
     const txt = document.createElement("span"); txt.className = "bar-text";
     txt.append($("clueNum"), $("clueText"));
-    bar.append(arrow("prev", "m15 5-7 7 7 7", TXT.prev), txt, arrow("next", "m9 5 7 7-7 7", TXT.next));
+    const listBtn = arrow("list", "M8 6h12M8 12h12M8 18h12M3.5 6h.01M3.5 12h.01M3.5 18h.01", TXT.list); // all clues: lives in the clue bar, not among the letters
+    listBtn.classList.add("bar-list"); listBtn.setAttribute("aria-pressed", "false");
+    bar.append(listBtn, arrow("prev", "m15 5-7 7 7 7", TXT.prev), txt, arrow("next", "m9 5 7 7-7 7", TXT.next));
     bar.addEventListener("pointerdown", (e) => e.preventDefault());
     bar.addEventListener("click", (e) => {
       const b = e.target.closest(".bar-arrow"), c = state.cell;
       if (!c || state.done) return;
-      if (b) { nextWord(b.dataset.a === "next" ? 1 : -1); if (showList) renderKb(); }
+      if (b && b.dataset.a === "list") press(b);
+      else if (b) { nextWord(b.dataset.a === "next" ? 1 : -1); if (showList) renderKb(); }
       else if (e.target.closest(".bar-text") && c.words.A && c.words.D) select(c, other(state.dir));
     });
     // Hint buttons shouldn't close the keyboard
