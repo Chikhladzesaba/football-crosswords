@@ -34,6 +34,7 @@ window.TOP5_TEXT = {
   resultText: "ქულა დააგროვე!", listLabel: (n) => `სია ${n}`,
   hintsUsed: (h) => `ასოს ჩვენება ${h}-ჯერ გამოიყენე.`,
   perfect: "⭐ დახმარების გამოყენების გარეშე!",
+  groupLabel: "თემა", groupAll: "ყველა", groups: { ucl: "ჩემპიონთა ლიგა", leagues: "შიდა ჩემპიონატები", wc: "მსოფლიოს ჩემპიონატი" }, ariaGroups: "აირჩიე სიები",
   share: "გააზიარე", again: "ითამაშე თავიდან", seeLast: "ბოლო სიის ნახვა",
   copied: "დაკოპირდა! ჩასვი სადმე და გაუზიარე.",
   shareTitle: "⚽ გამოიცანი ტოპ 5",
@@ -53,6 +54,7 @@ window.TOP5_LISTS = [
   {
     id: "chempionta-ligis-bombardirebi",
     twin: "ucl-scorers",
+    group: "ucl",
     title: "ჩემპიონთა ლიგის ყველა დროის საუკეთესო ბომბარდირები",
     desc: "ჩემპიონთა ლიგის ყველა დროის საუკეთესო ბომბარდირების ტოპ 5.",
     unit: "გოლი",
@@ -70,6 +72,7 @@ window.TOP5_LISTS = [
   {
     id: "premierligis-titulebi",
     twin: "pl-titles",
+    group: "leagues",
     title: "პრემიერლიგის ტიტულები კლუბების მიხედვით",
     desc: "პრემიერლიგის ტიტულების ტოპ 5 კლუბების მიხედვით.",
     unit: "ტიტული",
@@ -88,6 +91,7 @@ window.TOP5_LISTS = [
   {
     id: "la-ligis-bombardirebi",
     twin: "laliga-scorers",
+    group: "leagues",
     title: "ლა ლიგის ყველა დროის საუკეთესო ბომბარდირები",
     desc: "ლა ლიგის ყველა დროის საუკეთესო ბომბარდირების ტოპ 5.",
     unit: "გოლი",
@@ -105,6 +109,7 @@ window.TOP5_LISTS = [
   {
     id: "premierligis-bombardirebi",
     twin: "pl-scorers",
+    group: "leagues",
     title: "პრემიერლიგის ყველა დროის საუკეთესო ბომბარდირები",
     desc: "პრემიერლიგის ყველა დროის საუკეთესო ბომბარდირების ტოპ 5.",
     unit: "გოლი",
@@ -122,6 +127,7 @@ window.TOP5_LISTS = [
   {
     id: "bundesligis-bombardirebi",
     twin: "bundesliga-scorers",
+    group: "leagues",
     title: "ბუნდესლიგის ყველა დროის საუკეთესო ბომბარდირები",
     desc: "ბუნდესლიგის ყველა დროის საუკეთესო ბომბარდირების ტოპ 5.",
     unit: "გოლი",
@@ -139,6 +145,7 @@ window.TOP5_LISTS = [
   {
     id: "msoflio-chempionatis-bombardirebi",
     twin: "wc-scorers",
+    group: "wc",
     title: "მსოფლიო ჩემპიონატის ყველა დროის საუკეთესო ბომბარდირები",
     desc: "მსოფლიო ჩემპიონატის ყველა დროის საუკეთესო ბომბარდირების ტოპ 5.",
     unit: "გოლი",
@@ -157,6 +164,7 @@ window.TOP5_LISTS = [
   {
     id: "seria-as-bombardirebi",
     twin: "seriea-scorers",
+    group: "leagues",
     title: "სერია A-ს ყველა დროის საუკეთესო ბომბარდირები",
     desc: "სერია A-ს ყველა დროის საუკეთესო ბომბარდირების ტოპ 5.",
     unit: "გოლი",
@@ -175,6 +183,7 @@ window.TOP5_LISTS = [
   {
     id: "yvelaze-meti-matchi-chempionta-ligaze",
     twin: "ucl-appearances",
+    group: "ucl",
     title: "ყველაზე მეტი მატჩი ჩემპიონთა ლიგაზე",
     desc: "ჩემპიონთა ლიგაზე ყველაზე მეტი მატჩის ტოპ 5.",
     unit: "მატჩი",
@@ -193,6 +202,7 @@ window.TOP5_LISTS = [
   {
     id: "vis-aqvs-la-liga-yvelaze-metjer-mogebuli",
     twin: "laliga-titles",
+    group: "leagues",
     title: "ვის აქვს ლა ლიგა ყველაზე მეტჯერ მოგებული?",
     desc: "ვის აქვს ლა ლიგა ყველაზე მეტჯერ მოგებული?",
     unit: "ტიტული",
@@ -211,6 +221,7 @@ window.TOP5_LISTS = [
   {
     id: "vis-aqvs-chempionta-ligaze-yvelaze-meti-penalti-gatanili",
     twin: "ucl-penalties",
+    group: "ucl",
     title: "ვის აქვს ჩემპიონთა ლიგაზე ყველაზე მეტი პენალტი გატანილი?",
     desc: "ვის აქვს ჩემპიონთა ლიგაზე ყველაზე მეტი პენალტი გატანილი?",
     unit: "პენალტი",
@@ -230,6 +241,7 @@ window.TOP5_LISTS = [
   {
     id: "vin-gaatara-chempionta-ligaze-yvelaze-meti-tsuti-moedanze",
     twin: "ucl-minutes",
+    group: "ucl",
     title: "ვინ გაატარა ჩემპიონთა ლიგაზე ყველაზე მეტი წუთი მოედანზე?",
     desc: "ვინ გაატარა ჩემპიონთა ლიგაზე ყველაზე მეტი წუთი მოედანზე?",
     unit: "წუთი",
@@ -248,6 +260,7 @@ window.TOP5_LISTS = [
   {
     id: "vis-aqvs-chempionta-ligaze-yvelaze-meti-asisti",
     twin: "ucl-assists",
+    group: "ucl",
     title: "ვის აქვს ჩემპიონთა ლიგაზე ყველაზე მეტი ასისტი?",
     desc: "ვის აქვს ჩემპიონთა ლიგაზე ყველაზე მეტი ასისტი?",
     unit: "ასისტი",
@@ -267,6 +280,7 @@ window.TOP5_LISTS = [
   {
     id: "romel-mekares-aqvs-chempionta-ligaze-yvelaze-metjer-kari-mshralad",
     twin: "ucl-clean-sheets",
+    group: "ucl",
     title: "რომელ მეკარეს აქვს ჩემპიონთა ლიგაზე ყველაზე მეტჯერ კარი მშრალად შენახული?",
     desc: "რომელ მეკარეს აქვს ჩემპიონთა ლიგაზე ყველაზე მეტჯერ კარი მშრალად შენახული?",
     unit: "მშრალი მატჩი",
@@ -285,6 +299,7 @@ window.TOP5_LISTS = [
   {
     id: "vis-aqvs-chempionta-liga-yvelaze-metjer-mogebuli",
     twin: "ucl-titles",
+    group: "ucl",
     title: "ვის აქვს ჩემპიონთა ლიგა ყველაზე მეტჯერ მოგებული?",
     desc: "ვის აქვს ჩემპიონთა ლიგა ყველაზე მეტჯერ მოგებული?",
     unit: "ტიტული",
@@ -304,6 +319,7 @@ window.TOP5_LISTS = [
   {
     id: "vin-ari-chempionta-ligis-yvelaze-swrafi-golebis-avtori",
     twin: "ucl-fastest-goals",
+    group: "ucl",
     title: "ვინ არიან ჩემპიონთა ლიგის ყველაზე სწრაფი გოლების ავტორები?",
     desc: "ვინ არიან ჩემპიონთა ლიგის ყველაზე სწრაფი გოლების ავტორები?",
     unit: "წამი",
@@ -323,6 +339,7 @@ window.TOP5_LISTS = [
   {
     id: "vis-aqvs-premier-ligashi-yvelaze-meti-matchi",
     twin: "pl-appearances",
+    group: "leagues",
     title: "ვის აქვს პრემიერლიგის ისტორიაში ყველაზე მეტი მატჩი ჩატარებული?",
     desc: "ვის აქვს პრემიერლიგის ისტორიაში ყველაზე მეტი მატჩი ჩატარებული?",
     unit: "მატჩი",
@@ -341,6 +358,7 @@ window.TOP5_LISTS = [
   {
     id: "vis-aqvs-seria-ashi-yvelaze-meti-matchi",
     twin: "seriea-appearances",
+    group: "leagues",
     title: "ვის აქვს სერია A-ს ისტორიაში ყველაზე მეტი მატჩი ჩატარებული?",
     desc: "ვის აქვს სერია A-ს ისტორიაში ყველაზე მეტი მატჩი ჩატარებული?",
     unit: "მატჩი",
@@ -358,6 +376,7 @@ window.TOP5_LISTS = [
   {
     id: "vis-aqvs-premier-ligashi-yvelaze-meti-asisti",
     twin: "pl-assists",
+    group: "leagues",
     title: "ვინ არის პრემიერლიგის ისტორიაში ყველაზე მეტი ასისტის ავტორი?",
     desc: "ვინ არის პრემიერლიგის ისტორიაში ყველაზე მეტი ასისტის ავტორი?",
     unit: "ასისტი",
@@ -375,6 +394,7 @@ window.TOP5_LISTS = [
   {
     id: "vis-aqvs-chempionta-ligaze-ert-klubistvis-yvelaze-meti-goli-gatanili",
     twin: "ucl-club-goals",
+    group: "ucl",
     title: "ვის აქვს ჩემპიონთა ლიგაზე ერთი კლუბისთვის ყველაზე მეტი გოლი გატანილი?",
     desc: "ვის აქვს ჩემპიონთა ლიგაზე ერთი კლუბისთვის ყველაზე მეტი გოლი გატანილი?",
     unit: "გოლი",
@@ -392,6 +412,7 @@ window.TOP5_LISTS = [
   {
     id: "vis-aqvs-chempionta-ligaze-yvelaze-meti-het-triki-shesrulebuli",
     twin: "ucl-hat-tricks",
+    group: "ucl",
     title: "ვის აქვს ჩემპიონთა ლიგაზე ყველაზე მეტი ჰეტ-ტრიკი შესრულებული?",
     desc: "ვის აქვს ჩემპიონთა ლიგაზე ყველაზე მეტი ჰეტ-ტრიკი შესრულებული?",
     unit: "ჰეტ-ტრიკი",
@@ -409,6 +430,7 @@ window.TOP5_LISTS = [
   {
     id: "romelma-mwvrtnelma-moigo-chempionta-ligaze-yvelaze-meti-matchi",
     twin: "ucl-coach-wins",
+    group: "ucl",
     title: "რომელმა მწვრთნელმა მოიგო ჩემპიონთა ლიგაზე ყველაზე მეტი მატჩი?",
     desc: "რომელმა მწვრთნელმა მოიგო ჩემპიონთა ლიგაზე ყველაზე მეტი მატჩი?",
     unit: "გამარჯვება",
@@ -426,6 +448,7 @@ window.TOP5_LISTS = [
   {
     id: "mundialze-yvelaze-meti-matchi",
     twin: "wc-appearances",
+    group: "wc",
     title: "ვის აქვს მუნდიალზე ყველაზე მეტი მატჩი ჩატარებული?",
     desc: "ვის აქვს მუნდიალზე ყველაზე მეტი მატჩი ჩატარებული?",
     unit: "მატჩი",
@@ -445,6 +468,7 @@ window.TOP5_LISTS = [
   {
     id: "mundialis-yvelaze-asakovani-motamashe",
     twin: "wc-oldest-players",
+    group: "wc",
     title: "ვინ არის მუნდიალის ყველაზე ასაკოვანი მოთამაშე?",
     desc: "ვინ არის მუნდიალის ყველაზე ასაკოვანი მოთამაშე?",
     unit: "",
@@ -462,6 +486,7 @@ window.TOP5_LISTS = [
   {
     id: "mundialze-yvelaze-stsrafi-goli",
     twin: "wc-fastest-goals",
+    group: "wc",
     title: "ვინ არის მუნდიალზე ყველაზე სწრაფი გოლის ავტორი?",
     desc: "ვინ არის მუნდიალზე ყველაზე სწრაფი გოლის ავტორი?",
     unit: "წამი",
@@ -479,6 +504,7 @@ window.TOP5_LISTS = [
   {
     id: "yvelaze-meti-mundialis-finali",
     twin: "wc-final-appearances",
+    group: "wc",
     title: "რომელი ნაკრები იყო ყველაზე მეტჯერ მსოფლიოს თასის ფინალში?",
     desc: "რომელი ნაკრები იყო ყველაზე მეტჯერ მსოფლიოს თასის ფინალში?",
     unit: "ფინალი",
@@ -496,6 +522,7 @@ window.TOP5_LISTS = [
   {
     id: "mundialis-akhalgazrda-golis-avtorebi",
     twin: "wc-youngest-scorers",
+    group: "wc",
     title: "ჩამოთვალე მუნდიალის ისტორიაში ყველაზე ახალგაზრდა გოლის ავტორები",
     desc: "ჩამოთვალე მუნდიალის ისტორიაში ყველაზე ახალგაზრდა გოლის ავტორები",
     unit: "",
@@ -513,6 +540,7 @@ window.TOP5_LISTS = [
   {
     id: "meti-goli-ert-mundialze",
     twin: "wc-single-tournament-goals",
+    group: "wc",
     title: "ვის აქვს ყველაზე მეტი გოლი გატანილი ერთ მსოფლიო ჩემპიონატზე?",
     desc: "ვის აქვს ყველაზე მეტი გოლი გატანილი ერთ მსოფლიო ჩემპიონატზე?",
     unit: "გოლი",
@@ -531,6 +559,7 @@ window.TOP5_LISTS = [
   {
     id: "mundialze-yvelaze-meti-tsageba",
     twin: "wc-most-losses",
+    group: "wc",
     title: "რომელ ნაკრებს აქვს ყველაზე მეტი მატჩი წაგებული მსოფლიო ჩემპიონატების ისტორიაში?",
     desc: "რომელ ნაკრებს აქვს ყველაზე მეტი მატჩი წაგებული მსოფლიო ჩემპიონატების ისტორიაში?",
     unit: "წაგება",
@@ -547,6 +576,7 @@ window.TOP5_LISTS = [
   {
     id: "mundialze-yvelaze-meti-mogeba",
     twin: "wc-most-wins",
+    group: "wc",
     title: "რომელ ნაკრებს აქვს ყველაზე მეტი მატჩი მოგებული მსოფლიო ჩემპიონატების ისტორიაში?",
     desc: "რომელ ნაკრებს აქვს ყველაზე მეტი მატჩი მოგებული მსოფლიო ჩემპიონატების ისტორიაში?",
     unit: "მოგება",

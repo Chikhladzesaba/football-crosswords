@@ -10,7 +10,7 @@
   const T = KA ? {
     names: { crosswords: "კროსვორდი", top5: "Top 5", scramble: "დალაგობანა", wordsearch: "სკაუტი" },
     topics: { International: "ნაკრებები", "Champions League": "ჩემპიონთა ლიგა", "Club football": "საკლუბო ფეხბურთი", Legends: "ლეგენდები" },
-    t5: { ucl: "ჩემპიონთა ლიგა", pl: "პრემიერლიგა", laliga: "ლა ლიგა", seriea: "სერია A", bundesliga: "ბუნდესლიგა", wc: "მსოფლიო ჩემპიონატი" },
+    t5: { ucl: "ჩემპიონთა ლიგა", leagues: "შიდა ჩემპიონატები", wc: "მსოფლიოს ჩემპიონატი", pl: "პრემიერლიგა", laliga: "ლა ლიგა", seriea: "სერია A", bundesliga: "ბუნდესლიგა" },
     sc: { legends: "ლეგენდები", active: "მოქმედი ფეხბურთელები" }, players: (n) => n + " ფეხბურთელი", lists: (n) => n + " სია", xw: (n) => n + " კროსვორდი",
     about: {
       crosswords: "კროსვორდები მსოფლიო ჩემპიონატზე, ჩემპიონთა ლიგაზე, კლუბებსა და ლეგენდებზე.",
@@ -26,7 +26,7 @@
   } : {
     names: { crosswords: "Crosswords", top5: "Top 5", scramble: "Scramble", wordsearch: "Word Search" },
     topics: { International: "International", "Champions League": "Champions League", "Club football": "Club football", Legends: "Legends" },
-    t5: { ucl: "Champions League", pl: "Premier League", laliga: "La Liga", seriea: "Serie A", bundesliga: "Bundesliga", wc: "World Cup" },
+    t5: { ucl: "Champions League", leagues: "Domestic leagues", wc: "World Cup", pl: "Premier League", laliga: "La Liga", seriea: "Serie A", bundesliga: "Bundesliga" },
     sc: { legends: "Legends", active: "Active players" }, players: (n) => n + " players", lists: (n) => n + (n === 1 ? " list" : " lists"), xw: (n) => n + (n === 1 ? " crossword" : " crosswords"),
     about: {
       crosswords: "From Easy to Very hard: the World Cup, the Champions League, clubs and legends.",
@@ -66,9 +66,10 @@
     name: T.topics[x.t], tag: T.xw(x.items.length), about: list2(x.items.slice().reverse().map((c) => c.name)), art: x.t,
     href: BASE + PATH.crosswords + "?topic=" + encodeURIComponent(x.t) }));
 
-  const T5 = [["ucl", /Champions League|ჩემპიონთა ლიგ|ჩემპიონთა ლიგ/], ["pl", /Premier League|პრემიერლიგ/], ["laliga", /La Liga|ლა ლიგ/], ["seriea", /Serie A|სერია/], ["bundesliga", /Bundesliga|ბუნდესლიგ/], ["wc", /World Cup|მსოფლიო ჩემპიონატ/]];
-  const t5 = T5.map(([k, re]) => ({ k, items: top5.filter((l) => re.test(l.title)) })).filter((x) => x.items.length).sort((a, b) => b.items.length - a.items.length);
-  const t5Cats = t5.map((x, i) => ({ name: T.t5[x.k], tag: T.lists(x.items.length), about: list2(x.items.map((l) => l.title)), art: i === 0 ? "Champions League" : "", href: BASE + PATH.top5 + x.items[0].id + "/" }));
+  // Top 5 on the home page: three boxes, one per group (the group of each list is set in top5-lists.js). Each box opens a game of 3 lists from that group.
+  const t5Cats = ["ucl", "leagues", "wc"].map((g) => ({ g, items: top5.filter((l) => l.group === g) })).filter((x) => x.items.length).map((x, i) => ({
+    name: T.t5[x.g], tag: T.lists(x.items.length), about: list2(x.items.map((l) => l.title)), art: i === 0 ? "Champions League" : "",
+    href: BASE + PATH.top5 + "?group=" + x.g }));
 
   const nm = (n) => (KA ? n.ka : n.en);
   const legends = scr.filter((n) => !n.a), active = scr.filter((n) => n.a);
