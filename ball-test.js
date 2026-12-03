@@ -33,14 +33,14 @@
 
   // ---- Ground: striped pitch strip in the site's ink style ----
   let groundY = 0;
-  const SPK = ["#69D470", "#AAEDFD", "#E6F67C", "#DAAFFA"]; let spk = 0; // sparkles use the four site colours and shift one step at each "Good!" message
+  const SPK = ["#71C36D", "#71B3F9", "#DBF488", "#D3B1F5"]; let spk = 0; // sparkles use the four site colours and shift one step at each "Good!" message
   const sc = (i) => SPK[(spk + i) % 4];
   function star(c, x, y, s, fill) { c.save(); c.translate(x, y); c.scale(s, s); c.beginPath(); c.moveTo(0, -9); c.lineTo(2.2, -2.2); c.lineTo(9, 0); c.lineTo(2.2, 2.2); c.lineTo(0, 9); c.lineTo(-2.2, 2.2); c.lineTo(-9, 0); c.lineTo(-2.2, -2.2); c.closePath(); c.fillStyle = fill; c.fill(); c.restore(); }
   function drawField() {
     const ink = COL.ink, soft = COL.soft, c = bctx;
     c.clearRect(0, 0, W, H); c.lineWidth = 2; c.strokeStyle = ink; c.lineCap = c.lineJoin = "round";
-    c.fillStyle = "#E6F67C"; c.fillRect(0, groundY, W, H - groundY); // pitch: light green with green mown stripes
-    const n = 4, bh = (H - groundY) / n; c.fillStyle = "#69D470"; for (let i = 1; i < n; i += 2) c.fillRect(0, groundY + i * bh, W, bh + 1); // mown stripes run across the pitch
+    c.fillStyle = "#DBF488"; c.fillRect(0, groundY, W, H - groundY); // pitch: light green with green mown stripes
+    const n = 4, bh = (H - groundY) / n; c.fillStyle = "#71C36D"; for (let i = 1; i < n; i += 2) c.fillRect(0, groundY + i * bh, W, bh + 1); // mown stripes run across the pitch
     // hand-drawn look without a screen filter (a filter on a full-screen canvas can slow phones down)
     let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647 * 2 - 1;
     const wob = (pts) => { c.beginPath(); pts.forEach(([x, y], i) => c[i ? "lineTo" : "moveTo"](x + rnd() * 1.6, y + rnd() * 1.6)); c.stroke(); };

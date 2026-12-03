@@ -231,9 +231,9 @@
   document.body.insertBefore(mast, document.body.firstChild);
   kpBall(mast, KA);
   // The pencil in the masthead turns on drawing (draw.js)
-  const dj = document.createElement("script"); dj.src = "/draw.js?v=1"; document.head.appendChild(dj);
+  const dj = document.createElement("script"); dj.src = "/draw.js?v=2"; document.head.appendChild(dj);
 
   kpMenu(KA);
   // "How to play" opens in a popup (howto.js)
-  const hj = document.createElement("script"); hj.src = "/howto.js?v=1"; document.head.appendChild(hj);
+  const hj = document.createElement("script"); hj.src = "/howto.js?v=2"; document.head.appendChild(hj);
 })();
