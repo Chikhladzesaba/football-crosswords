@@ -126,8 +126,8 @@
   mast.className = "kp-mast";
   mast.innerHTML = '<div class="kp-mast-strip"></div>' + // the colour and language switches sit in this strip (placed by CSS)
     '<div class="kp-mast-grid"><div class="kp-cell kp-cell-l"><span class="kp-date kp-tag">' + (KA ? "საფეხბურთო თამაშები" : "Football games") + '</span><span class="kp-ballwrap">' + ART.ball + "</span></div>" +
-    '<a class="kp-name" href="' + home + '"><span class="kp-logo-wrap"><img class="kp-logo" src="/puzzles-logo-nodot.svg" alt="Puzzles.ge" width="887" height="247">' +
-    '<span class="kp-dot" aria-hidden="true"><svg viewBox="0 0 126.667 123.333"><rect x="1.5" y="1.5" width="123.667" height="120.333" rx="60.1667" fill="#AAEDFD" stroke="black" stroke-width="3"/></svg></span></span></a>' +
+    '<a class="kp-name" href="' + home + '"><span class="kp-logo-wrap"><img class="kp-logo" src="/puzzles-logo-nodot.svg?v=2" alt="Puzzles.ge" width="887" height="247">' +
+    '<span class="kp-dot" aria-hidden="true"><svg viewBox="0 0 126.667 123.333"><rect x="1.5" y="1.5" width="123.667" height="120.333" rx="60.1667" fill="#71B3F9" stroke="black" stroke-width="3"/></svg></span></span></a>' +
     '<div class="kp-cell kp-cell-r"><span class="kp-date">' + date + '</span><span class="kp-row"><span class="kp-pen">' + ART.pencil + '</span><span class="kp-est">Est. 2026</span></span></div></div>';
   // BALL-START
   // The ball in the masthead: click it and it drops, bounces slowly around the window; click (catch) it and it flies back to its place.
