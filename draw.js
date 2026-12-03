@@ -5,7 +5,7 @@
   const T = KA
     ? { colors: ["მწვანე", "ცისფერი", "ღია მწვანე", "ვარდისფერი"], eraser: "საშლელი", clear: "გასუფთავება", close: "დახურვა", bar: "ხატვა", pen: "ხატვა" }
     : { colors: ["Green", "Blue", "Light green", "Pink"], eraser: "Eraser", clear: "Clear drawing", close: "Close and remove drawing", bar: "Drawing", pen: "Draw on the page" };
-  const COLORS = ["#69D470", "#AAEDFD", "#E6F67C", "#DAAFFA"];
+  const COLORS = ["#71C36D", "#71B3F9", "#DBF488", "#D3B1F5"];
   let canvas, ctx, bar, cur, tip = [0, 0], on = false, color = COLORS[0], erasing = false, drawing = false, last = null, lastMid = null, dpr = 1;
 
   const css = `
@@ -18,10 +18,10 @@ html.kp-drawing .kp-draw-bar { opacity: 1; transform: translate(-50%, 0); pointe
 .kp-draw-bar .sw { background: var(--c); }
 .kp-draw-bar .sw[aria-pressed="true"] { box-shadow: 0 0 0 2px #fff, 0 0 0 3.5px #1c1a17; }
 .kp-draw-bar .sep { width: 1.5px; height: 24px; background: #1c1a17; opacity: .2; margin: 0 2px; }
-.kp-draw-bar .tool { background: #DFDEE3; }
+.kp-draw-bar .tool { background: #F0E5D9; }
 .kp-draw-bar .tool[aria-pressed="true"] { background: #1c1a17; color: #fff; }
 .kp-draw-bar button:focus-visible { outline: 2px dashed #1c1a17; outline-offset: 2px; }
-@media (hover: hover) and (min-width: 641px) { .kp-draw-bar .tool:not([aria-pressed="true"]):hover { background: #1c1a17; color: #fff; } .kp-draw-bar .sw:not([aria-pressed="true"]):hover { box-shadow: 0 0 0 2px #fff, 0 0 0 3.5px #DFDEE3; } }
+@media (hover: hover) and (min-width: 641px) { .kp-draw-bar .tool:not([aria-pressed="true"]):hover { background: #1c1a17; color: #fff; } .kp-draw-bar .sw:not([aria-pressed="true"]):hover { box-shadow: 0 0 0 2px #fff, 0 0 0 3.5px #F0E5D9; } }
 .kp-pen { cursor: pointer; border-radius: 8px; transition: background-color .28s cubic-bezier(.22,.61,.36,1); }
 html.kp-drawing .kp-pen { visibility: hidden; }
 .kp-draw-cursor { position: fixed; left: 0; top: 0; z-index: 10000; pointer-events: none; line-height: 0; opacity: 0; transition: opacity .2s cubic-bezier(.22,.61,.36,1); will-change: transform; }

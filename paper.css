@@ -1234,13 +1234,13 @@ html[data-skin][data-game][data-game][data-game] body:has(.t5-rules, .sc-rules, 
 html[data-skin="bw"][data-game][data-game][data-game] { --bg: #fff; --card: #fff; --paper: #fff; --on-accent: #fff; --daily: #fff; }
 html[data-skin] body::before { display: none; }
 /* ============ Card colours: card and line colour per game ============ */
-html[data-skin] .hub .hub-games li:nth-child(1), html[data-skin] .hub section[data-game="crosswords"] { --fill: #AAEDFD; --art-fill: #69D470; --hov-bg: #69D470; --hov-art: #AAEDFD; }
-html[data-skin] .hub .hub-games li:nth-child(2), html[data-skin] .hub section[data-game="top5"] { --fill: #E6F67C; --art-fill: #DAAFFA; --hov-bg: #DAAFFA; --hov-art: #E6F67C; }
-html[data-skin] .hub .hub-games li:nth-child(3), html[data-skin] .hub section[data-game="scramble"] { --fill: #DAAFFA; --art-fill: #AAEDFD; --hov-bg: #AAEDFD; --hov-art: #DAAFFA; }
-html[data-skin] .hub .hub-games li:nth-child(4), html[data-skin] .hub section[data-game="wordsearch"] { --fill: #69D470; --art-fill: #E6F67C; --hov-bg: #E6F67C; --hov-art: #69D470; }
-html[data-skin][data-game="crosswords"] main:not(.hub), html[data-skin][data-game="crosswords"] .clue-bar { --fill: #AAEDFD; --art-fill: #69D470; --hov-bg: #69D470; --hov-art: #AAEDFD; }
-html[data-skin][data-game="top5"] .t5-card { --fill: #E6F67C; --art-fill: #DAAFFA; --hov-bg: #DAAFFA; --hov-art: #E6F67C; }
-html[data-skin][data-game="scramble"] .sc-game { --fill: #DAAFFA; --art-fill: #AAEDFD; --hov-bg: #AAEDFD; --hov-art: #DAAFFA; }
+html[data-skin] .hub .hub-games li:nth-child(1), html[data-skin] .hub section[data-game="crosswords"] { --fill: #71B3F9; --art-fill: #71C36D; --hov-bg: #71C36D; --hov-art: #71B3F9; }
+html[data-skin] .hub .hub-games li:nth-child(2), html[data-skin] .hub section[data-game="top5"] { --fill: #DBF488; --art-fill: #D3B1F5; --hov-bg: #D3B1F5; --hov-art: #DBF488; }
+html[data-skin] .hub .hub-games li:nth-child(3), html[data-skin] .hub section[data-game="scramble"] { --fill: #D3B1F5; --art-fill: #71B3F9; --hov-bg: #71B3F9; --hov-art: #D3B1F5; }
+html[data-skin] .hub .hub-games li:nth-child(4), html[data-skin] .hub section[data-game="wordsearch"] { --fill: #71C36D; --art-fill: #DBF488; --hov-bg: #DBF488; --hov-art: #71C36D; }
+html[data-skin][data-game="crosswords"] main:not(.hub), html[data-skin][data-game="crosswords"] .clue-bar { --fill: #71B3F9; --art-fill: #71C36D; --hov-bg: #71C36D; --hov-art: #71B3F9; }
+html[data-skin][data-game="top5"] .t5-card { --fill: #DBF488; --art-fill: #D3B1F5; --hov-bg: #D3B1F5; --hov-art: #DBF488; }
+html[data-skin][data-game="scramble"] .sc-game { --fill: #D3B1F5; --art-fill: #71B3F9; --hov-bg: #71B3F9; --hov-art: #D3B1F5; }
 html[data-skin][data-game][data-game][data-game] :is(.hub .topic-group .list li a, main:not(.hub) .list li a, main:not(.hub) a.daily-card, .clue-bar, .t5-card, .sc-game) { background: var(--fill) !important; box-shadow: none; }
 html[data-skin][data-game][data-game][data-game] :is(.hub .topic-group .list li a, main:not(.hub) .list li a, main:not(.hub) a.daily-card) :is(span, strong, em, p, h2, h3) { color: var(--ink); }
 /* hover (desktop): card and drawing colors swap, no shadow, no movement */
@@ -1264,10 +1264,10 @@ html[data-skin] body svg.kp-art text { font-family: "Ranchers", var(--display) !
 html[data-skin] body svg.kp-art :is([fill="var(--card)"], [fill="var(--sk-a)"], [fill="var(--sk-b)"]) { fill: var(--art-fill, #FFFFFF) !important; }
 
 /* Preview: only the selected menu button gets its game color */
-html[data-skin] body :is(.games-nav, .kp-menu-nav) a[data-game="crosswords"] { --nav-fill: #AAEDFD; }
-html[data-skin] body :is(.games-nav, .kp-menu-nav) a[data-game="top5"] { --nav-fill: #E6F67C; }
-html[data-skin] body :is(.games-nav, .kp-menu-nav) a[data-game="scramble"] { --nav-fill: #DAAFFA; }
-html[data-skin] body :is(.games-nav, .kp-menu-nav) a[data-game="wordsearch"] { --nav-fill: #69D470; }
+html[data-skin] body :is(.games-nav, .kp-menu-nav) a[data-game="crosswords"] { --nav-fill: #71B3F9; }
+html[data-skin] body :is(.games-nav, .kp-menu-nav) a[data-game="top5"] { --nav-fill: #DBF488; }
+html[data-skin] body :is(.games-nav, .kp-menu-nav) a[data-game="scramble"] { --nav-fill: #D3B1F5; }
+html[data-skin] body :is(.games-nav, .kp-menu-nav) a[data-game="wordsearch"] { --nav-fill: #71C36D; }
 html[data-skin] body :is(.games-nav, .kp-menu-nav) a:is([data-game="crosswords"], [data-game="top5"], [data-game="scramble"], [data-game="wordsearch"])[aria-current="page"][data-game][data-game] { background: var(--nav-fill) !important; color: #1c1a17 !important; border: 1.5px solid var(--nav-fill) !important; border-radius: 6px !important; font-weight: 700; }
 html[data-skin] body :is(.games-nav, .kp-menu-nav) a:is([data-game="crosswords"], [data-game="top5"], [data-game="scramble"], [data-game="wordsearch"])[aria-current="page"][data-game][data-game] :is(span, svg, .ico) { color: #1c1a17 !important; background: none !important; }
 @media (min-width: 641px) { html[data-skin][data-game] body .games-nav a { min-height: 46px; box-sizing: border-box; align-items: center; } }
@@ -1275,7 +1275,7 @@ html[data-skin] body :is(.games-nav, .kp-menu-nav) a:is([data-game="crosswords"]
 /* Preview: green labels without outline on crossword cards */
 html[data-skin][data-skin] body :is(.hub section[data-game="crosswords"], html[data-game="crosswords"] main) a .level.level:is(span, em, b, div, small, i),
 html[data-skin][data-game][data-game][data-game] body .hub section[data-game="crosswords"] a .level.level.level,
-html[data-skin][data-game="crosswords"][data-game][data-game] body main a .level.level.level { background: var(--art-fill, #69D470) !important; color: #1c1a17 !important; border: 0 !important; }
+html[data-skin][data-game="crosswords"][data-game][data-game] body main a .level.level.level { background: var(--art-fill, #71C36D) !important; color: #1c1a17 !important; border: 0 !important; }
 html[data-skin] body .kp-menu-nav a[aria-current="page"][data-game][data-game] { font-weight: 400 !important; }
 
 /* Preview: section cards are outlined by default; the game colour shows only on hover. Tag at the top, text at the bottom */
@@ -1288,7 +1288,7 @@ html[data-skin][data-game][data-game][data-game][data-game] body :is(.hub .topic
 }
 
 /* Preview: rounded menu buttons; the colour shows only on hover or when selected */
-html[data-skin] body :is(.games-nav, .kp-menu-nav) a[data-game="all"] { --nav-fill: #DFDEE3; }
+html[data-skin] body :is(.games-nav, .kp-menu-nav) a[data-game="all"] { --nav-fill: #F0E5D9; }
 html[data-skin][data-game][data-game] body :is(.games-nav, .kp-menu-nav) a[data-game][data-game] { border-radius: 999px !important; }
 html[data-skin][data-game][data-game] body .games-nav a[data-game][data-game] { padding-left: 18px; padding-right: 18px; transition: background-color .15s; }
 html[data-skin][data-game][data-game] body :is(.games-nav, .kp-menu-nav) a[data-game][data-game][aria-current="page"] { background: var(--nav-fill) !important; color: #1c1a17 !important; border-color: var(--nav-fill) !important; }
@@ -1298,12 +1298,12 @@ html[data-skin][data-game][data-game] body .games-nav a[data-game="all"][aria-cu
 
 /* Preview: masthead. Grey ball box that turns green on hover, black small text, outline on the sides */
 html[data-skin][data-game] body .kp-mast-grid { border-left: 1.5px solid var(--ink) !important; border-right: 1.5px solid var(--ink) !important; }
-html[data-skin][data-game] body .kp-mast-grid .kp-cell-l { background: #DFDEE3; transition: background-color .15s; }
-@media (min-width: 641px) and (hover: hover) { html[data-skin][data-game] body .kp-mast-grid .kp-cell-l:has(.kp-ballwrap svg:hover) { background: #69D470; } }
-html[data-skin][data-game] body .kp-mast-grid .kp-cell-l:focus-visible { background: #69D470; outline: 2px solid var(--ink); outline-offset: -4px; }
+html[data-skin][data-game] body .kp-mast-grid .kp-cell-l { background: #F0E5D9; transition: background-color .15s; }
+@media (min-width: 641px) and (hover: hover) { html[data-skin][data-game] body .kp-mast-grid .kp-cell-l:has(.kp-ballwrap svg:hover) { background: #71C36D; } }
+html[data-skin][data-game] body .kp-mast-grid .kp-cell-l:focus-visible { background: #71C36D; outline: 2px solid var(--ink); outline-offset: -4px; }
 html[data-skin][data-game] body .kp-mast-grid :is(.kp-date, .kp-est, .kp-tag) { color: var(--ink) !important; }
 html[data-skin][data-game] body .kp-mast-grid .kp-ballwrap svg :is([fill="var(--card)"], [fill="var(--sk-a)"], [fill="var(--sk-b)"], [fill="#fff"], [fill="#FFFFFF"]) { fill: #fff !important; }
-html[data-skin][data-game] body .kp-mast-grid .kp-pen svg :is([fill="var(--card)"], [fill="var(--sk-a)"], [fill="var(--sk-b)"], [fill="#fff"], [fill="#FFFFFF"]) { fill: #E6F67C !important; }
+html[data-skin][data-game] body .kp-mast-grid .kp-pen svg :is([fill="var(--card)"], [fill="var(--sk-a)"], [fill="var(--sk-b)"], [fill="#fff"], [fill="#FFFFFF"]) { fill: #DBF488 !important; }
 
 /* Preview: the ball keeps spinning on hover */
 html[data-skin] body .kp-cell-l:hover .kp-ballwrap .kp-art { animation-play-state: running !important; }
@@ -1312,16 +1312,16 @@ html[data-skin] body .kp-cell-l:hover .kp-ballwrap .kp-art { animation-play-stat
 /* Buttons: 10px corners on game pages */
 html[data-skin][data-game][data-game][data-game] body :is(.actions, .result, #kb) button:not(.ibtn):not(#btnAuto) { border-radius: 10px !important; }
 /* Reset button: round, lime, no outline */
-html[data-skin][data-game][data-game][data-game] body .actions .ibtn { width: 44px; height: 44px; border-radius: 50% !important; background: #E6F67C !important; border-color: #E6F67C !important; filter: none !important; }
+html[data-skin][data-game][data-game][data-game] body .actions .ibtn { width: 44px; height: 44px; border-radius: 50% !important; background: #DBF488 !important; border-color: #DBF488 !important; filter: none !important; }
 html[data-skin][data-game][data-game][data-game] body .actions .ibtn svg { filter: none !important; }
 /* Auto-check: blue dot when on */
 html[data-skin][data-game][data-game][data-game] body:has(#crossword, #top5, #scramble, #wordsearch):not(.phone-play) .actions #btnAuto[aria-pressed="true"]::before,
-html[data-skin] body.phone-play .actions #btnAuto[aria-pressed="true"]::before, #kb .kba[data-id="btnAuto"][aria-pressed="true"]::before { background: radial-gradient(circle at calc(100% - 10px) 50%, #AAEDFD 4.5px, var(--ink) 5px, var(--ink) 6px, transparent 6.5px), var(--paper); }
+html[data-skin] body.phone-play .actions #btnAuto[aria-pressed="true"]::before, #kb .kba[data-id="btnAuto"][aria-pressed="true"]::before { background: radial-gradient(circle at calc(100% - 10px) 50%, #71B3F9 4.5px, var(--ink) 5px, var(--ink) 6px, transparent 6.5px), var(--paper); }
 /* Light blue for the current word, the selected tab and the current clue */
-html[data-skin][data-game="crosswords"][data-game][data-game] body .cell.inword:not(.active) { background: #AAEDFD !important; }
-html[data-skin][data-game][data-game][data-game] .clues li.current, html[data-skin][data-game][data-game][data-game] .clues li.current * { background-color: #AAEDFD; color: var(--ink) !important; }
+html[data-skin][data-game="crosswords"][data-game][data-game] body .cell.inword:not(.active) { background: #71B3F9 !important; }
+html[data-skin][data-game][data-game][data-game] .clues li.current, html[data-skin][data-game][data-game][data-game] .clues li.current * { background-color: #71B3F9; color: var(--ink) !important; }
 html[data-skin][data-game][data-game][data-game] .clues li.current .len { color: var(--muted) !important; }
-@media (min-width: 641px) and (hover: hover) { html[data-skin][data-game][data-game][data-game] .clues li:not(.current):hover, html[data-skin][data-game][data-game][data-game] .clues li:not(.current):hover * { background-color: #DFDEE3; color: var(--ink) !important; } }
+@media (min-width: 641px) and (hover: hover) { html[data-skin][data-game][data-game][data-game] .clues li:not(.current):hover, html[data-skin][data-game][data-game][data-game] .clues li:not(.current):hover * { background-color: #F0E5D9; color: var(--ink) !important; } }
 /* Clues in one outlined box, with rounded Across / Down buttons inside */
 @media (min-width: 641px) {
   html[data-skin][data-game="crosswords"][data-game][data-game] body:not(.phone-play) .side { gap: 0; margin-top: 0; padding-top: 0; }
@@ -1329,8 +1329,8 @@ html[data-skin][data-game][data-game][data-game] .clues li.current .len { color:
   html[data-skin][data-game="crosswords"][data-game][data-game] body:not(.phone-play) .clue-tabs { display: flex; gap: 12px; padding: 14px 14px 12px; border: 1.5px solid var(--ink); border-bottom: 0; border-radius: 12px 12px 0 0; }
   html[data-skin][data-game="crosswords"][data-game][data-game] body:not(.phone-play) .clues { border: 1.5px solid var(--ink) !important; border-top: 0 !important; border-radius: 0 0 12px 12px; padding: 0 14px 14px; }
 }
-html[data-skin][data-game="crosswords"][data-game][data-game] body .clue-tabs button[role="tab"] { flex: 1; min-height: 44px; border: 0 !important; border-radius: 999px !important; background: #DFDEE3 !important; color: var(--ink) !important; filter: none !important; text-transform: uppercase; letter-spacing: .12em; font-weight: 500; }
-html[data-skin][data-game="crosswords"][data-game][data-game] body .clue-tabs button[role="tab"][aria-selected="true"] { background: #AAEDFD !important; font-weight: 700; }
+html[data-skin][data-game="crosswords"][data-game][data-game] body .clue-tabs button[role="tab"] { flex: 1; min-height: 44px; border: 0 !important; border-radius: 999px !important; background: #F0E5D9 !important; color: var(--ink) !important; filter: none !important; text-transform: uppercase; letter-spacing: .12em; font-weight: 500; }
+html[data-skin][data-game="crosswords"][data-game][data-game] body .clue-tabs button[role="tab"][aria-selected="true"] { background: #71B3F9 !important; font-weight: 700; }
 @media (min-width: 641px) {
   /* top of the buttons lines up with the top of the grid */
   html[data-skin][data-game="crosswords"][data-game][data-game] body:not(.phone-play) .side { grid-row: 1 / 4; }
@@ -1348,19 +1348,19 @@ html[data-skin][data-game][data-game][data-game][data-game] body #grid .cell.ope
 html[data-skin][data-game][data-game][data-game][data-game] body #grid .cell .num { top: 2.5px !important; left: 2.75px !important; }
 /* auto-check on: plain blue dot, no ring */
 html[data-skin][data-game][data-game][data-game] body:has(#crossword, #top5, #scramble, #wordsearch):not(.phone-play) .actions #btnAuto[aria-pressed="true"]::before,
-html[data-skin] body.phone-play .actions #btnAuto[aria-pressed="true"]::before, #kb .kba[data-id="btnAuto"][aria-pressed="true"]::before { background: radial-gradient(circle at calc(100% - 10px) 50%, #AAEDFD 5px, transparent 5.5px), var(--paper) !important; }
+html[data-skin] body.phone-play .actions #btnAuto[aria-pressed="true"]::before, #kb .kba[data-id="btnAuto"][aria-pressed="true"]::before { background: radial-gradient(circle at calc(100% - 10px) 50%, #71B3F9 5px, transparent 5.5px), var(--paper) !important; }
 /* reset button: light blue, lime on hover */
-html[data-skin][data-game][data-game][data-game][data-game] body .actions .ibtn.ibtn { background: #AAEDFD !important; transition: background-color .15s; }
+html[data-skin][data-game][data-game][data-game][data-game] body .actions .ibtn.ibtn { background: #71B3F9 !important; transition: background-color .15s; }
 /* Reveal letter / Reveal word: lime on hover */
 @media (min-width: 641px) and (hover: hover) {
-  html[data-skin][data-game][data-game][data-game][data-game] body .actions .ibtn.ibtn:hover { background: #E6F67C !important; }
-  html[data-skin][data-game][data-game][data-game][data-game] body .actions :is(#btnLetter, #btnReveal):hover { background: #E6F67C !important; border-color: #E6F67C !important; color: var(--ink) !important; }
+  html[data-skin][data-game][data-game][data-game][data-game] body .actions .ibtn.ibtn:hover { background: #DBF488 !important; }
+  html[data-skin][data-game][data-game][data-game][data-game] body .actions :is(#btnLetter, #btnReveal):hover { background: #DBF488 !important; border-color: #DBF488 !important; color: var(--ink) !important; }
 }
 
 /* ============ Preview: Top 5 (designer notes, 30 Nov) ============ */
 html[data-skin][data-game][data-game][data-game][data-game] .t5-heart svg { fill: #FF0200; stroke: #FF0200; }
 html[data-skin][data-game][data-game][data-game][data-game] .t5-heart.lost svg { fill: none; }
-html[data-skin][data-game][data-game][data-game] body .t5-hint-ic { background: #69D470 !important; color: var(--ink) !important; transition: background-color .15s, color .15s; }
+html[data-skin][data-game][data-game][data-game] body .t5-hint-ic { background: #71C36D !important; color: var(--ink) !important; transition: background-color .15s, color .15s; }
 /* only the bulb reacts to hover; the row itself does not */
 html[data-skin][data-game][data-game][data-game] body .t5-hint-ic { border: 0; padding: 0; cursor: pointer; font: inherit; }
 @media (min-width: 641px) and (hover: hover) { html[data-skin][data-game][data-game][data-game] body .t5-row .t5-hint-ic:hover { background: var(--ink) !important; color: #fff !important; } }
@@ -1372,8 +1372,8 @@ html[data-skin][data-game][data-game][data-game] body .t5-row.pickable { cursor:
 html[data-skin][data-game][data-game][data-game][data-game] body .t5-row.picked { background: #fff !important; }
 @media (min-width: 641px) and (hover: hover) { html[data-skin][data-game][data-game][data-game][data-game] body .t5-row.pickable:hover { outline: 2px dashed var(--ink); outline-offset: 1px; } }
 /* Top 5 Guess button: grey, green on hover */
-html[data-skin][data-game][data-game][data-game][data-game] body #t5Form button[type="submit"] { background: #DFDEE3 !important; border-color: #DFDEE3 !important; color: var(--ink) !important; transition: background-color .15s; }
-@media (min-width: 641px) and (hover: hover) { html[data-skin][data-game][data-game][data-game][data-game] body #t5Form button[type="submit"]:hover { background: #69D470 !important; border-color: #69D470 !important; } }
+html[data-skin][data-game][data-game][data-game][data-game] body #t5Form button[type="submit"] { background: #F0E5D9 !important; border-color: #F0E5D9 !important; color: var(--ink) !important; transition: background-color .15s; }
+@media (min-width: 641px) and (hover: hover) { html[data-skin][data-game][data-game][data-game][data-game] body #t5Form button[type="submit"]:hover { background: #71C36D !important; border-color: #71C36D !important; } }
 /* Top 5: "How to play" at the bottom of the right column, lined up with the bottom of the list (computer only) */
 @media (min-width: 641px) {
   html[data-skin][data-game][data-game][data-game][data-game] body .t5-side > .t5-rules { margin-top: auto !important; margin-bottom: 0 !important; border-top: 1.5px solid var(--ink) !important; border-bottom: 1.5px solid var(--ink) !important; }
@@ -1387,13 +1387,13 @@ html[data-skin][data-game][data-game][data-game][data-game] body #t5Form button[
   html[data-skin] body :is(.sc-filter, .sc-game, .sc-end, .sc-rules) { max-width: none; margin-left: 0; margin-right: 0; }
 }
 /* Hint: a bulb button like Top 5 (green, black on hover with a white bulb) */
-html[data-skin][data-game][data-game][data-game][data-game] body .sc-game .actions #scHint.sc-hint-ic { width: 44px; height: 44px; min-width: 44px; flex: 0 0 44px !important; align-self: center; padding: 0 !important; display: inline-flex; align-items: center; justify-content: center; border: 0 !important; border-radius: 10px !important; background: #E6F67C !important; color: var(--ink) !important; box-shadow: none !important; transition: background-color .15s, color .15s; }
+html[data-skin][data-game][data-game][data-game][data-game] body .sc-game .actions #scHint.sc-hint-ic { width: 44px; height: 44px; min-width: 44px; flex: 0 0 44px !important; align-self: center; padding: 0 !important; display: inline-flex; align-items: center; justify-content: center; border: 0 !important; border-radius: 10px !important; background: #DBF488 !important; color: var(--ink) !important; box-shadow: none !important; transition: background-color .15s, color .15s; }
 html[data-skin] body #scHint.sc-hint-ic svg { display: block; filter: none !important; }
 /* Delete: red on hover. Skip: light green on hover */
 @media (min-width: 641px) and (hover: hover) {
   html[data-skin][data-game][data-game][data-game][data-game] body .sc-game .actions #scHint.sc-hint-ic:not(:disabled):hover { background: var(--ink) !important; color: #fff !important; }
   html[data-skin][data-game][data-game][data-game][data-game] body .sc-game .actions #scClear:not(:disabled):hover { background: #FF0200 !important; border-color: #FF0200 !important; color: var(--ink) !important; }
-  html[data-skin][data-game][data-game][data-game][data-game] body .sc-game .actions #scSkip:not(:disabled):hover { background: #E6F67C !important; border-color: #E6F67C !important; color: var(--ink) !important; }
+  html[data-skin][data-game][data-game][data-game][data-game] body .sc-game .actions #scSkip:not(:disabled):hover { background: #DBF488 !important; border-color: #DBF488 !important; color: var(--ink) !important; }
 }
 /* Scramble: Delete on the left, Hint and Skip side by side in the right corner */
 html[data-skin][data-game][data-game][data-game][data-game] body .sc-game .actions { align-self: stretch; width: 100%; display: flex; flex-wrap: nowrap; justify-content: flex-start; gap: 10px; }
@@ -1403,14 +1403,14 @@ html[data-skin][data-game][data-game][data-game][data-game] body .sc-game .actio
 html[data-skin][data-game][data-game][data-game][data-game] body .sc-game .actions { margin-top: 24px; }
 html[data-skin][data-game][data-game][data-game][data-game] body .sc-game .actions #scHint.sc-hint-ic { width: 49px; height: 49px; min-width: 49px; flex: 0 0 49px !important; }
 /* Scramble: Skip like the hint (lime, no outline); Delete white with no outline, grey on hover. Hovers only where a mouse exists */
-html[data-skin][data-game][data-game][data-game][data-game] body .sc-game .actions #scSkip { background: #E6F67C !important; border-color: transparent !important; color: var(--ink) !important; box-shadow: none !important; }
+html[data-skin][data-game][data-game][data-game][data-game] body .sc-game .actions #scSkip { background: #DBF488 !important; border-color: transparent !important; color: var(--ink) !important; box-shadow: none !important; }
 html[data-skin][data-game][data-game][data-game][data-game] body .sc-game .actions #scClear { background: #fff !important; border-color: transparent !important; color: var(--ink) !important; box-shadow: none !important; }
 @media (min-width: 641px) and (hover: hover) {
   html[data-skin][data-game][data-game][data-game][data-game] body .sc-game .actions #scSkip:not(:disabled):hover { background: var(--ink) !important; border-color: var(--ink) !important; color: #fff !important; }
-  html[data-skin][data-game][data-game][data-game][data-game] body .sc-game .actions #scClear:not(:disabled):hover { background: #DFDEE3 !important; border-color: transparent !important; }
+  html[data-skin][data-game][data-game][data-game][data-game] body .sc-game .actions #scClear:not(:disabled):hover { background: #F0E5D9 !important; border-color: transparent !important; }
 }
 /* Crossword: "Reveal letter" is a bulb button, like the hints in Top 5 and Scramble */
-html[data-skin][data-game][data-game][data-game][data-game] body .actions #btnLetter.hint-ic { width: 44px; height: 44px; min-width: 44px; flex: 0 0 44px; padding: 0 !important; display: inline-flex; align-items: center; justify-content: center; border: 0 !important; border-radius: 10px !important; background: #E6F67C !important; color: var(--ink) !important; box-shadow: none !important; transition: background-color .15s, color .15s; }
+html[data-skin][data-game][data-game][data-game][data-game] body .actions #btnLetter.hint-ic { width: 44px; height: 44px; min-width: 44px; flex: 0 0 44px; padding: 0 !important; display: inline-flex; align-items: center; justify-content: center; border: 0 !important; border-radius: 10px !important; background: #DBF488 !important; color: var(--ink) !important; box-shadow: none !important; transition: background-color .15s, color .15s; }
 html[data-skin] body #btnLetter.hint-ic svg { display: block; filter: none !important; }
 @media (min-width: 641px) and (hover: hover) { html[data-skin][data-game][data-game][data-game][data-game] body .actions #btnLetter.hint-ic:not(:disabled):hover { background: var(--ink) !important; color: #fff !important; } }
 
@@ -1425,11 +1425,11 @@ html[data-skin] body :is(button, a) svg, html[data-skin] body :is(button, a) svg
 @media (prefers-reduced-motion: reduce) { html[data-skin] body * { transition-duration: 0s !important; } }
 
 /* Crossword: "Reveal word" is grey, light green on hover */
-html[data-skin][data-game][data-game][data-game][data-game] body .actions #btnReveal { background: #DFDEE3 !important; border-color: #DFDEE3 !important; color: var(--ink) !important; box-shadow: none !important; }
+html[data-skin][data-game][data-game][data-game][data-game] body .actions #btnReveal { background: #F0E5D9 !important; border-color: #F0E5D9 !important; color: var(--ink) !important; box-shadow: none !important; }
 /* Across / Down tabs: the unselected one turns light blue on hover */
 @media (min-width: 641px) and (hover: hover) {
-  html[data-skin][data-game][data-game][data-game][data-game] body .actions #btnReveal:not(:disabled):hover { background: #E6F67C !important; border-color: #E6F67C !important; }
-  html[data-skin][data-game="crosswords"][data-game][data-game] body .clue-tabs button[role="tab"][aria-selected="false"]:hover { background: #AAEDFD !important; }
+  html[data-skin][data-game][data-game][data-game][data-game] body .actions #btnReveal:not(:disabled):hover { background: #DBF488 !important; border-color: #DBF488 !important; }
+  html[data-skin][data-game="crosswords"][data-game][data-game] body .clue-tabs button[role="tab"][aria-selected="false"]:hover { background: #71B3F9 !important; }
 }
 
 /* Crossword: a highlighted (light blue) box turns black on hover, like the others */
@@ -1442,12 +1442,12 @@ html[data-skin][data-game="crosswords"][data-game][data-game] body .below .howto
 html[data-skin][data-game="crosswords"][data-game][data-game] body .below .howto + .more { margin-top: 40px !important; }
 
 /* Word Search: grey word boxes, bulb hint, grey Give up, square letter boxes */
-html[data-skin][data-game][data-game][data-game][data-game] body .ws-w { background: #DFDEE3 !important; border: 0 !important; border-radius: 10px !important; }
+html[data-skin][data-game][data-game][data-game][data-game] body .ws-w { background: #F0E5D9 !important; border: 0 !important; border-radius: 10px !important; }
 html[data-skin][data-game][data-game][data-game][data-game] body .ws-cell { aspect-ratio: 1 / 1; border: 1.5px solid var(--ink) !important; border-radius: 4px !important; }
 html[data-skin][data-game][data-game][data-game][data-game] body .ws-game .actions { align-items: center; }
-html[data-skin][data-game][data-game][data-game][data-game] body .ws-game .actions #wsHint.ws-hint-ic { width: 44px; height: 44px; min-width: 44px; flex: 0 0 44px; padding: 0 !important; display: inline-flex; align-items: center; justify-content: center; border: 0 !important; border-radius: 10px !important; background: #E6F67C !important; color: var(--ink) !important; box-shadow: none !important; filter: none !important; }
+html[data-skin][data-game][data-game][data-game][data-game] body .ws-game .actions #wsHint.ws-hint-ic { width: 44px; height: 44px; min-width: 44px; flex: 0 0 44px; padding: 0 !important; display: inline-flex; align-items: center; justify-content: center; border: 0 !important; border-radius: 10px !important; background: #DBF488 !important; color: var(--ink) !important; box-shadow: none !important; filter: none !important; }
 html[data-skin] body #wsHint.ws-hint-ic svg { display: block; }
-html[data-skin][data-game][data-game][data-game][data-game] body .ws-game .actions #wsGive { height: 44px; min-height: 44px; padding: 0 20px !important; border: 0 !important; border-radius: 10px !important; background: #DFDEE3 !important; color: var(--ink) !important; box-shadow: none !important; }
+html[data-skin][data-game][data-game][data-game][data-game] body .ws-game .actions #wsGive { height: 44px; min-height: 44px; padding: 0 20px !important; border: 0 !important; border-radius: 10px !important; background: #F0E5D9 !important; color: var(--ink) !important; box-shadow: none !important; }
 @media (min-width: 641px) and (hover: hover) {
   html[data-skin][data-game][data-game][data-game][data-game] body .ws-game .actions #wsHint.ws-hint-ic:not(:disabled):hover,
   html[data-skin][data-game][data-game][data-game][data-game] body .ws-game .actions #wsGive:not(:disabled):hover { background: var(--ink) !important; color: #fff !important; }
@@ -1461,12 +1461,12 @@ html[data-skin][data-game][data-game][data-game][data-game] body .ws-game .actio
 html[data-skin][data-game][data-game][data-game][data-game] body .ws-cell.nope { animation: ws-nope .24s cubic-bezier(.45, 0, .55, 1) 5 alternate both; transition: none !important; }
 @keyframes ws-nope { from { background-color: #FF0200; border-color: #FF0200; color: #fff; } to { background-color: var(--card); border-color: var(--ink); color: var(--ink); } }
 @media (prefers-reduced-motion: reduce) { html[data-skin] body .ws-cell.nope { animation: none; background: #FF0200 !important; color: #fff !important; } }
-html[data-skin][data-game][data-game][data-game][data-game] body :is(.ws-cell.found, .ws-cell.f0, .ws-cell.f1, .ws-cell.f2, .ws-cell.f3, .ws-cell.f4, .ws-cell.f5) { background: #69D470 !important; color: var(--ink) !important; }
-html[data-skin][data-game][data-game][data-game][data-game] body .ws-w.found { background: #69D470 !important; color: var(--ink) !important; }
+html[data-skin][data-game][data-game][data-game][data-game] body :is(.ws-cell.found, .ws-cell.f0, .ws-cell.f1, .ws-cell.f2, .ws-cell.f3, .ws-cell.f4, .ws-cell.f5) { background: #71C36D !important; color: var(--ink) !important; }
+html[data-skin][data-game][data-game][data-game][data-game] body .ws-w.found { background: #71C36D !important; color: var(--ink) !important; }
 html[data-skin][data-game][data-game][data-game][data-game] body .ws-msg.bad { color: #FF0200 !important; }
 
 /* Word Search: first tapped letter uses the same grey as the rest of the site; word chips filled at 50% */
-html[data-skin][data-game][data-game][data-game][data-game] body .ws-cell.anchor { background: #DFDEE3 !important; border-style: solid !important; outline: 0 !important; }
+html[data-skin][data-game][data-game][data-game][data-game] body .ws-cell.anchor { background: #F0E5D9 !important; border-style: solid !important; outline: 0 !important; }
 html[data-skin][data-game][data-game][data-game][data-game] body .ws-w { background: rgb(223 222 227 / .5) !important; }
 html[data-skin][data-game][data-game][data-game][data-game] body .ws-w.found { background: rgb(105 212 112 / .5) !important; }
 html[data-skin][data-game][data-game][data-game][data-game] body :is(.ws-w, .ws-w.found) { color: rgb(28 26 23 / .5) !important; text-decoration-color: rgb(28 26 23 / .5); }
@@ -1482,10 +1482,10 @@ html[data-skin][data-game][data-game][data-game][data-game] body :is(.howto, .t5
 html[data-skin][data-game][data-game][data-game][data-game] body.phone-play #kb .kbtop { display: flex; align-items: center; gap: 4px; }
 html[data-skin][data-game][data-game][data-game][data-game] body.phone-play #kb .kbscroll { flex: 1 1 auto; min-width: 0; display: flex; align-items: center; gap: 6px; overflow: visible !important; -webkit-mask: none !important; mask: none !important; padding: 0 !important; }
 html[data-skin][data-game][data-game][data-game][data-game] body.phone-play #kb .kba { height: 40px !important; min-height: 40px; margin: 0 !important; border: 0 !important; border-radius: 10px !important; box-shadow: none !important; font-size: 12.5px !important; line-height: 1 !important; color: var(--ink) !important; display: inline-flex !important; align-items: center; justify-content: center; white-space: nowrap; }
-html[data-skin][data-game][data-game][data-game][data-game] body.phone-play #kb .kba[data-id="btnLetter"] { flex: 0 0 40px !important; width: 40px; padding: 0 !important; background: #E6F67C !important; }
-html[data-skin][data-game][data-game][data-game][data-game] body.phone-play #kb .kba[data-id="btnReveal"] { flex: 0 1 auto !important; padding: 0 12px !important; background: #DFDEE3 !important; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
-html[data-skin][data-game][data-game][data-game][data-game] body.phone-play #kb .kba:is([data-id="btnClear"], [data-id="btnClearWord"]) { flex: 0 0 40px !important; width: 40px; padding: 0 !important; border-radius: 999px !important; background: #AAEDFD !important; }
-html[data-skin][data-game][data-game][data-game][data-game] body.phone-play #kb .kba[data-id="btnAuto"] { flex: 0 1 auto !important; min-width: 0; gap: 6px !important; padding: 0 10px !important; background: #DFDEE3 !important; overflow: hidden; }
+html[data-skin][data-game][data-game][data-game][data-game] body.phone-play #kb .kba[data-id="btnLetter"] { flex: 0 0 40px !important; width: 40px; padding: 0 !important; background: #DBF488 !important; }
+html[data-skin][data-game][data-game][data-game][data-game] body.phone-play #kb .kba[data-id="btnReveal"] { flex: 0 1 auto !important; padding: 0 12px !important; background: #F0E5D9 !important; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+html[data-skin][data-game][data-game][data-game][data-game] body.phone-play #kb .kba:is([data-id="btnClear"], [data-id="btnClearWord"]) { flex: 0 0 40px !important; width: 40px; padding: 0 !important; border-radius: 999px !important; background: #71B3F9 !important; }
+html[data-skin][data-game][data-game][data-game][data-game] body.phone-play #kb .kba[data-id="btnAuto"] { flex: 0 1 auto !important; min-width: 0; gap: 6px !important; padding: 0 10px !important; background: #F0E5D9 !important; overflow: hidden; }
 html[data-skin][data-game][data-game][data-game][data-game] body.phone-play #kb .kba[data-id="btnAuto"]::before { width: 30px !important; height: 18px !important; flex: none; }
 html[data-skin][data-game][data-game][data-game][data-game] body.phone-play #kb .kbx { flex: 0 0 32px !important; width: 32px; height: 40px !important; }
 html[data-skin][data-game][data-game][data-game][data-game]:lang(ka) body.phone-play #kb .kba:is([data-id="btnReveal"], [data-id="btnAuto"]) { font-size: 11.5px !important; padding: 0 8px !important; letter-spacing: -0.01em; }
@@ -1510,8 +1510,8 @@ html[data-skin][data-game][data-game][data-game][data-game] body:not(.phone-play
 
 /* End-of-game popups: Share turns green on hover, Play again turns light green */
 @media (min-width: 641px) and (hover: hover){
-html[data-skin][data-game][data-game][data-game][data-game][data-game] body #winShare:hover, html[data-skin][data-game][data-game][data-game][data-game][data-game] body #btnShareResult:hover, html[data-skin][data-game][data-game][data-game][data-game][data-game] body #t5Share:hover, html[data-skin][data-game][data-game][data-game][data-game][data-game] body #scShare:hover, html[data-skin][data-game][data-game][data-game][data-game][data-game] body #wsShare:hover { background: #69D470 !important; border-color: #69D470 !important; color: var(--ink) !important; }
-html[data-skin][data-game][data-game][data-game][data-game][data-game] body #winNext:hover, html[data-skin][data-game][data-game][data-game][data-game][data-game] body #btnNextResult:hover, html[data-skin][data-game][data-game][data-game][data-game][data-game] body #t5Again:hover, html[data-skin][data-game][data-game][data-game][data-game][data-game] body #scAgain:hover, html[data-skin][data-game][data-game][data-game][data-game][data-game] body #wsAgain:hover { background: #E6F67C !important; border-color: #E6F67C !important; color: var(--ink) !important; }
+html[data-skin][data-game][data-game][data-game][data-game][data-game] body #winShare:hover, html[data-skin][data-game][data-game][data-game][data-game][data-game] body #btnShareResult:hover, html[data-skin][data-game][data-game][data-game][data-game][data-game] body #t5Share:hover, html[data-skin][data-game][data-game][data-game][data-game][data-game] body #scShare:hover, html[data-skin][data-game][data-game][data-game][data-game][data-game] body #wsShare:hover { background: #71C36D !important; border-color: #71C36D !important; color: var(--ink) !important; }
+html[data-skin][data-game][data-game][data-game][data-game][data-game] body #winNext:hover, html[data-skin][data-game][data-game][data-game][data-game][data-game] body #btnNextResult:hover, html[data-skin][data-game][data-game][data-game][data-game][data-game] body #t5Again:hover, html[data-skin][data-game][data-game][data-game][data-game][data-game] body #scAgain:hover, html[data-skin][data-game][data-game][data-game][data-game][data-game] body #wsAgain:hover { background: #DBF488 !important; border-color: #DBF488 !important; color: var(--ink) !important; }
 }
 
 /* "Show more" on the Crosswords page uses the home page "See more →" style */
@@ -1532,7 +1532,7 @@ html[data-skin][data-game][data-game][data-game][data-game][data-game] body #scE
 
 /* Phone Crosswords page: the daily crossword and each section's first illustrated card are light blue */
 @media (max-width: 640px) {
-html[data-skin][data-game][data-game][data-game][data-game][data-game] body main:not(.hub) a.daily-card.daily-card.daily-card.daily-card, html[data-skin][data-game][data-game][data-game][data-game][data-game] body main:not(.hub) a.daily-card.daily-card.daily-card.is-solved, html[data-skin][data-game][data-game][data-game][data-game][data-game] body main:not(.hub) .topic-group .list li.feature a, html[data-skin][data-game][data-game][data-game][data-game][data-game] body main:not(.hub) .topic-group .list li.feature a.is-solved { background: #AAEDFD !important; border-color: #AAEDFD !important; }
+html[data-skin][data-game][data-game][data-game][data-game][data-game] body main:not(.hub) a.daily-card.daily-card.daily-card.daily-card, html[data-skin][data-game][data-game][data-game][data-game][data-game] body main:not(.hub) a.daily-card.daily-card.daily-card.is-solved, html[data-skin][data-game][data-game][data-game][data-game][data-game] body main:not(.hub) .topic-group .list li.feature a, html[data-skin][data-game][data-game][data-game][data-game][data-game] body main:not(.hub) .topic-group .list li.feature a.is-solved { background: #71B3F9 !important; border-color: #71B3F9 !important; }
 }
 
 /* Test: English UI titles in Poppins SemiBold instead of Ranchers. The logo and the illustrations keep Ranchers. */
@@ -1558,7 +1558,7 @@ html[data-skin][data-game][data-game][data-game][data-game]:lang(ka) body :is(.g
 @font-face { font-family: "Poppins S"; font-weight: 100 900; font-display: swap; size-adjust: 90%; src: url("/fonts/paper/poppins-500.woff2") format("woff2"); }
 
 /* Crossword grid as one rectangle: no padding, a black frame round the whole grid, empty squares grey */
-html[data-skin][data-game][data-game][data-game][data-game][data-game] body #grid { padding: 0 !important; background: #DFDEE3 !important; box-shadow: 0 0 0 .5px var(--ink), inset 0 0 0 .5px var(--ink) !important; /* same 1px line as the squares, centred on the edge */ border: 0 !important; border-radius: 0 !important; }
+html[data-skin][data-game][data-game][data-game][data-game][data-game] body #grid { padding: 0 !important; background: #F0E5D9 !important; box-shadow: 0 0 0 .5px var(--ink), inset 0 0 0 .5px var(--ink) !important; /* same 1px line as the squares, centred on the edge */ border: 0 !important; border-radius: 0 !important; }
 html[data-skin][data-game][data-game][data-game][data-game][data-game] body #grid .cell:not(.open) { background: transparent !important; } /* the grey comes from the grid behind, so empty squares never cover the letter squares' lines */
 /* Crossword square lines match the 1px outlines used everywhere else (browsers draw the 1.5px borders as 1px) */
 html[data-skin][data-game][data-game][data-game][data-game][data-game] body #grid .cell.open { box-shadow: 0 0 0 .5px var(--ink), inset 0 0 0 .5px var(--ink) !important; }
@@ -1584,9 +1584,9 @@ html[data-skin][data-game][data-game][data-game][data-game][data-game] body .act
 html[data-skin][data-game][data-game][data-game][data-game][data-game] body .actions #wordTools { display: contents !important; }
 html[data-skin][data-game][data-game][data-game][data-game][data-game] body .actions #btnLetter { order: 1; } html[data-skin][data-game][data-game][data-game][data-game][data-game] body .actions #btnReveal { order: 2; } html[data-skin][data-game][data-game][data-game][data-game][data-game] body .actions #btnClearWord { order: 3; } html[data-skin][data-game][data-game][data-game][data-game][data-game] body .actions #btnClear { order: 4; } html[data-skin][data-game][data-game][data-game][data-game][data-game] body:has(#crossword) .actions #btnAuto { order: 5; }
 html[data-skin][data-game][data-game][data-game][data-game][data-game] body .actions #btnReveal { flex: 1 1 auto !important; min-width: 0; height: 44px !important; min-height: 44px !important; border-radius: 999px !important; }
-html[data-skin][data-game][data-game][data-game][data-game][data-game] body:has(#crossword) .actions #btnAuto { flex: 0 0 auto !important; height: 44px !important; min-height: 44px !important; margin: 0 !important; padding: 0 20px !important; border: 0 !important; border-radius: 999px !important; background: #DFDEE3 !important; color: var(--ink) !important; box-shadow: none !important; display: inline-flex !important; align-items: center; justify-content: center; gap: 0 !important; white-space: nowrap; }
+html[data-skin][data-game][data-game][data-game][data-game][data-game] body:has(#crossword) .actions #btnAuto { flex: 0 0 auto !important; height: 44px !important; min-height: 44px !important; margin: 0 !important; padding: 0 20px !important; border: 0 !important; border-radius: 999px !important; background: #F0E5D9 !important; color: var(--ink) !important; box-shadow: none !important; display: inline-flex !important; align-items: center; justify-content: center; gap: 0 !important; white-space: nowrap; }
 html[data-skin][data-game][data-game][data-game][data-game][data-game] body:has(#crossword) .actions #btnAuto::before, html[data-skin][data-game][data-game][data-game][data-game][data-game] body:has(#crossword) .actions #btnAuto::after { display: none !important; content: none !important; }
-html[data-skin][data-game][data-game][data-game][data-game][data-game] body:has(#crossword) .actions #btnAuto[aria-pressed="true"] { background: #69D470 !important; color: var(--ink) !important; }
+html[data-skin][data-game][data-game][data-game][data-game][data-game] body:has(#crossword) .actions #btnAuto[aria-pressed="true"] { background: #71C36D !important; color: var(--ink) !important; }
 @media (min-width: 641px) and (hover: hover) { html[data-skin][data-game][data-game][data-game][data-game][data-game] body:has(#crossword) .actions #btnAuto:hover { background: var(--ink) !important; color: #fff !important; } }
 html[data-skin][data-game][data-game][data-game][data-game][data-game] body.phone-play #kb .kba:is([data-id="btnReveal"], [data-id="btnAuto"]) { border-radius: 999px !important; }
 html[data-skin][data-game][data-game][data-game][data-game][data-game] body .actions:has(#btnAuto) { flex-wrap: wrap !important; }
@@ -1603,11 +1603,11 @@ html[data-skin][data-game][data-game][data-game][data-game][data-game]:lang(ka) 
 html[data-skin][data-game][data-game][data-game][data-game][data-game] body .clue-tabs { padding: 0 !important; gap: 0 !important; overflow: hidden; border-bottom: 1.5px solid var(--ink) !important; }
 html[data-skin][data-game][data-game][data-game][data-game][data-game] body .clue-tabs button { flex: 1 1 0 !important; margin: 0 !important; height: 52px !important; min-height: 52px !important; border: 0 !important; border-radius: 0 !important; box-shadow: none !important; background: transparent !important; }
 html[data-skin][data-game][data-game][data-game][data-game][data-game] body .clue-tabs button + button { border-left: 1.5px solid var(--ink) !important; }
-html[data-skin][data-game][data-game][data-game][data-game][data-game] body .clue-tabs button[aria-selected="true"] { background: #AAEDFD !important; }
-@media (hover: hover) { html[data-skin][data-game][data-game][data-game][data-game][data-game] body .clue-tabs button[aria-selected="false"]:hover { background: #DFDEE3 !important; } }
+html[data-skin][data-game][data-game][data-game][data-game][data-game] body .clue-tabs button[aria-selected="true"] { background: #71B3F9 !important; }
+@media (hover: hover) { html[data-skin][data-game][data-game][data-game][data-game][data-game] body .clue-tabs button[aria-selected="false"]:hover { background: #F0E5D9 !important; } }
 
 /* "All crosswords" back link: just an arrow in a grey circle (the words stay for screen readers) */
-html[data-skin][data-game][data-game][data-game][data-game][data-game] body .back:is([href$="crosswords.html"], [href$="crosswords/"]) { display: inline-flex !important; align-items: center; justify-content: center; flex: 0 0 auto; width: 40px !important; height: 40px !important; min-width: 40px; padding: 0 !important; border: 0 !important; border-radius: 50% !important; background: #DFDEE3 !important; color: var(--ink) !important; font-size: 0 !important; line-height: 0 !important; letter-spacing: 0 !important; text-decoration: none !important; overflow: hidden; }
+html[data-skin][data-game][data-game][data-game][data-game][data-game] body .back:is([href$="crosswords.html"], [href$="crosswords/"]) { display: inline-flex !important; align-items: center; justify-content: center; flex: 0 0 auto; width: 40px !important; height: 40px !important; min-width: 40px; padding: 0 !important; border: 0 !important; border-radius: 50% !important; background: #F0E5D9 !important; color: var(--ink) !important; font-size: 0 !important; line-height: 0 !important; letter-spacing: 0 !important; text-decoration: none !important; overflow: hidden; }
 html[data-skin][data-game][data-game][data-game][data-game][data-game] body .back:is([href$="crosswords.html"], [href$="crosswords/"])::before { content: ""; width: 18px; height: 18px; background: currentColor; -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M19 12H5M11 6l-6 6 6 6'/%3E%3C/svg%3E") center / contain no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M19 12H5M11 6l-6 6 6 6'/%3E%3C/svg%3E") center / contain no-repeat; }
 html[data-skin][data-game][data-game][data-game][data-game][data-game] body .back:is([href$="crosswords.html"], [href$="crosswords/"])::after { content: none !important; display: none !important; }
 @media (hover: hover) { html[data-skin][data-game][data-game][data-game][data-game][data-game] body .back:is([href$="crosswords.html"], [href$="crosswords/"]):hover { background: var(--ink) !important; color: #fff !important; } }
@@ -1631,16 +1631,16 @@ html[data-skin][data-game][data-game][data-game][data-game][data-game]:lang(ka) 
 @media (min-width: 641px) { html[data-skin][data-game][data-game][data-game][data-game][data-game] body:has(#crossword, #top5, #scramble, #wordsearch):not(.phone-play) .topbar .top-right { top: 14px !important; height: 72px !important; display: flex !important; align-items: center !important; margin: 0 !important; } }
 
 /* Today's mix daily card: light blue; on hover it turns green and the drawing turns light blue */
-html[data-skin][data-game][data-game][data-game][data-game][data-game] body main a.daily-card.daily-card.daily-card.daily-card { background: #AAEDFD !important; }
-@media (hover: hover) { html[data-skin][data-game][data-game][data-game][data-game][data-game] body main a.daily-card.daily-card.daily-card.daily-card:hover { background: #69D470 !important; border-color: var(--ink) !important; color: var(--ink) !important; } html[data-skin][data-game][data-game][data-game][data-game][data-game] body main a.daily-card.daily-card.daily-card.daily-card:hover :is(.kicker, .name, .status, .cta, .meta-line) { color: var(--ink) !important; } html[data-skin][data-game][data-game][data-game][data-game][data-game] body main a.daily-card.daily-card.daily-card.daily-card:hover .kp-art, html[data-skin][data-game][data-game][data-game][data-game][data-game] body main a.daily-card.daily-card.daily-card.daily-card:hover .kp-art * { --art-fill: #AAEDFD; --sk-a: #AAEDFD; --sk-b: #AAEDFD; } }
-@media (hover: hover) { html[data-skin][data-game][data-game][data-game][data-game][data-game] body main a.daily-card.daily-card.daily-card.daily-card:hover .level { background: #AAEDFD !important; } }
+html[data-skin][data-game][data-game][data-game][data-game][data-game] body main a.daily-card.daily-card.daily-card.daily-card { background: #71B3F9 !important; }
+@media (hover: hover) { html[data-skin][data-game][data-game][data-game][data-game][data-game] body main a.daily-card.daily-card.daily-card.daily-card:hover { background: #71C36D !important; border-color: var(--ink) !important; color: var(--ink) !important; } html[data-skin][data-game][data-game][data-game][data-game][data-game] body main a.daily-card.daily-card.daily-card.daily-card:hover :is(.kicker, .name, .status, .cta, .meta-line) { color: var(--ink) !important; } html[data-skin][data-game][data-game][data-game][data-game][data-game] body main a.daily-card.daily-card.daily-card.daily-card:hover .kp-art, html[data-skin][data-game][data-game][data-game][data-game][data-game] body main a.daily-card.daily-card.daily-card.daily-card:hover .kp-art * { --art-fill: #71B3F9; --sk-a: #71B3F9; --sk-b: #71B3F9; } }
+@media (hover: hover) { html[data-skin][data-game][data-game][data-game][data-game][data-game] body main a.daily-card.daily-card.daily-card.daily-card:hover .level { background: #71B3F9 !important; } }
 
 /* Home page: no lines between the game sections */
 html[data-skin][data-game][data-game][data-game][data-game][data-game] body main.hub .topic-group > h2 { border-top: 0 !important; }
 
 /* Today's mix card: no outline (border takes the card colour, also on hover) */
-html[data-skin][data-game][data-game][data-game][data-game][data-game] body main a.daily-card.daily-card.daily-card.daily-card { border-color: #AAEDFD !important; box-shadow: none !important; }
-@media (hover: hover) { html[data-skin][data-game][data-game][data-game][data-game][data-game] body main a.daily-card.daily-card.daily-card.daily-card:hover { border-color: #69D470 !important; } }
+html[data-skin][data-game][data-game][data-game][data-game][data-game] body main a.daily-card.daily-card.daily-card.daily-card { border-color: #71B3F9 !important; box-shadow: none !important; }
+@media (hover: hover) { html[data-skin][data-game][data-game][data-game][data-game][data-game] body main a.daily-card.daily-card.daily-card.daily-card:hover { border-color: #71C36D !important; } }
 
 /* Header pencil: a small "write" wiggle every few seconds so people see it can be clicked; on hover it lifts and tilts */
 @keyframes kp-pen-nudge { 0%, 76%, 100% { transform: translate(0, 0) rotate(0deg); } 80% { transform: translate(2px, -3px) rotate(-8deg); } 84% { transform: translate(-1px, 0) rotate(5deg); } 88% { transform: translate(2px, -2px) rotate(-6deg); } 92% { transform: translate(0, 0) rotate(2deg); } }
@@ -1650,7 +1650,7 @@ html[data-skin][data-game][data-game][data-game][data-game][data-game] body .kp-
 @media (prefers-reduced-motion: reduce) { html[data-skin][data-game][data-game][data-game][data-game][data-game] body .kp-pen .kp-art { animation: none; } }
 
 /* Word search hint letter: the same light green as the hint button, no dashed outline or pulse */
-html[data-skin][data-game][data-game][data-game][data-game][data-game] body .ws-cell.hint { background: #E6F67C !important; color: var(--ink) !important; outline: 0 !important; border-style: solid !important; animation: none !important; box-shadow: none !important; }
+html[data-skin][data-game][data-game][data-game][data-game][data-game] body .ws-cell.hint { background: #DBF488 !important; color: var(--ink) !important; outline: 0 !important; border-style: solid !important; animation: none !important; box-shadow: none !important; }
 
 /* Top 5, Scramble and Word search: the time and counts sit in their own cells split by lines, like the crossword (time first) */
 @media (min-width: 641px) { html[data-skin][data-game][data-game][data-game][data-game][data-game] body:has(#top5, #scramble, #wordsearch):not(.phone-play) .kp-subbar .kp-sub-r { align-self: stretch !important; height: auto !important; gap: 0 !important; align-items: stretch !important; } html[data-skin][data-game][data-game][data-game][data-game][data-game] body:has(#top5, #scramble, #wordsearch):not(.phone-play) .kp-subbar .kp-sub-r .meta { display: contents !important; } html[data-skin][data-game][data-game][data-game][data-game][data-game] body:has(#top5, #scramble, #wordsearch):not(.phone-play) .kp-subbar .kp-sub-r :is(.pill, .meta > *) { display: flex !important; align-items: center; justify-content: center; margin: 0 !important; padding: 0 20px !important; border: 0 !important; border-left: 1.5px solid var(--ink) !important; border-radius: 0 !important; background: transparent !important; box-shadow: none !important; height: auto !important; white-space: nowrap; } html[data-skin][data-game][data-game][data-game][data-game][data-game] body:has(#top5, #scramble, #wordsearch):not(.phone-play) .kp-subbar .kp-sub-r :is(.sc-time, .ws-time) { order: 1; font-size: 20px !important; color: var(--ink) !important; } html[data-skin][data-game][data-game][data-game][data-game][data-game] body:has(#top5, #scramble, #wordsearch):not(.phone-play) .kp-subbar .kp-sub-r .pill { order: 2; font-size: 14px !important; color: var(--ink-2, #5b5446) !important; } html[data-skin][data-game][data-game][data-game][data-game][data-game] body:has(#top5, #scramble, #wordsearch):not(.phone-play) .kp-subbar .kp-sub-r .meta > .count { order: 3; font-size: 14px !important; } html[data-skin][data-game][data-game][data-game][data-game][data-game] body:has(#top5, #scramble, #wordsearch):not(.phone-play) .kp-subbar .kp-sub-r > :last-child, html[data-skin][data-game][data-game][data-game][data-game][data-game] body:has(#top5, #scramble, #wordsearch):not(.phone-play) .kp-subbar .kp-sub-r .meta > :last-child { } html[data-skin][data-game][data-game][data-game][data-game][data-game] body:has(#top5, #scramble, #wordsearch):not(.phone-play) .kp-subbar .kp-sub-r { padding-right: 0 !important; } }
@@ -1716,4 +1716,8 @@ html[data-skin][data-game][data-game][data-game][data-game][data-game] body .ws-
   html { --kp-logo-h: 54px; }
   .topbar .brand .kp-logo { width: auto; height: var(--kp-logo-h); max-width: 100%; }
   html[data-skin] body:not(:has(#crossword)) .topbar { padding: 10px 10px 10px 17px !important; } /* left 17px = the visible space to the right of the burger icon (the icon has built-in inner space) */
+}
+/* Phone home: the first illustrated card in each game section is filled with that game's colour, no outline */
+@media (max-width: 640px) {
+html[data-skin][data-game][data-game][data-game][data-game][data-game] body main.hub .topic-group:not(.hub-games) .list li.feature a, html[data-skin][data-game][data-game][data-game][data-game][data-game] body main.hub .topic-group:not(.hub-games) .list li.feature a.is-solved { background: var(--fill) !important; border-color: var(--fill) !important; }
 }
