@@ -17,7 +17,7 @@
   window.__kpShow = () => { cssOk = true; tryShow(); };
   const FONTS = ka ? ["ranchers", "firago-bold", "noto-sans-georgian-bold"] : ["ranchers", "poppins-400", "poppins-600"];
   document.write(FONTS.map((f) => '<link rel="preload" href="/fonts/paper/' + f + '.woff2" as="font" type="font/woff2" crossorigin>').join("") +
-    '<link rel="stylesheet" href="/paper.css?v=56" onload="__kpShow()" onerror="__kpShow()">');
+    '<link rel="stylesheet" href="/paper.css?v=57" onload="__kpShow()" onerror="__kpShow()">');
 })();
 (function () {
   const KA = document.documentElement.lang === "ka";
@@ -60,7 +60,7 @@
                   : '<span aria-current="true">Eng</span><span class="sep">|</span><a href="' + alt + '" hreflang="ka" lang="ka" title="ქართული">Geo</a>';
   const top = document.createElement("div");
   top.className = "topbar";
-  top.innerHTML = '<a class="brand" href="' + root + (KA ? "" : "en/") + '"><img class="kp-logo" src="/puzzles-logo-mobile.svg" alt="Puzzles.ge" width="507" height="370"></a><span class="top-right"><span class="pill-slot"></span><nav class="lang-switch" aria-label="' + (KA ? "ენა" : "Language") + '">' + LANG + "</nav></span>";
+  top.innerHTML = '<a class="brand" href="' + root + (KA ? "" : "en/") + '"><img class="kp-logo" src="/puzzles-logo-phone.svg" alt="Puzzles.ge" width="761" height="247"></a><span class="top-right"><span class="pill-slot"></span><nav class="lang-switch" aria-label="' + (KA ? "ენა" : "Language") + '">' + LANG + "</nav></span>";
   document.body.insertBefore(top, document.body.firstChild);
   document.documentElement.classList.add("with-top");
   document.write('<script src="/paper.js?v=15"><\/script>'); // loads the live newspaper look (see line 4)
