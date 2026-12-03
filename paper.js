@@ -126,7 +126,8 @@
   mast.className = "kp-mast";
   mast.innerHTML = '<div class="kp-mast-strip"></div>' + // the colour and language switches sit in this strip (placed by CSS)
     '<div class="kp-mast-grid"><div class="kp-cell kp-cell-l"><span class="kp-date kp-tag">' + (KA ? "საფეხბურთო თამაშები" : "Football games") + '</span><span class="kp-ballwrap">' + ART.ball + "</span></div>" +
-    '<a class="kp-name" href="' + home + '"><img class="kp-logo" src="/puzzles-logo.svg" alt="Puzzles.ge" width="887" height="247"></a>' +
+    '<a class="kp-name" href="' + home + '"><span class="kp-logo-wrap"><img class="kp-logo" src="/puzzles-logo-nodot.svg" alt="Puzzles.ge" width="887" height="247">' +
+    '<span class="kp-dot" aria-hidden="true"><svg viewBox="0 0 126.667 123.333"><rect x="1.5" y="1.5" width="123.667" height="120.333" rx="60.1667" fill="#AAEDFD" stroke="black" stroke-width="3"/></svg></span></span></a>' +
     '<div class="kp-cell kp-cell-r"><span class="kp-date">' + date + '</span><span class="kp-row"><span class="kp-pen">' + ART.pencil + '</span><span class="kp-est">Est. 2026</span></span></div></div>';
   // BALL-START
   // The ball in the masthead: click it and it drops, bounces slowly around the window; click (catch) it and it flies back to its place.
@@ -230,6 +231,43 @@
   // MENU-END
   document.body.insertBefore(mast, document.body.firstChild);
   kpBall(mast, KA);
+  kpDot(mast);
+  // DOT-START
+  // The blue dot in the desktop logo: drag it around inside the logo box; let go and it slides back to its place.
+  function kpDot(mast) {
+    const dot = mast.querySelector(".kp-dot"), box = mast.querySelector(".kp-name");
+    if (!dot || !box) return;
+    let drag = null, moved = false;
+    dot.addEventListener("pointerdown", (e) => {
+      if (e.button !== 0) return;
+      e.preventDefault();
+      const d = dot.getBoundingClientRect(), b = box.getBoundingClientRect(), cs = getComputedStyle(box);
+      const bl = parseFloat(cs.borderLeftWidth) || 0, br = parseFloat(cs.borderRightWidth) || 0;
+      // how far the dot may move each way so it stays inside the box (inside its side lines)
+      drag = { x: e.clientX, y: e.clientY, minX: b.left + bl - d.left, maxX: b.right - br - d.right, minY: b.top - d.top, maxY: b.bottom - d.bottom };
+      moved = false;
+      dot.setPointerCapture(e.pointerId);
+      dot.classList.add("is-dragging");
+    });
+    dot.addEventListener("pointermove", (e) => {
+      if (!drag) return;
+      const dx = Math.min(drag.maxX, Math.max(drag.minX, e.clientX - drag.x));
+      const dy = Math.min(drag.maxY, Math.max(drag.minY, e.clientY - drag.y));
+      if (Math.abs(dx) + Math.abs(dy) > 3) moved = true;
+      dot.style.transform = "translate(" + dx + "px," + dy + "px)";
+    });
+    const drop = () => {
+      if (!drag) return;
+      drag = null;
+      dot.classList.remove("is-dragging");
+      dot.style.transform = ""; // slides back (the slide is a CSS transition)
+    };
+    dot.addEventListener("pointerup", drop);
+    dot.addEventListener("pointercancel", drop);
+    // a drag is not a click: do not open the home page after dragging the dot
+    box.addEventListener("click", (e) => { if (moved && e.target.closest(".kp-dot")) { e.preventDefault(); moved = false; } });
+  }
+  // DOT-END
   // The pencil in the masthead turns on drawing (draw.js)
   const dj = document.createElement("script"); dj.src = "/draw.js?v=2"; document.head.appendChild(dj);
 
