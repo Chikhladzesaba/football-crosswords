@@ -233,39 +233,38 @@
   kpBall(mast, KA);
   kpDot(mast);
   // DOT-START
-  // The blue dot in the desktop logo: drag it around inside the logo box; let go and it slides back to its place.
+  // The blue dot in the desktop logo: click it and it drops and bounces inside the logo box (like the ball does in the window); click it again and it slides back.
   function kpDot(mast) {
     const dot = mast.querySelector(".kp-dot"), box = mast.querySelector(".kp-name");
-    if (!dot || !box) return;
-    let drag = null, moved = false;
-    dot.addEventListener("pointerdown", (e) => {
-      if (e.button !== 0) return;
-      e.preventDefault();
+    if (!dot || !box || (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches)) return;
+    const G = 900, BOUNCE = 0.65; // gravity (px/s2) and how much speed is kept after each bounce
+    let raf = 0, out = false;
+    function drop() {
       const d = dot.getBoundingClientRect(), b = box.getBoundingClientRect(), cs = getComputedStyle(box);
       const bl = parseFloat(cs.borderLeftWidth) || 0, br = parseFloat(cs.borderRightWidth) || 0;
       // how far the dot may move each way so it stays inside the box (inside its side lines)
-      drag = { x: e.clientX, y: e.clientY, minX: b.left + bl - d.left, maxX: b.right - br - d.right, minY: b.top - d.top, maxY: b.bottom - d.bottom };
-      moved = false;
-      dot.setPointerCapture(e.pointerId);
-      dot.classList.add("is-dragging");
-    });
-    dot.addEventListener("pointermove", (e) => {
-      if (!drag) return;
-      const dx = Math.min(drag.maxX, Math.max(drag.minX, e.clientX - drag.x));
-      const dy = Math.min(drag.maxY, Math.max(drag.minY, e.clientY - drag.y));
-      if (Math.abs(dx) + Math.abs(dy) > 3) moved = true;
-      dot.style.transform = "translate(" + dx + "px," + dy + "px)";
-    });
-    const drop = () => {
-      if (!drag) return;
-      drag = null;
-      dot.classList.remove("is-dragging");
+      const minX = b.left + bl - d.left, maxX = b.right - br - d.right, floor = b.bottom - d.bottom;
+      let x = 0, y = 0, vx = (Math.random() < .5 ? -1 : 1) * (120 + Math.random() * 120), vy = -260, last = performance.now();
+      out = true; dot.classList.add("is-out");
+      const tick = (t) => {
+        const dt = Math.min(0.034, (t - last) / 1000); last = t;
+        vy += G * dt; y += vy * dt; x += vx * dt;
+        if (y >= floor) { y = floor; vy = -vy * BOUNCE; vx *= 0.9; if (Math.abs(vy) < 60) vy = 0; }
+        if (x <= minX) { x = minX; vx = Math.abs(vx) * 0.8; } else if (x >= maxX) { x = maxX; vx = -Math.abs(vx) * 0.8; }
+        if (y >= floor && vy === 0) vx *= 0.94; // rolls to a stop on the bottom line
+        dot.style.transform = "translate(" + x + "px," + y + "px)";
+        if (y >= floor && vy === 0 && Math.abs(vx) < 5) return; // resting until it is clicked again
+        raf = requestAnimationFrame(tick);
+      };
+      raf = requestAnimationFrame(tick);
+    }
+    function back() {
+      cancelAnimationFrame(raf); out = false;
+      dot.classList.remove("is-out");
       dot.style.transform = ""; // slides back (the slide is a CSS transition)
-    };
-    dot.addEventListener("pointerup", drop);
-    dot.addEventListener("pointercancel", drop);
-    // a drag is not a click: do not open the home page after dragging the dot
-    box.addEventListener("click", (e) => { if (moved && e.target.closest(".kp-dot")) { e.preventDefault(); moved = false; } });
+    }
+    // a click on the dot drops it or brings it back; it never opens the home page
+    dot.addEventListener("click", (e) => { e.preventDefault(); e.stopPropagation(); out ? back() : drop(); });
   }
   // DOT-END
   // The pencil in the masthead turns on drawing (draw.js)
