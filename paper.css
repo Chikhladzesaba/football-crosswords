@@ -1710,7 +1710,7 @@ html[data-skin][data-game][data-game][data-game][data-game][data-game] body .ws-
 .kp-logo { display: block; height: auto; }
 .kp-mast-grid .kp-name .kp-logo { width: 280px; max-width: calc(100% - 32px); }
 .topbar .brand { line-height: 0; }
-/* Phone: the 4x3 logo (puzzles-logo-mobile.svg) fits inside the header with 10px padding on all four sides.
+/* Phone: the 2-row logo (puzzles-logo-phone.svg: PUZZ / LES.GE, same tiles as the desktop logo) fits inside the header with 10px padding on all four sides.
    The header keeps its original height (75px): 54px logo + 2 x 10px padding + 1px line. --kp-logo-h is the one number to change. */
 @media (max-width: 640px) {
   html { --kp-logo-h: 54px; }
