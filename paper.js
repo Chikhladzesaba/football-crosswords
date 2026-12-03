@@ -126,7 +126,7 @@
   mast.className = "kp-mast";
   mast.innerHTML = '<div class="kp-mast-strip"></div>' + // the colour and language switches sit in this strip (placed by CSS)
     '<div class="kp-mast-grid"><div class="kp-cell kp-cell-l"><span class="kp-date kp-tag">' + (KA ? "საფეხბურთო თამაშები" : "Football games") + '</span><span class="kp-ballwrap">' + ART.ball + "</span></div>" +
-    '<a class="kp-name" href="' + home + '"><span class="kp-title">Puzzles.ge</span></a>' +
+    '<a class="kp-name" href="' + home + '"><img class="kp-logo" src="/puzzles-logo.svg" alt="Puzzles.ge" width="887" height="247"></a>' +
     '<div class="kp-cell kp-cell-r"><span class="kp-date">' + date + '</span><span class="kp-row"><span class="kp-pen">' + ART.pencil + '</span><span class="kp-est">Est. 2026</span></span></div></div>';
   // BALL-START
   // The ball in the masthead: click it and it drops, bounces slowly around the window; click (catch) it and it flies back to its place.
