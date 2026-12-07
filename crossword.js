@@ -242,7 +242,11 @@
   function onCellTap(cell) {
     // Tapping the active square again flips between across and down
     if (state.cell === cell && cell.words.A && cell.words.D) select(cell, other(state.dir));
-    else select(cell, state.dir);
+    else {
+      // 7 Dec (Saba): a tap on a numbered square picks the word that starts there (14 -> 14 across), not the direction used last
+      const starts = ["A", "D"].filter((d) => cell.words[d] && cell.words[d].cells[0] === cell);
+      select(cell, starts.length === 1 ? starts[0] : state.dir);
+    }
   }
 
   function move(step) {
@@ -784,6 +788,17 @@
     const listBtn = arrow("list", "M8 6h12M8 12h12M8 18h12M3.5 6h.01M3.5 12h.01M3.5 18h.01", TXT.list); // all clues: lives in the clue bar, not among the letters
     listBtn.classList.add("bar-list"); listBtn.setAttribute("aria-pressed", "false");
     bar.append(arrow("prev", "m15 5-7 7 7 7", TXT.prev), txt, arrow("next", "m9 5 7 7-7 7", TXT.next)); // 7 Dec: no list button; a tap on the clue opens all clues
+    // 7 Dec (Saba): the clue bar is always as tall as the longest clue of this crossword, so the grid keeps one size when you switch clues
+    const sizeBar = () => {
+      const n = $("clueNum"), t = $("clueText"), keep = [n.textContent, t.textContent];
+      bar.style.removeProperty("min-height"); bar.style.removeProperty("height"); let h = 0;
+      words.forEach((w) => { n.textContent = w.num + w.dir; t.textContent = w.clue; h = Math.max(h, bar.offsetHeight); });
+      n.textContent = keep[0]; t.textContent = keep[1];
+      bar.style.setProperty("min-height", h + "px", "important"); bar.style.setProperty("height", h + "px", "important");
+    };
+    sizeBar();
+    let barW = innerWidth; addEventListener("resize", () => { if (innerWidth !== barW) { barW = innerWidth; sizeBar(); } });
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(sizeBar);
     // All clues popup (7 Dec): opens on a tap on the clue box; a tap on a clue jumps there and closes it
     const pop = document.createElement("div");
     pop.id = "cluePop"; pop.hidden = true; pop.setAttribute("role", "dialog"); pop.setAttribute("aria-modal", "true"); pop.setAttribute("aria-label", TXT.list);
@@ -875,7 +890,8 @@
     if (!document.body.classList.contains("phone-play")) return;
     if (document.body.classList.contains("own-kb")) { // the grid fills the screen width; a tall grid scrolls inside its box and follows the selected word by itself
       const box = gridEl.parentElement, line = 4;
-      const h = box.getBoundingClientRect().bottom - gridEl.getBoundingClientRect().top - line; // the whole grid fits in its box (7 Dec, Saba): no scrolling inside the grid
+      // measure the box, not where the grid sits now: the grid is centred, so a smaller grid sits lower and would make the next size smaller again
+      const sp = box.querySelector(".clue-spacer"), h = box.clientHeight - (sp ? sp.offsetHeight : 0) - line; // the whole grid fits in its box (7 Dec, Saba): no scrolling inside the grid
       const c = Math.max(14, Math.min(48, Math.floor((box.clientWidth - line) / P.cols), Math.floor(h / P.rows)));
       document.body.style.setProperty("--cell", c + "px");
     }
