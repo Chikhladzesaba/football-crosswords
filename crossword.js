@@ -95,7 +95,7 @@
           <div class="actions">
             <button class="primary" id="btnCheck" type="button">${T.check}</button>
             <span class="word-tools" id="wordTools">
-              <button id="btnLetter" class="hint-ic" type="button" aria-label="${T.letter}" title="${T.letter}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2V16h5v-.1c0-.8.4-1.5 1-2A6 6 0 0 0 12 3z"/></svg></button>
+              <button id="btnLetter" class="hint-ic" type="button" aria-label="${T.letter}" title="${T.letter}"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.24 14.91A8.15 8.15 0 1 1 17.76 14.91C17 15.8 16.4 16.3 16.4 17Q16.4 17.6 15.8 17.6H8.2Q7.6 17.6 7.6 17C7.6 16.3 7 15.8 6.24 14.91ZM8.6 18.4H15.4Q16 18.4 15.95 19L15.7 20.9C15.5 22.3 14.5 23 13.2 23H10.8C9.5 23 8.5 22.3 8.3 20.9L8.05 19Q8 18.4 8.6 18.4Z"/></svg></button>
               <button id="btnReveal" type="button">${T.reveal}</button>
               <button class="quiet ibtn" id="btnClearWord" type="button" hidden title="${T.clearWord}" aria-label="${T.clearWord}"><svg class="ic" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 12.5h10L18 7M9 7V4.5h6V7"/></svg><span class="lbl">${T.clearWord}</span></button>
               <button class="quiet ibtn" id="btnClear" type="button" title="${T.clear}" aria-label="${T.clear}"><svg class="ic" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 12a8.5 8.5 0 1 0 2.7-6.2"/><path d="M3.5 4v5h5"/></svg><span class="lbl">${T.clear}</span></button>
@@ -783,17 +783,54 @@
     txt.append($("clueNum"), $("clueText"));
     const listBtn = arrow("list", "M8 6h12M8 12h12M8 18h12M3.5 6h.01M3.5 12h.01M3.5 18h.01", TXT.list); // all clues: lives in the clue bar, not among the letters
     listBtn.classList.add("bar-list"); listBtn.setAttribute("aria-pressed", "false");
-    bar.append(listBtn, arrow("prev", "m15 5-7 7 7 7", TXT.prev), txt, arrow("next", "m9 5 7 7-7 7", TXT.next));
+    bar.append(arrow("prev", "m15 5-7 7 7 7", TXT.prev), txt, arrow("next", "m9 5 7 7-7 7", TXT.next)); // 7 Dec: no list button; a tap on the clue opens all clues
+    // All clues popup (7 Dec): opens on a tap on the clue box; a tap on a clue jumps there and closes it
+    const pop = document.createElement("div");
+    pop.id = "cluePop"; pop.hidden = true; pop.setAttribute("role", "dialog"); pop.setAttribute("aria-modal", "true"); pop.setAttribute("aria-label", TXT.list);
+    document.body.appendChild(pop);
+    const closePop = () => { pop.hidden = true; };
+    function openPop() {
+      const cur = state.cell && wordAt(state.cell, state.dir);
+      const row = (w) => '<button type="button" class="cp-row' + (w === cur ? " cur" : "") + (w.li.classList.contains("done") ? " done" : "") + '" data-i="' + words.indexOf(w) + '"><b>' + w.num + "</b><span>" + w.clue + ' <span class="len">(' + w.answer.length + ")</span></span></button>";
+      const sec = (d, h) => '<h3>' + h + "</h3>" + words.filter((w) => w.dir === d).map(row).join("");
+      pop.innerHTML = '<div class="cp-sheet"><div class="cp-head"><span>' + TXT.list + '</span><button type="button" class="cp-x" aria-label="' + T.close + '">\u00d7</button></div><div class="cp-body">' + sec("A", T.across) + sec("D", T.down) + "</div></div>";
+      pop.hidden = false;
+      const c = pop.querySelector(".cp-row.cur"); if (c) c.scrollIntoView({ block: "center" });
+    }
+    pop.addEventListener("click", (e) => {
+      const r = e.target.closest(".cp-row");
+      if (r) { const w = words[+r.dataset.i]; closePop(); select(w.cells.find((c) => !c.input.value) || w.cells[0], w.dir); renderKb(); return; }
+      if (e.target.closest(".cp-x") || e.target === pop) closePop();
+    });
     bar.addEventListener("pointerdown", (e) => e.preventDefault());
     bar.addEventListener("click", (e) => {
       const b = e.target.closest(".bar-arrow"), c = state.cell;
       if (!c || state.done) return;
-      if (b && b.dataset.a === "list") press(b);
-      else if (b) { nextWord(b.dataset.a === "next" ? 1 : -1); if (showList) renderKb(); }
-      else if (e.target.closest(".bar-text") && c.words.A && c.words.D) select(c, other(state.dir));
+      if (b) { nextWord(b.dataset.a === "next" ? 1 : -1); if (showList) renderKb(); }
+      else openPop(); // a tap anywhere on the clue box shows all clues
     });
     // Hint buttons shouldn't close the keyboard
     ["btnCheck", "btnClearWord", "btnAuto", "btnLetter", "btnReveal"].forEach((id) => $(id).addEventListener("mousedown", (e) => e.preventDefault()));
+    // Site header (7 Dec, like the Washington Post app): hidden while you play, so the clue, the grid and the keyboard always fit.
+    // Pull down (swipe down, or scroll up with a mouse wheel) to slide it in; the grid box gets shorter. Push up, or type, to hide it again.
+    const gridBox = $("grid").parentElement;
+    const head = (show) => document.body.classList.toggle("show-head", show);
+    // The title sits under the back / time row. Scrolling down first hides the header, then slides the title away; scrolling up brings the title back first, then the header.
+    const cls = document.body.classList;
+    const down = () => { if (cls.contains("show-head")) head(false); else cls.add("hide-title"); };
+    const up = () => { if (cls.contains("hide-title")) cls.remove("hide-title"); else head(true); };
+    const atTop = () => gridBox.scrollTop <= 0, atEnd = () => gridBox.scrollTop + gridBox.clientHeight >= gridBox.scrollHeight - 1;
+    let ty = null, tinGrid = false;
+    addEventListener("touchstart", (e) => { if (e.target.closest("#kb, #cluePop")) { ty = null; return; } ty = e.touches[0].clientY; tinGrid = !!e.target.closest(".play"); }, { passive: true });
+    addEventListener("touchmove", (e) => {
+      if (ty === null) return;
+      const dy = e.touches[0].clientY - ty;
+      if (dy > 40 && (!tinGrid || atTop())) { up(); ty = null; } // pulled down at the top
+      else if (dy < -40 && (!tinGrid || atEnd())) { down(); ty = null; } // pushed up
+    }, { passive: true });
+    let wheelLock = 0;
+    addEventListener("wheel", (e) => { if (e.target.closest("#cluePop") || Date.now() < wheelLock) return; const inG = !!e.target.closest(".play"); if (e.deltaY < -20 && (!inG || atTop())) { up(); wheelLock = Date.now() + 350; } else if (e.deltaY > 20 && (!inG || atEnd())) { down(); wheelLock = Date.now() + 350; } }, { passive: true });
+    kb.addEventListener("pointerdown", () => head(false)); // typing hides it again
   }
   let tapped = false; // the page focuses the first square on load; typing mode waits for a real tap
   if (touch && !PHONE) {

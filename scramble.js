@@ -50,7 +50,7 @@
         <div class="sc-row sc-slots" id="scSlots" aria-label="Answer"></div>
         <div class="sc-row sc-tiles" id="scTiles" aria-label="Letters"></div>
         <div class="actions">
-          <button id="scHint" class="sc-hint-ic" type="button" aria-label="${T.hint}" title="${T.hint}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2V16h5v-.1c0-.8.4-1.5 1-2A6 6 0 0 0 12 3z"/></svg></button>
+          <button id="scHint" class="sc-hint-ic" type="button" aria-label="${T.hint}" title="${T.hint}"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.24 14.91A8.15 8.15 0 1 1 17.76 14.91C17 15.8 16.4 16.3 16.4 17Q16.4 17.6 15.8 17.6H8.2Q7.6 17.6 7.6 17C7.6 16.3 7 15.8 6.24 14.91ZM8.6 18.4H15.4Q16 18.4 15.95 19L15.7 20.9C15.5 22.3 14.5 23 13.2 23H10.8C9.5 23 8.5 22.3 8.3 20.9L8.05 19Q8 18.4 8.6 18.4Z"/></svg></button>
           <button id="scClear" type="button">${T.clear}</button>
           <button id="scSkip" type="button">${T.skip}</button>
         </div>

@@ -8,7 +8,7 @@ body:has(.bt-wrap) :is(.topbar,.games-nav,.kp-subbar,.kp-menu,.kp-mast,.site-foo
 .bt-hud{position:absolute;left:0;right:0;top:0;height:72px;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:0 16px;pointer-events:none}
 .bt-best{justify-self:end;font-size:14px;font-weight:600;color:var(--muted)}
 .bt-back{justify-self:start;pointer-events:auto;font-size:14px;font-weight:600;color:var(--ink);text-decoration:none;padding:10px 6px 10px 0}
-.bt-back:hover{text-decoration:underline}
+@media (hover: hover) and (min-width: 641px) { .bt-back:hover {text-decoration:underline} }
 .bt-score{font-size:46px;font-weight:900;line-height:1;text-align:center}
 .bt-score small{display:block;font-size:11px;font-weight:600;letter-spacing:1.4px;text-transform:uppercase;color:var(--muted);margin-top:3px}
 .bt-intro{position:absolute;left:50%;transform:translateX(-50%);width:min(100%,620px);top:78px;text-align:center;pointer-events:none;padding:8px 24px}
@@ -21,5 +21,38 @@ body:has(.bt-wrap) :is(.topbar,.games-nav,.kp-subbar,.kp-menu,.kp-mast,.site-foo
 .bt-card .sub{font-size:13px;color:var(--muted);margin:2px 0 14px}
 .bt-card button{font:inherit;font-size:15px;font-weight:800;color:var(--paper);background:var(--ink);border:0;border-radius:4px;padding:12px 18px;width:100%;cursor:pointer}
 .bt-wrap [hidden]{display:none!important}
-.bt-leave:hover{text-decoration:underline}
+@media (hover: hover) and (min-width: 641px) { .bt-leave:hover {text-decoration:underline} }
 .bt-leave{display:block;margin-top:12px;font-size:14px;font-weight:600;color:var(--muted);text-decoration:none}
+
+/* ===== 7 Dec redesign (Saba): new site look. Flat colours, star ball, green pitch, green result card ===== */
+.bt-wrap{--ink:#1F1E1B;--muted:#1F1E1B}
+.bt-wrap{font-family:"Poppins",system-ui,sans-serif}
+html:lang(ka) .bt-wrap{font-family:"FiraGO",system-ui,sans-serif}
+.bt-wrap :is(h1,h2,.bt-score,.big){font-family:"Poppins Title","Georgian Title",system-ui,sans-serif;font-weight:400}
+html:lang(ka) .bt-wrap :is(h1,h2,.bt-score,.big){font-family:"Georgian Title","Poppins Title",system-ui,sans-serif}
+/* back link and "other games" look exactly like "see more" on the home page */
+.bt-back,.bt-leave{display:inline-block;font-family:"Georgian Caps S","Poppins Title S",FiraGO,system-ui,sans-serif;font-size:15px;font-weight:400;line-height:22.5px;color:var(--ink);padding:6px 10px;margin-left:-10px;text-decoration:none;border-radius:0}
+@media (hover: hover) and (min-width: 641px) { .bt-back:hover,.bt-leave:hover{background:#D5F577;color:#058D69;text-decoration:none} }
+.bt-score{font-size:46px;color:var(--ink)}
+.bt-score small{font-family:"Poppins",FiraGO,system-ui,sans-serif;font-size:12px;letter-spacing:.08em;color:var(--ink);opacity:.7}
+.bt-best{justify-self:end;background:#D5F577;color:#058D69;border-radius:999px;padding:4px 12px;font-size:13px;font-weight:600}
+.bt-best:empty{display:none}
+.bt-intro h1{font-size:24px;text-transform:none;margin-bottom:10px}
+.bt-intro p{font-size:16px;color:var(--ink);opacity:.75}
+/* result card: green, no outline, no shadow */
+.bt-card{background:#058D69;border:0;border-radius:16px;box-shadow:none;padding:24px 22px;color:#fff;width:min(84%,320px)}
+.bt-card h2{color:#fff;font-size:20px;margin-bottom:8px}
+.bt-card .big{color:#D5F577;font-size:56px}
+.bt-card .big span{color:#fff;font-family:"Poppins",FiraGO,system-ui,sans-serif;font-size:16px;opacity:.85}
+.bt-card .sub{color:#fff;opacity:.85;font-size:14px;margin:4px 0 18px}
+.bt-card button{background:#D5F577;color:#058D69;border-radius:999px;min-height:48px;font-weight:600;font-size:16px}
+@media (hover: hover) and (min-width: 641px) { .bt-card button:hover{background:#0059FF;color:#D5F577} }
+.bt-card .bt-leave{color:#fff;margin:14px auto 0;display:inline-block}
+/* the site look (paper.css) styles every card and button; these win over it */
+html[data-skin][data-game][data-game][data-game][data-game][data-game][data-game] body .bt-wrap .bt-card{background:#058D69!important;border:0!important;border-radius:16px!important;box-shadow:none!important;color:#fff!important}
+html[data-skin][data-game][data-game][data-game][data-game][data-game][data-game] body .bt-wrap .bt-card :is(h2,.sub,.big span){color:#fff!important}
+html[data-skin][data-game][data-game][data-game][data-game][data-game][data-game] body .bt-wrap .bt-card .big{color:#D5F577!important}
+html[data-skin][data-game][data-game][data-game][data-game][data-game][data-game] body .bt-wrap .bt-card button{background:#D5F577!important;color:#058D69!important;border:0!important;border-radius:999px!important;box-shadow:none!important;min-height:48px}
+@media (hover: hover) and (min-width: 641px) { html[data-skin][data-game][data-game][data-game][data-game][data-game][data-game] body .bt-wrap .bt-card button:hover{background:#0059FF!important;color:#D5F577!important} }
+html[data-skin][data-game][data-game][data-game][data-game][data-game][data-game] body .bt-wrap .bt-card .bt-leave{color:#fff!important}
+@media (hover: hover) and (min-width: 641px) { html[data-skin][data-game][data-game][data-game][data-game][data-game][data-game] body .bt-wrap .bt-card .bt-leave:hover{background:#D5F577!important;color:#058D69!important} }

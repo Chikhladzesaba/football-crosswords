@@ -6,15 +6,15 @@
   const EASE = "cubic-bezier(.22,.61,.36,1)";
   const css = `
 html[data-game][data-game][data-game][data-game][data-game][data-game] body :is(${SEL}) { border: 0 !important; padding: 0 !important; background: none !important; }
-html[data-game][data-game][data-game][data-game][data-game][data-game] body :is(${SEL}) > summary { list-style: none; display: flex !important; align-items: center; justify-content: space-between; gap: 12px; min-height: 48px; padding: 12px 18px !important; border-radius: 10px; background: #F0E5D9; color: #1c1a17; cursor: pointer; transition: background-color .28s ${EASE}; }
+html[data-game][data-game][data-game][data-game][data-game][data-game] body :is(${SEL}) > summary { list-style: none; display: flex !important; align-items: center; justify-content: space-between; gap: 12px; min-height: 48px; padding: 12px 18px !important; border-radius: 10px; background: #F3F8EB; color: #1c1a17; cursor: pointer; transition: background-color .28s ${EASE}; }
 html[data-game][data-game][data-game][data-game][data-game][data-game] body :is(${SEL}) > summary::-webkit-details-marker { display: none; }
 html[data-game][data-game][data-game][data-game][data-game][data-game] body :is(${SEL}) > summary::after { content: "" !important; flex: none; width: 22px; height: 22px; background: none !important; border: 0 !important; transform: none !important;
   -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='12' cy='12' r='9.25' stroke-width='1.6'/%3E%3Cpath d='M9.6 9.4a2.5 2.5 0 0 1 4.8.9c0 1.7-2.4 2.1-2.4 3.6' stroke-width='1.6' stroke-linejoin='round'/%3E%3Ccircle cx='12' cy='16.9' r='.6' fill='black' stroke-width='.8'/%3E%3C/svg%3E") center / contain no-repeat;
           mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='12' cy='12' r='9.25' stroke-width='1.6'/%3E%3Cpath d='M9.6 9.4a2.5 2.5 0 0 1 4.8.9c0 1.7-2.4 2.1-2.4 3.6' stroke-width='1.6' stroke-linejoin='round'/%3E%3Ccircle cx='12' cy='16.9' r='.6' fill='black' stroke-width='.8'/%3E%3C/svg%3E") center / contain no-repeat; background-color: currentColor !important; }
 html[data-game][data-game][data-game][data-game][data-game][data-game] body :is(${SEL}) > summary::before { display: none !important; }
 html[data-game][data-game][data-game][data-game][data-game][data-game] body :is(${SEL}) > :not(summary) { display: none !important; }
-html[data-game="crosswords"] { --howto-hover: #71B3F9; } html[data-game="top5"] { --howto-hover: #DBF488; } html[data-game="scramble"] { --howto-hover: #D3B1F5; } html[data-game="wordsearch"] { --howto-hover: #71C36D; }
-@media (hover: hover) and (min-width: 641px) { html[data-game][data-game][data-game][data-game][data-game][data-game] body :is(${SEL}) > summary:hover { background: var(--howto-hover, #71B3F9); } }
+html[data-game="crosswords"] { --howto-hover: #058D69; } html[data-game="top5"] { --howto-hover: #0059FF; } html[data-game="scramble"] { --howto-hover: #BBBEFF; } html[data-game="wordsearch"] { --howto-hover: #FF6929; }
+@media (hover: hover) and (min-width: 641px) { html[data-game][data-game][data-game][data-game][data-game][data-game] body :is(${SEL}) > summary:hover { background: var(--howto-hover, #058D69); } }
 html[data-game][data-game][data-game][data-game][data-game][data-game] body :is(${SEL}) > summary:focus-visible { outline: 2px dashed #1c1a17; outline-offset: 2px; }
 .kp-howto { position: fixed; inset: 0; z-index: 10001; display: flex; align-items: center; justify-content: center; padding: 16px; background: rgba(28, 26, 23, .55); opacity: 0; transition: opacity .28s ${EASE}; }
 .kp-howto.open { opacity: 1; }
@@ -24,7 +24,7 @@ html[data-game][data-game][data-game][data-game][data-game][data-game] body :is(
 .kp-howto-card ul { margin: 0; padding: 0 0 0 20px; display: grid; gap: 10px; font-family: var(--body, inherit); font-size: 14px; line-height: 1.6; color: var(--muted, #5b5446); }
 .kp-howto-card li { padding-left: 4px; } .kp-howto-card li::marker { color: #1c1a17; }
 .kp-howto-card :is(b, strong) { font-family: var(--body, inherit); font-weight: 600; color: #1c1a17; letter-spacing: 0; }
-.kp-howto-x { position: absolute; top: 16px; right: 16px; width: 40px; height: 40px; display: inline-flex; align-items: center; justify-content: center; padding: 0 !important; border: 0 !important; border-radius: 999px !important; background: #F0E5D9 !important; color: #1c1a17 !important; cursor: pointer; transition: background-color .28s ${EASE}, color .28s ${EASE}; }
+.kp-howto-x { position: absolute; top: 16px; right: 16px; width: 40px; height: 40px; display: inline-flex; align-items: center; justify-content: center; padding: 0 !important; border: 0 !important; border-radius: 999px !important; background: #F3F8EB !important; color: #1c1a17 !important; cursor: pointer; transition: background-color .28s ${EASE}, color .28s ${EASE}; }
 @media (hover: hover) and (min-width: 641px) { .kp-howto-x:hover { background: #1c1a17 !important; color: #fff !important; } }
 .kp-howto-x:focus-visible { outline: 2px dashed #1c1a17; outline-offset: 2px; }
 @media (max-width: 640px) { .kp-howto { align-items: flex-end; padding: 0; } .kp-howto-card { max-width: none; border-radius: 16px 16px 0 0; border-bottom: 0; padding: 24px 20px calc(24px + env(safe-area-inset-bottom, 0px)); max-height: 85vh; } }

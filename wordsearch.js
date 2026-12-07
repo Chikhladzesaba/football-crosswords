@@ -9,7 +9,9 @@
   const SIZE = window.matchMedia("(max-width: 640px)").matches ? 10 : 11;
   const POOL = ALL_WORDS.filter((x) => x.w.length <= SIZE);
   root.style.setProperty("--n", SIZE);
-  const MIX = { easy: 4, medium: 3, hard: 3 };      // words per round: 4 easy, 3 medium, 3 hard
+  // Words per round: 4 easy, 3 medium, 3 hard. A home page card opens ?level=easy|medium|hard: then all 10 words are that level.
+  const LEVEL = (new URLSearchParams(location.search).get("level") || "").toLowerCase();
+  const MIX = { easy: 1, medium: 1, hard: 1 }[LEVEL] ? { [LEVEL]: 10 } : { easy: 4, medium: 3, hard: 3 };
   // Directions are [row step, column step]. Easy words only run left to right or top to bottom,
   // medium words may also run diagonally (still forward), hard words can run in all 8 directions, also backwards.
   const DIRS = {
@@ -63,7 +65,7 @@
         <p class="ws-msg" id="wsMsg" aria-live="polite"></p>
         <div class="ws-words" id="wsWords"></div>
         <div class="actions">
-          <button id="wsHint" class="ws-hint-ic" type="button" aria-label="${TEXT.hint}" title="${TEXT.hint}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2V16h5v-.1c0-.8.4-1.5 1-2A6 6 0 0 0 12 3z"/></svg></button>
+          <button id="wsHint" class="ws-hint-ic" type="button" aria-label="${TEXT.hint}" title="${TEXT.hint}"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.24 14.91A8.15 8.15 0 1 1 17.76 14.91C17 15.8 16.4 16.3 16.4 17Q16.4 17.6 15.8 17.6H8.2Q7.6 17.6 7.6 17C7.6 16.3 7 15.8 6.24 14.91ZM8.6 18.4H15.4Q16 18.4 15.95 19L15.7 20.9C15.5 22.3 14.5 23 13.2 23H10.8C9.5 23 8.5 22.3 8.3 20.9L8.05 19Q8 18.4 8.6 18.4Z"/></svg></button>
           <button id="wsGive" type="button">${TEXT.give}</button>
         </div>
       </div>
@@ -180,7 +182,7 @@
   let grid, placed, found, hints, over, startTs, tick, anchor, drag;
   // ---- ANALYTICS (Google Analytics events; see consent.js) ----
   // Every event carries: which game, which puzzle, which language. "began" makes game_start fire once per game, on the player's first real action.
-  const track = (name, extra) => { if (window.kpTrack) kpTrack(name, Object.assign({ game: "wordsearch", puzzle_id: "random", site_lang: document.documentElement.lang === "ka" ? "ka" : "en" }, extra)); };
+  const track = (name, extra) => { if (window.kpTrack) kpTrack(name, Object.assign({ game: "wordsearch", puzzle_id: LEVEL && MIX[LEVEL] ? LEVEL : "random", site_lang: document.documentElement.lang === "ka" ? "ka" : "en" }, extra)); };
   let began = false;
   const begin = () => { if (!began) { began = true; track("game_start"); } };
 
