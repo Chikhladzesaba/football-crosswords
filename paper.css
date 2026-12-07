@@ -2299,3 +2299,12 @@ html[data-skin]:not(#z1):not(#z2) body main.info .cta a { background: #F3F8EB !i
 html[data-skin]:not(#z1):not(#z2) body .site-footer { max-width: none !important; width: auto !important; margin: 40px 0 0 !important; padding: 22px max(16px, calc((100% - 968px) / 2)) calc(22px + env(safe-area-inset-bottom, 0px)) !important; background: #058D69 !important; border: 0 !important; color: #fff !important; }
 html[data-skin]:not(#z1):not(#z2) body .site-footer a { color: #D5F577 !important; text-decoration: none !important; min-height: 44px; display: inline-flex; align-items: center; padding: 0 4px; border-radius: 6px; }
 @media (hover: hover) and (min-width: 641px) { html[data-skin]:not(#z1):not(#z2) body .site-footer a:hover { background: #D5F577 !important; color: #058D69 !important; } }
+/* ===== 7 Dec (Saba): phone crossword, swipe up hides the site header, the back / time / count row and the title together (body.hide-top, crossword.js),
+   so only the clue, the grid and the keyboard stay. Swipe down brings them back. ===== */
+@media (max-width: 760px) {
+  html[data-skin][data-game][data-game][data-game][data-game][data-game][data-game][data-game][data-game] body.phone-play.own-kb:has(#crossword) #crossword > main { transition: grid-template-rows .25s ease; }
+  html[data-skin][data-game][data-game][data-game][data-game][data-game][data-game][data-game][data-game] body.phone-play.own-kb.hide-top:has(#crossword) #crossword > main { grid-template-rows: 0px 0px minmax(0, 1fr) !important; }
+  html[data-skin][data-game][data-game][data-game][data-game][data-game][data-game][data-game][data-game] body.phone-play.own-kb.hide-top:has(#crossword) #crossword > main::before { height: 0 !important; border-bottom-width: 0 !important; }
+  html[data-skin][data-game][data-game][data-game][data-game][data-game][data-game][data-game][data-game] body.phone-play.own-kb.hide-top:has(#crossword) #crossword > main > :is(.back, .meta) { height: 0 !important; margin-top: 0 !important; overflow: hidden !important; opacity: 0; pointer-events: none; }
+  html[data-skin][data-game][data-game][data-game][data-game][data-game][data-game][data-game][data-game] body.phone-play.own-kb.hide-top:has(#crossword) #crossword > main > .board { margin-top: 10px !important; }
+}
