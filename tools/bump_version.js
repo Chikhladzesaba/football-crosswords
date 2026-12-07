@@ -38,7 +38,15 @@ function walk(dir, out = []) {
 }
 const files = walk(ROOT);
 
-for (const name of names) {
+// Chain: if a bump changes a number written INSIDE a .js file (nav.js holds "paper.css?v=N"),
+// that .js file has changed too, so its own number must go up as well. Otherwise browsers keep the
+// saved copy of nav.js, which still asks for the OLD paper.css, and the old look flashes after every update.
+const queue = [...names];
+const done = new Set();
+while (queue.length) {
+  const name = queue.shift();
+  if (done.has(name)) continue;
+  done.add(name);
   const re = new RegExp(name.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "\\?v=(\\d+)", "g");
   const found = []; // [file, number]
   for (const f of files) {
@@ -57,4 +65,11 @@ for (const name of names) {
     }
   }
   console.log(`${name}: ?v=${nums[nums.length - 1]} -> ?v=${next} in ${found.length} place(s) on ${pages.size} file(s)${dry ? "  (dry run: nothing saved)" : ""}`);
+  for (const f of pages) { // a .js file that loads this file has changed: bump it too
+    const base = path.basename(f);
+    if (path.dirname(f) !== __dirname && base.endsWith(".js") && !done.has(base) && !queue.includes(base)) {
+      console.log(`  ${base} loads ${name}, so ${base} is bumped too.`);
+      queue.push(base);
+    }
+  }
 }
