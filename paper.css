@@ -2308,3 +2308,5 @@ html[data-skin]:not(#z1):not(#z2) body .site-footer a { color: #D5F577 !importan
   html[data-skin][data-game][data-game][data-game][data-game][data-game][data-game][data-game][data-game] body.phone-play.own-kb.hide-top:has(#crossword) #crossword > main > :is(.back, .meta) { height: 0 !important; margin-top: 0 !important; overflow: hidden !important; opacity: 0; pointer-events: none; }
   html[data-skin][data-game][data-game][data-game][data-game][data-game][data-game][data-game][data-game] body.phone-play.own-kb.hide-top:has(#crossword) #crossword > main > .board { margin-top: 10px !important; }
 }
+/* 7 Dec (Saba): no double-tap zoom on the phone crossword grid (a second tap only switches across / down) */
+@media (max-width: 760px) { body.phone-play #grid, body.phone-play .clue-bar { touch-action: manipulation; } }
