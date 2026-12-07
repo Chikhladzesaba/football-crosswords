@@ -180,10 +180,9 @@
   const BALL_TEXT = KA_LANG() ? { q: "გინდა „ბურთის კონტროლი“ ითამაშო?", yes: "კი", no: "არა", url: SITE + "burtis-kontroli/" }
                               : { q: "Want to try the Ball Control Test?", yes: "Yes", no: "No", url: SITE + "ball-test/" };
   function KA_LANG() { return document.documentElement.lang === "ka"; }
-  // After the ball's first fall, ask once whether the person wants to play the ball game. "No" is remembered until the tab is closed.
+  // Every time the ball falls, ask whether the person wants to play the ball game (Yes or No is not remembered, Saba 7 Dec).
   function kpBallAsk() {
-    let said = false; try { said = sessionStorage.getItem("kp-ball-no") === "1"; } catch (e) {}
-    if (said || document.querySelector(".kp-ballask")) return;
+    if (document.querySelector(".kp-ballask")) return;
     const box = document.createElement("div"); box.className = "kp-ballask"; box.setAttribute("role", "dialog"); box.setAttribute("aria-label", BALL_TEXT.q);
     box.innerHTML = "<p></p><div><a class=\"yes\" href=\"" + BALL_TEXT.url + "\">" + BALL_TEXT.yes + "</a><button type=\"button\" class=\"no\">" + BALL_TEXT.no + "</button></div>";
     box.querySelector("p").textContent = BALL_TEXT.q;
@@ -191,7 +190,7 @@
     const esc = (e) => { if (e.key === "Escape") close(); };
     const track = (answer) => { if (window.kpTrack) kpTrack("ball_prompt", { answer: answer, site_lang: KA_LANG() ? "ka" : "en", transport_type: "beacon" }); }; // "beacon" so the event still gets sent when the page changes
     box.querySelector(".yes").addEventListener("click", () => track("yes"));
-    box.querySelector(".no").addEventListener("click", () => { track("no"); try { sessionStorage.setItem("kp-ball-no", "1"); } catch (e) {} close(); });
+    box.querySelector(".no").addEventListener("click", () => { track("no"); close(); });
     document.addEventListener("keydown", esc);
     document.body.appendChild(box);
   }
@@ -205,6 +204,7 @@
     const G = 900, BOUNCE = 0.8; // gravity (px/s2) and how much speed is kept after each bounce: low numbers = slow, soft bounces
     function drop() {
       if (ball) return;
+      asked = false; // ask again on every drop
       const r = svg.getBoundingClientRect(), size = r.width;
       ball = svg.cloneNode(true);
       ball.removeAttribute("class"); ball.setAttribute("class", "kp-art kp-ball-fly");
