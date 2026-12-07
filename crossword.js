@@ -811,26 +811,25 @@
     });
     // Hint buttons shouldn't close the keyboard
     ["btnCheck", "btnClearWord", "btnAuto", "btnLetter", "btnReveal"].forEach((id) => $(id).addEventListener("mousedown", (e) => e.preventDefault()));
-    // Site header (7 Dec, like the Washington Post app): hidden while you play, so the clue, the grid and the keyboard always fit.
-    // Pull down (swipe down, or scroll up with a mouse wheel) to slide it in; the grid box gets shorter. Push up, or type, to hide it again.
-    const gridBox = $("grid").parentElement;
-    const head = (show) => document.body.classList.toggle("show-head", show);
-    // The title sits under the back / time row. Scrolling down first hides the header, then slides the title away; scrolling up brings the title back first, then the header.
+    // 7 Dec (Saba, like the Washington Post app): order = site header, back / time / count row, title, clue, grid, keyboard.
+    // The page opens without the site header. Swipe up anywhere (the grid too) to hide the top row and the title, so only the clue, the grid and the keyboard stay.
+    // Swipe down (or scroll up with a mouse wheel) to bring them back, and once more for the site header. The grid always fits whole, so it never scrolls by itself and never fights the swipe.
     const cls = document.body.classList;
-    const down = () => { if (cls.contains("show-head")) head(false); else cls.add("hide-title"); };
-    const up = () => { if (cls.contains("hide-title")) cls.remove("hide-title"); else head(true); };
-    const atTop = () => gridBox.scrollTop <= 0, atEnd = () => gridBox.scrollTop + gridBox.clientHeight >= gridBox.scrollHeight - 1;
-    let ty = null, tinGrid = false;
-    addEventListener("touchstart", (e) => { if (e.target.closest("#kb, #cluePop")) { ty = null; return; } ty = e.touches[0].clientY; tinGrid = !!e.target.closest(".play"); }, { passive: true });
+    // Three steps (Saba): 0 = header + top row + title, 1 = top row + title (how the page opens, so the grid starts bigger), 2 = only clue, grid, keyboard
+    let step = 1;
+    const go = (n) => { step = Math.max(0, Math.min(2, n)); cls.toggle("show-head", step === 0); cls.toggle("hide-title", step === 2); cls.toggle("hide-top", step === 2); };
+    const focus = (on) => go(step + (on ? 1 : -1)); // swipe up = one step less, swipe down = one step more
+    go(1);
+    let ty = null;
+    addEventListener("touchstart", (e) => { ty = e.target.closest("#kb, #cluePop") ? null : e.touches[0].clientY; }, { passive: true });
     addEventListener("touchmove", (e) => {
       if (ty === null) return;
       const dy = e.touches[0].clientY - ty;
-      if (dy > 40 && (!tinGrid || atTop())) { up(); ty = null; } // pulled down at the top
-      else if (dy < -40 && (!tinGrid || atEnd())) { down(); ty = null; } // pushed up
+      if (dy > 30) { focus(false); ty = null; } // pulled down
+      else if (dy < -30) { focus(true); ty = null; } // pushed up
     }, { passive: true });
     let wheelLock = 0;
-    addEventListener("wheel", (e) => { if (e.target.closest("#cluePop") || Date.now() < wheelLock) return; const inG = !!e.target.closest(".play"); if (e.deltaY < -20 && (!inG || atTop())) { up(); wheelLock = Date.now() + 350; } else if (e.deltaY > 20 && (!inG || atEnd())) { down(); wheelLock = Date.now() + 350; } }, { passive: true });
-    kb.addEventListener("pointerdown", () => head(false)); // typing hides it again
+    addEventListener("wheel", (e) => { if (e.target.closest("#cluePop") || Date.now() < wheelLock) return; if (e.deltaY < -20) { focus(false); wheelLock = Date.now() + 350; } else if (e.deltaY > 20) { focus(true); wheelLock = Date.now() + 350; } }, { passive: true });
   }
   let tapped = false; // the page focuses the first square on load; typing mode waits for a real tap
   if (touch && !PHONE) {
@@ -876,7 +875,8 @@
     if (!document.body.classList.contains("phone-play")) return;
     if (document.body.classList.contains("own-kb")) { // the grid fills the screen width; a tall grid scrolls inside its box and follows the selected word by itself
       const box = gridEl.parentElement, line = 4;
-      const c = Math.max(14, Math.min(48, Math.floor((box.clientWidth - line) / P.cols)));
+      const h = box.getBoundingClientRect().bottom - gridEl.getBoundingClientRect().top - line; // the whole grid fits in its box (7 Dec, Saba): no scrolling inside the grid
+      const c = Math.max(14, Math.min(48, Math.floor((box.clientWidth - line) / P.cols), Math.floor(h / P.rows)));
       document.body.style.setProperty("--cell", c + "px");
     }
     const par = gridEl.parentElement, cs = getComputedStyle(par);
