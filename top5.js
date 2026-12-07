@@ -240,7 +240,7 @@
   }
 
   // lightbulb icon shown on rows whose first letter can still be revealed
-  const HINT_ICON = `<button type="button" class="t5-hint-ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2V16h5v-.1c0-.8.4-1.5 1-2A6 6 0 0 0 12 3z"/></svg></button>`;
+  const HINT_ICON = `<button type="button" class="t5-hint-ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M6.24 14.91A8.15 8.15 0 1 1 17.76 14.91C17 15.8 16.4 16.3 16.4 17Q16.4 17.6 15.8 17.6H8.2Q7.6 17.6 7.6 17C7.6 16.3 7 15.8 6.24 14.91ZM8.6 18.4H15.4Q16 18.4 15.95 19L15.7 20.9C15.5 22.3 14.5 23 13.2 23H10.8C9.5 23 8.5 22.3 8.3 20.9L8.05 19Q8 18.4 8.6 18.4Z"/></svg></button>`;
 
   // The row the player picked (-1 = none). Picking only helps the player focus: a guess still counts for whichever place it matches.
   let picked = -1;
@@ -285,7 +285,7 @@
     $("t5Count").innerHTML = `<span class="c-full">${TEXT.found(nFound, nTotal)}</span><span class="c-short" aria-hidden="true">✓ ${nFound}/${nTotal}</span>`;
   }
   // Lives are hearts (a filled heart = a life left, an outline = a life lost). No word next to them.
-  const HEART = '<svg viewBox="0 0 7 6" width="21" height="18" shape-rendering="crispEdges" aria-hidden="true"><path class="px-full" d="M1 0h1v1h-1zM2 0h1v1h-1zM4 0h1v1h-1zM5 0h1v1h-1zM0 1h1v1h-1zM1 1h1v1h-1zM2 1h1v1h-1zM3 1h1v1h-1zM4 1h1v1h-1zM5 1h1v1h-1zM6 1h1v1h-1zM0 2h1v1h-1zM1 2h1v1h-1zM2 2h1v1h-1zM3 2h1v1h-1zM4 2h1v1h-1zM5 2h1v1h-1zM6 2h1v1h-1zM1 3h1v1h-1zM2 3h1v1h-1zM3 3h1v1h-1zM4 3h1v1h-1zM5 3h1v1h-1zM2 4h1v1h-1zM3 4h1v1h-1zM4 4h1v1h-1zM3 5h1v1h-1z"/><path class="px-line" d="M1 0h1v1h-1zM2 0h1v1h-1zM4 0h1v1h-1zM5 0h1v1h-1zM0 1h1v1h-1zM3 1h1v1h-1zM6 1h1v1h-1zM0 2h1v1h-1zM6 2h1v1h-1zM1 3h1v1h-1zM5 3h1v1h-1zM2 4h1v1h-1zM4 4h1v1h-1zM3 5h1v1h-1z"/></svg>'; // pixel heart: full when a life is left, outline when it is lost
+  const HEART = '<svg viewBox="0 1.6 24 21.6" width="22" height="20" aria-hidden="true"><path class="px-full" d="M12 21.2C11.6 21.2 11.2 21.05 10.9 20.75L4.3 14.6C2.9 13.3 2 11.6 2 9.6C2 6.3 4.5 3.8 7.6 3.8C9.2 3.8 10.5 4.5 11.5 5.5L11.75 5.75Q12 5.95 12.25 5.75L12.5 5.5C13.5 4.5 14.8 3.8 16.4 3.8C19.5 3.8 22 6.3 22 9.6C22 11.6 21.1 13.3 19.7 14.6L13.1 20.75C12.8 21.05 12.4 21.2 12 21.2Z"/><path class="px-line" d="M12 21.2C11.6 21.2 11.2 21.05 10.9 20.75L4.3 14.6C2.9 13.3 2 11.6 2 9.6C2 6.3 4.5 3.8 7.6 3.8C9.2 3.8 10.5 4.5 11.5 5.5L11.75 5.75Q12 5.95 12.25 5.75L12.5 5.5C13.5 4.5 14.8 3.8 16.4 3.8C19.5 3.8 22 6.3 22 9.6C22 11.6 21.1 13.3 19.7 14.6L13.1 20.75C12.8 21.05 12.4 21.2 12 21.2Z" fill="none" stroke="currentColor" stroke-width="2" transform="translate(1.2 1.3) scale(.9)"/></svg>'; // Saba's rounded heart: filled when a life is left, outline when it is lost
   function drawLives() {
     const box = $("t5Lives"); box.innerHTML = "";
     box.setAttribute("role", "img"); box.setAttribute("aria-label", `${TEXT.ariaLives}: ${lives}/${LIVES}`);

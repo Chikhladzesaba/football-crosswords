@@ -3,7 +3,7 @@
 // draw their images with this file, so the old coloured look cannot come back by re-running a script.
 //
 // Style: paper background with a light grain, black ink only (grey #DAD8D3 for soft fills), hand-drawn outlines (rough filter),
-// small ball logo + "Puzzles.ge" top left, a big two-line title on the left, one illustration on the right. Nothing else.
+// the Puzzles.ge logo card (puzzles-logo-card.svg) top left, a big two-line title on the left, one illustration on the right. Nothing else.
 const fs = require("fs");
 const os = require("os");
 const path = require("path");
@@ -22,11 +22,14 @@ const GRAIN = "url(\"data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/
 const ROUGH = '<svg width="0" height="0" style="position:absolute"><filter id="kp-rough" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="4" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="3.2"/></filter>' +
   '<filter id="kp-rough-s" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency="0.06" numOctaves="2" seed="2" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="1.3"/></filter></svg>';
 
-const BALL_LOGO = '<svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="19"/><path d="M24 17l6 4.4-2.3 7h-7.4l-2.3-7z" fill="' + INK + '"/><path d="M24 17V5M30 21.4L41 18M27.7 28.4L34 38M20.3 28.4L14 38M18 21.4L7 18"/></svg>';
+// the site logo card, the same file the header uses
+const LOGO = "data:image/svg+xml;base64," + fs.readFileSync(path.join(ROOT, "puzzles-logo-card.svg")).toString("base64");
 
 // ---------- The page around every image ----------
 // title: array of lines (two lines; a single word stays on one line). art: html string for the right side.
 function page({ title, art, artWidth }) {
+  // the main page images (title "Puzzles.ge") show the big logo card instead of a written title, and no small logo
+  const isHome = title.length === 1 && title[0] === "Puzzles.ge";
   const ka = title.some(isKa);
   const size = ka ? 76 : 112;
   const family = ka ? '"Georgian Caps","FiraGO Title","Ranchers",sans-serif' : '"Ranchers","Georgian Caps","FiraGO Title",sans-serif';
@@ -39,14 +42,14 @@ function page({ title, art, artWidth }) {
 :root{--ink:${INK};--card:${PAPER};--sk-a:${GREY};--sk-b:${GREY};--display:"Ranchers","Georgian Caps","FiraGO Title",sans-serif}
 body{width:1200px;height:630px;background:${PAPER};color:${INK};position:relative;overflow:hidden}
 body::after{content:"";position:absolute;inset:0;pointer-events:none;mix-blend-mode:multiply;opacity:.16;background-image:${GRAIN}}
-.brand{position:absolute;left:64px;top:44px;display:flex;align-items:center;gap:14px;font:400 34px/1 "Ranchers"}
-.brand svg{width:36px;height:36px;fill:none;stroke:${INK};stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.brand{position:absolute;left:58px;top:36px;width:132px;height:auto;display:block}
+h1 .logo{display:block;width:440px;height:auto}
 h1{position:absolute;left:64px;top:50%;transform:translateY(-50%);font:400 ${size}px/${ka ? 1.12 : 0.98} ${family};letter-spacing:${ka ? 0 : "-.01em"};white-space:nowrap}
 .art{position:absolute;right:64px;top:50%;transform:translateY(-50%);${artWidth ? "width:" + artWidth + "px;" : ""}}
 .art svg{display:block;overflow:visible;fill:none;stroke:${INK};stroke-width:3;stroke-linecap:round;stroke-linejoin:round;filter:url(#kp-rough)}
 </style></head><body>${ROUGH}
-<div class="brand">${BALL_LOGO}Puzzles.ge</div>
-<h1>${title.join("<br>")}</h1>
+${isHome ? "" : `<img class="brand" src="${LOGO}" alt="Puzzles.ge">`}
+<h1>${isHome ? `<img class="logo" src="${LOGO}" alt="Puzzles.ge">` : title.join("<br>")}</h1>
 <div class="art">${art}</div>
 </body></html>`;
 }
@@ -140,9 +143,12 @@ async function siteArt(browser) {
 }
 
 // the four game drawings in a 2x2 grid (All pages)
-function allArt(svgs) {
-  const cell = (s) => s.replace("<svg", '<svg width="250" height="175"');
-  return `<div style="display:grid;grid-template-columns:repeat(2,250px);gap:14px 18px;width:518px">${svgs.map(cell).join("")}</div>`;
+// the four game cards of the home page (img/cards/*.svg on their game colour), 2 x 2
+function allArt() {
+  const CARDS = [["crosswords", "#058D69"], ["top5", "#0059FF"], ["scramble", "#BBBEFF"], ["wordsearch", "#FF6929"]];
+  const uri = (n) => "data:image/svg+xml;base64," + fs.readFileSync(path.join(ROOT, "img", "cards", n + ".svg")).toString("base64");
+  const cell = ([n, c]) => `<div style="width:250px;height:175px;border-radius:14px;background:${c} url(${uri(n)}) center / auto 78% no-repeat"></div>`;
+  return `<div style="display:grid;grid-template-columns:repeat(2,250px);gap:18px;width:518px">${CARDS.map(cell).join("")}</div>`;
 }
 // the crossword + ball + pencil drawing (Crosswords home)
 function heroArt(svg) { return svg.replace("<svg", '<svg width="420" height="340"'); }

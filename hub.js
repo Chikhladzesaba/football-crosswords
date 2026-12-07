@@ -73,13 +73,11 @@
 
   const nm = (n) => (KA ? n.ka : n.en);
   const legends = scr.filter((n) => !n.a), active = scr.filter((n) => n.a);
-  const scCats = [{ name: T.sc.legends, tag: T.players(legends.length), about: list2(legends.slice(0, 2).map(nm)), art: "Legends", href: BASE + PATH.scramble },
-                  { name: T.sc.active, tag: T.players(active.length), about: list2(active.slice(0, 2).map(nm)), art: "hub:scramble", href: BASE + PATH.scramble }].filter((c) => !c.tag.startsWith("0"));
+  const scCats = [{ name: T.sc.legends, tag: T.players(legends.length), about: "", art: "Legends", href: BASE + PATH.scramble },
+                  { name: T.sc.active, tag: T.players(active.length), about: "", art: "hub:scramble", href: BASE + PATH.scramble }].filter((c) => !c.tag.startsWith("0"));
 
-  const wsCatsList = ["players", "coaches", "stadiums", "teams"].map((cat) => {
-    const inCat = pool.filter((p) => p.cat === cat);
-    return { name: wsCats[cat] || T.cats[cat], tag: T.words(inCat.length), n: inCat.length, about: inCat.filter((p) => p.lvl === "easy").slice(0, 3).map((p) => p.w).join(" · "), art: cat === "players" ? "hub:wordsearch" : "", href: BASE + PATH.wordsearch };
-  }).filter((c) => c.n);
+  // Word search on the home page: three rows, one per level (no count tag). Each opens the game with ?level=
+  const wsCatsList = ["Easy", "Medium", "Hard"].map((lv) => ({ name: T.level[lv] || lv, tag: "", about: "", art: lv === "Easy" ? "hub:wordsearch" : "", href: BASE + PATH.wordsearch + "?level=" + lv.toLowerCase() }));
 
   const DATA = {
     crosswords: { count: crosswords.length, cats: xwCats },
@@ -116,7 +114,7 @@
   const gul = document.createElement("ul"); gul.className = "list";
   ORDER.forEach((id) => {
     const d = DATA[id];
-    const li = document.createElement("li"), a = document.createElement("a"); a.href = BASE + PATH[id]; li.className = "feature";
+    const li = document.createElement("li"), a = document.createElement("a"); a.href = BASE + PATH[id]; li.className = "feature"; li.dataset.g = id;
     const name = document.createElement("span"); name.className = "name"; name.textContent = T.names[id];
     a.append(name);
     if (window.KPArt && window.KPArt.feature) a.appendChild(window.KPArt.feature("hub:" + id));
@@ -129,7 +127,7 @@
     const d = DATA[id]; if (!d || !d.cats.length) return;
     const sec = document.createElement("section"); sec.className = "topic-group"; sec.dataset.game = id;
     const h = document.createElement("h2");
-    const ico = document.createElement("span"); ico.className = "kp-spot hub-ico"; ico.innerHTML = (window.KPNav && window.KPNav.ICON[id]) || "";
+    const ico = document.createElement("span"); ico.className = "kp-spot hub-ico"; ico.innerHTML = ((window.KPNav && window.KPNav.ICON[id]) || "").replace(/kpi-/g, "kph-"); // own mask ids: the menu copy can be hidden on phones, which would break a shared mask
     const link = document.createElement("em"); link.className = "hub-name"; link.textContent = T.names[id];
     const all = document.createElement("a"); all.className = "hub-all"; all.href = BASE + PATH[id]; all.textContent = T.more;
     h.append(ico, link); if (id === "crosswords") h.append(all); // Top 5, Scramble and Word search show all their boxes, so no "See more"
@@ -140,6 +138,18 @@
     const others = d.cats.length - 1;
     ul.style.setProperty("--rows", Math.max(1, Math.ceil(others / 2)));
     if (!pair && others % 2 === 1) ul.lastElementChild.classList.add("wide"); // an odd box out fills the row
+    if (id === "wordsearch") [...ul.children].forEach((li, i) => { const a = li.querySelector("a"); if (a) a.insertAdjacentHTML("beforeend", wsBoard(i)); }); // Scout: a letter board per level (2x2, 3x3, 5x5)
     sec.append(h, ul); groups.appendChild(sec);
   });
+
+  // Scout level drawings: the same 2x2 letter board on all three. Easy: "CD" marked with a pink pill. Medium: no pill, a lime hint button with a green bulb half over the top right corner. Hard: no pill, no hint.
+  function wsBoard(level) {
+    const lv = Math.min(level, 2), c = 24, pad = 12, w = 2 * c + 2 * pad, o = 14, full = w + 2 * o;
+    let g = '<rect x="' + o + '" y="' + o + '" width="' + w + '" height="' + w + '" rx="12" fill="#F3F8EB"/>';
+    if (lv === 0) g += '<rect x="' + (o + pad - 4) + '" y="' + (o + pad + c + 1) + '" width="' + (2 * c + 8) + '" height="' + (c - 2) + '" rx="11" fill="#BBBEFF"/>';
+    [["A", "B"], ["C", "D"]].forEach((row, r) => row.forEach((ch, k) => { g += '<text x="' + (o + pad + k * c + c / 2) + '" y="' + (o + pad + r * c + c / 2) + '">' + ch + "</text>"; }));
+    if (lv === 1) { const s = 26, x = o + w - s / 2, y = o - s / 2; // hint button: centre on the board's top right corner
+      g += '<rect x="' + x + '" y="' + y + '" width="' + s + '" height="' + s + '" rx="6" fill="#D5F577"/><svg x="' + (x + 4) + '" y="' + (y + 4) + '" width="' + (s - 8) + '" height="' + (s - 8) + '" viewBox="0 0 24 24" fill="#058D69"><path d="M6.24 14.91A8.15 8.15 0 1 1 17.76 14.91C17 15.8 16.4 16.3 16.4 17Q16.4 17.6 15.8 17.6H8.2Q7.6 17.6 7.6 17C7.6 16.3 7 15.8 6.24 14.91ZM8.6 18.4H15.4Q16 18.4 15.95 19L15.7 20.9C15.5 22.3 14.5 23 13.2 23H10.8C9.5 23 8.5 22.3 8.3 20.9L8.05 19Q8 18.4 8.6 18.4Z"/></svg>'; }
+    return '<span class="ws-board" aria-hidden="true"><svg viewBox="0 0 ' + full + " " + full + '" text-anchor="middle" dominant-baseline="central" fill="#1F1E1B">' + g + "</svg></span>";
+  }
 })();
