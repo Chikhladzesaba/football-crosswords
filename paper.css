@@ -2240,3 +2240,62 @@ html[data-skin][data-game][data-game][data-game][data-game][data-game][data-game
 /* ===== 7 Dec (Saba): one title size on every game page, same as the crossword page. Desktop: English 24px, Georgian 20px. Phone: 15px ===== */
 @media (min-width: 641px) { html:lang(ka)[data-skin][data-game][data-game][data-game][data-game][data-game][data-game][data-game][data-game][data-game][data-game] body:has(#top5, #scramble, #wordsearch) :is(.kp-subbar, .page-head) h1 { font-size: 20px !important; } }
 @media (max-width: 640px) { html[data-skin][data-game][data-game][data-game][data-game][data-game][data-game][data-game][data-game][data-game][data-game] body:has(#top5, #scramble, #wordsearch) :is(.kp-subbar, .page-head) h1, html:lang(ka)[data-skin][data-game][data-game][data-game][data-game][data-game][data-game][data-game][data-game][data-game][data-game] body:has(#top5, #scramble, #wordsearch) :is(.kp-subbar, .page-head) h1 { font-size: 15px !important; } }
+
+/* ===== 7 Dec leftovers (Saba): win cards, How to play, cookie banner, info pages, footer, Scout levels. Two :not(#id) give this block ID weight, so it wins over the older blocks. ===== */
+/* Win cards: crossword (#win) and Scout (#wsModal) = the green result card of Top 5 and the ball game */
+html[data-skin]:not(#z1):not(#z2) body :is(.win-card, .ws-modal-card) { background: #058D69 !important; border: 0 !important; border-radius: 16px !important; box-shadow: none !important; color: #fff !important; text-align: center !important; padding: 30px 24px 24px !important; }
+html[data-skin]:not(#z1):not(#z2) body :is(.win-card, .ws-modal-card) h2 { font-family: "Poppins Title", "Georgian Title M", system-ui, sans-serif !important; font-weight: 400 !important; font-size: 26px !important; color: #D5F577 !important; margin: 0 0 8px !important; }
+html[data-skin]:lang(ka):not(#z1):not(#z2) body :is(.win-card, .ws-modal-card) h2 { font-family: "Georgian Title M", "Poppins Title", system-ui, sans-serif !important; font-size: 22px !important; }
+html[data-skin]:not(#z1):not(#z2) body :is(.win-card, .ws-modal-card) :is(p, .share-note, .ws-best) { color: #fff !important; }
+html[data-skin]:not(#z1):not(#z2) body :is(.win-card, .ws-modal-card) .ws-best { color: #D5F577 !important; font-weight: 600 !important; }
+html[data-skin]:not(#z1):not(#z2) body :is(.win-card, .ws-modal-card) .win-perfect { background: #D5F577 !important; color: #058D69 !important; border: 0 !important; border-radius: 10px !important; font-weight: 600 !important; }
+html[data-skin]:not(#z1):not(#z2) body :is(.win-card, .ws-modal-card) button:not(.win-x):not(.ws-link) { display: block !important; width: 100% !important; min-height: 48px !important; margin: 10px 0 0 !important; background: #D5F577 !important; color: #058D69 !important; border: 0 !important; border-radius: 999px !important; box-shadow: none !important; font-weight: 600 !important; transition: background-color .25s, color .25s; }
+html[data-skin]:not(#z1):not(#z2) body :is(#winNext, #wsAgain:not(.primary), #wsShare:not(.primary)) { background: #fff !important; }
+html[data-skin]:not(#z1):not(#z2) body .ws-modal-card .ws-link { background: none !important; border: 0 !important; color: #fff !important; font-family: "Georgian Caps S", "Poppins Title S", FiraGO, system-ui, sans-serif !important; font-size: 15px !important; align-self: center; width: auto !important; margin-top: 10px !important; padding: 6px 10px !important; border-radius: 999px !important; text-decoration: none !important; }
+html[data-skin]:not(#z1):not(#z2) body .win-card .win-x { top: 12px !important; right: 12px !important; width: 44px !important; height: 44px !important; border: 0 !important; border-radius: 999px !important; background: #D5F577 !important; color: #058D69 !important; font-size: 26px !important; line-height: 1 !important; box-shadow: none !important; }
+html[data-skin]:not(#z1):not(#z2) body .win-card .win-cup { width: 64px !important; height: 64px !important; margin: 0 auto 14px !important; background: #D5F577 !important; border: 0 !important; -webkit-mask: url("/img/starball.svg") center / contain no-repeat; mask: url("/img/starball.svg") center / contain no-repeat; }
+html[data-skin]:not(#z1):not(#z2) body .win-card .win-cup svg { display: none !important; }
+@media (hover: hover) and (min-width: 641px) {
+  html[data-skin]:not(#z1):not(#z2) body :is(.win-card, .ws-modal-card) button:not(.win-x):not(.ws-link):hover, html[data-skin]:not(#z1):not(#z2) body .win-card .win-x:hover { background: #0059FF !important; color: #D5F577 !important; }
+  html[data-skin]:not(#z1):not(#z2) body .ws-modal-card .ws-link:hover { background: #D5F577 !important; color: #058D69 !important; }
+}
+/* Crossword result box under the grid (after the win card is closed) */
+html[data-skin]:not(#z1):not(#z2) body #crossword .result { background: #F3F8EB !important; border: 0 !important; border-radius: 12px !important; box-shadow: none !important; color: #1c1a17 !important; }
+html[data-skin]:not(#z1):not(#z2) body #crossword .result #btnShareResult { background: #058D69 !important; color: #D5F577 !important; border: 0 !important; border-radius: 999px !important; box-shadow: none !important; min-height: 44px; font-weight: 600 !important; }
+html[data-skin]:not(#z1):not(#z2) body #crossword .result .result-next { background: none !important; border: 0 !important; color: #1c1a17 !important; box-shadow: none !important; font-family: "Georgian Caps S", "Poppins Title S", FiraGO, system-ui, sans-serif !important; font-size: 15px !important; min-height: 44px; border-radius: 999px !important; padding: 6px 12px !important; }
+@media (hover: hover) and (min-width: 641px) { html[data-skin]:not(#z1):not(#z2) body #crossword .result #btnShareResult:hover { background: #0059FF !important; color: #D5F577 !important; } html[data-skin]:not(#z1):not(#z2) body #crossword .result .result-next:hover { background: #D5F577 !important; color: #058D69 !important; } }
+
+/* How to play popup: green title band, lime number circles */
+html[data-skin]:not(#z1):not(#z2) body .kp-howto-card { padding: 0 !important; border: 0 !important; border-radius: 16px !important; box-shadow: none !important; overflow: auto !important; background: #fff !important; }
+html[data-skin]:not(#z1):not(#z2) body .kp-howto-card h2 { margin: 0 !important; padding: 22px 76px 20px 24px !important; background: #058D69 !important; color: #D5F577 !important; font-family: "Poppins Title", "Georgian Title M", system-ui, sans-serif !important; font-weight: 400 !important; font-size: 24px !important; }
+html[data-skin]:lang(ka):not(#z1):not(#z2) body .kp-howto-card h2 { font-family: "Georgian Title M", "Poppins Title", system-ui, sans-serif !important; font-size: 20px !important; }
+html[data-skin]:not(#z1):not(#z2) body .kp-howto-card :is(ul, ol) { list-style: none !important; counter-reset: kpstep; margin: 0 !important; padding: 22px 24px 26px !important; gap: 14px !important; font-size: 15px !important; color: #1c1a17 !important; }
+html[data-skin]:not(#z1):not(#z2) body .kp-howto-card li { counter-increment: kpstep; position: relative; padding-left: 42px !important; min-height: 28px; }
+html[data-skin]:not(#z1):not(#z2) body .kp-howto-card li::before { content: counter(kpstep); position: absolute; left: 0; top: -1px; width: 28px; height: 28px; border-radius: 999px; background: #D5F577; color: #058D69; font-weight: 600; font-size: 14px; display: flex; align-items: center; justify-content: center; }
+html[data-skin]:not(#z1):not(#z2) body .kp-howto-x { top: 12px !important; right: 12px !important; width: 44px !important; height: 44px !important; background: #D5F577 !important; color: #058D69 !important; }
+@media (hover: hover) and (min-width: 641px) { html[data-skin]:not(#z1):not(#z2) body .kp-howto-x:hover { background: #0059FF !important; color: #D5F577 !important; } }
+@media (max-width: 640px) { html[data-skin]:not(#z1):not(#z2) body .kp-howto-card { border-radius: 16px 16px 0 0 !important; padding-bottom: env(safe-area-inset-bottom, 0px) !important; } html[data-skin]:not(#z1):not(#z2) body .kp-howto-card h2 { font-size: 20px !important; padding: 18px 70px 16px 20px !important; } html[data-skin]:not(#z1):not(#z2) body .kp-howto-card :is(ul, ol) { padding: 18px 20px 22px !important; } }
+
+/* Cookie banner: beige card, both buttons the same green pill (no answer is pushed harder than the other) */
+html[data-skin]:not(#z1):not(#z2) body .kp-consent { background: #F3F8EB !important; color: #1c1a17 !important; border: 0 !important; border-radius: 16px !important; box-shadow: 0 6px 24px rgba(28, 26, 23, .14) !important; padding: 16px !important; }
+html[data-skin]:not(#z1):not(#z2) body .kp-consent-icon { color: #058D69 !important; }
+html[data-skin]:not(#z1):not(#z2) body .kp-consent button { background: #058D69 !important; color: #D5F577 !important; border: 0 !important; border-radius: 999px !important; min-height: 44px !important; padding: 0 22px !important; font-weight: 600 !important; box-shadow: none !important; transition: background-color .25s, color .25s; }
+@media (hover: hover) and (min-width: 641px) { html[data-skin]:not(#z1):not(#z2) body .kp-consent button:hover { background: #0059FF !important; color: #D5F577 !important; } }
+
+/* About, Contact, Privacy */
+html[data-skin]:not(#z1):not(#z2) body main.info h1 { display: flex !important; align-items: center; gap: 14px; }
+html[data-skin]:not(#z1):not(#z2) body main.info h1::before { content: ""; flex: none; width: 40px; height: 40px; background: #0059FF; -webkit-mask: url("/img/starball.svg") center / contain no-repeat; mask: url("/img/starball.svg") center / contain no-repeat; }
+html[data-skin]:not(#z1):not(#z2) body main.info h2 { display: block; margin: 30px 0 12px !important; padding: 9px 14px !important; border-radius: 8px; background: #D5F577 !important; color: #058D69 !important; font-family: "Georgian Caps S", "Poppins Title S", FiraGO, system-ui, sans-serif !important; font-weight: 400 !important; font-size: 16px !important; letter-spacing: .02em; }
+html[data-skin]:not(#z1):not(#z2) body main.info :is(p, li) a, html[data-skin]:not(#z1):not(#z2) body main.info .updated a { color: #058D69 !important; text-decoration: underline !important; text-decoration-thickness: 1.5px !important; text-underline-offset: 3px; border-radius: 4px; }
+html[data-skin]:not(#z1):not(#z2) body main.info a.big-link { display: inline-flex !important; align-items: center; min-height: 48px; padding: 0 22px !important; border-radius: 999px !important; background: #058D69 !important; color: #D5F577 !important; text-decoration: none !important; font-weight: 600 !important; overflow-wrap: anywhere; }
+html[data-skin]:not(#z1):not(#z2) body main.info .cta a { background: #F3F8EB !important; border: 0 !important; border-radius: 999px !important; color: #1c1a17 !important; min-height: 44px; display: inline-flex; align-items: center; text-decoration: none !important; }
+@media (hover: hover) and (min-width: 641px) {
+  html[data-skin]:not(#z1):not(#z2) body main.info :is(p, li) a:hover { background: #D5F577 !important; color: #058D69 !important; text-decoration: none !important; }
+  html[data-skin]:not(#z1):not(#z2) body main.info a.big-link:hover, html[data-skin]:not(#z1):not(#z2) body main.info .cta a:hover { background: #0059FF !important; color: #D5F577 !important; }
+}
+@media (max-width: 640px) { html[data-skin]:not(#z1):not(#z2) body main.info h1::before { width: 32px; height: 32px; } html[data-skin]:not(#z1):not(#z2) body main.info a.big-link { font-size: 16px !important; } }
+
+/* Footer: green band, lime links */
+html[data-skin]:not(#z1):not(#z2) body .site-footer { max-width: none !important; width: auto !important; margin: 40px 0 0 !important; padding: 22px max(16px, calc((100% - 968px) / 2)) calc(22px + env(safe-area-inset-bottom, 0px)) !important; background: #058D69 !important; border: 0 !important; color: #fff !important; }
+html[data-skin]:not(#z1):not(#z2) body .site-footer a { color: #D5F577 !important; text-decoration: none !important; min-height: 44px; display: inline-flex; align-items: center; padding: 0 4px; border-radius: 6px; }
+@media (hover: hover) and (min-width: 641px) { html[data-skin]:not(#z1):not(#z2) body .site-footer a:hover { background: #D5F577 !important; color: #058D69 !important; } }
