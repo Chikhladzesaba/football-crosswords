@@ -238,7 +238,7 @@ const gapNote = (what, gap) => { if (gap < 24) console.log("  !! title is close 
   const site = await S.siteArt(browser); // the crossword + ball + pencil drawing comes from paper.js on the real site
 
   // Home page image (skipped with --lang ka) + tags (always, so the hreflang links stay in step)
-  if (ONLY !== "ka") gapNote("crosswords home", await S.render(browser, { title: ["Football", "Crosswords"], art: S.heroArt(site.hero) }, img("crosswords", "share.png")));
+  if (ONLY !== "ka") gapNote("crosswords home", await S.render(browser, { title: ["Football", "Crosswords"], art: "", theme: "crosswords" }, img("crosswords", "share.png")));
   {
   let home = fs.readFileSync(path.join(ROOT, "crosswords", "index.html"), "utf8");
   home = home.replace(/  <title>[\s\S]*?(?=  <link rel="icon")/, headTags({
@@ -254,7 +254,7 @@ const gapNote = (what, gap) => { if (gap < 24) console.log("  !! title is close 
   // Georgian home page image + page
   if (ONLY !== "en") {
     fs.mkdirSync(path.join(ROOT, "ka"), { recursive: true });
-    gapNote("ka crosswords home", await S.render(browser, { title: ["საფეხბურთო", "კროსვორდები"], art: S.heroArt(site.hero) }, img("ka", "crosswords", "share.png")));
+    gapNote("ka crosswords home", await S.render(browser, { title: ["საფეხბურთო", "კროსვორდები"], art: "", theme: "crosswords" }, img("ka", "crosswords", "share.png")));
     fs.mkdirSync(path.join(ROOT, "ka", "crosswords"), { recursive: true });
     write(path.join(ROOT, "ka", "crosswords", "index.html"), kaHomePage());
   }
@@ -270,7 +270,7 @@ const gapNote = (what, gap) => { if (gap < 24) console.log("  !! title is close 
     [...p.words].sort((a, b) => a.row - b.row || a.col - b.col).forEach((w) => { const k = w.row + "," + w.col; if (!nums[k]) nums[k] = ++n; });
     const w1 = p.words.find((w) => nums[w.row + "," + w.col] === 1) || p.words[0]; // the first word is shaded, like the site's selected word
     const first = []; for (let i = 0; i < w1.answer.length; i++) first.push((w1.row + (w1.dir === "D" ? i : 0)) + "," + (w1.col + (w1.dir === "A" ? i : 0)));
-    gapNote(c.folder, await S.render(browser, { title: twoLines(plain(p.title)), words: plain(p.title).split(" "), art: S.gridArt({ rows: p.rows, cols: p.cols, cells: [...cells].map((k) => k.split(",").map(Number)), nums, first }) }, img(c.folder, "share.png")));
+    gapNote(c.folder, await S.render(browser, { title: twoLines(plain(p.title)), words: plain(p.title).split(" "), art: "", theme: "crosswords" }, img(c.folder, "share.png")));
     write(path.join(ROOT, c.folder, "index.html"), puzzlePage(c, p));
   }
 

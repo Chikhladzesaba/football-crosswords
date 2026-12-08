@@ -1,5 +1,5 @@
 // Share images (1200x630) for the All pages and the three other games (Top 5, Scramble, Word Search), EN + KA.
-// They all use the newspaper style defined in tools/share_style.js (the only place that decides how an image looks).
+// Each game image shows that game's card from the home page (8 Dec). They all use the style defined in tools/share_style.js (the only place that decides how an image looks).
 // Run from the repo root:  node tools/build_game_share.js
 // Writes: share.png, ka/share.png                                     (the All pages)
 //         top5/share.png, gamoicani-top5/share.png
@@ -21,12 +21,12 @@ const ROWS_KA = ["მესიბკ", "რალოზდ", "უგოტნა
   const GAMES = [
     { out: "share.png", title: ["Puzzles.ge"], art: S.allArt(site.all.en) },
     { out: "ka/share.png", title: ["Puzzles.ge"], art: S.allArt(site.all.ka) },
-    { out: "top5/share.png", title: ["Guess the", "Top 5"], art: S.top5Art() },
-    { out: "gamoicani-top5/share.png", title: ["გამოიცანი", "ტოპ 5"], art: S.top5Art() },
-    { out: "scramble/share.png", title: ["Name", "Scramble"], art: S.scrambleArt("SEMIS") },
-    { out: "gamoicani-pekhburtelebis-gvarebi/share.png", title: ["დალაგობანა"], art: S.scrambleArt("ესიმ") },
-    { out: "wordsearch/share.png", title: ["Word", "Search"], art: S.wordsearchArt(ROWS_EN, HITS_EN) },
-    { out: "skauti/share.png", title: ["სკაუტი"], art: S.wordsearchArt(ROWS_KA, HITS_KA) },
+    { out: "top5/share.png", title: ["Guess the", "Top 5"], art: "", theme: "top5" },
+    { out: "gamoicani-top5/share.png", title: ["გამოიცანი", "ტოპ 5"], art: "", theme: "top5" },
+    { out: "scramble/share.png", title: ["Name", "Scramble"], art: "", theme: "scramble" },
+    { out: "gamoicani-pekhburtelebis-gvarebi/share.png", title: ["დალაგობანა"], art: "", theme: "scramble" },
+    { out: "wordsearch/share.png", title: ["Word", "Search"], art: "", theme: "wordsearch" },
+    { out: "skauti/share.png", title: ["სკაუტი"], art: "", theme: "wordsearch" },
   ];
   const only = process.argv[2] === "--out" ? process.argv[3] : null; // optional: write the files into another folder (for checking)
   for (const g of GAMES) {
