@@ -9,9 +9,13 @@
   const SIZE = window.matchMedia("(max-width: 640px)").matches ? 10 : 11;
   const POOL = ALL_WORDS.filter((x) => x.w.length <= SIZE);
   root.style.setProperty("--n", SIZE);
-  // Words per round: 4 easy, 3 medium, 3 hard. A home page card opens ?level=easy|medium|hard: then all 10 words are that level.
-  const LEVEL = (new URLSearchParams(location.search).get("level") || "").toLowerCase();
-  const MIX = { easy: 1, medium: 1, hard: 1 }[LEVEL] ? { [LEVEL]: 10 } : { easy: 4, medium: 3, hard: 3 };
+  // Words per round: 4 easy, 3 medium, 3 hard (the same mix on every level).
+  const MIX = { easy: 4, medium: 3, hard: 3 };
+  // Game level (dropdown above the grid, or ?level= from the home page cards):
+  // easy = word list on screen + hint button, medium = no word list but hint button, hard = no word list and no hint.
+  const LEVELS = ["easy", "medium", "hard"];
+  let level = (new URLSearchParams(location.search).get("level") || "").toLowerCase();
+  if (!LEVELS.includes(level)) level = "easy";
   // Directions are [row step, column step]. Easy words only run left to right or top to bottom,
   // medium words may also run diagonally (still forward), hard words can run in all 8 directions, also backwards.
   const DIRS = {
@@ -28,16 +32,19 @@
     h1: "Word <em>Search</em>",
     intro: "Find the hidden football words: players, coaches, stadiums and teams.",
     cats: { players: "Players", coaches: "Coaches", stadiums: "Stadiums", teams: "Teams" },
+    levelLabel: "Level", levels: { easy: "Easy", medium: "Medium", hard: "Hard" },
+    askTitle: "Change the level?", askText: "The words you found won't be saved and you'll start over.", askYes: "Yes, change", askNo: "No, stay",
     found: (f, t) => `${f} of ${t} found`,
     hint: "Show a hint", give: "Give up", newGame: "New game",
     rulesTitle: "How to play",
     rules: [
       "Ten football words are hidden in the grid. Players, coaches, stadiums and teams.",
+      "There are three levels: Easy shows the word list and the hint, Medium only the hint, Hard neither.",
       "Tap the first letter of a word, then tap the last letter. On a computer you can also drag the mouse across the letters.",
       "Words run straight: across, down or diagonally. The harder words can also be backwards.",
       "Stuck? “Show a hint” marks the first letter of one word. It counts as help in your final result.",
       "Names are written without spaces and accents: Bernabéu is BERNABEU.",
-      "Your best time is saved in this browser. A win with fewer hints counts as better.",
+      "Your best time is saved in this browser, separately for each level. A win with fewer hints counts as better.",
     ],
     hintMsg: "One first letter is marked.",
     wrong: "Not a word on the list.",
@@ -58,8 +65,9 @@
 
   root.innerHTML = `
     <main class="narrow">
-      <div class="page-head"><div class="ph-text"><h1>${TEXT.h1}</h1><p class="intro">${TEXT.intro}</p></div><span class="pill" data-pill id="wsCount"></span></div>
+      <div class="page-head"><div class="ph-text"><h1>${TEXT.h1}</h1><p class="intro">${TEXT.intro}</p></div></div>
       <div class="ws-game" id="wsGame">
+        <div class="ws-filter filters" id="wsFilter"><span class="ws-count" id="wsCount"></span></div>
         <div class="meta"><div class="ws-time" id="wsTime" aria-label="${TEXT.ariaTime}">0:00</div></div>
         <div class="ws-grid" id="wsGrid" role="grid" aria-label="${TEXT.ariaGrid}"></div>
         <p class="ws-msg" id="wsMsg" aria-live="polite"></p>
@@ -74,6 +82,14 @@
         <ul>${TEXT.rules.map((r) => `<li>${r}</li>`).join("")}</ul>
       </details>
     </main>
+    <div class="ws-modal" id="wsAsk" hidden>
+      <div class="ws-modal-card" role="dialog" aria-modal="true" aria-labelledby="wsAskTitle">
+        <h2 id="wsAskTitle">${TEXT.askTitle}</h2>
+        <p>${TEXT.askText}</p>
+        <button class="primary" id="wsAskNo" type="button">${TEXT.askNo}</button>
+        <button id="wsAskYes" type="button">${TEXT.askYes}</button>
+      </div>
+    </div>
     <div class="ws-modal" id="wsModal" hidden>
       <div class="ws-modal-card" role="dialog" aria-modal="true" aria-labelledby="wsModalTitle">
         <h2 id="wsModalTitle"></h2>
@@ -124,8 +140,10 @@
   }
 
   // Personal best, saved in this browser. Only wins count. Better means fewer hints first, then less time.
-  const BEST_KEY = "kp-wordsearch-best-" + (document.documentElement.lang === "ka" ? "ka" : "en");
+  // One record per level. Easy keeps the old key, so records saved before levels existed stay.
+  const bestKey = () => "kp-wordsearch-best-" + (document.documentElement.lang === "ka" ? "ka" : "en") + (level === "easy" ? "" : "-" + level);
   function updateBest(result) {
+    const BEST_KEY = bestKey();
     let old;
     try { old = JSON.parse(localStorage.getItem(BEST_KEY)) || undefined; } catch (e) {}
     if (old && !(result.hints < old.hints || (result.hints === old.hints && result.time < old.time))) return { best: old, isNew: false };
@@ -178,11 +196,52 @@
     return null;
   }
 
+  // ---- Level dropdown (same look as the Scramble and Top 5 dropdowns). Choosing a level starts a new game. ----
+  let dd;
+  function drawFilter() {
+    if (!dd) {
+      dd = document.createElement("div"); dd.className = "filter-group dd"; dd.id = "wsLevel";
+      const btn = document.createElement("button"); btn.type = "button"; btn.className = "dd-trigger";
+      btn.setAttribute("aria-haspopup", "true"); btn.setAttribute("aria-expanded", "false"); btn.setAttribute("aria-label", TEXT.levelLabel);
+      const menu = document.createElement("div"); menu.className = "chips"; menu.setAttribute("role", "group"); menu.setAttribute("aria-label", TEXT.levelLabel);
+      const setOpen = (open) => { dd.classList.toggle("open", open); btn.setAttribute("aria-expanded", String(open)); };
+      btn.addEventListener("click", (e) => { e.stopPropagation(); setOpen(!dd.classList.contains("open")); });
+      document.addEventListener("click", () => setOpen(false));
+      document.addEventListener("keydown", (e) => { if (e.key === "Escape") setOpen(false); });
+      dd.append(btn, menu); $("wsFilter").prepend(dd);
+      dd._draw = () => {
+        btn.innerHTML = '<span class="dd-value"></span><span class="dd-caret" aria-hidden="true"></span>';
+        btn.firstChild.textContent = TEXT.levels[level];
+        menu.innerHTML = "";
+        LEVELS.forEach((v) => {
+          const c = document.createElement("button"); c.type = "button"; c.className = "chip"; c.textContent = TEXT.levels[v]; c.dataset.level = v;
+          c.setAttribute("aria-pressed", String(v === level));
+          c.addEventListener("click", (e) => {
+            e.stopPropagation(); setOpen(false); if (v === level) return;
+            // In the middle of a game: ask first, because the game is lost
+            if (began && !over) { askLevel = v; $("wsAsk").hidden = false; $("wsAskNo").focus(); return; }
+            switchLevel(v);
+          });
+          menu.appendChild(c);
+        });
+      };
+    }
+    dd._draw();
+    $("wsFilter").dataset.level = level; // the box takes the colour of the level's home page card
+  }
+  let askLevel = null;
+  function switchLevel(v) {
+    level = v;
+    const u = new URL(location.href); if (v === "easy") u.searchParams.delete("level"); else u.searchParams.set("level", v);
+    try { history.replaceState(null, "", u); } catch (err) {}
+    newGame();
+  }
+
   // ---- State ----
   let grid, placed, found, hints, over, startTs, tick, anchor, drag;
   // ---- ANALYTICS (Google Analytics events; see consent.js) ----
   // Every event carries: which game, which puzzle, which language. "began" makes game_start fire once per game, on the player's first real action.
-  const track = (name, extra) => { if (window.kpTrack) kpTrack(name, Object.assign({ game: "wordsearch", puzzle_id: LEVEL && MIX[LEVEL] ? LEVEL : "random", site_lang: document.documentElement.lang === "ka" ? "ka" : "en" }, extra)); };
+  const track = (name, extra) => { if (window.kpTrack) kpTrack(name, Object.assign({ game: "wordsearch", puzzle_id: "random", level, site_lang: document.documentElement.lang === "ka" ? "ka" : "en" }, extra)); };
   let began = false;
   const begin = () => { if (!began) { began = true; track("game_start"); } };
 
@@ -196,6 +255,9 @@
     grid = b.g; placed = b.placed; found = placed.map(() => false); hints = 0; over = false; anchor = null; drag = null;
     $("wsModal").hidden = true;
     $("wsHint").disabled = false; $("wsGive").disabled = false;
+    $("wsWords").hidden = level !== "easy";   // Medium and Hard: no word list
+    $("wsHint").hidden = level === "hard";     // Hard: no hint
+    drawFilter();
     $("wsMsg").textContent = ""; $("wsMsg").className = "ws-msg";
     drawGrid(); drawWords(); drawCount();
     startTs = Date.now(); $("wsTime").textContent = "0:00";
@@ -382,11 +444,13 @@
   }
 
   $("wsHint").addEventListener("click", hint);
+  $("wsAskNo").addEventListener("click", () => { $("wsAsk").hidden = true; askLevel = null; });
+  $("wsAskYes").addEventListener("click", () => { $("wsAsk").hidden = true; if (askLevel) switchLevel(askLevel); askLevel = null; });
   $("wsGive").addEventListener("click", () => { if (!over) finish(false); });
   $("wsShare").addEventListener("click", share);
   $("wsAgain").addEventListener("click", newGame);
   $("wsSee").addEventListener("click", () => { $("wsModal").hidden = true; });
-  document.addEventListener("keydown", (e) => { if (e.key === "Escape") $("wsModal").hidden = true; });
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape") { $("wsModal").hidden = true; $("wsAsk").hidden = true; askLevel = null; } });
 
   newGame();
 })();

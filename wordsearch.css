@@ -98,3 +98,42 @@ html:lang(ka) .ws-group h3 { text-transform: none; letter-spacing: 0; }
 
 /* a letter whose words are all found: greyed out and not selectable */
 .ws-cell.locked { cursor: not-allowed; }
+
+/* Level box: the level dropdown and the "found" count in one coloured box, same colours as the Scout home page cards.
+   Computer: top of the right column, level with the top of the grid. Phone: above the grid. */
+html[data-skin][data-game][data-game][data-game][data-game] body #wordsearch .ws-filter.filters { display: flex; flex-flow: row nowrap; align-items: center; justify-content: space-between; gap: 8px; margin: 0 0 12px; padding: 0 16px 0 0; border-radius: 12px; background: #D5F577; color: var(--ink); }
+html[data-skin][data-game][data-game][data-game][data-game] body #wordsearch .ws-filter[data-level="medium"] { background: #FF6929; }
+html[data-skin][data-game][data-game][data-game][data-game] body #wordsearch .ws-filter[data-level="hard"] { background: #F83335; }
+html[data-skin] #wordsearch .ws-filter.filters .filter-group.dd { display: block; flex: none; }
+html[data-skin][data-game][data-game][data-game][data-game][data-game][data-game][data-game][data-game][data-game][data-game][data-game] body #wordsearch .ws-filter .dd-trigger { width: auto; min-width: 0; min-height: 44px; gap: 10px; padding: 8px 16px; font-size: 15px; font-weight: 500; outline: none; background: transparent !important; color: var(--ink) !important; }
+html[data-skin][data-game][data-game][data-game][data-game][data-game][data-game][data-game][data-game][data-game][data-game][data-game] body #wordsearch .ws-filter .dd-trigger .dd-value { color: var(--ink) !important; }
+html[data-skin] #wordsearch .ws-filter .dd-trigger:focus-visible { outline: 2px solid #058D69; outline-offset: 2px; }
+html[data-skin] #wordsearch .ws-filter .dd .chips { width: max-content; min-width: 100%; max-width: 86vw; }
+html[data-skin] #wordsearch .ws-filter .dd .chip { outline: none; font-size: 14px; }
+#wordsearch .ws-count { font-size: 15px; font-weight: 500; white-space: nowrap; pointer-events: none; user-select: none; }
+@media (min-width: 900px) {
+  html[data-skin][data-game][data-game][data-game][data-game] body #wordsearch .ws-game { grid-template-rows: auto auto auto auto auto 1fr; }
+  html[data-skin][data-game][data-game][data-game][data-game] body #wordsearch .ws-grid { grid-row: 1 / span 6; }
+  html[data-skin][data-game][data-game][data-game][data-game] body #wordsearch .ws-filter.filters { grid-column: 2; grid-row: 1; margin: 0; }
+  html[data-skin][data-game][data-game][data-game][data-game] body #wordsearch .ws-game > .meta { grid-row: 2; }
+  html[data-skin][data-game][data-game][data-game][data-game] body #wordsearch .ws-msg { grid-row: 3; }
+  html[data-skin][data-game][data-game][data-game][data-game] body #wordsearch .ws-words { grid-column: 2; grid-row: 4; }
+  html[data-skin][data-game][data-game][data-game][data-game] body #wordsearch .ws-game .actions { grid-column: 2; grid-row: 5; }
+  html[data-skin][data-game][data-game][data-game][data-game] body #wordsearch .ws-game > .ws-rules { grid-row: 6; }
+}
+html[data-skin] body #wordsearch #wsWords[hidden] { display: none !important; }
+html[data-skin][data-game][data-game][data-game][data-game] body #wordsearch #wsHint[hidden] { display: none !important; }
+/* Level box text: green on lime (Easy), lime on orange (Medium) and red (Hard). More space under the box. */
+html[data-skin][data-game][data-game][data-game][data-game][data-game][data-game][data-game][data-game][data-game][data-game][data-game][data-game] body #wordsearch .ws-filter { --lv-text: #058D69; color: var(--lv-text); margin-bottom: 20px; }
+html[data-skin][data-game][data-game][data-game][data-game][data-game][data-game][data-game][data-game][data-game][data-game][data-game][data-game] body #wordsearch .ws-filter:is([data-level="medium"], [data-level="hard"]) { --lv-text: #D5F577; }
+html[data-skin][data-game][data-game][data-game][data-game][data-game][data-game][data-game][data-game][data-game][data-game][data-game][data-game] body #wordsearch .ws-filter :is(.dd-trigger, .dd-trigger .dd-value) { color: var(--lv-text) !important; }
+@media (min-width: 900px) { html[data-skin][data-game][data-game][data-game][data-game][data-game][data-game][data-game][data-game][data-game][data-game][data-game][data-game] body #wordsearch .ws-filter.filters { margin-bottom: 12px; } }
+/* Level menu: each option shows its own level colour when chosen or under the mouse (lime + green, orange + lime, red + lime) */
+html[data-skin][data-game][data-game][data-game][data-game][data-game][data-game][data-game][data-game][data-game][data-game][data-game][data-game][data-game] body #wordsearch .ws-filter .dd .chip[aria-pressed="true"][data-level="easy"] { background: #D5F577 !important; color: #058D69 !important; }
+html[data-skin][data-game][data-game][data-game][data-game][data-game][data-game][data-game][data-game][data-game][data-game][data-game][data-game][data-game] body #wordsearch .ws-filter .dd .chip[aria-pressed="true"][data-level="medium"] { background: #FF6929 !important; color: #D5F577 !important; }
+html[data-skin][data-game][data-game][data-game][data-game][data-game][data-game][data-game][data-game][data-game][data-game][data-game][data-game][data-game] body #wordsearch .ws-filter .dd .chip[aria-pressed="true"][data-level="hard"] { background: #F83335 !important; color: #D5F577 !important; }
+@media (hover: hover) and (min-width: 641px) {
+  html[data-skin][data-game][data-game][data-game][data-game][data-game][data-game][data-game][data-game][data-game][data-game][data-game][data-game][data-game] body #wordsearch .ws-filter .dd .chip[data-level="easy"]:hover { background: #D5F577 !important; color: #058D69 !important; }
+  html[data-skin][data-game][data-game][data-game][data-game][data-game][data-game][data-game][data-game][data-game][data-game][data-game][data-game][data-game] body #wordsearch .ws-filter .dd .chip[data-level="medium"]:hover { background: #FF6929 !important; color: #D5F577 !important; }
+  html[data-skin][data-game][data-game][data-game][data-game][data-game][data-game][data-game][data-game][data-game][data-game][data-game][data-game][data-game] body #wordsearch .ws-filter .dd .chip[data-level="hard"]:hover { background: #F83335 !important; color: #D5F577 !important; }
+}
