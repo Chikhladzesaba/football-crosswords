@@ -2,7 +2,8 @@
 // Both build_game_share.js (All pages + Top 5 / Scramble / Word Search) and build_share.js (Crosswords home + every puzzle)
 // draw their images with this file, so the old coloured look cannot come back by re-running a script.
 //
-// Style: paper background with a light grain, black ink only (grey #DAD8D3 for soft fills), hand-drawn outlines (rough filter),
+// Style (8 Dec 2026, matches the 7 Dec site design): white background, black ink, beige #F3F8EB soft fills, lime #D5F577 and green #058D69 highlights,
+// clean 2px lines, Poppins SemiBold (English) and Noto Sans Georgian SemiBold capitals (Georgian) like the site titles,
 // the Puzzles.ge logo card (puzzles-logo-card.svg) top left, a big two-line title on the left, one illustration on the right. Nothing else.
 const fs = require("fs");
 const os = require("os");
@@ -12,60 +13,72 @@ const http = require("http");
 const ROOT = path.join(__dirname, "..");
 const FONT = (n) => "file://" + path.join(ROOT, "fonts", "paper", n);
 
-const PAPER = "#F0EFEC", INK = "#1c1a17", GREY = "#DAD8D3";
+const WHITE = "#FFFFFF", INK = "#1c1a17", BEIGE = "#F3F8EB", LIME = "#D5F577", GREEN = "#058D69";
+const PAPER = WHITE, GREY = BEIGE; // old names, kept so other scripts that import them still work
 const isKa = (s) => /[Ⴀ-ჿᲐ-Ჿ]/.test(s);
 
-// the paper grain, copied from paper.css (body::before)
-const GRAIN = "url(\"data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%27240%27%20height%3D%27240%27%3E%3Cfilter%20id%3D%27n%27%3E%3CfeTurbulence%20type%3D%27fractalNoise%27%20baseFrequency%3D%27.75%27%20numOctaves%3D%273%27%20stitchTiles%3D%27stitch%27/%3E%3CfeColorMatrix%20values%3D%270%200%200%200%20.3%20%200%200%200%200%20.3%20%200%200%200%200%20.3%20%200%200%200%20.5%20-.12%27/%3E%3C/filter%3E%3Crect%20width%3D%27100%25%27%20height%3D%27100%25%27%20filter%3D%27url%28%23n%29%27/%3E%3C/svg%3E\")";
-
-// the wobble filter from paper.js
+// the wobble filter from paper.js (kept only because site drawings may point to it)
 const ROUGH = '<svg width="0" height="0" style="position:absolute"><filter id="kp-rough" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="4" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="3.2"/></filter>' +
   '<filter id="kp-rough-s" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency="0.06" numOctaves="2" seed="2" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="1.3"/></filter></svg>';
 
 // the site logo card, the same file the header uses
 const LOGO = "data:image/svg+xml;base64," + fs.readFileSync(path.join(ROOT, "puzzles-logo-card.svg")).toString("base64");
 
+// each game's image sits on its game colour (8 Dec): background, title colour (same as the home page game cards), and the header logo card the site uses on that game
+const THEMES = {
+  crosswords: { bg: GREEN, fg: BEIGE, logo: "puzzles-logo-card-crosswords.svg", card: "crosswords" },
+  top5: { bg: "#0059FF", fg: LIME, logo: "puzzles-logo-card-top5.svg", card: "top5" },
+  scramble: { bg: "#BBBEFF", fg: "#0059FF", logo: "puzzles-logo-card-scramble.svg", card: "scramble" },
+  wordsearch: { bg: "#FF6929", fg: LIME, logo: "puzzles-logo-card-wordsearch.svg", card: "wordsearch" },
+};
+const svgUri = (f) => "data:image/svg+xml;base64," + fs.readFileSync(path.join(ROOT, f)).toString("base64");
+
 // ---------- The page around every image ----------
 // title: array of lines (two lines; a single word stays on one line). art: html string for the right side.
-function page({ title, art, artWidth }) {
+function page({ title, art, artWidth, theme }) {
+  const T = THEMES[theme] || { bg: WHITE, fg: INK };
+  const logo = T.logo ? svgUri(T.logo) : LOGO;
+  if (T.card) art = `<img src="${svgUri("img/cards/" + T.card + ".svg")}" style="display:block;height:380px;width:auto">`;
   // the main page images (title "Puzzles.ge") show the big logo card instead of a written title, and no small logo
   const isHome = title.length === 1 && title[0] === "Puzzles.ge";
   const ka = title.some(isKa);
-  const size = ka ? 76 : 112;
-  const family = ka ? '"Georgian Caps","FiraGO Title","Ranchers",sans-serif' : '"Ranchers","Georgian Caps","FiraGO Title",sans-serif';
+  const size = ka ? 80 : 92;
+  const family = ka ? '"Georgian Title","Poppins Title",sans-serif' : '"Poppins Title","Georgian Title",sans-serif';
   return `<!doctype html><html><head><meta charset="utf-8"><style>
 @font-face{font-family:"Ranchers";src:url(${FONT("ranchers.woff2")})}
-@font-face{font-family:"Georgian Caps";src:url(${FONT("noto-sans-georgian-bold.woff2")})}
+@font-face{font-family:"Georgian Title";unicode-range:U+10A0-10FF,U+1C90-1CBF,U+2D00-2D2F;src:url(${FONT("noto-sans-georgian-600-caps.woff2")})}
+@font-face{font-family:"Georgian Caps";unicode-range:U+10A0-10FF,U+1C90-1CBF,U+2D00-2D2F;src:url(${FONT("noto-sans-georgian-600-caps.woff2")})}
 @font-face{font-family:"FiraGO Title";src:url(${FONT("firago-bold.woff2")})}
 @font-face{font-family:"Poppins";font-weight:500;src:url(${FONT("poppins-500.woff2")})}
+@font-face{font-family:"Poppins Title";src:url(${FONT("poppins-600.woff2")})}
 *{margin:0;box-sizing:border-box}
 :root{--ink:${INK};--card:${PAPER};--sk-a:${GREY};--sk-b:${GREY};--display:"Ranchers","Georgian Caps","FiraGO Title",sans-serif}
-body{width:1200px;height:630px;background:${PAPER};color:${INK};position:relative;overflow:hidden}
-body::after{content:"";position:absolute;inset:0;pointer-events:none;mix-blend-mode:multiply;opacity:.16;background-image:${GRAIN}}
+body{width:1200px;height:630px;background:${T.bg};color:${T.fg};position:relative;overflow:hidden}
 .brand{position:absolute;left:58px;top:36px;width:132px;height:auto;display:block}
 h1 .logo{display:block;width:440px;height:auto}
-h1{position:absolute;left:64px;top:50%;transform:translateY(-50%);font:400 ${size}px/${ka ? 1.12 : 0.98} ${family};letter-spacing:${ka ? 0 : "-.01em"};white-space:nowrap}
+h1{position:absolute;left:64px;top:50%;transform:translateY(-50%);font:400 ${size}px/${ka ? 1.2 : 1.08} ${family};letter-spacing:${ka ? ".02em" : "-.02em"};white-space:nowrap}
 .art{position:absolute;right:64px;top:50%;transform:translateY(-50%);${artWidth ? "width:" + artWidth + "px;" : ""}}
-.art svg{display:block;overflow:visible;fill:none;stroke:${INK};stroke-width:3;stroke-linecap:round;stroke-linejoin:round;filter:url(#kp-rough)}
+.art svg{display:block;overflow:visible;fill:none;stroke:${INK};stroke-width:2;stroke-linecap:round;stroke-linejoin:round;}
 </style></head><body>${ROUGH}
-${isHome ? "" : `<img class="brand" src="${LOGO}" alt="Puzzles.ge">`}
+${isHome ? "" : `<img class="brand" src="${logo}" alt="Puzzles.ge">`}
 <h1>${isHome ? `<img class="logo" src="${LOGO}" alt="Puzzles.ge">` : title.join("<br>")}</h1>
 <div class="art">${art}</div>
 </body></html>`;
 }
 
-// ---------- Illustrations (hand-drawn look: 3px ink outlines, wobble from the rough filter) ----------
-const GEO_FONT = "'Georgian Caps','FiraGO Title','Ranchers',sans-serif";
-const letterFont = (s) => (isKa(s) ? GEO_FONT : "'Ranchers',sans-serif");
+// ---------- Illustrations (clean 2px ink lines and flat colour fills, like the site) ----------
+const GEO_FONT = "'Georgian Caps','Poppins Title',sans-serif";
+const letterFont = (s) => (isKa(s) ? GEO_FONT : "'Poppins Title',sans-serif");
 
 // five numbered circles with hatched bars
 function top5Art() {
   const w = [350, 340, 290, 220, 150];
-  let o = '<defs><pattern id="hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0V7" stroke="' + INK + '" stroke-width="1.6"/></pattern></defs>';
+  // like the Top 5 game: found rows lime with a green number, empty rows beige
+  let o = "";
   w.forEach((x, i) => {
-    const y = 8 + i * 62;
-    o += `<circle cx="24" cy="${y + 24}" r="23" fill="${PAPER}"/><text x="24" y="${y + 34}" text-anchor="middle" font-size="28" stroke="none" fill="${INK}" style="font-family:'Ranchers'">${i + 1}</text>`;
-    o += `<rect x="64" y="${y + 4}" width="${x}" height="40" rx="5" fill="url(#hatch)" stroke-width="3"/>`;
+    const y = 8 + i * 62, found = i < 2;
+    o += `<circle cx="24" cy="${y + 24}" r="23" fill="${found ? GREEN : BEIGE}" stroke="none"/><text x="24" y="${y + 34}" text-anchor="middle" font-size="26" stroke="none" fill="${found ? LIME : INK}" style="font-family:'Poppins Title'">${i + 1}</text>`;
+    o += `<rect x="64" y="${y + 4}" width="${x}" height="40" rx="8" fill="${found ? LIME : BEIGE}" stroke="none"/>`;
   });
   return `<svg width="440" height="322" viewBox="0 0 440 322">${o}</svg>`;
 }
@@ -78,9 +91,9 @@ function scrambleArt(letters) {
   let o = "";
   [...letters].forEach((ch, i) => {
     const x = 10 + i * step;
-    o += `<g transform="rotate(${rot[i]} ${x + tw / 2} 52)"><rect x="${x + 5}" y="9" width="${tw}" height="98" rx="9" fill="${INK}" stroke="none"/><rect x="${x}" y="4" width="${tw}" height="98" rx="9" fill="${PAPER}"/>` +
-      `<text x="${x + tw / 2}" y="${ch.match(/[Ⴀ-ჿ]/) ? 78 : 80}" text-anchor="middle" font-size="62" stroke="none" fill="${INK}" style="font-family:${f}">${ch}</text></g>`;
-    o += `<rect x="${x}" y="142" width="${tw}" height="98" rx="9" stroke-dasharray="7 6" stroke-width="2.6"/>`;
+    o += `<g transform="rotate(${rot[i]} ${x + tw / 2} 52)"><rect x="${x}" y="4" width="${tw}" height="98" rx="12" fill="${BEIGE}" stroke="none"/>` +
+      `<text x="${x + tw / 2}" y="${ch.match(/[Ⴀ-ჿ]/) ? 76 : 74}" text-anchor="middle" font-size="52" stroke="none" fill="${INK}" style="font-family:${f}">${ch}</text></g>`;
+    o += `<rect x="${x}" y="142" width="${tw}" height="98" rx="12" stroke-dasharray="7 6" stroke-width="2"/>`;
   });
   return `<svg width="${10 + n * step + 4}" height="248" viewBox="0 0 ${10 + n * step + 4} 248">${o}</svg>`;
 }
@@ -90,11 +103,12 @@ function wordsearchArt(rows, hits) {
   const c = 62, n = 6, p = 10, size = n * c + 2 * p;
   const f = letterFont(rows.join(""));
   const hit = new Set(hits.map((h) => h.join(",")));
-  let o = `<rect x="2" y="2" width="${size - 4}" height="${size - 4}" rx="8" fill="${PAPER}"/><rect x="${p - 2}" y="${p - 2}" width="${n * c + 4}" height="${n * c + 4}" rx="4" stroke-width="1.8" fill="none"/>`;
+  // like the Scout game: beige board, letters without boxes, found letters green with lime text
+  let o = `<rect x="2" y="2" width="${size - 4}" height="${size - 4}" rx="14" fill="${BEIGE}" stroke="none"/>`;
   rows.forEach((r, ri) => [...r].forEach((ch, ci) => {
-    const x = p + ci * c, y = p + ri * c;
-    o += `<rect x="${x}" y="${y}" width="${c}" height="${c}" fill="${hit.has(ri + "," + ci) ? GREY : "none"}" stroke-width="1.6" opacity="1"/>`;
-    o += `<text x="${x + c / 2}" y="${y + 43}" text-anchor="middle" font-size="31" stroke="none" fill="${INK}" style="font-family:${f}">${ch}</text>`;
+    const x = p + ci * c, y = p + ri * c, on = hit.has(ri + "," + ci);
+    if (on) o += `<rect x="${x + 3}" y="${y + 3}" width="${c - 6}" height="${c - 6}" rx="10" fill="${GREEN}" stroke="none"/>`;
+    o += `<text x="${x + c / 2}" y="${y + 42}" text-anchor="middle" font-size="28" stroke="none" fill="${on ? LIME : INK}" style="font-family:${f}">${ch}</text>`;
   }));
   return `<svg width="${size}" height="${size}" viewBox="0 0 ${size} ${size}">${o}</svg>`;
 }
@@ -106,7 +120,7 @@ function gridArt(grid) {
   const cell = Math.floor(Math.min(maxW / grid.cols, maxH / grid.rows));
   const pad = 3, num = Math.max(9, Math.round(cell * 0.36));
   const hl = new Set(grid.first || []), nums = grid.nums || {};
-  const sq = grid.cells.map(([r, c]) => `<rect x="${c * cell + pad}" y="${r * cell + pad}" width="${cell}" height="${cell}" fill="${hl.has(r + "," + c) ? GREY : PAPER}" stroke-width="2.4" stroke-linejoin="miter"/>`);
+  const sq = grid.cells.map(([r, c]) => `<rect x="${c * cell + pad}" y="${r * cell + pad}" width="${cell}" height="${cell}" fill="${hl.has(r + "," + c) ? LIME : WHITE}" stroke-width="2" stroke-linejoin="miter"/>`);
   const nn = Object.keys(nums).map((k) => { const [r, c] = k.split(",").map(Number); return `<text x="${c * cell + pad + 2.5}" y="${r * cell + pad + num + 1}" font-size="${num}" stroke="none" fill="${INK}" style="font-family:'Poppins',sans-serif;font-weight:500">${nums[k]}</text>`; });
   return `<svg width="${grid.cols * cell + 2 * pad}" height="${grid.rows * cell + 2 * pad}" viewBox="0 0 ${grid.cols * cell + 2 * pad} ${grid.rows * cell + 2 * pad}">${sq.join("")}${nn.join("")}</svg>`;
 }
@@ -150,6 +164,11 @@ function allArt() {
   const cell = ([n, c]) => `<div style="width:250px;height:175px;border-radius:14px;background:${c} url(${uri(n)}) center / auto 78% no-repeat"></div>`;
   return `<div style="display:grid;grid-template-columns:repeat(2,250px);gap:18px;width:518px">${CARDS.map(cell).join("")}</div>`;
 }
+// one game card of the home page, big (every crossword puzzle uses the green Crosswords card)
+function cardArt(name = "crosswords", color = "#058D69") {
+  const uri = "data:image/svg+xml;base64," + fs.readFileSync(path.join(ROOT, "img", "cards", name + ".svg")).toString("base64");
+  return `<div style="width:440px;height:308px;border-radius:24px;background:${color} url(${uri}) center / auto 78% no-repeat"></div>`;
+}
 // the crossword + ball + pencil drawing (Crosswords home)
 function heroArt(svg) { return svg.replace("<svg", '<svg width="420" height="340"'); }
 
@@ -191,10 +210,15 @@ async function render(browser, spec, out) {
     await page.evaluate((f) => { document.querySelector(".art").style.transform = "translateY(-50%) scale(" + f + ")"; }, f);
     gap = await measure();
   }
+  // still too long (a few long Georgian titles): make the title a little smaller, step by step, not below 70%
+  for (let k = 0.95; gap < 24 && k >= 0.7; k -= 0.05) {
+    await page.evaluate((k) => { const h = document.querySelector("h1"); h.dataset.size = h.dataset.size || parseFloat(getComputedStyle(h).fontSize); h.style.fontSize = h.dataset.size * k + "px"; }, k);
+    gap = await measure();
+  }
   await page.screenshot({ path: out });
   await page.close(); fs.unlinkSync(tmp);
   return gap; // pixels between title and picture (negative = overlap)
 }
 const page_ = page;
 
-module.exports = { ROOT, PAPER, INK, GREY, isKa, page, render, siteArt, top5Art, scrambleArt, wordsearchArt, gridArt, allArt, heroArt };
+module.exports = { ROOT, PAPER, INK, GREY, WHITE, BEIGE, LIME, GREEN, isKa, page, render, siteArt, top5Art, scrambleArt, wordsearchArt, gridArt, allArt, heroArt, cardArt };
