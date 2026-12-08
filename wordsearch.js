@@ -65,10 +65,9 @@
 
   root.innerHTML = `
     <main class="narrow">
-      <div class="page-head"><div class="ph-text"><h1>${TEXT.h1}</h1><p class="intro">${TEXT.intro}</p></div></div>
+      <div class="page-head"><div class="ph-text"><h1>${TEXT.h1}</h1><p class="intro">${TEXT.intro}</p></div><div class="meta"><div class="ws-time" id="wsTime" aria-label="${TEXT.ariaTime}">0:00</div></div></div>
       <div class="ws-game" id="wsGame">
         <div class="ws-filter filters" id="wsFilter"><span class="ws-count" id="wsCount"></span></div>
-        <div class="meta"><div class="ws-time" id="wsTime" aria-label="${TEXT.ariaTime}">0:00</div></div>
         <div class="ws-grid" id="wsGrid" role="grid" aria-label="${TEXT.ariaGrid}"></div>
         <p class="ws-msg" id="wsMsg" aria-live="polite"></p>
         <div class="ws-words" id="wsWords"></div>
