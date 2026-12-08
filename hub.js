@@ -73,8 +73,8 @@
 
   const nm = (n) => (KA ? n.ka : n.en);
   const legends = scr.filter((n) => !n.a), active = scr.filter((n) => n.a);
-  const scCats = [{ name: T.sc.legends, tag: T.players(legends.length), about: "", art: "Legends", href: BASE + PATH.scramble },
-                  { name: T.sc.active, tag: T.players(active.length), about: "", art: "hub:scramble", href: BASE + PATH.scramble }].filter((c) => !c.tag.startsWith("0"));
+  const scCats = [{ name: T.sc.legends, tag: T.players(legends.length), about: "", art: "Legends", href: BASE + PATH.scramble + "?who=retired" },
+                  { name: T.sc.active, tag: T.players(active.length), about: "", art: "hub:scramble", href: BASE + PATH.scramble + "?who=active" }].filter((c) => !c.tag.startsWith("0"));
 
   // Word search on the home page: three rows, one per level (no count tag). Each opens the game with ?level=
   const wsCatsList = ["Easy", "Medium", "Hard"].map((lv) => ({ name: T.level[lv] || lv, tag: "", about: "", art: lv === "Easy" ? "hub:wordsearch" : "", href: BASE + PATH.wordsearch + "?level=" + lv.toLowerCase() }));

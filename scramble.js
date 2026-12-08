@@ -12,7 +12,8 @@
   const T = KA ? {
     back: "← სხვა თამაშები", title: "დალაგობანა",
     intro: "დაალაგე ცნობილი ფეხბურთელების გვარები. აირჩიე ასოები სწორი თანმიმდევრობით.",
-    lenAll: "ყველა", lenN: (n) => `${n}+ ასო`, lenLabel: "გვარის მინიმალური სიგრძე",
+    lenAll: "ყველა", lenN: (n) => `${n}+ ასო`, lenLabel: "გვარის მინიმალური სიგრძე", lenAny: "ასოების რაოდენობა", lenOpt: (n) => `${n}+ ასო`,
+    whoLabel: "ფეხბურთელები", who: { all: "შერეული", active: "მოქმედი ფეხბურთელები", retired: "ყოფილი ფეხბურთელები" }, whoShort: { all: "შერეული", active: "მოქმედი", retired: "ყოფილი" },
     progress: (i, n) => `${i} / ${n}`, score: (s) => `სწორი პასუხები: ${s}`,
     hint: "ასოს ჩვენება", clear: "წაშლა", skip: "გამოტოვება",
     endTitle: "გილოცავ! 🏆", endTitleMid: "კარგი შედეგია!", endTitleLow: "ამჯერად არ გამოგივიდა",
@@ -23,11 +24,12 @@
     shareText: (s, n, h, t) => `⚽ დალაგობანა\n✅ ${s}/${n} · ${t} წუთი · ${h ? h + " ასო ნაჩვენები" : "დახმარების გარეშე"}`,
     copied: "დაკოპირდა! ჩასვი სადაც გინდა.",
     rulesTitle: "თამაშის წესები",
-    rules: ["დაწყებამდე შეგიძლია აირჩიო გვარის მინიმალური სიგრძე. გვარები ყოველ ჯერზე შემთხვევით ირჩევა. ასოები არეულია: დაალაგე ისინი სწორი თანმიმდევრობით და გამოიცანი ფეხბურთელი.", "თუ პასუხი არასწორია, სწორ ადგილზე ჩასმული ასოები რჩება.", "დრო პირველი ასოს არჩევისას ირთვება. შენი საუკეთესო შედეგი ამ ბრაუზერში ინახება.", "შეცდი? „წაშლა“ ბოლო ასოს წაშლის. ჩასმულ ასოზე დაკლიკებითაც შეგიძლია მისი დაბრუნება.", "ვერ იხსენებ? „ასოს ჩვენება“ ერთ ასოს გაჩვენებს, „გამოტოვება“ კი შემდეგ გვარზე გადაგიყვანს.", "რაუნდის ბოლოს შენს შედეგს ნახავ. თუ მოგწონა თამაში, შეგიძლია შენი სტატისტიკა მეგობრებსაც გაუზიარო."],
+    rules: ["დაწყებამდე შეგიძლია აირჩიო, მოქმედი ფეხბურთელები გინდა თუ ყოფილი, და გვარში ასოების რაოდენობაც. გვარები ყოველ ჯერზე შემთხვევით ირჩევა. ასოები არეულია: დაალაგე ისინი სწორი თანმიმდევრობით და გამოიცანი ფეხბურთელი.", "თუ პასუხი არასწორია, სწორ ადგილზე ჩასმული ასოები რჩება.", "დრო პირველი ასოს არჩევისას ირთვება. შენი საუკეთესო შედეგი ამ ბრაუზერში ინახება.", "შეცდი? „წაშლა“ ბოლო ასოს წაშლის. ჩასმულ ასოზე დაკლიკებითაც შეგიძლია მისი დაბრუნება.", "ვერ იხსენებ? „ასოს ჩვენება“ ერთ ასოს გაჩვენებს, „გამოტოვება“ კი შემდეგ გვარზე გადაგიყვანს.", "რაუნდის ბოლოს შენს შედეგს ნახავ. თუ მოგწონა თამაში, შეგიძლია შენი სტატისტიკა მეგობრებსაც გაუზიარო."],
   } : {
     back: "← All games", title: "Name <em>Scramble</em>",
     intro: "The letters of a famous player's name are mixed up. Tap them in the right order.",
-    lenAll: "All", lenN: (n) => `${n}+`, lenLabel: "Minimum name length",
+    lenAll: "All", lenN: (n) => `${n}+`, lenLabel: "Minimum name length", lenAny: "Number of letters", lenOpt: (n) => `${n}+ letters`,
+    whoLabel: "Players", who: { all: "Mixed", active: "Active players", retired: "Retired players" }, whoShort: { all: "Mixed", active: "Active", retired: "Retired" },
     progress: (i, n) => `${i} of ${n}`, score: (s) => `Correct: ${s}`,
     hint: "Show letter", clear: "Delete", skip: "Skip",
     endTitle: "You did it! 🏆", endTitleMid: "Nice result!", endTitleLow: "Not this time",
@@ -38,13 +40,13 @@
     shareText: (s, n, h, t) => `⚽ Name Scramble\n✅ ${s}/${n} · ${t} · ${h ? h + " letter hint" + (h === 1 ? "" : "s") : "no help"}`,
     copied: "Copied! Paste it anywhere to share.",
     rulesTitle: "How to play",
-    rules: ["Before you start, you can choose the minimum name length. Names are picked at random every time. The letters are mixed up: put them in the right order to guess the player.", "If your answer is wrong, the letters that are in the right place stay.", "The clock starts with your first letter. Your best result is saved in this browser.", "Made a mistake? “Delete” removes the last letter. You can also tap a placed letter to take it back.", "Stuck? “Show letter” reveals one letter, and “Skip” moves on to the next name.", "At the end of the round you see your result and can share it with friends."],
+    rules: ["Before you start, you can choose active or retired players and the number of letters. Names are picked at random every time. The letters are mixed up: put them in the right order to guess the player.", "If your answer is wrong, the letters that are in the right place stay.", "The clock starts with your first letter. Your best result is saved in this browser.", "Made a mistake? “Delete” removes the last letter. You can also tap a placed letter to take it back.", "Stuck? “Show letter” reveals one letter, and “Skip” moves on to the next name.", "At the end of the round you see your result and can share it with friends."],
   };
 
   root.innerHTML = `
     <main class="narrow">
       <div class="page-head"><div class="ph-text"><h1>${T.title}</h1><p class="intro">${T.intro}</p></div><span class="pill" data-pill id="scProgress"></span></div>
-      <div class="sc-filter"><div class="sc-label">${T.lenLabel}</div><div class="sc-chips" id="scLen"></div></div>
+      <div class="sc-filter filters" id="scFilter"></div>
       <div class="sc-game" id="scGame">
         <div class="meta"><div class="sc-time" id="scTime">0:00</div><div class="count" id="scScore"></div></div>
         <div class="sc-row sc-slots" id="scSlots" aria-label="Answer"></div>
@@ -91,7 +93,7 @@
   let names, index, score, hints, word, slots, tiles, busy;
   // ---- ANALYTICS (Google Analytics events; see consent.js) ----
   // Every event carries: which game, which puzzle, which language. "began" makes game_start fire once per game, on the player's first real action.
-  const track = (name, extra) => { if (window.kpTrack) kpTrack(name, Object.assign({ game: "scramble", puzzle_id: "random", site_lang: document.documentElement.lang === "ka" ? "ka" : "en" }, extra)); };
+  const track = (name, extra) => { if (window.kpTrack) kpTrack(name, Object.assign({ game: "scramble", puzzle_id: "random", players: who, site_lang: document.documentElement.lang === "ka" ? "ka" : "en" }, extra)); };
   let began = false;
   const begin = () => { if (!began) { began = true; startClock(); track("game_start"); } };
 
@@ -109,25 +111,60 @@
   function updateBest(result) { // returns { best, isNew }
     let all = {};
     try { all = JSON.parse(localStorage.getItem(BEST_KEY)) || {}; } catch (e) {}
-    const old = all[minLen];
+    const key = who === "all" ? minLen : who + "-" + minLen; // "all" keeps the old key, so records saved before this change stay
+    const old = all[key];
     if (!result.score || (old && !better(result, old))) return { best: old, isNew: false };
-    all[minLen] = result;
+    all[key] = result;
     try { localStorage.setItem(BEST_KEY, JSON.stringify(all)); } catch (e) { return { best: undefined, isNew: false }; }
     return old ? { best: result, isNew: true } : { best: undefined, isNew: false }; // first result: nothing to compare with yet
   }
 
   // ---- Filter: minimum name length (chips above the game). Choosing one starts a new round. ----
   let minLen = 0;
+  // Filter 2: who is in the round: all players, only active ones (a: 1) or only retired ones (a: 0). ?who=active|retired opens it directly (home page cards).
+  const WHO = ["all", "active", "retired"];
+  let who = (new URLSearchParams(location.search).get("who") || "").toLowerCase();
+  if (!WHO.includes(who)) who = "all";
+  const whoOk = (n) => who === "all" || (who === "active" ? n.a === 1 : n.a === 0);
   const word_of = (n) => (KA ? n.ka : n.en);
+  // Two small dropdowns (same look as the Top 5 topic dropdown): players and number of letters. Choosing an option starts a new round.
+  function dropdown(id, label, options, current, pick) {
+    const wrap = document.createElement("div"); wrap.className = "filter-group dd"; wrap.id = id;
+    const btn = document.createElement("button"); btn.type = "button"; btn.className = "dd-trigger";
+    btn.setAttribute("aria-haspopup", "true"); btn.setAttribute("aria-expanded", "false"); btn.setAttribute("aria-label", label);
+    const menu = document.createElement("div"); menu.className = "chips"; menu.setAttribute("role", "group"); menu.setAttribute("aria-label", label);
+    const setOpen = (open) => { wrap.classList.toggle("open", open); btn.setAttribute("aria-expanded", String(open)); };
+    btn.addEventListener("click", (e) => { e.stopPropagation(); const open = !wrap.classList.contains("open"); closeAll(); setOpen(open); });
+    const draw = (cur) => {
+      btn.innerHTML = '<span class="dd-value"></span><span class="dd-caret" aria-hidden="true"></span>';
+      const o = options.find((x) => x[0] === cur); btn.firstChild.textContent = o[2] || o[1]; // short text on the button, full text in the menu
+      menu.innerHTML = "";
+      options.forEach(([v, text]) => {
+        const c = document.createElement("button"); c.type = "button"; c.className = "chip"; c.textContent = text;
+        c.setAttribute("aria-pressed", String(v === cur));
+        c.addEventListener("click", (e) => { e.stopPropagation(); setOpen(false); if (v !== cur) pick(v); });
+        menu.appendChild(c);
+      });
+    };
+    draw(current); wrap.append(btn, menu); wrap._draw = draw;
+    return wrap;
+  }
+  const closeAll = () => document.querySelectorAll("#scFilter .dd.open").forEach((d) => { d.classList.remove("open"); d.querySelector(".dd-trigger").setAttribute("aria-expanded", "false"); });
+  document.addEventListener("click", closeAll);
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeAll(); });
+  let ddWho, ddLen;
   function drawFilter() {
-    const box = $("scLen"); box.innerHTML = "";
-    LENGTHS.forEach((n) => {
-      const b = document.createElement("button");
-      b.type = "button"; b.className = "sc-chip" + (minLen === n ? " on" : ""); b.textContent = n ? T.lenN(n) : T.lenAll;
-      b.setAttribute("aria-pressed", minLen === n);
-      b.addEventListener("click", () => { if (minLen === n) return; minLen = n; newRound(); });
-      box.appendChild(b);
-    });
+    if (!ddWho) {
+      ddWho = dropdown("scWho", T.whoLabel, WHO.map((w) => [w, T.who[w], T.whoShort[w]]), who, (v) => {
+        who = v;
+        const u = new URL(location.href); if (v === "all") u.searchParams.delete("who"); else u.searchParams.set("who", v);
+        try { history.replaceState(null, "", u); } catch (e) {}
+        newRound();
+      });
+      ddLen = dropdown("scLen", T.lenLabel, LENGTHS.map((n) => [n, n ? T.lenOpt(n) : T.lenAny]), minLen, (v) => { minLen = v; newRound(); });
+      $("scFilter").append(ddWho, ddLen);
+    }
+    ddWho._draw(who); ddLen._draw(minLen);
   }
 
   // The "memory": the names of the last few rounds are saved in this browser, so they do not come back right away.
@@ -153,7 +190,7 @@
   }
 
   function newRound() {
-    const pool = ALL.filter((n) => [...word_of(n)].length >= minLen);
+    const pool = ALL.filter((n) => whoOk(n) && [...word_of(n)].length >= minLen);
     names = shuffle(freshNames(pool)).slice(0, ROUND).map(word_of);
     saveRound(names);
     index = 0; score = 0; hints = 0; began = false; missed = [];
