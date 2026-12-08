@@ -137,3 +137,7 @@ html[data-skin][data-game][data-game][data-game][data-game][data-game][data-game
   html[data-skin][data-game][data-game][data-game][data-game][data-game][data-game][data-game][data-game][data-game][data-game][data-game][data-game][data-game] body #wordsearch .ws-filter .dd .chip[data-level="medium"]:hover { background: #FF6929 !important; color: #D5F577 !important; }
   html[data-skin][data-game][data-game][data-game][data-game][data-game][data-game][data-game][data-game][data-game][data-game][data-game][data-game][data-game] body #wordsearch .ws-filter .dd .chip[data-level="hard"]:hover { background: #F83335 !important; color: #D5F577 !important; }
 }
+/* Phones: the timer sits on the title row, at the right of "Scout" */
+@media (max-width: 640px) { html[data-skin][data-game][data-game][data-game][data-game] body #wordsearch .page-head > .meta { order: 2; flex: none; margin: 0 0 0 auto; padding: 0; border: 0; } html[data-skin][data-game][data-game][data-game][data-game] body #wordsearch .page-head .ws-time { font-size: 15px; font-weight: 500; } }
+/* Level menu: a very light shadow, so it stands apart from the grid behind it (same colour) */
+html[data-skin][data-game][data-game][data-game][data-game][data-game][data-game][data-game][data-game][data-game][data-game][data-game][data-game] body #wordsearch .ws-filter .dd .chips { box-shadow: 0 2px 8px rgba(0, 0, 0, .08) !important; }
