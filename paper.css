@@ -2340,3 +2340,6 @@ html[data-skin]:not(#z1):not(#z2) body #scEnd .sc-link { color: #fff !important;
 /* 8 Dec: Georgian letters on the home Scramble and Scout cards */
 html[lang="ka"][data-skin][data-game][data-game][data-game][data-game][data-game][data-game] body main.hub .hub-games .list li.feature[data-g="scramble"] .kp-feat-art { background-image: url(/img/cards/scramble-ka.svg?v=1); }
 html[lang="ka"][data-skin][data-game][data-game][data-game][data-game][data-game][data-game] body main.hub .hub-games .list li.feature[data-g="wordsearch"] .kp-feat-art { background-image: url(/img/cards/wordsearch-ka.svg?v=1); }
+
+/* 8 Dec (Saba): soft shadow so the green ball popups stand apart from green backgrounds */
+html[data-skin]:not(#z1):not(#z2):not(#z3) body :is(.kp-ballask, .bt-wrap .bt-card) { box-shadow: 0 6px 20px rgba(31, 30, 27, .22), 0 1px 4px rgba(31, 30, 27, .12) !important; }
