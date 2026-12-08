@@ -129,7 +129,7 @@
       ucl2010s: '<circle cx="150" cy="88" r="62" fill="' + C + '"' + O + "/>" + STARP(150, 88, 16, A, O + ' class="w4"') +
         [0, 72, 144, 216, 288].map((a) => STARP(150 + 38 * Math.cos((a - 90) * Math.PI / 180), 88 + 38 * Math.sin((a - 90) * Math.PI / 180), 11, A, O + ' class="w3"')).join("") +
         '<rect x="102" y="164" width="96" height="34" rx="17" fill="' + A + '"' + O + "/>" + T(150, 188, "2010s", 21, "currentColor"),
-      "hub:crosswords": '<image href="/img/cards/crosswords.svg?v=7" x="50" y="10" width="200" height="190"/>',
+      "hub:crosswords": '<image href="/img/cards/crosswords.svg?v=9" x="50" y="10" width="200" height="190"/>',
       "hub:top5": '<image href="/img/cards/top5.svg?v=7" x="50" y="10" width="200" height="190"/>',
       "hub:scramble": '<image href="/img/cards/scramble.svg?v=7" x="40" y="10" width="220" height="190"/>',
       "hub:wordsearch": '<image href="/img/cards/wordsearch.svg?v=7" x="50" y="10" width="200" height="190"/>',
