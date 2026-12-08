@@ -1739,7 +1739,7 @@ html[data-skin][data-game][data-game][data-game][data-game][data-game][data-game
 html[data-skin][data-game][data-game][data-game][data-game][data-game][data-game] body main.hub .hub-games .list li.feature[data-g] .kp-feat-art svg { display: none; }
 html[data-skin][data-game][data-game][data-game][data-game][data-game][data-game] body main.hub .hub-games .list li.feature[data-g="crosswords"] a { background-color: #058D69 !important; border-color: #058D69 !important; }
 @media (hover: hover) and (min-width: 641px) { html[data-skin][data-game][data-game][data-game][data-game][data-game][data-game] body main.hub .hub-games .list li.feature[data-g="crosswords"] a:hover { background-color: #058D69 !important; border-color: #058D69 !important; } }
-html[data-skin][data-game][data-game][data-game][data-game][data-game][data-game] body main.hub .hub-games .list li.feature[data-g="crosswords"] .kp-feat-art { background-image: url(/img/cards/crosswords.svg?v=8); }
+html[data-skin][data-game][data-game][data-game][data-game][data-game][data-game] body main.hub .hub-games .list li.feature[data-g="crosswords"] .kp-feat-art { background-image: url(/img/cards/crosswords.svg?v=9); }
 html[data-skin][data-game][data-game][data-game][data-game][data-game][data-game] body main.hub .hub-games .list li.feature[data-g="top5"] a { background-color: #0059FF !important; border-color: #0059FF !important; }
 @media (hover: hover) and (min-width: 641px) { html[data-skin][data-game][data-game][data-game][data-game][data-game][data-game] body main.hub .hub-games .list li.feature[data-g="top5"] a:hover { background-color: #0059FF !important; border-color: #0059FF !important; } }
 html[data-skin][data-game][data-game][data-game][data-game][data-game][data-game] body main.hub .hub-games .list li.feature[data-g="top5"] .kp-feat-art { background-image: url(/img/cards/top5.svg?v=7); }
@@ -2006,7 +2006,7 @@ html[data-skin][data-game][data-game][data-game][data-game][data-game][data-game
 html[data-skin] body main.home:not(.hub) > .intro, html[data-skin] body main.home:not(.hub) .page-head .intro { display: none !important; }
 /* Crosswords page daily card: same drawing as the home Crosswords card (6 Dec) */
 html[data-skin] body main a.daily-card .kp-hero > svg { display: none !important; }
-html[data-skin] body main a.daily-card .kp-hero { aspect-ratio: 236 / 164; background: url(/img/cards/crosswords.svg?v=8) no-repeat center / contain; filter: none; }
+html[data-skin] body main a.daily-card .kp-hero { aspect-ratio: 236 / 164; background: url(/img/cards/crosswords.svg?v=9) no-repeat center / contain; filter: none; }
 @media (max-width: 640px) { html[data-skin] body main a.daily-card .kp-hero { width: 150px !important; height: 104px !important; } }
 /* Game page titles: 24px at most, on desktop and phone (6 Dec). The crosswords list page keeps its big title. */
 html[data-skin][data-game][data-game][data-game][data-game][data-game][data-game][data-game][data-game] body main:not(.home) h1, html[data-skin][data-game][data-game][data-game][data-game][data-game][data-game][data-game][data-game] body .kp-subbar h1 { font-size: 24px !important; }
