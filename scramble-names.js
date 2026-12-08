@@ -75,7 +75,7 @@ window.SCRAMBLE_NAMES = [
   { en: "AIMAR", ka: "აიმარი", a: 0 },
   { en: "PANDEV", ka: "პანდევი", a: 0 },
   { en: "SAVIOLA", ka: "სავიოლა", a: 0 },
-  { en: "BOATENG", ka: "ბოატენგი", a: 1 },
+  { en: "BOATENG", ka: "ბოატენგი", a: 0 },
   { en: "KOLLER", ka: "კოლერი", a: 0 },
   { en: "MATTHAUS", ka: "მათეუსი", a: 0 },
   { en: "SCHUMACHER", ka: "შუმახერი", a: 0 },
