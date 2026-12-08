@@ -1918,7 +1918,7 @@ html[data-skin][data-game][data-game][data-game][data-game][data-game][data-game
 /* Home Scout cards: letter boards 2x2 / 3x3 / 5x5 instead of the old drawing (6 Dec) */
 html[data-skin][data-game][data-game][data-game][data-game][data-game][data-game][data-game] body main.home.hub section.topic-group[data-game="wordsearch"][data-game][data-game][data-game] .list > li > a > .kp-feat-art { display: none !important; }
 html[data-skin][data-game][data-game][data-game][data-game][data-game][data-game][data-game] body main.home.hub section.topic-group[data-game="wordsearch"][data-game][data-game][data-game] .list > li > a > .ws-board { position: absolute; left: 50%; top: 42%; transform: translate(-50%, -50%); height: 60%; max-height: 200px; aspect-ratio: 1; pointer-events: none; }
-html[data-skin][data-game][data-game][data-game][data-game][data-game][data-game][data-game] body main.home.hub section.topic-group[data-game="wordsearch"][data-game][data-game][data-game] .list > li > a > .ws-board svg { width: 100%; height: 100%; display: block; font-family: "Poppins", sans-serif; font-weight: 600; font-size: 15px; }
+html[data-skin][data-game][data-game][data-game][data-game][data-game][data-game][data-game] body main.home.hub section.topic-group[data-game="wordsearch"][data-game][data-game][data-game] .list > li > a > .ws-board svg { width: 100%; height: 100%; display: block; font-family: "Poppins", "Georgian Caps S", sans-serif; font-weight: 600; font-size: 15px; }
 html[data-skin][data-game][data-game][data-game][data-game][data-game][data-game][data-game] body main.home.hub section.topic-group[data-game="wordsearch"][data-game][data-game][data-game] .list > li > a { min-height: 175px !important; }
 @media (max-width: 640px) { html[data-skin][data-game][data-game][data-game][data-game][data-game][data-game][data-game] body main.home.hub section.topic-group[data-game="wordsearch"][data-game][data-game][data-game] .list > li > a { min-height: 126px !important; } }
 html[data-skin][data-game][data-game][data-game][data-game][data-game][data-game][data-game] body main.home.hub section.topic-group[data-game="wordsearch"][data-game][data-game][data-game] .list > li > a > .ws-board { top: 45%; max-height: 172px; }
@@ -2336,3 +2336,7 @@ html[data-skin]:not(#z1):not(#z2) body #scEnd .sc-link { color: #fff !important;
   html[data-skin]:not(#z1):not(#z2) body #scEnd button:hover { background: #0059FF !important; color: #D5F577 !important; }
   html[data-skin]:not(#z1):not(#z2) body #scEnd .sc-link:hover { background: #D5F577 !important; color: #058D69 !important; }
 }
+
+/* 8 Dec: Georgian letters on the home Scramble and Scout cards */
+html[lang="ka"][data-skin][data-game][data-game][data-game][data-game][data-game][data-game] body main.hub .hub-games .list li.feature[data-g="scramble"] .kp-feat-art { background-image: url(/img/cards/scramble-ka.svg?v=1); }
+html[lang="ka"][data-skin][data-game][data-game][data-game][data-game][data-game][data-game] body main.hub .hub-games .list li.feature[data-g="wordsearch"] .kp-feat-art { background-image: url(/img/cards/wordsearch-ka.svg?v=1); }
