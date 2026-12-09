@@ -25,7 +25,7 @@ OUT = ROOT / ("daily" if LANG == "en" else "dgis-krosvordi")
 FIRST, LAST = (date(2026, 11, 11), date(2027, 12, 31)) if LANG == "en" else (date(2026, 11, 16), date(2027, 2, 28))
 LEVEL = {0: "Easy", 1: "Easy", 2: "Medium", 3: "Medium", 4: "Hard", 5: "Hard", 6: "Very hard"}  # Monday = 0
 SIZE = {"Easy": 8, "Medium": 9, "Hard": 10, "Very hard": 10}
-MAXCOLS, MAXROWS = 11, 13
+MAXCOLS, MAXROWS = 11, 11
 # Which crossword levels feed a day. Georgian has only about 44 Very hard clues, so Sundays also take Hard ones (Very hard first).
 FEED = {"Very hard": ("Very hard", "Hard")} if LANG == "ka" else {}
 
@@ -156,12 +156,12 @@ for f in sorted(OUT.glob("20*.js")) if OUT.exists() else []:
                 last_used[w["key"]] = iso
 
 
-def make_day(d):
+def make_day(d, attempts=400):
     level = LEVEL[d.weekday()]
     rng = random.Random("daily-" + d.isoformat())
     feed = FEED.get(level, (level,))
     pool = [c for c in POOL if c["level"] in feed]
-    for attempt in range(400):
+    for attempt in range(attempts):
         # least recently used first, a little shuffled so days don't repeat the same pattern
         pool.sort(key=lambda c: (last_used.get(c["key"], "0000"), c["level"] != level, rng.random()))
         pick, seen = [], set()
@@ -186,13 +186,24 @@ def make_day(d):
         for w in words:
             last_used[w["key"]] = d.isoformat()
         return {"level": level, "rows": h, "cols": wd, "words": words}
-    raise SystemExit(f"Couldn't build {d}")
+    return None
 
 
 d = FIRST
 while d <= LAST:
     if d.isoformat() not in days:
-        days[d.isoformat()] = make_day(d)
+        # square grids so the phone shows the whole crossword: 11x11 on Easy and Medium days (8 or 9 words),
+        # 12x12 on Hard days (10 words). If a day doesn't fit, try a slightly bigger square for that day only.
+        base = 11 if SIZE[LEVEL[d.weekday()]] < 10 else 12
+        day = None
+        for extra in (0, 1, 2):
+            if day is None:
+                MAXCOLS = MAXROWS = base + extra
+                day = make_day(d, 60 if extra < 2 else 400)
+        MAXCOLS = MAXROWS = 11
+        if day is None:
+            raise SystemExit(f"Couldn't build {d}")
+        days[d.isoformat()] = day
     d += timedelta(days=1)
 
 OUT.mkdir(parents=True, exist_ok=True)
