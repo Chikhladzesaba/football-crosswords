@@ -12,46 +12,33 @@
 
 /* ============ Skins (variables). Triple attribute selectors beat the per-game colours in nav.css ============ */
 html[data-skin="bw"][data-game][data-game][data-game] {
-  --bg: #F0EFEC; --card: #F0EFEC; --ink: #1c1a17; --muted: #5b5446; --border: #b9ab8c;
+  --ink: #1c1a17; --muted: #5b5446; --border: #b9ab8c;
   --accent: #1c1a17; --accent-soft: #E8E7E4; --head: #1c1a17; --main: #1c1a17; --line2: #1c1a17; --ph: #6b6354;
   --green: #DAD8D3; --green-ink: #1c1a17; --red: #f0d3c9; --red-ink: #a3321f; --grey: #E8E7E4;
-  --rule: #1c1a17; --paper: #F0EFEC; --on-accent: #F0EFEC; --shadow: #1c1a17;
+  --rule: #1c1a17; --shadow: #1c1a17;
   --display: "Ranchers", "FiraGO", system-ui, sans-serif; --serif: "Poppins", "FiraGO", system-ui, sans-serif; --body: "Poppins", "FiraGO", system-ui, sans-serif;
   --sk-a: #DAD8D3; --sk-b: #DAD8D3;
   --lv-easy: transparent; --lv-medium: transparent; --lv-hard: transparent; --lv-very: #1c1a17;
-  --hl0: #DAD8D3; --hl1: #DAD8D3; --hl2: #DAD8D3; --hl3: #DAD8D3; --hl4: #DAD8D3; --hl5: #DAD8D3;
-  --hi: #DAD8D3; --solved: #DAD8D3; --soft-ink: #1c1a17;
+  --hi: #DAD8D3; --soft-ink: #1c1a17;
 }
-html[data-skin="bw"][data-ink="red"][data-game][data-game][data-game] { --ink: #c0301c; --accent: #c0301c; --head: #c0301c; --main: #c0301c; --line2: #c0301c; --rule: #c0301c; --shadow: #c0301c; --green-ink: #c0301c; --soft-ink: #c0301c; --lv-very: #c0301c; --muted: #a8402f; --ph: #a8402f; --border: #a8402f; --sk-a: #e8a89c; --sk-b: #c0301c; }
-html[data-skin="bw"][data-ink="blue"][data-game][data-game][data-game] { --ink: #1f4fa8; --accent: #1f4fa8; --head: #1f4fa8; --main: #1f4fa8; --line2: #1f4fa8; --rule: #1f4fa8; --shadow: #1f4fa8; --green-ink: #1f4fa8; --soft-ink: #1f4fa8; --lv-very: #1f4fa8; --muted: #3a5fa0; --ph: #3a5fa0; --border: #3a5fa0; --sk-a: #a3b8e0; --sk-b: #1f4fa8; }
 
 /* ============ Page, paper grain, retro checker frame ============ */
 html[data-skin] body, html[data-skin] button, html[data-skin] input { font-family: var(--body); }
 html[data-skin] body { background: var(--bg); color: var(--ink); font-weight: 400; }
 html[data-skin] body::before { content: ""; position: fixed; inset: 0; z-index: 100; pointer-events: none; mix-blend-mode: multiply; opacity: .16; background-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%27240%27%20height%3D%27240%27%3E%3Cfilter%20id%3D%27n%27%3E%3CfeTurbulence%20type%3D%27fractalNoise%27%20baseFrequency%3D%27.75%27%20numOctaves%3D%273%27%20stitchTiles%3D%27stitch%27/%3E%3CfeColorMatrix%20values%3D%270%200%200%200%20.3%20%200%200%200%200%20.3%20%200%200%200%200%20.3%20%200%200%200%20.5%20-.12%27/%3E%3C/filter%3E%3Crect%20width%3D%27100%25%27%20height%3D%27100%25%27%20filter%3D%27url%28%23n%29%27/%3E%3C/svg%3E"); }
-.only-bw, .only-color { display: contents; }
 
 /* ============ Type ============ */
-html[data-skin] h1, html[data-skin] h2, html[data-skin] h3 { font-family: var(--display); }
 html[data-skin="bw"] h1 { font-weight: 400; letter-spacing: -.01em; }
 html[data-skin="bw"] h2, html[data-skin="bw"] h3 { font-weight: 400; }
 html[data-skin] .intro, html[data-skin] .page-head .intro { color: var(--muted); font-family: var(--serif); }
 
 html[data-skin] .intro { border-bottom: 0; }
-html[data-skin] .back, html[data-skin] .see-all, html[data-skin] .sc-link, html[data-skin] .t5-modal-card .t5-link, html[data-skin] .ws-modal-card .ws-link, html[data-skin] .cta { color: var(--ink); }
+html[data-skin] .back, html[data-skin] .sc-link, html[data-skin] .t5-modal-card .t5-link, html[data-skin] .ws-modal-card .ws-link, html[data-skin] .cta { color: var(--ink); }
 @media (min-width: 641px) and (hover: hover){html[data-skin] .back:hover{ color: var(--accent); }}
 
 /* ============ Masthead ============ */
-.kp-mast { max-width: 1000px; margin: 0 auto; padding: 16px 16px 0; text-align: center; }
-.kp-mast-top { display: flex; justify-content: space-between; gap: 12px; padding-bottom: 6px; border-bottom: 1.5px solid var(--rule); font-size: 12px; letter-spacing: .12em; color: var(--muted); }
-html[data-skin]:not(:lang(ka)) .kp-mast-top { text-transform: uppercase; }
+.kp-mast { max-width: 1000px; margin: 0 auto; text-align: center; }
 .kp-name { position: relative; display: flex; align-items: center; justify-content: center; gap: 26px; padding: 10px 0 12px; text-decoration: none; color: var(--ink); }
-.kp-title { font-family: var(--display); font-size: 78px; line-height: 1; font-weight: 400; letter-spacing: -.02em; }
-.kp-flank .kp-art { width: 62px; height: 62px; filter: url(#kp-rough); }
-.kp-flank.r .kp-art { transform: scaleX(1); }
-.kp-sp { position: absolute; width: 30px; height: 30px; color: var(--accent); }
-.kp-sp.s1 { left: 6%; top: 4px; } .kp-sp.s2 { right: 6%; bottom: 10px; width: 28px; height: 28px; }
-.kp-sp .kp-art { width: 100%; height: 100%; }
 body:has(#crossword) .kp-mast { display: none; }
 @media (max-width: 640px) { .kp-mast { display: none; } }
 /* a rule + double rule frame around the section tabs, like a newspaper section bar */
@@ -67,20 +54,17 @@ html[data-skin]:lang(ka) .games-nav a { font-size: 14px; letter-spacing: .02em; 
 html[data-skin] .games-nav svg { color: var(--ink); filter: url(#kp-rough-s); }
 @media (min-width: 641px) and (hover: hover){html[data-skin] .games-nav a:hover{ background: var(--accent-soft); border-radius: 0; }}
 html[data-skin] .games-nav a[aria-current="page"] { background: var(--ink); color: var(--paper); border-radius: 0; }
-html[data-skin="color"] .games-nav a[aria-current="page"] { background: var(--accent); }
 html[data-skin] .games-nav a[aria-current="page"] svg { color: var(--paper); }
 html[data-skin] .games-nav a[aria-current="page"] .ico { background: none; }
 html[data-skin] .lang-switch, html[data-skin] .lang-switch a, html[data-skin] .site-footer, html[data-skin] .site-footer a { color: var(--muted); }
 html[data-skin] .lang-switch [aria-current] { color: var(--ink); }
-html[data-skin] .topbar .brand { font-family: var(--display); font-size: 17px; color: var(--ink); font-weight: 400; }
+html[data-skin] .topbar .brand { font-size: 17px; color: var(--ink); }
 html[data-skin] .top-right { display: flex; align-items: center; gap: 14px; }
 @media (max-width: 640px) {
   html[data-skin] .games-nav { padding-right: 4px; background: var(--card); border-top: 1.5px solid var(--rule); border-bottom: 0; }
-  html[data-skin] .games-nav a { font-size: 10.5px; letter-spacing: .04em; padding-top: 6px; padding-bottom: 6px; }
+  html[data-skin] .games-nav a { padding-top: 6px; padding-bottom: 6px; }
   html[data-skin] .games-nav a[aria-current="page"] { background: none; color: var(--ink); }
-  html[data-skin="color"] .games-nav a[aria-current="page"] { color: var(--accent); }
   html[data-skin] .games-nav a[aria-current="page"] svg { color: var(--ink); }
-  html[data-skin="color"] .games-nav a[aria-current="page"] svg { color: var(--accent); }
   html[data-skin] .games-nav a[aria-current="page"] .ico { background: var(--accent-soft); border-radius: 4px 9px 5px 10px / 9px 4px 10px 5px; }
   html[data-skin] .kp-skin button span.x { display: none; }
 }
@@ -89,10 +73,8 @@ html[data-skin] .top-right { display: flex; align-items: center; gap: 14px; }
 .kp-skin { display: inline-flex; border: 1.5px solid var(--rule); border-radius: 4px 8px 5px 9px / 8px 4px 9px 5px; overflow: hidden; background: var(--card); }
 .kp-skin button { border: 0 !important; display: inline-flex; align-items: center; gap: 5px; padding: 4px 9px; border: 0; border-radius: 0; background: none; font-size: 12px; font-weight: 400; color: var(--ink); line-height: 1.2; cursor: pointer; }
 html[data-skin] .kp-skin button { border: 0; border-radius: 0; }
-html[data-skin] .kp-skin button + button { border-left: 1.5px solid var(--rule); }
 @media (min-width: 641px) and (hover: hover){.kp-skin button:hover{ background: var(--accent-soft); color: var(--ink); border-color: var(--rule); }}
 .kp-skin button[aria-pressed="true"] { background: none; }
-html[data-skin="color"] .kp-skin button[aria-pressed="true"] { background: var(--accent); }
 .kp-skin svg { width: 14px; height: 14px; }
 .kp-skin button[aria-pressed="true"][data-s="bw"] svg { color: var(--paper); }
 
@@ -101,17 +83,15 @@ html[data-skin] button { border: 1.5px solid var(--ink); border-radius: 5px 9px 
 @media (min-width: 641px) and (hover: hover){html[data-skin] button:hover{ border-color: var(--ink); background: var(--ink); color: var(--paper); }}
 html[data-skin] button.primary { background: var(--accent); border-color: var(--ink); color: var(--paper); }
 @media (min-width: 641px) and (hover: hover){html[data-skin] button.primary:hover{ color: var(--paper); opacity: .88; background: var(--ink); }}
-@media (min-width: 641px) and (hover: hover){html[data-skin="color"] button.primary:hover{ background: var(--accent); }}
 html[data-skin] button:focus-visible { outline: 2px dashed var(--ink); outline-offset: 3px; }
 html[data-skin] .actions button[aria-pressed="true"] { background: var(--accent-soft); border-color: var(--ink); color: var(--ink); }
-html[data-skin] .actions .quiet, html[data-skin] .reset, html[data-skin] .see-all { border: 0 !important; background: none; box-shadow: none; }
+html[data-skin] .actions .quiet, html[data-skin] .reset { border: 0 !important; background: none; box-shadow: none; }
 @media (min-width: 641px) and (hover: hover){html[data-skin] .actions .quiet:hover{ background: var(--accent-soft); color: var(--ink); }}
-html[data-skin] .chip, html[data-skin] .sc-chip { border-radius: 4px 9px 5px 10px / 9px 4px 10px 5px; border: 1.5px solid var(--ink); background: var(--card); color: var(--ink); }
-html[data-skin] .chip[aria-pressed="true"], html[data-skin] .sc-chip.on { background: var(--ink); color: var(--paper); border-color: var(--ink); }
-html[data-skin="color"] .chip[aria-pressed="true"], html[data-skin="color"] .sc-chip.on { background: var(--accent); }
+html[data-skin] .chip { border-radius: 4px 9px 5px 10px / 9px 4px 10px 5px; border: 1.5px solid var(--ink); background: var(--card); color: var(--ink); }
+html[data-skin] .chip[aria-pressed="true"] { background: var(--ink); color: var(--paper); border-color: var(--ink); }
 @media (min-width: 641px) and (hover: hover){html[data-skin] .chip:hover{ background: var(--accent-soft); color: var(--ink); }}
 @media (min-width: 641px) and (hover: hover){html[data-skin] .chip[aria-pressed="true"]:hover{ background: var(--ink); color: var(--paper); }}
-html[data-skin]:not(:lang(ka)) .filter-label, html[data-skin]:not(:lang(ka)) .sc-label { text-transform: uppercase; letter-spacing: .1em; font-size: 12px; }
+html[data-skin]:not(:lang(ka)) .filter-label { text-transform: uppercase; letter-spacing: .1em; font-size: 12px; }
 
 html[data-skin] .list a, html[data-skin] .daily-card, html[data-skin] .next-card, html[data-skin] .stats-bar, html[data-skin] .clues section, html[data-skin] .empty, html[data-skin] .t5-card, html[data-skin] .t5-row, html[data-skin] .sc-game, html[data-skin] .sc-end, html[data-skin] .ws-grid,
 html[data-skin] .win-card, html[data-skin] .t5-modal-card, html[data-skin] .ws-modal-card, html[data-skin] .t5-input {
@@ -124,7 +104,7 @@ html[data-skin] .list a.is-solved { border-color: var(--ink); background: var(--
 html[data-skin] .status, html[data-skin] .status.progress { color: var(--ink); }
 
 /* difficulty = little printed stamps */
-html[data-skin] .level { border: 1.5px solid var(--ink); border-radius: 3px; background: transparent; color: var(--ink); padding: 2px 9px; font-weight: 500; }
+html[data-skin] .level { border: 1.5px solid var(--ink); border-radius: 3px; background: transparent; color: var(--ink); padding: 2px 9px; }
 html[data-skin]:not(:lang(ka)) .level { text-transform: uppercase; letter-spacing: .08em; font-size: 10.5px; }
 html[data-skin] .level-easy { background: var(--lv-easy); color: var(--ink); }
 html[data-skin] .level-medium { background: var(--lv-medium); color: var(--ink); }
@@ -144,9 +124,6 @@ html[data-skin] .daily-card .name { font-family: var(--display); font-size: 22px
 /* home */
 html[data-skin] main.home { position: relative; }
 html[data-skin] main.home h1 { color: var(--ink); }
-html[data-skin="color"] main.home h1 { color: var(--accent); }
-html[data-skin] main.home .intro { max-width: 520px; }
-html[data-skin] main.home .intro { max-width: min(520px, calc(100% - 290px)); }
 @media (min-width: 641px) { html[data-skin] main.home h1 { padding-right: 270px; } }
 .kp-hero { position: absolute; right: 16px; top: 8px; width: 236px; color: var(--ink); pointer-events: none; }
 .kp-hero .kp-art { width: 100%; height: auto; filter: url(#kp-rough); overflow: visible; }
@@ -158,7 +135,6 @@ html[data-skin] main.home .intro { max-width: min(520px, calc(100% - 290px)); }
   html[data-skin] .top-right { gap: 8px; }
   html[data-skin] .pill-slot .pill { font-size: 11.5px; padding: 3px 8px; }
   html[data-skin] .topbar:has(.pill-slot .pill) .brand { display: none; }
-  html[data-skin] .see-all { white-space: nowrap; }
 }
 html[data-skin] .topic-group h2 { display: flex; align-items: center; gap: 12px; border-top: 1.5px solid var(--ink); margin: 28px 0 12px; padding-top: 10px; font-size: 24px; position: relative; }
 .kp-spot { display: inline-flex; flex: none; width: 40px; height: 40px; color: var(--ink); }
@@ -172,15 +148,11 @@ html[data-skin] .cell { border-radius: 0; }
 html[data-skin] .cell.open { background: var(--card); border: var(--bw, 2px) solid var(--ink); border-radius: 0; margin: 0 calc(var(--bw, 2px) * -1) calc(var(--bw, 2px) * -1) 0; }
 html[data-skin] .cell.open.inword { background: var(--hi); }
 html[data-skin] .cell.open.active { background: var(--ink); border-color: var(--ink); }
-html[data-skin="color"] .cell.open.active { background: var(--accent); }
 html[data-skin] .cell.open.solved { background: var(--solved); border-color: var(--ink); }
-html[data-skin="color"] .cell.open.solved { background: var(--solved); }
 html[data-skin] .cell.open.solved.inword { background: var(--solved); }
-html[data-skin="color"] .cell.open.solved.inword { background: var(--solved); }
 html[data-skin] .cell.open.solved.active { background: var(--ink); }
-html[data-skin="color"] .cell.open.solved.active { background: var(--accent); }
 html[data-skin] .cell.wrong { background: var(--red) !important; border-color: var(--red-ink) !important; }
-html[data-skin] .num { color: var(--ink); font-family: var(--serif); font-weight: 500; }
+html[data-skin] .num { color: var(--ink); }
 html[data-skin] .cell.active .num { color: var(--paper); }
 html[data-skin] .cell input { font-family: var(--display); font-weight: 400; color: var(--ink); }
 html[data-skin] .cell.active input, html[data-skin] .cell.active.solved input { color: var(--paper); }
@@ -190,13 +162,12 @@ html[data-skin] .cell.open.wordwrong:not(.solved):not(.active) { background: var
 html[data-skin] .clue-bar { background: var(--hi); border: 1.5px solid var(--ink); border-radius: 4px 8px 5px 9px / 8px 4px 9px 5px; font-family: var(--serif); }
 html[data-skin] .clue-bar b { color: var(--ink); }
 html[data-skin] .clues section { padding-top: 10px; }
-html[data-skin] .clues h3 { font-size: 13px; font-family: var(--body); font-weight: 500; letter-spacing: .12em; padding-bottom: 6px; border-bottom: 1.5px solid var(--ink); margin-bottom: 4px; }
+html[data-skin] .clues h3 { font-size: 13px; padding-bottom: 6px; border-bottom: 1.5px solid var(--ink); margin-bottom: 4px; }
 html[data-skin]:not(:lang(ka)) .clues h3 { text-transform: uppercase; }
 html[data-skin] .clues li { font-family: var(--serif); border-radius: 2px; }
 html[data-skin="bw"] .clues li { font-size: 13.5px; }
 @media (min-width: 641px) and (hover: hover){html[data-skin] .clues li:hover{ background: var(--grey); }}
 html[data-skin] .clues li.current { background: var(--hi); box-shadow: inset 3px 0 0 var(--ink); }
-html[data-skin] .clues li .n { font-family: var(--body); font-weight: 500; }
 html[data-skin] .clues li.done .text { text-decoration-color: var(--ink); }
 html[data-skin] .result { background: var(--green); color: var(--ink); border: 1.5px solid var(--ink); border-radius: 6px 3px 7px 4px / 4px 7px 3px 6px; }
 html[data-skin] .result .share-note { color: var(--ink); }
@@ -212,29 +183,23 @@ html[data-skin] body.typing .clue-bar { box-shadow: 0 3px 0 var(--ink); border-r
 html[data-skin] .win, html[data-skin] .t5-modal, html[data-skin] .ws-modal { background: rgba(28, 26, 23, .55); }
 html[data-skin] .win-card, html[data-skin] .t5-modal-card, html[data-skin] .ws-modal-card { border-width: 1.5px; box-shadow: 6px 6px 0 var(--ink); }
 html[data-skin] .win-card h2, html[data-skin] .t5-modal-card h2, html[data-skin] .ws-modal-card h2, html[data-skin] .sc-end h2 { color: var(--ink); font-family: var(--display); }
-html[data-skin="color"] .win-card h2, html[data-skin="color"] .t5-modal-card h2, html[data-skin="color"] .ws-modal-card h2, html[data-skin="color"] .sc-end h2 { color: var(--accent); }
 html[data-skin] .win-card .win-perfect, html[data-skin] .t5-modal-card .win-perfect, html[data-skin] .ws-modal-card .win-perfect, html[data-skin] .sc-end .win-perfect { background: var(--hi); color: var(--ink); border: 1.5px dashed var(--ink); }
 html[data-skin] .t5-modal-card button:not(.primary):not(.t5-link), html[data-skin] .ws-modal-card button:not(.primary):not(.ws-link), html[data-skin] .sc-end button:not(.primary) { border-color: var(--ink); color: var(--ink); }
 html[data-skin] .win-cup svg > rect:first-child { fill: var(--ink); }
-html[data-skin="color"] .win-cup svg > rect:first-child { fill: var(--accent); }
 html[data-skin] .win-cup svg g:first-of-type { fill: var(--card); }
 html[data-skin] .win-cup svg { filter: url(#kp-rough-s); }
 html[data-skin] .confetti { background: var(--ink) !important; }
-html[data-skin="color"] .confetti:nth-child(5n+1) { background: #b8432a !important; } html[data-skin="color"] .confetti:nth-child(5n+2) { background: #f5c542 !important; } html[data-skin="color"] .confetti:nth-child(5n+3) { background: #4fb783 !important; } html[data-skin="color"] .confetti:nth-child(5n+4) { background: #a98be0 !important; }
 
 /* ============ Top 5 ============ */
-html[data-skin] .t5-kicker { color: var(--ink); }
 html[data-skin] .t5-row { border-radius: 4px 8px 5px 9px / 8px 4px 9px 5px; }
-html[data-skin] .t5-rank { background: transparent; color: var(--ink); border: 1.5px solid var(--ink); font-family: var(--display); }
+html[data-skin] .t5-rank { background: transparent; color: var(--ink); border: 1.5px solid var(--ink); }
 html[data-skin] .t5-name { color: var(--ink); }
 html[data-skin] .t5-name.t5-blank { background: repeating-linear-gradient(135deg, rgba(28,26,23,.35) 0 1px, transparent 1px 5px); border: 1.5px solid var(--ink); border-radius: 3px; }
 html[data-skin] .t5-row.found { background: var(--green); border-color: var(--ink); }
 html[data-skin] .t5-row.found .t5-rank { background: var(--ink); color: var(--paper); }
-html[data-skin="color"] .t5-row.found .t5-rank { background: var(--green-ink); }
 html[data-skin] .t5-row.found .t5-val { color: var(--ink); }
 html[data-skin] .t5-row.missed { background: var(--grey); }
 html[data-skin] .t5-row.missed .t5-rank { background: none; color: var(--muted); border-style: dashed; }
-html[data-skin] .t5-dot { background: var(--ink); } html[data-skin="color"] .t5-dot { background: var(--accent); } html[data-skin] .t5-dot.lost { background: none; border: 1.5px dashed var(--ink); }
 html[data-skin] .t5-input { border-radius: 4px 8px 5px 9px / 8px 4px 9px 5px; }
 html[data-skin] .t5-input:focus { outline: 2px dashed var(--ink); border-color: var(--ink); }
 html[data-skin] .t5-msg.good { color: var(--green-ink); } html[data-skin="bw"] .t5-msg.good { color: var(--ink); }
@@ -257,16 +222,13 @@ html[data-skin] .sc-slot { font-family: var(--display); font-weight: 400; color:
 html[data-skin] .ws-grid { padding: 10px; gap: 0; border-radius: 6px 3px 7px 4px / 4px 7px 3px 6px; }
 html[data-skin] .ws-cell { background: transparent; color: var(--ink); border-radius: 0; font-family: var(--display); font-weight: 400; box-shadow: inset 0 0 0 1px var(--ink); }
 html[data-skin] .ws-cell.sel { background: var(--ink); color: var(--paper); font-weight: 400; }
-html[data-skin="color"] .ws-cell.sel { background: var(--accent); }
 html[data-skin] .ws-cell.anchor { background: var(--hi); color: var(--ink); outline: 2px solid var(--ink); }
 html[data-skin] .ws-cell.nope { background: var(--red); color: var(--red-ink); }
 html[data-skin] .ws-cell.hint { background: var(--hi); outline: 2px dashed var(--ink); }
 html[data-skin] .ws-cell.missed { background: var(--grey); color: var(--muted); }
 html[data-skin] .ws-cell.f0, html[data-skin] .ws-cell.f1, html[data-skin] .ws-cell.f2, html[data-skin] .ws-cell.f3, html[data-skin] .ws-cell.f4, html[data-skin] .ws-cell.f5 { color: var(--ink); font-weight: 400; }
-html[data-skin="color"] .ws-cell.f0 { background: var(--hl0); } html[data-skin="color"] .ws-cell.f1 { background: var(--hl1); } html[data-skin="color"] .ws-cell.f2 { background: var(--hl2); } html[data-skin="color"] .ws-cell.f3 { background: var(--hl3); } html[data-skin="color"] .ws-cell.f4 { background: var(--hl4); } html[data-skin="color"] .ws-cell.f5 { background: var(--hl5); }
 html[data-skin] .ws-w, html[data-skin] .ws-w.f0, html[data-skin] .ws-w.f1, html[data-skin] .ws-w.f2, html[data-skin] .ws-w.f3, html[data-skin] .ws-w.f4, html[data-skin] .ws-w.f5 { background: var(--card); border: 1.5px solid var(--ink); color: var(--ink); border-radius: 4px 8px 5px 9px / 8px 4px 9px 5px; font-family: var(--serif); font-weight: 500; }
 html[data-skin] .ws-w.found { color: var(--muted); border-color: var(--ink); text-decoration-thickness: 1.5px; }
-html[data-skin="color"] .ws-w.f0.found { background: var(--hl0); } html[data-skin="color"] .ws-w.f1.found { background: var(--hl1); } html[data-skin="color"] .ws-w.f2.found { background: var(--hl2); } html[data-skin="color"] .ws-w.f3.found { background: var(--hl3); } html[data-skin="color"] .ws-w.f4.found { background: var(--hl4); } html[data-skin="color"] .ws-w.f5.found { background: var(--hl5); }
 html[data-skin] .ws-msg.good { color: var(--ink); } html[data-skin] .ws-time { color: var(--ink); }
 html[data-skin] .pill { background: transparent; border: 1.5px solid var(--ink); color: var(--ink); border-radius: 4px 9px 5px 10px / 9px 4px 10px 5px; }
 
@@ -278,31 +240,25 @@ html[data-skin] main.info .cta a { background: var(--card); border: 1.5px solid 
 html[data-skin] main.info p, html[data-skin] main.info li { font-family: var(--serif); }
 html[data-skin] .kp-share.kp-share a, html[data-skin] .kp-share.kp-share button { border: 1.5px solid var(--ink); background: var(--card); color: var(--ink); border-radius: 5px 9px 6px 10px / 9px 5px 10px 6px; }
 
-/* the checker frame must not cover the tabs on puzzle pages (no masthead there) */
-@media (min-width: 761px) {
-}
 
-@media (max-width: 760px) { html[data-skin="color"] body.phone-play { top: 16px; height: calc(var(--vvh, 100dvh) - 32px); } }
 
 /* same for both skins: found words in Word Search use the skin's highlighter colours */
 html[data-skin] .ws-cell.f0 { background: var(--hl0); } html[data-skin] .ws-cell.f1 { background: var(--hl1); } html[data-skin] .ws-cell.f2 { background: var(--hl2); } html[data-skin] .ws-cell.f3 { background: var(--hl3); } html[data-skin] .ws-cell.f4 { background: var(--hl4); } html[data-skin] .ws-cell.f5 { background: var(--hl5); }
 html[data-skin] .ws-w.f0.found { background: var(--hl0); } html[data-skin] .ws-w.f1.found { background: var(--hl1); } html[data-skin] .ws-w.f2.found { background: var(--hl2); } html[data-skin] .ws-w.f3.found { background: var(--hl3); } html[data-skin] .ws-w.f4.found { background: var(--hl4); } html[data-skin] .ws-w.f5.found { background: var(--hl5); }
 html[data-skin] .daily-card { background: var(--daily); }
-html[data-skin="bw"][data-game][data-game][data-game] { --daily: #F0EFEC; --solved: #DAD8D3; --hl0: #DAD8D3; --hl1: #DAD8D3; --hl2: #DAD8D3; --hl3: #DAD8D3; --hl4: #DAD8D3; --hl5: #DAD8D3; }
-html[data-skin="color"][data-game][data-game][data-game] { --daily: #fbeeb8; }
+html[data-skin="bw"][data-game][data-game][data-game] { --solved: #DAD8D3; --hl0: #DAD8D3; --hl1: #DAD8D3; --hl2: #DAD8D3; --hl3: #DAD8D3; --hl4: #DAD8D3; --hl5: #DAD8D3; }
 
 /* Ranchers = titles and bold highlights (one weight only, never faux-bold) */
-html[data-skin] h1, html[data-skin] h2, html[data-skin] h3, html[data-skin] b, html[data-skin] strong, html[data-skin] .level, html[data-skin] .clue-bar b, html[data-skin] .stat b, html[data-skin] .t5-rank, html[data-skin] .kp-title, html[data-skin] .topbar .brand { font-family: var(--display); font-weight: 400; letter-spacing: .02em; }
+html[data-skin] h1, html[data-skin] h2, html[data-skin] h3, html[data-skin] b, html[data-skin] strong, html[data-skin] .level, html[data-skin] .clue-bar b, html[data-skin] .stat b, html[data-skin] .t5-rank, html[data-skin] .topbar .brand { font-family: var(--display); font-weight: 400; letter-spacing: .02em; }
 html[data-skin] h1 { letter-spacing: .01em; }
 html[data-skin] .clues h3 { font-family: var(--body); font-weight: 500; letter-spacing: .12em; }
 html[data-skin] .clues li .n, html[data-skin] .num { font-family: var(--display); font-weight: 400; }
-html[data-skin] .chip[aria-pressed="true"], html[data-skin] button.primary, html[data-skin] .sc-chip.on { font-weight: 500; }
+html[data-skin] .chip[aria-pressed="true"], html[data-skin] button.primary { font-weight: 500; }
 html[data-skin] .games-nav a, html[data-skin] .kp-skin button, html[data-skin] .lang-switch { font-family: var(--body); }
 /* Georgian uses FiraGO (neither chosen font has Georgian letters) */
 /* Georgian version: titles in Gugeshashvili Rachveli, everything else in FiraGO */
 html[data-skin][data-game][data-game][data-game]:lang(ka) { --display: "Georgian Caps", "FiraGO Title", "FiraGO", system-ui, sans-serif; --serif: "FiraGO", system-ui, sans-serif; --body: "FiraGO", system-ui, sans-serif; }
-html[data-skin]:lang(ka) h1, html[data-skin]:lang(ka) h2, html[data-skin]:lang(ka) h3, html[data-skin]:lang(ka) .list .name, html[data-skin]:lang(ka) .daily-card .name, html[data-skin]:lang(ka) b, html[data-skin]:lang(ka) .level, html[data-skin]:lang(ka) .kp-title { font-weight: 400; letter-spacing: 0; }
-html[data-skin]:lang(ka) .kp-title { letter-spacing: .01em; }
+html[data-skin]:lang(ka) h1, html[data-skin]:lang(ka) h2, html[data-skin]:lang(ka) h3, html[data-skin]:lang(ka) .list .name, html[data-skin]:lang(ka) .daily-card .name, html[data-skin]:lang(ka) b, html[data-skin]:lang(ka) .level { font-weight: 400; letter-spacing: 0; }
 
 /* game action buttons carried their own 1px border */
 html[data-skin] .sc-game .actions button, html[data-skin] .ws-game .actions button, html[data-skin] .t5-game .actions button { border: 1.5px solid var(--ink); border-radius: 5px 9px 6px 10px / 9px 5px 10px 6px; color: var(--ink); }
@@ -317,7 +273,7 @@ html[data-skin] .kp-skin button[data-s="blue"] .dot { background: #1f4fa8; }
 html[data-skin] .kp-skin button[aria-pressed="true"] .dot { border-color: var(--ink); }
 
 /* English site name keeps the English title font (Ranchers) on Georgian pages too */
-html[data-skin][data-game][data-game][data-game]:lang(ka) .kp-title, html[data-skin][data-game][data-game][data-game]:lang(ka) .topbar .brand { font-family: "Ranchers", system-ui, sans-serif; letter-spacing: .02em; }
+html[data-skin][data-game][data-game][data-game]:lang(ka) .topbar .brand { font-family: "Ranchers", system-ui, sans-serif; letter-spacing: .02em; }
 html[data-skin] .clues li .n { white-space: nowrap; }
 html[data-skin] .topic-group h2 .kp-spot, html[data-skin] .kp-spot { color: var(--ink) !important; }
 html[data-skin] .win-cup svg g[clip-path] { fill: var(--ink); stroke: var(--ink); }
@@ -329,7 +285,7 @@ html[data-skin] svg.kp-art [fill="currentColor"] { fill: var(--ink) !important; 
 
 @media (min-width: 641px) and (hover: hover){/* ===== Buttons: on hover the colours always reverse ===== */
 html[data-skin][data-game][data-game][data-game] button:not(:disabled):hover{ background: var(--ink); color: var(--paper); border-color: var(--ink); opacity: 1; }}
-@media (min-width: 641px) and (hover: hover){html[data-skin][data-game][data-game][data-game] button.primary:not(:disabled):hover, html[data-skin][data-game][data-game][data-game] #scHint:not(:disabled):hover, html[data-skin][data-game][data-game][data-game] #wsHint:not(:disabled):hover, html[data-skin][data-game][data-game][data-game] .chip[aria-pressed="true"]:hover, html[data-skin][data-game][data-game][data-game] .sc-chip.on:hover, html[data-skin][data-game][data-game][data-game] .actions button[aria-pressed="true"]:hover{ background: var(--card); color: var(--ink); border-color: var(--ink); }}
+@media (min-width: 641px) and (hover: hover){html[data-skin][data-game][data-game][data-game] button.primary:not(:disabled):hover, html[data-skin][data-game][data-game][data-game] #scHint:not(:disabled):hover, html[data-skin][data-game][data-game][data-game] #wsHint:not(:disabled):hover, html[data-skin][data-game][data-game][data-game] .chip[aria-pressed="true"]:hover, html[data-skin][data-game][data-game][data-game] .actions button[aria-pressed="true"]:hover { background: var(--card); color: var(--ink); border-color: var(--ink); }}
 @media (min-width: 641px) and (hover: hover){html[data-skin][data-game][data-game][data-game] .kp-skin button:hover{ background: none; color: var(--ink); }}
 
 /* ===== Word search: every letter in its own box ===== */
@@ -341,7 +297,7 @@ html[data-skin][data-game][data-game][data-game] .ws-cell.nope { background: var
 html[data-skin][data-game][data-game][data-game] .ws-cell.hint { background: var(--hi); outline: 0; border-style: dashed; }
 html[data-skin][data-game][data-game][data-game] .ws-cell.missed { background: var(--grey); }
 html[data-skin][data-game][data-game][data-game] .ws-cell.f0, html[data-skin][data-game][data-game][data-game] .ws-cell.f1, html[data-skin][data-game][data-game][data-game] .ws-cell.f2, html[data-skin][data-game][data-game][data-game] .ws-cell.f3, html[data-skin][data-game][data-game][data-game] .ws-cell.f4, html[data-skin][data-game][data-game][data-game] .ws-cell.f5 { background: var(--grey); }
-@media (max-width: 760px) { html[data-skin][data-game][data-game][data-game] .ws-game { --ws: min(30px, calc((100vw - 64px - (var(--n, 14) - 1) * 4px) / var(--n, 14))); } html[data-skin][data-game][data-game][data-game] .ws-grid { padding: 8px; } }
+@media (max-width: 760px) {  html[data-skin][data-game][data-game][data-game] .ws-grid { padding: 8px; } }
 
 /* Rules block: same space under it as above it */
 html[data-skin] main:has(> details:last-child), html[data-skin] .below:has(> details:last-child) { padding-bottom: 0; margin-bottom: 0; }
@@ -352,8 +308,8 @@ html[data-skin][data-game][data-game][data-game] .cell.open.inword { background:
 html[data-skin][data-game][data-game][data-game] .cell.open.solved.inword { background: var(--hi); }
 html[data-skin][data-game][data-game][data-game] .cell.open.active, html[data-skin][data-game][data-game][data-game] .cell.open.solved.active{ background: var(--ink); border-color: var(--ink); }@media (min-width: 641px) and (hover: hover){html[data-skin][data-game][data-game][data-game] .cell.open:hover{ background: var(--ink); border-color: var(--ink); }}
 html[data-skin][data-game][data-game][data-game] .cell.active input, html[data-skin][data-game][data-game][data-game] .cell.active .num{ color: var(--paper); }@media (min-width: 641px) and (hover: hover){html[data-skin][data-game][data-game][data-game] .cell.open:hover input, html[data-skin][data-game][data-game][data-game] .cell.open:hover .num{ color: var(--paper); }}
-html[data-skin][data-game][data-game][data-game] .clues li.current{ background: var(--ink); color: var(--paper); }@media (min-width: 641px) and (hover: hover){html[data-skin][data-game][data-game][data-game] .clues li:hover{ background: var(--ink); color: var(--paper); }}
-html[data-skin][data-game][data-game][data-game] .clues li.current *{ color: var(--paper); }@media (min-width: 641px) and (hover: hover){html[data-skin][data-game][data-game][data-game] .clues li:hover *{ color: var(--paper); }}
+html[data-skin][data-game][data-game][data-game] .clues li.current{ background: var(--ink); }@media (min-width: 641px) and (hover: hover){html[data-skin][data-game][data-game][data-game] .clues li:hover{ background: var(--ink); color: var(--paper); }}
+@media (min-width: 641px) and (hover: hover){html[data-skin][data-game][data-game][data-game] .clues li:hover *{ color: var(--paper); }}
 html[data-skin][data-game][data-game][data-game] .cell.open, html[data-skin][data-game][data-game][data-game] .cell.open.active { border-radius: 0; }
 /* Georgian titles in capitals: the title font draws Mkhedruli letters as Mtavruli capitals (browsers do not all convert them with text-transform) */
 
@@ -371,8 +327,6 @@ html[data-skin] body.phone-play #kb .ctl .on:active { background: var(--ink); co
 html[data-skin] body.phone-play #kb .kba { background: var(--card); border: 1.5px solid var(--ink); border-radius: 15px; color: var(--ink); }
 html[data-skin] body.phone-play #kb .kba.main { background: var(--ink); border-color: var(--ink); color: var(--paper); }
 html[data-skin] body.phone-play #kb .kba.main:active { background: var(--card); color: var(--ink); }
-html[data-skin] body.phone-play #kb .kbx { border: 0; background: none; color: var(--ink); }
-html[data-skin] body.phone-play #kb .kbx:active { background: none; color: var(--muted); }
 html[data-skin] body.phone-play #kb .kbl { background: var(--card); border: 1.5px solid var(--ink); border-radius: 4px 8px 5px 9px / 8px 4px 9px 5px; }
 html[data-skin] body.phone-play #kb .kbl h4 { color: var(--muted); }
 html[data-skin] body.phone-play #kb .kbl .ci { border: 0; border-radius: 4px; background: none; color: var(--ink); }
@@ -480,12 +434,11 @@ html[data-skin] .daily-card[href*="krosvordi"]::before, html[data-skin] .daily-c
   content: ""; background: var(--ink); pointer-events: none;
   -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 132 112%22 fill=%22none%22 stroke=%22black%22 stroke-width=%223%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M10.9 12.5 L9.4 81.5 M30.9 12.5 L33.2 81.5 M54.7 12.5 L53.2 81.5 M75.4 12.5 L76.5 81.5 M99.2 12.5 L98.9 81.5 M8.5 14.7 L99.5 13.2 M8.5 35.4 L99.5 36.5 M8.5 59.2 L99.5 58.9 M8.5 79.2 L99.5 78.9%22/%3E%3Cg fill=%22black%22 stroke-width=%221%22%3E%3Cpath d=%22M33 15 L53 15.4 L52.7 35 L33.2 34.6Z%22/%3E%3Cpath d=%22M77 37 L97 37.4 L96.7 57 L77.2 56.6Z%22/%3E%3Cpath d=%22M11 59 L31 59.4 L30.7 79 L11.2 78.6Z%22/%3E%3Cpath d=%22M55 59 L75 59.4 L74.7 79 L55.2 78.6Z%22/%3E%3C/g%3E%3Cpath d=%22M13 19 v6 M12 20.5 l1-1.5%22 stroke-width=%222%22/%3E%3Cpath d=%22M57 41 h5 M59.5 41 v6%22 stroke-width=%222%22/%3E%3Cpath d=%22M101 84 L118 38 L127 42 L109 88 Z%22/%3E%3Cpath d=%22M101 84 L96 104 L109 88%22/%3E%3Cpath d=%22M113 54 L121 57%22 stroke-width=%222%22/%3E%3C/svg%3E") left center / contain no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 132 112%22 fill=%22none%22 stroke=%22black%22 stroke-width=%223%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M10.9 12.5 L9.4 81.5 M30.9 12.5 L33.2 81.5 M54.7 12.5 L53.2 81.5 M75.4 12.5 L76.5 81.5 M99.2 12.5 L98.9 81.5 M8.5 14.7 L99.5 13.2 M8.5 35.4 L99.5 36.5 M8.5 59.2 L99.5 58.9 M8.5 79.2 L99.5 78.9%22/%3E%3Cg fill=%22black%22 stroke-width=%221%22%3E%3Cpath d=%22M33 15 L53 15.4 L52.7 35 L33.2 34.6Z%22/%3E%3Cpath d=%22M77 37 L97 37.4 L96.7 57 L77.2 56.6Z%22/%3E%3Cpath d=%22M11 59 L31 59.4 L30.7 79 L11.2 78.6Z%22/%3E%3Cpath d=%22M55 59 L75 59.4 L74.7 79 L55.2 78.6Z%22/%3E%3C/g%3E%3Cpath d=%22M13 19 v6 M12 20.5 l1-1.5%22 stroke-width=%222%22/%3E%3Cpath d=%22M57 41 h5 M59.5 41 v6%22 stroke-width=%222%22/%3E%3Cpath d=%22M101 84 L118 38 L127 42 L109 88 Z%22/%3E%3Cpath d=%22M101 84 L96 104 L109 88%22/%3E%3Cpath d=%22M113 54 L121 57%22 stroke-width=%222%22/%3E%3C/svg%3E") left center / contain no-repeat; }
 @media (min-width: 641px) {
-  html[data-skin] .daily-card[href*="krosvordi"], html[data-skin] .daily-card[href$="/daily/"] { min-height: 192px; padding-left: 190px; }
-  html[data-skin] .daily-card[href*="krosvordi"]::before, html[data-skin] .daily-card[href$="/daily/"]::before { position: absolute; left: 38px; top: 50%; width: 120px; height: 102px; transform: translateY(-50%); }
+  html[data-skin] .daily-card[href*="krosvordi"]::before, html[data-skin] .daily-card[href$="/daily/"]::before { position: absolute; }
 }
 @media (max-width: 640px) {
   html[data-skin] .daily-card[href*="krosvordi"], html[data-skin] .daily-card[href$="/daily/"] { min-height: 0; }
-  html[data-skin] .daily-card[href*="krosvordi"]::before, html[data-skin] .daily-card[href$="/daily/"]::before { flex: none; width: 100%; height: 60px; margin-bottom: 0; }
+  html[data-skin] .daily-card[href*="krosvordi"]::before, html[data-skin] .daily-card[href$="/daily/"]::before { flex: none; width: 100%; height: 60px; }
 }
 
 /* ===== Daily crossword card: difficulty tag top right, "play" link bottom right ===== */
@@ -493,12 +446,8 @@ html[data-skin] .daily-card[href*="krosvordi"] .meta-line, html[data-skin] .dail
 html[data-skin] .daily-card[href*="krosvordi"] .level, html[data-skin] .daily-card[href$="/daily/"] .level { position: absolute; top: 24px; right: 28px; margin: 0; }
 html[data-skin] .daily-card[href*="krosvordi"] .cta, html[data-skin] .daily-card[href$="/daily/"] .cta { position: absolute; bottom: 24px; right: 28px; margin: 0; }
 @media (max-width: 640px) {
-  html[data-skin] .daily-card[href*="krosvordi"], html[data-skin] .daily-card[href$="/daily/"] { padding-bottom: 64px; }
-  html[data-skin] .daily-card[href*="krosvordi"] .level, html[data-skin] .daily-card[href$="/daily/"] .level { top: 18px; right: 18px; }
+  html[data-skin] .daily-card[href*="krosvordi"] .level, html[data-skin] .daily-card[href$="/daily/"] .level { top: 18px; }
   html[data-skin] .daily-card[href*="krosvordi"] .cta, html[data-skin] .daily-card[href$="/daily/"] .cta { bottom: 20px; right: 20px; }
-}
-@media (min-width: 641px) {
-  html[data-skin] .daily-card[href*="krosvordi"], html[data-skin] .daily-card[href$="/daily/"] { align-content: center; row-gap: 6px; padding-right: 170px; }
 }
 @media (min-width: 641px) {
   html[data-skin] .daily-card[href*="krosvordi"], html[data-skin] .daily-card[href$="/daily/"] { grid-template-columns: minmax(0, 1fr); }
@@ -520,11 +469,11 @@ html[data-skin] .daily-card[href*="krosvordi"] .cta, html[data-skin] .daily-card
 
 /* ===== Topic sections: one big highlighted card (the newest) with a drawing, other cards around it ===== */
 html[data-skin] .kp-feat-art { display: none; }
-html[data-skin] .topic-group .list li.feature .kp-feat-art { display: block; order: -1; flex: 1 1 0; min-height: 130px; width: 100%; position: relative; pointer-events: none; color: var(--ink); margin-bottom: 8px; }
+html[data-skin] .topic-group .list li.feature .kp-feat-art { display: block; flex: 1 1 0; min-height: 130px; width: 100%; position: relative; pointer-events: none; color: var(--ink); margin-bottom: 8px; }
 html[data-skin] .topic-group .list li.feature .kp-art { position: absolute; inset: 0; width: 100%; height: 100%; filter: url(#kp-rough); overflow: visible; }
 html[data-skin] .topic-group .list li.feature a { justify-content: flex-end; gap: 12px; padding: 28px 30px; background: var(--accent-soft); }
 html[data-skin] .topic-group .list li.feature a.is-solved { background: var(--solved); }
-html[data-skin] .topic-group .list li.feature .name { font-size: 28px; line-height: 1.15; font-family: var(--display); font-weight: 400; }
+html[data-skin] .topic-group .list li.feature .name { line-height: 1.15; }
 html[data-skin] .topic-group .list li.feature .about { font-size: 15px; -webkit-line-clamp: 2; }
 @media (min-width: 561px) {
   html[data-skin] .topic-group .list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -581,9 +530,6 @@ html[data-skin]:lang(ka) .topic-group .list li.feature .name { font-family: var(
 html[data-skin] .hub .topic-group:first-of-type h2 { margin-top: 18px; }
 html[data-skin] .hub .topic-group h2 .hub-ico { width: 34px; height: 34px; display: inline-flex; flex: none; }
 html[data-skin] .hub .topic-group h2 .hub-ico svg { width: 100%; height: 100%; }
-html[data-skin] .hub .hub-more { order: 5; align-self: flex-start; margin-top: 6px; padding: 10px 18px; background: var(--ink); color: var(--paper, var(--card)); font-family: var(--body); font-weight: 600; font-size: 13px; letter-spacing: .08em; text-transform: uppercase; border: 1.5px solid var(--ink); }
-html[data-skin]:lang(ka) .hub .hub-more { font-family: var(--display); font-weight: 400; letter-spacing: 0; font-size: 15px; text-transform: none; }
-@media (min-width: 641px) and (hover: hover){html[data-skin] .hub .topic-group .list li.feature a:hover .hub-more{ background: transparent; color: var(--ink); }}
 @media (max-width: 640px) {
   html[data-skin] .games-nav { flex-wrap: nowrap; }
   html[data-skin] .games-nav a { flex: 1 1 0; min-width: 0; font-size: 10px; letter-spacing: 0; }
@@ -612,9 +558,6 @@ html[data-skin]:not(:lang(ka)) .list .name, html[data-skin]:not(:lang(ka)) .dail
 html[data-skin]:not(:lang(ka)) .topic-group .list li.feature .name { font-size: 32px; letter-spacing: .02em; }
 html[data-skin]:not(:lang(ka)) .list .level { font-family: var(--body) !important; font-weight: 600 !important; letter-spacing: .08em; font-size: 10.5px; }
 
-/* "See more" on the All page: plain text button with an underline, no fill */
-html[data-skin] .hub .hub-more { padding: 4px 0 !important; background: none !important; border: 0 !important; border-bottom: 1.5px solid var(--ink) !important; color: var(--ink) !important; align-self: flex-start; }
-@media (min-width: 641px) and (hover: hover){html[data-skin] .hub .topic-group .list li.feature a:hover .hub-more{ border-bottom-color: transparent !important; text-decoration: none; }}
 
 
 /* ===== All page v2: category boxes (one highlighted) + the four game boxes ===== */
@@ -630,10 +573,9 @@ html[data-skin] .hub .topic-group .list li.feature .kp-feat-art { min-height: 20
 html[data-skin] .hub .topic-group .list li.feature .about { -webkit-line-clamp: 3; }
 /* the four game boxes at the top: every box is a big one with a drawing */
 html[data-skin] .hub .hub-games:first-child h2 { display: none; }
-html[data-skin] .hub .hub-games { margin-top: 6px; }
 html[data-skin] .hub .hub-games .list { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
 html[data-skin] .hub .hub-games .list li.feature { grid-column: auto; grid-row: auto; }
-html[data-skin] .hub .hub-games .list li.feature a { min-height: 340px; padding: 22px 20px; }
+html[data-skin] .hub .hub-games .list li.feature a { padding: 22px 20px; }
 html[data-skin] .hub .hub-games .list li.feature .name { font-size: 26px; }
 html[data-skin]:lang(ka) .hub .hub-games .list li.feature .name { font-size: 24px; }
 @media (min-width: 761px) and (max-width: 1023px) {
@@ -656,12 +598,10 @@ html[data-skin]:lang(ka) .hub .hub-games .list li.feature .name { font-size: 24p
   html[data-skin] .hub .topic-group .list.pair li.feature { grid-column: auto; grid-row: auto; }
 }
 html[data-skin] .hub .hub-games .list li.feature a { min-height: 280px; }
-html[data-skin] .hub .hub-games { margin-top: 28px; }
 
 /* "See more" in the top right corner of each section on the All page: plain text link */
-html[data-skin][data-game][data-game][data-game] .hub .topic-group h2 .hub-all { margin-left: auto; padding: 4px 0; background: none; border: 0; border-bottom: 1.5px solid var(--ink); color: var(--ink); font-family: var(--body); font-weight: 600; font-size: 13px; letter-spacing: .08em; text-transform: uppercase; text-decoration: none; white-space: nowrap; }
+html[data-skin][data-game][data-game][data-game] .hub .topic-group h2 .hub-all { margin-left: auto; background: none; border: 0; color: var(--ink); font-family: var(--body); font-weight: 600; font-size: 13px; letter-spacing: .08em; text-transform: uppercase; text-decoration: none; white-space: nowrap; }
 html[data-skin][data-game][data-game][data-game]:lang(ka) .hub .topic-group h2 .hub-all { font-family: var(--display); font-weight: 400; letter-spacing: 0; font-size: 15px; text-transform: none; }
-@media (min-width: 641px) and (hover: hover){html[data-skin][data-game][data-game][data-game] .hub .topic-group h2 .hub-all:hover{ border-bottom-color: transparent; }}
 html[data-skin][data-game][data-game][data-game] .hub .topic-group h2 .hub-all { border-bottom: 0; padding: 6px 10px; margin-right: -10px; transition: none; }
 html[data-skin][data-game][data-game][data-game] .hub .topic-group h2 .hub-all:focus-visible{ background: var(--ink); color: var(--paper, var(--card)); border-bottom: 0; }@media (min-width: 641px) and (hover: hover){html[data-skin][data-game][data-game][data-game] .hub .topic-group h2 .hub-all:hover{ background: var(--ink); color: var(--paper, var(--card)); border-bottom: 0; }}
 
@@ -673,22 +613,22 @@ html[data-skin] .hub .hub-games .list li.feature .name { text-align: center; }
 /* ===== New masthead (desktop): a strip with the colour + language switches, then a 3-cell nameplate between thick rules ===== */
 .kp-mast { padding: 8px 16px 0; }
 .kp-mast-strip { height: 40px; }
-.kp-mast-grid { display: grid; grid-template-columns: 170px minmax(0, 1fr) 230px; height: 136px; border-top: 3px solid var(--rule); border-bottom: 3px solid var(--rule); }
+.kp-mast-grid { display: grid; height: 136px; border-top: 3px solid var(--rule); border-bottom: 3px solid var(--rule); }
 .kp-cell { display: flex; flex-direction: column; justify-content: center; align-items: center; }
-.kp-cell-l .kp-art { width: 66px; height: 66px; filter: url(#kp-rough); }
+.kp-cell-l .kp-art { filter: url(#kp-rough); }
 .kp-mast-grid .kp-name { padding: 0; border-left: 3px solid var(--rule); border-right: 3px solid var(--rule); gap: 0; height: 100%; }
 .kp-cell-r { align-items: stretch; justify-content: space-between; padding: 12px 16px 12px 18px; text-align: left; }
-.kp-cell-r .kp-date { font-size: 12px; letter-spacing: .1em; line-height: 1.4; color: var(--muted); padding-bottom: 8px; border-bottom: 1px solid var(--rule); opacity: .9; text-transform: uppercase; }
+.kp-cell-r .kp-date { font-size: 12px; letter-spacing: .1em; line-height: 1.4; color: var(--muted); opacity: .9; text-transform: uppercase; }
 html:lang(ka) .kp-cell-r .kp-date { text-transform: none; letter-spacing: .06em; font-size: 13px; }
-.kp-cell-r .kp-row { display: flex; align-items: flex-end; justify-content: space-between; }
+.kp-cell-r .kp-row { display: flex; justify-content: space-between; }
 .kp-cell-r .kp-pen .kp-art { width: 42px; height: 42px; filter: url(#kp-rough); display: block; }
 .kp-cell-r .kp-est { font-size: 13px; letter-spacing: .12em; color: var(--muted); }
 @media (min-width: 641px) {
   /* the colour dots (left) and the language switch (right) move up into the strip above the nameplate */
   html[data-skin][data-game][data-game][data-game] body:not(:has(#crossword)) .top-right { top: -176px !important; height: 40px !important; left: 16px; right: 16px; justify-content: space-between; align-items: center; }
-  html[data-skin][data-game][data-game][data-game] body:not(:has(#crossword)) .top-right .kp-skin { border: 0; background: none; border-radius: 0; gap: 6px; padding: 0; }
+  html[data-skin][data-game][data-game][data-game] body:not(:has(#crossword)) .top-right .kp-skin { border: 0; background: none; border-radius: 0; padding: 0; }
   html[data-skin][data-game][data-game][data-game] body:not(:has(#crossword)) .top-right .kp-skin button { padding: 4px; }
-  html[data-skin][data-game][data-game][data-game] body:not(:has(#crossword)) .games-nav { padding-right: 16px; border-top: 0; margin-top: 4px; }
+  html[data-skin][data-game][data-game][data-game] body:not(:has(#crossword)) .games-nav { border-top: 0; }
 }
 @media (min-width: 641px) {
   html[data-skin][data-game][data-game][data-game] body:not(:has(#crossword)) .games-nav { max-width: 968px; padding-left: 0; padding-right: 0; }
@@ -710,16 +650,12 @@ html:lang(ka) .kp-cell-r .kp-date { text-transform: none; letter-spacing: .06em;
 }
 
 /* equal side cells so the title and its cell are always centred */
-.kp-mast-grid { grid-template-columns: 230px minmax(0, 1fr) 230px; }
-.kp-cell-r .kp-pen { margin-left: -8px; }
 .kp-mast-grid { grid-template-columns: 210px minmax(0, 1fr) 210px; }
-.kp-mast-grid .kp-title { font-size: 70px; }
 .kp-cell-r { padding-left: 16px; padding-right: 12px; }
 .kp-cell-r .kp-pen { margin-left: -15px; }
 
 /* All page: the page title stays in the HTML for search engines and screen readers, but is not shown */
 h1.hub-title { position: absolute !important; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
-html[data-skin] .hub .hub-games { margin-top: 24px; }
 html[data-skin] .hub .hub-games { margin-top: -18px; }
 
 /* Home page: no big title; the drawing and the description are centred on each other; less space under the stats bar */
@@ -727,7 +663,7 @@ html[data-skin] main.home > h1 { position: absolute !important; width: 1px; heig
 @media (min-width: 761px) {
   html[data-skin] main.home { position: relative; }
   html[data-skin] main.home .kp-hero { top: 0; }
-  html[data-skin] main.home .intro { min-height: 198px; display: flex; align-items: center; margin-top: 0; margin-bottom: 30px; }
+  html[data-skin] main.home .intro { min-height: 198px; display: flex; align-items: center; }
   html[data-skin] main.home .stats-bar { margin-bottom: 18px; }
 }
 @media (max-width: 760px) { html[data-skin] main.home .stats-bar { margin-bottom: 18px; } }
@@ -735,17 +671,16 @@ html[data-skin] main.home > h1 { position: absolute !important; width: 1px; heig
   html[data-skin] main.home .intro { position: relative; max-width: none !important; padding-right: 290px; }
   html[data-skin] main.home .intro .kp-hero { top: 50%; right: 0; transform: translateY(-50%); }
 }
-@media (max-width: 760px) { html[data-skin] main.home .intro { position: relative; } html[data-skin] main.home .intro .kp-hero { top: -6px; right: 0; } }
-@media (min-width: 761px) { html[data-skin] main.home .intro { margin-top: -26px; margin-bottom: 0; } }
+@media (max-width: 760px) { html[data-skin] main.home .intro { position: relative; }  }
 @media (max-width: 760px) {
   html[data-skin] main.home .intro { display: flex; align-items: center; min-height: 112px; padding-right: 130px; }
   html[data-skin] main.home .intro .kp-hero { top: 50%; right: 0; transform: translateY(-50%); }
 }
 /* text in the ball box, same look as the date */
-.kp-cell-l { align-items: stretch; justify-content: space-between; padding: 12px 12px 8px 16px; text-align: left; }
-.kp-cell-l .kp-date { font-size: 12px; letter-spacing: .1em; line-height: 1.4; color: var(--muted); opacity: .9; text-transform: uppercase; border: 0; padding: 0; }
-html:lang(ka) .kp-cell-l .kp-date { text-transform: none; letter-spacing: .06em; font-size: 13px; }
-.kp-cell-l .kp-ballwrap { display: flex; justify-content: center; align-items: center; flex: 1; min-height: 0; }
+.kp-cell-l { align-items: stretch; justify-content: space-between; text-align: left; }
+.kp-cell-l .kp-date { opacity: .9; border: 0; padding: 0; }
+html:lang(ka) .kp-cell-l .kp-date { text-transform: none; }
+.kp-cell-l .kp-ballwrap { display: flex; justify-content: center; align-items: center; min-height: 0; }
 .kp-cell-l .kp-art { width: 54px; height: 54px; }
 
 /* ===== Daily card uses the big drawing; intro text is one line that scrolls sideways ===== */
@@ -771,9 +706,8 @@ html[data-skin] main.home .daily-card .kicker { margin-bottom: 0; }
   html[data-skin] main.home .daily-card .name { max-width: calc(100% - 140px); }
 }
 @media (max-width: 640px) {
-  html[data-skin] main.home .daily-card .kp-hero { position: static; transform: none; width: 118px; margin: 4px 0 10px; }
-  html[data-skin] main.home .daily-card .kicker { order: 0; margin-bottom: 8px; }
-  html[data-skin] main.home .daily-card .name { order: 1; max-width: 60%; }
+  html[data-skin] main.home .daily-card .kicker { order: 0; }
+  html[data-skin] main.home .daily-card .name { order: 1; }
   html[data-skin] main.home .daily-card .kp-hero { order: 2; }
 }
 html[data-skin] main.home .daily-card .kicker, html[data-skin] main.home .daily-card .name { align-self: flex-start; text-align: left; justify-self: start; }
@@ -821,20 +755,7 @@ html[data-skin][data-game][data-game][data-game] .t5-modal-card,
 html[data-skin][data-game][data-game][data-game] .ws-modal-card,
 html[data-skin][data-game][data-game][data-game] .filters .dd .chips { border-radius: 6px; }
 /* buttons (including dropdown triggers, text inputs that act as fields, share and call-to-action links) */
-html[data-skin][data-game][data-game][data-game] button:not(.dot):not(.chip-x),
-html[data-skin][data-game][data-game][data-game] .chip,
-html[data-skin][data-game][data-game][data-game] .sc-chip,
-html[data-skin][data-game][data-game][data-game] .filters .dd-trigger,
-html[data-skin][data-game][data-game][data-game] main.info .cta a,
-html[data-skin][data-game][data-game][data-game] .kp-share.kp-share a,
-html[data-skin][data-game][data-game][data-game] .kp-share.kp-share button,
-html[data-skin][data-game][data-game][data-game] .sc-game .actions button,
-html[data-skin][data-game][data-game][data-game] .ws-game .actions button,
-html[data-skin][data-game][data-game][data-game] .t5-game .actions button,
-html[data-skin][data-game][data-game][data-game] .t5-input,
-html[data-skin][data-game][data-game][data-game] body.phone-play #kb button,
-html[data-skin][data-game][data-game][data-game] body.phone-play #kb .kba,
-html[data-skin][data-game][data-game][data-game] body.phone-play #kb .kbl { border-radius: 6px; }
+html[data-skin][data-game][data-game][data-game] button:not(.dot):not(.chip-x), html[data-skin][data-game][data-game][data-game] .chip, html[data-skin][data-game][data-game][data-game] .filters .dd-trigger, html[data-skin][data-game][data-game][data-game] main.info .cta a, html[data-skin][data-game][data-game][data-game] .kp-share.kp-share a, html[data-skin][data-game][data-game][data-game] .kp-share.kp-share button, html[data-skin][data-game][data-game][data-game] .sc-game .actions button, html[data-skin][data-game][data-game][data-game] .ws-game .actions button, html[data-skin][data-game][data-game][data-game] .t5-game .actions button, html[data-skin][data-game][data-game][data-game] .t5-input, html[data-skin][data-game][data-game][data-game] body.phone-play #kb button, html[data-skin][data-game][data-game][data-game] body.phone-play #kb .kba, html[data-skin][data-game][data-game][data-game] body.phone-play #kb .kbl { border-radius: 6px; }
 html[data-skin][data-game][data-game][data-game] .kp-skin button { border-radius: 0; }
 html[data-skin][data-game][data-game][data-game] .filters .dd .chip { border-radius: 6px; }
 /* tags: fully rounded */
@@ -856,13 +777,13 @@ html[data-skin] .hub .topic-group h2 .hub-name { font-style: normal; color: inhe
 .kp-phone-actions, .kp-menu { display: none; }
 @media (max-width: 640px) {
   html[data-skin] .games-nav { display: none; }
-  html[data-skin] .topbar { display: flex; align-items: center; justify-content: space-between; height: auto; min-height: 60px; padding: 12px 16px 8px; position: relative; z-index: 10001; }
-  html[data-skin][data-game][data-game][data-game] .topbar .brand { display: block; font-size: 34px; line-height: 1; white-space: nowrap; letter-spacing: 0; }
+  html[data-skin] .topbar { display: flex; align-items: center; justify-content: space-between; height: auto; min-height: 60px; padding: 12px 16px 8px; z-index: 10001; }
+  html[data-skin][data-game][data-game][data-game] .topbar .brand { display: block; line-height: 1; letter-spacing: 0; }
   html[data-skin][data-game][data-game][data-game] .topbar:has(.pill-slot .pill) .brand { display: none; }
-  html[data-skin] .kp-phone-actions { display: inline-flex; align-items: center; gap: 12px; }
-  html[data-skin] .kp-pball .kp-cell-l { position: static; display: block; padding: 0 !important; width: 40px; height: 40px; }
-  html[data-skin] .kp-pball .kp-ballwrap { position: static; display: flex; width: 40px; height: 40px; align-items: center; justify-content: center; flex: none; }
-  html[data-skin] .kp-pball .kp-art { width: 38px; height: 38px; filter: url(#kp-rough-s); animation: kp-hint-s 2.8s ease-in-out infinite; }
+  html[data-skin] .kp-phone-actions { display: inline-flex; align-items: center; }
+  html[data-skin] .kp-pball .kp-cell-l { position: static; display: block; padding: 0 !important; }
+  html[data-skin] .kp-pball .kp-ballwrap { position: static; display: flex; align-items: center; justify-content: center; flex: none; }
+  html[data-skin] .kp-pball .kp-art { filter: url(#kp-rough-s); animation: kp-hint-s 2.8s ease-in-out infinite; }
   html[data-skin] .kp-burger { width: 44px; height: 44px; padding: 0 !important; border: 0 !important; background: none !important; color: var(--ink); display: inline-flex; align-items: center; justify-content: center; border-radius: 6px; cursor: pointer; }
   html[data-skin] .kp-burger svg { width: 40px; height: 40px; filter: url(#kp-rough-s); }
   html[data-skin] .kp-burger .kp-bg-close { display: none; }
@@ -888,7 +809,6 @@ html[data-skin] .hub .topic-group h2 .hub-name { font-style: normal; color: inhe
 @media (max-width: 640px) {
   html[data-skin][data-game][data-game][data-game] .kp-burger, html[data-skin][data-game][data-game][data-game] .kp-burger:focus, html[data-skin][data-game][data-game][data-game] .kp-burger:active{ color: var(--ink) !important; background: none !important; box-shadow: none; transform: none; }@media (min-width: 641px) and (hover: hover){html[data-skin][data-game][data-game][data-game] .kp-burger:hover{ color: var(--ink) !important; background: none !important; box-shadow: none; transform: none; }}
   html[data-skin] .topbar { position: sticky; top: 0; background: var(--bg); }
-  html[data-skin] main { padding-top: 6px; }
 }
 @media (max-width: 640px) {
   html.kp-menu-open[data-skin] .topbar { position: fixed; top: 0; left: 0; right: 0; }
@@ -897,7 +817,6 @@ html[data-skin] .hub .topic-group h2 .hub-name { font-style: normal; color: inhe
 @media (max-width: 640px) {
   html[data-skin] body { padding-bottom: 0; }
   html[data-skin] body.phone-play .topbar { display: flex; flex: none; position: relative; }
-  html[data-skin] body.phone-play { --cell: round(down, min(64px, calc((100vw - 34px) / var(--cols)), max(28px, calc((100dvh - 156px - var(--kbh)) / var(--rows)))), 1px); }
   html[data-skin] main { padding-top: 18px; }
   html[data-skin] body.phone-play #crossword > main { padding-top: 6px; }
 }
@@ -973,7 +892,6 @@ html[data-skin][data-game][data-game][data-game] .site-footer a { white-space: n
 /* desktop masthead: the name is never on two lines, it shrinks with the middle box; the box keeps its height so the vertical lines stop at the bottom rule */
 @media (min-width: 641px) {
   html[data-skin] .kp-mast-grid .kp-name { min-width: 0; overflow: visible; container-type: inline-size; }
-  html[data-skin] .kp-mast-grid .kp-title { white-space: nowrap; line-height: 1; font-size: min(70px, calc((min(100vw - 32px, 1000px) - 420px - 48px) / 5.9)); font-size: min(70px, calc((100cqw - 40px) / 5.9)); }
 }
 /* masthead: the "Football games" line sits centred under the ball */
 @media (min-width: 641px) { html[data-skin] .kp-mast-grid .kp-cell-l .kp-date { text-align: center; left: 0; right: 0; } }
@@ -991,7 +909,7 @@ html[data-skin][data-game][data-game][data-game] body.typing .site-footer { disp
 /* Section headers ("name ... see more"): on narrow phones the Georgian link may wrap below the name instead of pushing the page sideways. */
 @media (max-width: 420px) {
   html[data-skin][data-game][data-game][data-game] .hub .topic-group h2 { flex-wrap: wrap; row-gap: 2px; }
-  html[data-skin][data-game][data-game][data-game] .topic-group > h2, html[data-skin][data-game][data-game][data-game] .topic-head { flex-wrap: wrap; }
+  html[data-skin][data-game][data-game][data-game] .topic-group > h2 { flex-wrap: wrap; }
 }
 
 /* word search: letters of found words are green and cannot be picked again */
@@ -1006,7 +924,7 @@ html[data-skin][data-game][data-game][data-game]:not(:lang(ka)) .daily-card .nam
 }
 
 /* "Show more" under a crossword section */
-html[data-skin][data-game][data-game][data-game] .topic-group .show-more { display: block; width: fit-content; text-decoration: none; margin: 18px auto 0; padding: 10px 26px; font: inherit; font-size: 15px; color: var(--ink); background: transparent; border: 1.5px solid var(--ink); border-radius: 4px 7px 5px 8px / 7px 4px 8px 5px; cursor: pointer; }
+html[data-skin][data-game][data-game][data-game] .topic-group .show-more { display: block; width: fit-content; text-decoration: none; font: inherit; color: var(--ink); cursor: pointer; }
 @media (min-width: 641px) and (hover: hover) { html[data-skin][data-game][data-game][data-game] .topic-group .show-more:hover { border-bottom-color: transparent; } }
 
 /* Topic page ("Show more"): only a back link and the crosswords of that topic */
@@ -1073,7 +991,7 @@ html[data-skin][data-game][data-game][data-game][data-game] .clues li.done .num,
    word buttons only once a word is selected, Auto-check as a switch, Across / Down tabs in the clue list ===== */
 @media (max-width: 760px) {
   html[data-skin] body.phone-play #btnCheck { display: none; }
-  html[data-skin] body.phone-play .actions .word-tools { display: flex; flex: 1 1 100%; justify-content: center; gap: 6px; flex-wrap: wrap; }
+  html[data-skin] body.phone-play .actions .word-tools { display: flex; flex: 1 1 100%; }
   html[data-skin] body.phone-play .actions .word-tools .quiet { order: 0; border: 1.5px solid var(--ink) !important; background: transparent; color: var(--ink); padding: 7px 10px; font-size: 13px; margin: 0; border-radius: 5px 9px 6px 10px / 9px 5px 10px 6px; }
   html[data-skin] body.phone-play .actions #btnAuto { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; color: var(--ink); background: none !important; padding: 3px 4px; }
   html[data-skin] body.phone-play .actions #btnAuto::before, #kb .kba#btnAuto::before, #kb .kba[data-id="btnAuto"]::before { content: ""; flex: none; width: 34px; height: 20px; box-sizing: border-box; border: 1.5px solid var(--ink); border-radius: 20px; background: radial-gradient(circle at 10px 50%, var(--ink) 5px, transparent 5.5px); }
@@ -1102,7 +1020,7 @@ html[data-skin] body.phone-play.own-kb.typing .actions { display: none !importan
 @media (max-width: 760px) {
   html[data-skin] body.phone-play .actions .word-tools { flex-wrap: nowrap; gap: 5px; }
   html[data-skin] body.phone-play .actions .word-tools .quiet:not(.ibtn) { padding: 7px 8px; font-size: 12.5px; white-space: nowrap; }
-  html[data-skin][data-game][data-game][data-game] body.phone-play:has(#crossword) .ibtn { width: 38px; height: 38px; flex: none; }
+  html[data-skin][data-game][data-game][data-game] body.phone-play:has(#crossword) .ibtn { width: 38px; height: 38px; }
 }
 .ibtn[hidden] { display: none !important; }
 /* ===== Crossword: every block (title row, clue box, grid, buttons) shares the same left and right edge ===== */
@@ -1206,7 +1124,6 @@ html[data-skin][data-game][data-game][data-game] body .word-tools .ibtn { flex: 
 /* hearts: a filled heart is a life left, an outline is a life lost */
 html[data-skin][data-game][data-game][data-game] .t5-lives { justify-content: flex-end; gap: 4px; }
 html[data-skin][data-game][data-game][data-game] .t5-heart svg { display: block; fill: var(--ink); stroke: var(--ink); stroke-width: 2px; stroke-linejoin: round; }
-html[data-skin="color"][data-game][data-game][data-game] .t5-heart svg { fill: var(--accent); stroke: var(--accent); }
 html[data-skin][data-game][data-game][data-game] .t5-heart.lost svg { fill: none; opacity: .4; }
 /* "How to play" (Top 5, Scramble, Word Search, crossword): the space under it was twice the space above, because the footer adds its own gap on top of the row's padding */
 html[data-skin][data-game][data-game][data-game] body:has(.t5-rules, .sc-rules, .ws-rules, .howto) .site-footer { margin-top: 0; }
@@ -1314,9 +1231,6 @@ html[data-skin][data-game][data-game][data-game] body :is(.actions, .result, #kb
 /* Reset button: round, lime, no outline */
 html[data-skin][data-game][data-game][data-game] body .actions .ibtn { width: 44px; height: 44px; border-radius: 50% !important; background: #0059FF !important; border-color: #0059FF !important; filter: none !important; }
 html[data-skin][data-game][data-game][data-game] body .actions .ibtn svg { filter: none !important; }
-/* Auto-check: blue dot when on */
-html[data-skin][data-game][data-game][data-game] body:has(#crossword, #top5, #scramble, #wordsearch):not(.phone-play) .actions #btnAuto[aria-pressed="true"]::before,
-html[data-skin] body.phone-play .actions #btnAuto[aria-pressed="true"]::before, #kb .kba[data-id="btnAuto"][aria-pressed="true"]::before { background: radial-gradient(circle at calc(100% - 10px) 50%, #058D69 4.5px, var(--ink) 5px, var(--ink) 6px, transparent 6.5px), var(--paper); }
 /* Light blue for the current word, the selected tab and the current clue */
 html[data-skin][data-game="crosswords"][data-game][data-game] body .cell.inword:not(.active) { background: #058D69 !important; }
 html[data-skin][data-game][data-game][data-game] .clues li.current, html[data-skin][data-game][data-game][data-game] .clues li.current * { background-color: #058D69; color: var(--ink) !important; }
@@ -1388,13 +1302,12 @@ html[data-skin][data-game][data-game][data-game][data-game] body #t5Form button[
   html[data-skin] body :is(.sc-filter, .sc-game, .sc-end, .sc-rules) { max-width: none; margin-left: 0; margin-right: 0; }
 }
 /* Hint: a bulb button like Top 5 (green, black on hover with a white bulb) */
-html[data-skin][data-game][data-game][data-game][data-game] body .sc-game .actions #scHint.sc-hint-ic { width: 44px; height: 44px; min-width: 44px; flex: 0 0 44px !important; align-self: center; padding: 0 !important; display: inline-flex; align-items: center; justify-content: center; border: 0 !important; border-radius: 10px !important; background: #0059FF !important; color: var(--ink) !important; box-shadow: none !important; transition: background-color .15s, color .15s; }
+html[data-skin][data-game][data-game][data-game][data-game] body .sc-game .actions #scHint.sc-hint-ic { align-self: center; padding: 0 !important; display: inline-flex; align-items: center; justify-content: center; border: 0 !important; border-radius: 10px !important; background: #0059FF !important; color: var(--ink) !important; box-shadow: none !important; transition: background-color .15s, color .15s; }
 html[data-skin] body #scHint.sc-hint-ic svg { display: block; filter: none !important; }
 /* Delete: red on hover. Skip: light green on hover */
 @media (min-width: 641px) and (hover: hover) {
   html[data-skin][data-game][data-game][data-game][data-game] body .sc-game .actions #scHint.sc-hint-ic:not(:disabled):hover { background: var(--ink) !important; color: #fff !important; }
-  html[data-skin][data-game][data-game][data-game][data-game] body .sc-game .actions #scClear:not(:disabled):hover { background: #FF0200 !important; border-color: #FF0200 !important; color: var(--ink) !important; }
-  html[data-skin][data-game][data-game][data-game][data-game] body .sc-game .actions #scSkip:not(:disabled):hover { background: #0059FF !important; border-color: #0059FF !important; color: var(--ink) !important; }
+  html[data-skin][data-game][data-game][data-game][data-game] body .sc-game .actions #scClear:not(:disabled):hover { color: var(--ink) !important; }
 }
 /* Scramble: Delete on the left, Hint and Skip side by side in the right corner */
 html[data-skin][data-game][data-game][data-game][data-game] body .sc-game .actions { align-self: stretch; width: 100%; display: flex; flex-wrap: nowrap; justify-content: flex-start; gap: 10px; }
@@ -1443,7 +1356,7 @@ html[data-skin][data-game="crosswords"][data-game][data-game] body .below .howto
 html[data-skin][data-game="crosswords"][data-game][data-game] body .below .howto + .more { margin-top: 40px !important; }
 
 /* Word Search: grey word boxes, bulb hint, grey Give up, square letter boxes */
-html[data-skin][data-game][data-game][data-game][data-game] body .ws-w { background: #F3F8EB !important; border: 0 !important; border-radius: 10px !important; }
+html[data-skin][data-game][data-game][data-game][data-game] body .ws-w { border: 0 !important; border-radius: 10px !important; }
 html[data-skin][data-game][data-game][data-game][data-game] body .ws-cell { aspect-ratio: 1 / 1; border: 1.5px solid var(--ink) !important; border-radius: 4px !important; }
 html[data-skin][data-game][data-game][data-game][data-game] body .ws-game .actions { align-items: center; }
 html[data-skin][data-game][data-game][data-game][data-game] body .ws-game .actions #wsHint.ws-hint-ic { width: 44px; height: 44px; min-width: 44px; flex: 0 0 44px; padding: 0 !important; display: inline-flex; align-items: center; justify-content: center; border: 0 !important; border-radius: 10px !important; background: #0059FF !important; color: var(--ink) !important; box-shadow: none !important; filter: none !important; }
@@ -1463,7 +1376,7 @@ html[data-skin][data-game][data-game][data-game][data-game] body .ws-cell.nope {
 @keyframes ws-nope { from { background-color: #FF0200; border-color: #FF0200; color: #fff; } to { background-color: var(--card); border-color: var(--ink); color: var(--ink); } }
 @media (prefers-reduced-motion: reduce) { html[data-skin] body .ws-cell.nope { animation: none; background: #FF0200 !important; color: #fff !important; } }
 html[data-skin][data-game][data-game][data-game][data-game] body :is(.ws-cell.found, .ws-cell.f0, .ws-cell.f1, .ws-cell.f2, .ws-cell.f3, .ws-cell.f4, .ws-cell.f5) { background: #FF6929 !important; color: var(--ink) !important; }
-html[data-skin][data-game][data-game][data-game][data-game] body .ws-w.found { background: #FF6929 !important; color: var(--ink) !important; }
+html[data-skin][data-game][data-game][data-game][data-game] body .ws-w.found { color: var(--ink) !important; }
 html[data-skin][data-game][data-game][data-game][data-game] body .ws-msg.bad { color: #FF0200 !important; }
 
 /* Word Search: first tapped letter uses the same grey as the rest of the site; word chips filled at 50% */
@@ -1488,7 +1401,6 @@ html[data-skin][data-game][data-game][data-game][data-game] body.phone-play #kb 
 html[data-skin][data-game][data-game][data-game][data-game] body.phone-play #kb .kba:is([data-id="btnClear"], [data-id="btnClearWord"]) { flex: 0 0 40px !important; width: 40px; padding: 0 !important; border-radius: 999px !important; background: #058D69 !important; }
 html[data-skin][data-game][data-game][data-game][data-game] body.phone-play #kb .kba[data-id="btnAuto"] { flex: 0 1 auto !important; min-width: 0; gap: 6px !important; padding: 0 10px !important; background: #F3F8EB !important; overflow: hidden; }
 html[data-skin][data-game][data-game][data-game][data-game] body.phone-play #kb .kba[data-id="btnAuto"]::before { width: 30px !important; height: 18px !important; flex: none; }
-html[data-skin][data-game][data-game][data-game][data-game] body.phone-play #kb .kbx { flex: 0 0 32px !important; width: 32px; height: 40px !important; }
 html[data-skin][data-game][data-game][data-game][data-game]:lang(ka) body.phone-play #kb .kba:is([data-id="btnReveal"], [data-id="btnAuto"]) { font-size: 11.5px !important; padding: 0 8px !important; letter-spacing: -0.01em; }
 html[data-skin][data-game][data-game][data-game][data-game]:lang(ka) body.phone-play #kb .kbscroll { gap: 5px; }
 
@@ -1581,11 +1493,11 @@ html[data-skin][data-game][data-game][data-game][data-game][data-game] body .clu
 @media (max-width: 640px) { html[data-skin][data-game][data-game][data-game][data-game][data-game] body .clues section { padding-bottom: 0 !important; } }
 
 /* Crossword buttons in one line: hint, Reveal word, start over, then Auto-check as a pill button that turns on and off with a click (no switch) */
-html[data-skin][data-game][data-game][data-game][data-game][data-game] body .actions:has(#btnAuto) { display: flex !important; flex-wrap: nowrap !important; align-items: center !important; gap: 8px !important; }
+html[data-skin][data-game][data-game][data-game][data-game][data-game] body .actions:has(#btnAuto) { display: flex !important; align-items: center !important; gap: 8px !important; }
 html[data-skin][data-game][data-game][data-game][data-game][data-game] body .actions #wordTools { display: contents !important; }
 html[data-skin][data-game][data-game][data-game][data-game][data-game] body .actions #btnLetter { order: 1; } html[data-skin][data-game][data-game][data-game][data-game][data-game] body .actions #btnReveal { order: 2; } html[data-skin][data-game][data-game][data-game][data-game][data-game] body .actions #btnClearWord { order: 3; } html[data-skin][data-game][data-game][data-game][data-game][data-game] body .actions #btnClear { order: 4; } html[data-skin][data-game][data-game][data-game][data-game][data-game] body:has(#crossword) .actions #btnAuto { order: 5; }
 html[data-skin][data-game][data-game][data-game][data-game][data-game] body .actions #btnReveal { flex: 1 1 auto !important; min-width: 0; height: 44px !important; min-height: 44px !important; border-radius: 999px !important; }
-html[data-skin][data-game][data-game][data-game][data-game][data-game] body:has(#crossword) .actions #btnAuto { flex: 0 0 auto !important; height: 44px !important; min-height: 44px !important; margin: 0 !important; padding: 0 20px !important; border: 0 !important; border-radius: 999px !important; background: #F3F8EB !important; color: var(--ink) !important; box-shadow: none !important; display: inline-flex !important; align-items: center; justify-content: center; gap: 0 !important; white-space: nowrap; }
+html[data-skin][data-game][data-game][data-game][data-game][data-game] body:has(#crossword) .actions #btnAuto { height: 44px !important; min-height: 44px !important; margin: 0 !important; border: 0 !important; border-radius: 999px !important; background: #F3F8EB !important; color: var(--ink) !important; box-shadow: none !important; gap: 0 !important; }
 html[data-skin][data-game][data-game][data-game][data-game][data-game] body:has(#crossword) .actions #btnAuto::before, html[data-skin][data-game][data-game][data-game][data-game][data-game] body:has(#crossword) .actions #btnAuto::after { display: none !important; content: none !important; }
 html[data-skin][data-game][data-game][data-game][data-game][data-game] body:has(#crossword) .actions #btnAuto[aria-pressed="true"] { background: #FF6929 !important; color: var(--ink) !important; }
 @media (min-width: 641px) and (hover: hover) { html[data-skin][data-game][data-game][data-game][data-game][data-game] body:has(#crossword) .actions #btnAuto:hover { background: var(--ink) !important; color: #fff !important; } }
@@ -1633,7 +1545,7 @@ html[data-skin][data-game][data-game][data-game][data-game][data-game]:lang(ka) 
 
 /* Today's mix daily card: light blue; on hover it turns green and the drawing turns light blue */
 html[data-skin][data-game][data-game][data-game][data-game][data-game] body main a.daily-card.daily-card.daily-card.daily-card { background: #058D69 !important; }
-@media (hover: hover) { @media (hover: hover) and (min-width: 641px) { html[data-skin][data-game][data-game][data-game][data-game][data-game] body main a.daily-card.daily-card.daily-card.daily-card:hover { background: #BBBEFF !important; border-color: var(--ink) !important; color: var(--ink) !important; } } @media (hover: hover) and (min-width: 641px) { html[data-skin][data-game][data-game][data-game][data-game][data-game] body main a.daily-card.daily-card.daily-card.daily-card:hover :is(.kicker, .name, .status, .cta, .meta-line) { color: var(--ink) !important; } } @media (hover: hover) and (min-width: 641px) { html[data-skin][data-game][data-game][data-game][data-game][data-game] body main a.daily-card.daily-card.daily-card.daily-card:hover .kp-art,html[data-skin][data-game][data-game][data-game][data-game][data-game] body main a.daily-card.daily-card.daily-card.daily-card:hover .kp-art * { --art-fill: #058D69; --sk-a: #058D69; --sk-b: #058D69; } } }
+@media (hover: hover) { @media (hover: hover) and (min-width: 641px) { html[data-skin][data-game][data-game][data-game][data-game][data-game] body main a.daily-card.daily-card.daily-card.daily-card:hover { background: #BBBEFF !important; color: var(--ink) !important; } } @media (hover: hover) and (min-width: 641px) { html[data-skin][data-game][data-game][data-game][data-game][data-game] body main a.daily-card.daily-card.daily-card.daily-card:hover :is(.kicker, .name, .status, .cta, .meta-line) { color: var(--ink) !important; } } @media (hover: hover) and (min-width: 641px) { html[data-skin][data-game][data-game][data-game][data-game][data-game] body main a.daily-card.daily-card.daily-card.daily-card:hover .kp-art,html[data-skin][data-game][data-game][data-game][data-game][data-game] body main a.daily-card.daily-card.daily-card.daily-card:hover .kp-art * { --art-fill: #058D69; --sk-a: #058D69; --sk-b: #058D69; } } }
 @media (hover: hover) { @media (hover: hover) and (min-width: 641px) { html[data-skin][data-game][data-game][data-game][data-game][data-game] body main a.daily-card.daily-card.daily-card.daily-card:hover .level { background: #058D69 !important; } } }
 
 /* Home page: no lines between the game sections */
@@ -1654,7 +1566,7 @@ html[data-skin][data-game][data-game][data-game][data-game][data-game] body .kp-
 html[data-skin][data-game][data-game][data-game][data-game][data-game] body .ws-cell.hint { background: #0059FF !important; color: var(--ink) !important; outline: 0 !important; border-style: solid !important; animation: none !important; box-shadow: none !important; }
 
 /* Top 5, Scramble and Word search: the time and counts sit in their own cells split by lines, like the crossword (time first) */
-@media (min-width: 641px) { html[data-skin][data-game][data-game][data-game][data-game][data-game] body:has(#top5, #scramble, #wordsearch):not(.phone-play) .kp-subbar .kp-sub-r { align-self: stretch !important; height: auto !important; gap: 0 !important; align-items: stretch !important; } html[data-skin][data-game][data-game][data-game][data-game][data-game] body:has(#top5, #scramble, #wordsearch):not(.phone-play) .kp-subbar .kp-sub-r .meta { display: contents !important; } html[data-skin][data-game][data-game][data-game][data-game][data-game] body:has(#top5, #scramble, #wordsearch):not(.phone-play) .kp-subbar .kp-sub-r :is(.pill, .meta > *) { display: flex !important; align-items: center; justify-content: center; margin: 0 !important; padding: 0 20px !important; border: 0 !important; border-left: 1.5px solid var(--ink) !important; border-radius: 0 !important; background: transparent !important; box-shadow: none !important; height: auto !important; white-space: nowrap; } html[data-skin][data-game][data-game][data-game][data-game][data-game] body:has(#top5, #scramble, #wordsearch):not(.phone-play) .kp-subbar .kp-sub-r :is(.sc-time, .ws-time) { order: 1; font-size: 20px !important; color: var(--ink) !important; } html[data-skin][data-game][data-game][data-game][data-game][data-game] body:has(#top5, #scramble, #wordsearch):not(.phone-play) .kp-subbar .kp-sub-r .pill { order: 2; font-size: 14px !important; color: var(--ink-2, #5b5446) !important; } html[data-skin][data-game][data-game][data-game][data-game][data-game] body:has(#top5, #scramble, #wordsearch):not(.phone-play) .kp-subbar .kp-sub-r .meta > .count { order: 3; font-size: 14px !important; } html[data-skin][data-game][data-game][data-game][data-game][data-game] body:has(#top5, #scramble, #wordsearch):not(.phone-play) .kp-subbar .kp-sub-r > :last-child, html[data-skin][data-game][data-game][data-game][data-game][data-game] body:has(#top5, #scramble, #wordsearch):not(.phone-play) .kp-subbar .kp-sub-r .meta > :last-child { } html[data-skin][data-game][data-game][data-game][data-game][data-game] body:has(#top5, #scramble, #wordsearch):not(.phone-play) .kp-subbar .kp-sub-r { padding-right: 0 !important; } }
+@media (min-width: 641px) { html[data-skin][data-game][data-game][data-game][data-game][data-game] body:has(#top5, #scramble, #wordsearch):not(.phone-play) .kp-subbar .kp-sub-r { align-self: stretch !important; height: auto !important; gap: 0 !important; align-items: stretch !important; } html[data-skin][data-game][data-game][data-game][data-game][data-game] body:has(#top5, #scramble, #wordsearch):not(.phone-play) .kp-subbar .kp-sub-r .meta { display: contents !important; } html[data-skin][data-game][data-game][data-game][data-game][data-game] body:has(#top5, #scramble, #wordsearch):not(.phone-play) .kp-subbar .kp-sub-r :is(.pill, .meta > *) { display: flex !important; align-items: center; justify-content: center; margin: 0 !important; padding: 0 20px !important; border: 0 !important; border-left: 1.5px solid var(--ink) !important; border-radius: 0 !important; background: transparent !important; box-shadow: none !important; height: auto !important; white-space: nowrap; } html[data-skin][data-game][data-game][data-game][data-game][data-game] body:has(#top5, #scramble, #wordsearch):not(.phone-play) .kp-subbar .kp-sub-r :is(.sc-time, .ws-time) { order: 1; font-size: 20px !important; color: var(--ink) !important; } html[data-skin][data-game][data-game][data-game][data-game][data-game] body:has(#top5, #scramble, #wordsearch):not(.phone-play) .kp-subbar .kp-sub-r .pill { order: 2; font-size: 14px !important; color: var(--ink-2, #5b5446) !important; } html[data-skin][data-game][data-game][data-game][data-game][data-game] body:has(#top5, #scramble, #wordsearch):not(.phone-play) .kp-subbar .kp-sub-r .meta > .count { order: 3; font-size: 14px !important; }  html[data-skin][data-game][data-game][data-game][data-game][data-game] body:has(#top5, #scramble, #wordsearch):not(.phone-play) .kp-subbar .kp-sub-r { padding-right: 0 !important; } }
 
 /* Phone crossword play (2 Dec fixes): title row, then the timer | count row across the full width, then the clue and grid.
    While our keyboard is open, the hint and other buttons live in the keyboard's top row, so the page copies are hidden (more room for the grid). */
@@ -1698,9 +1610,7 @@ html[data-skin][data-game][data-game][data-game][data-game][data-game] body .ws-
   html[data-skin][data-game][data-game][data-game][data-game][data-game][data-game] body.phone-play.own-kb .play { flex: 1 1 0 !important; min-height: 0 !important; overflow-x: hidden !important; overflow-y: auto !important; scrollbar-width: none; overscroll-behavior: contain; display: flex !important; align-items: flex-start; justify-content: center; }
   html[data-skin][data-game][data-game][data-game][data-game][data-game][data-game] body.phone-play.own-kb .cell input { font-size: calc(var(--cell) * .55) !important; }
   /* keyboard: no close button, no Prev / Next row (they are in the clue bar) */
-  html[data-skin][data-game][data-game][data-game][data-game][data-game][data-game] body.phone-play.own-kb #kb .kbx { display: none !important; }
   html[data-skin][data-game][data-game][data-game][data-game][data-game][data-game] body.phone-play.own-kb #kb { gap: 8px !important; padding-top: 10px !important; }
-  html[data-skin][data-game][data-game][data-game][data-game][data-game][data-game] body.phone-play.own-kb #kb .kl, html[data-skin][data-game][data-game][data-game][data-game][data-game][data-game] body.phone-play.own-kb #kb .kg { flex: 0 0 48px !important; max-width: 48px !important; font-size: 13px !important; }
 }
 @media (max-width: 760px) {
   html[data-skin][data-game][data-game][data-game][data-game][data-game][data-game] body.phone-play.own-kb .meta > *, html[data-skin][data-game][data-game][data-game][data-game][data-game][data-game] body.phone-play.own-kb .meta > *::before, html[data-skin][data-game][data-game][data-game][data-game][data-game][data-game] body.phone-play.own-kb .meta > *::after, html[data-skin][data-game][data-game][data-game][data-game][data-game][data-game] body.phone-play.own-kb .meta::before, html[data-skin][data-game][data-game][data-game][data-game][data-game][data-game] body.phone-play.own-kb .meta::after { border: 0 !important; box-shadow: none !important; }
@@ -1789,11 +1699,11 @@ html[data-skin] body svg.kp-art g.kp-new [stroke="none"] { stroke: none !importa
 html[data-skin][data-game="crosswords"][data-game][data-game][data-game][data-game][data-game][data-game] body main.home:not(.hub) .topic-group .list { display: block !important; border-top: 1.5px solid var(--ink); margin-top: 8px; }
 html[data-skin][data-game="crosswords"][data-game][data-game][data-game][data-game][data-game][data-game] body main.home:not(.hub) .topic-group .list > li { display: block !important; width: auto !important; grid-column: auto !important; grid-row: auto !important; margin: 0 !important; }
 html[data-skin][data-game="crosswords"][data-game][data-game][data-game][data-game][data-game][data-game] body main.home:not(.hub) .topic-group .list > li > a { display: flex !important; flex-direction: row !important; align-items: center !important; justify-content: flex-start !important; gap: 16px; min-height: 0 !important; height: auto !important; padding: 12px 8px !important; border: 0 !important; border-bottom: 1.5px solid var(--ink) !important; border-radius: 0 !important; background: transparent !important; box-shadow: none !important; transform: none !important; transition: background-color .15s; }
-html[data-skin][data-game="crosswords"][data-game][data-game][data-game][data-game][data-game][data-game] body main.home:not(.hub) .topic-group .list > li > a > .name { order: 1; flex: 0 1 auto; margin: 0 !important; font-size: clamp(20px, 3.2vw, 32px) !important; line-height: 1.15 !important; }
+html[data-skin][data-game="crosswords"][data-game][data-game][data-game][data-game][data-game][data-game] body main.home:not(.hub) .topic-group .list > li > a > .name { order: 1; flex: 0 1 auto; margin: 0 !important; line-height: 1.15 !important; }
 html[data-skin][data-game="crosswords"][data-game][data-game][data-game][data-game][data-game][data-game] body main.home:not(.hub) .topic-group .list > li > a > .meta-line { order: 2; margin: 0 !important; flex: 0 0 auto; }
 html[data-skin][data-game="crosswords"][data-game][data-game][data-game][data-game][data-game][data-game] body main.home:not(.hub) .topic-group .list > li > a > .meta-line .size,
 html[data-skin][data-game="crosswords"][data-game][data-game][data-game][data-game][data-game][data-game] body main.home:not(.hub) .topic-group .list > li > a > :is(.about, .kp-feat-art, .kp-spot) { display: none !important; }
-html[data-skin][data-game="crosswords"][data-game][data-game][data-game][data-game][data-game][data-game] body main.home:not(.hub) .topic-group .list > li > a::after { content: "\2192"; order: 3; margin-left: auto; font-size: clamp(20px, 3vw, 30px); line-height: 1; opacity: 0; transform: translateX(-8px); transition: opacity .15s, transform .15s; }
+html[data-skin][data-game="crosswords"][data-game][data-game][data-game][data-game][data-game][data-game] body main.home:not(.hub) .topic-group .list > li > a::after { content: "\2192"; order: 3; line-height: 1; opacity: 0; transform: translateX(-8px); transition: opacity .15s, transform .15s; }
 @media (hover: hover) {
   @media (hover: hover) and (min-width: 641px) { html[data-skin][data-game="crosswords"][data-game][data-game][data-game][data-game][data-game][data-game] body main.home:not(.hub) .topic-group .list > li > a:hover { background: var(--fill) !important; } }
   @media (hover: hover) and (min-width: 641px) { html[data-skin][data-game="crosswords"][data-game][data-game][data-game][data-game][data-game][data-game] body main.home:not(.hub) .topic-group .list > li > a:hover,html[data-skin][data-game="crosswords"][data-game][data-game][data-game][data-game][data-game][data-game] body main.home:not(.hub) .topic-group .list > li > a:hover .name { color: var(--on-fill, var(--ink)) !important; } }
@@ -1804,11 +1714,11 @@ html[data-skin][data-game="crosswords"][data-game][data-game][data-game][data-ga
 html[data-skin] body main.home.hub.hub.hub.hub section.topic-group[data-game="crosswords"][data-game][data-game][data-game][data-game] .list { display: block !important; border-top: 1.5px solid var(--ink); margin-top: 8px; }
 html[data-skin] body main.home.hub.hub.hub.hub section.topic-group[data-game="crosswords"][data-game][data-game][data-game][data-game] .list > li { display: block !important; width: auto !important; grid-column: auto !important; grid-row: auto !important; margin: 0 !important; }
 html[data-skin] body main.home.hub.hub.hub.hub section.topic-group[data-game="crosswords"][data-game][data-game][data-game][data-game] .list > li > a { display: flex !important; flex-direction: row !important; align-items: center !important; justify-content: flex-start !important; gap: 16px; min-height: 0 !important; height: auto !important; padding: 12px 8px !important; border: 0 !important; border-bottom: 1.5px solid var(--ink) !important; border-radius: 0 !important; background: transparent !important; box-shadow: none !important; transform: none !important; transition: background-color .15s; }
-html[data-skin] body main.home.hub.hub.hub.hub section.topic-group[data-game="crosswords"][data-game][data-game][data-game][data-game] .list > li > a > .name { order: 1; flex: 0 1 auto; margin: 0 !important; font-size: clamp(20px, 3.2vw, 32px) !important; line-height: 1.15 !important; }
+html[data-skin] body main.home.hub.hub.hub.hub section.topic-group[data-game="crosswords"][data-game][data-game][data-game][data-game] .list > li > a > .name { order: 1; flex: 0 1 auto; margin: 0 !important; line-height: 1.15 !important; }
 html[data-skin] body main.home.hub.hub.hub.hub section.topic-group[data-game="crosswords"][data-game][data-game][data-game][data-game] .list > li > a > .meta-line { order: 2; margin: 0 !important; flex: 0 0 auto; }
 html[data-skin] body main.home.hub.hub.hub.hub section.topic-group[data-game="crosswords"][data-game][data-game][data-game][data-game] .list > li > a > .meta-line .size,
 html[data-skin] body main.home.hub.hub.hub.hub section.topic-group[data-game="crosswords"][data-game][data-game][data-game][data-game] .list > li > a > :is(.about, .kp-feat-art, .kp-spot) { display: none !important; }
-html[data-skin] body main.home.hub.hub.hub.hub section.topic-group[data-game="crosswords"][data-game][data-game][data-game][data-game] .list > li > a::after { content: "\2192"; order: 3; margin-left: auto; font-size: clamp(20px, 3vw, 30px); line-height: 1; opacity: 0; transform: translateX(-8px); transition: opacity .15s, transform .15s; }
+html[data-skin] body main.home.hub.hub.hub.hub section.topic-group[data-game="crosswords"][data-game][data-game][data-game][data-game] .list > li > a::after { content: "\2192"; order: 3; line-height: 1; opacity: 0; transform: translateX(-8px); transition: opacity .15s, transform .15s; }
 @media (hover: hover) {
   @media (hover: hover) and (min-width: 641px) { html[data-skin] body main.home.hub.hub.hub.hub section.topic-group[data-game="crosswords"][data-game][data-game][data-game][data-game] .list > li > a:hover { background: var(--fill) !important; } }
   @media (hover: hover) and (min-width: 641px) { html[data-skin] body main.home.hub.hub.hub.hub section.topic-group[data-game="crosswords"][data-game][data-game][data-game][data-game] .list > li > a:hover,html[data-skin] body main.home.hub.hub.hub.hub section.topic-group[data-game="crosswords"][data-game][data-game][data-game][data-game] .list > li > a:hover .name { color: var(--on-fill, var(--ink)) !important; } }
@@ -1841,11 +1751,11 @@ html[data-skin][data-skin][data-game][data-game][data-game][data-game][data-game
 html[data-skin] body main.home.hub.hub.hub.hub section.topic-group:is([data-game="top5"])[data-game][data-game][data-game][data-game] .list { display: block !important; border-top: 1.5px solid var(--ink); margin-top: 8px; }
 html[data-skin] body main.home.hub.hub.hub.hub section.topic-group:is([data-game="top5"])[data-game][data-game][data-game][data-game] .list > li { display: block !important; width: auto !important; grid-column: auto !important; grid-row: auto !important; margin: 0 !important; }
 html[data-skin] body main.home.hub.hub.hub.hub section.topic-group:is([data-game="top5"])[data-game][data-game][data-game][data-game] .list > li > a { display: flex !important; flex-direction: row !important; align-items: center !important; justify-content: flex-start !important; gap: 16px; min-height: 0 !important; height: auto !important; padding: 12px 8px !important; border: 0 !important; border-bottom: 1.5px solid var(--ink) !important; border-radius: 0 !important; background: transparent !important; box-shadow: none !important; transform: none !important; transition: background-color .15s; }
-html[data-skin] body main.home.hub.hub.hub.hub section.topic-group:is([data-game="top5"])[data-game][data-game][data-game][data-game] .list > li > a > .name { order: 1; flex: 0 1 auto; margin: 0 !important; font-size: clamp(20px, 3.2vw, 32px) !important; line-height: 1.15 !important; }
+html[data-skin] body main.home.hub.hub.hub.hub section.topic-group:is([data-game="top5"])[data-game][data-game][data-game][data-game] .list > li > a > .name { order: 1; flex: 0 1 auto; margin: 0 !important; line-height: 1.15 !important; }
 html[data-skin] body main.home.hub.hub.hub.hub section.topic-group:is([data-game="top5"])[data-game][data-game][data-game][data-game] .list > li > a > .meta-line { order: 2; margin: 0 !important; flex: 0 0 auto; }
 html[data-skin] body main.home.hub.hub.hub.hub section.topic-group:is([data-game="top5"])[data-game][data-game][data-game][data-game] .list > li > a > .meta-line .size,
 html[data-skin] body main.home.hub.hub.hub.hub section.topic-group:is([data-game="top5"])[data-game][data-game][data-game][data-game] .list > li > a > :is(.about, .kp-feat-art, .kp-spot) { display: none !important; }
-html[data-skin] body main.home.hub.hub.hub.hub section.topic-group:is([data-game="top5"])[data-game][data-game][data-game][data-game] .list > li > a::after { content: "\2192"; order: 3; margin-left: auto; font-size: clamp(20px, 3vw, 30px); line-height: 1; opacity: 0; transform: translateX(-8px); transition: opacity .15s, transform .15s; }
+html[data-skin] body main.home.hub.hub.hub.hub section.topic-group:is([data-game="top5"])[data-game][data-game][data-game][data-game] .list > li > a::after { content: "\2192"; order: 3; line-height: 1; opacity: 0; transform: translateX(-8px); transition: opacity .15s, transform .15s; }
 @media (hover: hover) {
   @media (hover: hover) and (min-width: 641px) { html[data-skin] body main.home.hub.hub.hub.hub section.topic-group:is([data-game="top5"])[data-game][data-game][data-game][data-game] .list > li > a:hover { background: var(--fill) !important; } }
   @media (hover: hover) and (min-width: 641px) { html[data-skin] body main.home.hub.hub.hub.hub section.topic-group:is([data-game="top5"])[data-game][data-game][data-game][data-game] .list > li > a:hover,html[data-skin] body main.home.hub.hub.hub.hub section.topic-group:is([data-game="top5"])[data-game][data-game][data-game][data-game] .list > li > a:hover .name { color: var(--on-fill, var(--ink)) !important; } }
@@ -1911,23 +1821,21 @@ html[data-skin][data-game][data-game][data-game][data-game][data-game][data-game
 html[data-skin][data-game][data-game][data-game][data-game][data-game][data-game][data-game][data-game] body main.home:not(.hub) .topic-group .list > li > a .level.level.level, html[data-skin][data-game][data-game][data-game][data-game][data-game][data-game][data-game][data-game] body main.home.hub section.topic-group[data-game="crosswords"] .list > li > a .level.level.level { background: #D5F577 !important; border-color: #D5F577 !important; }
 /* Home Scout cards: 1, 2, 3 stars in the top right corner for Easy, Medium, Hard (6 Dec) */
 html[data-skin][data-game][data-game][data-game][data-game][data-game][data-game][data-game] body main.home.hub section.topic-group[data-game="wordsearch"][data-game][data-game][data-game] .list > li > a { position: relative !important; }
-html[data-skin][data-game][data-game][data-game][data-game][data-game][data-game][data-game] body main.home.hub section.topic-group[data-game="wordsearch"][data-game][data-game][data-game] .list > li > a::before { content: "" !important; display: block !important; position: absolute; top: 16px; right: 16px; height: 22px; background: no-repeat right center / contain; pointer-events: none; }
+html[data-skin][data-game][data-game][data-game][data-game][data-game][data-game][data-game] body main.home.hub section.topic-group[data-game="wordsearch"][data-game][data-game][data-game] .list > li > a::before { content: "" !important; display: block !important; position: absolute; top: 16px; height: 22px; background: no-repeat right center / contain; pointer-events: none; }
 html[data-skin][data-game][data-game][data-game][data-game][data-game][data-game][data-game] body main.home.hub section.topic-group[data-game="wordsearch"][data-game][data-game][data-game] .list > li:nth-child(1) > a::before { width: 22.0px; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23058D69'%3E%3Cpath transform='translate(0 0)' d='M18.42 12.65C18.36 12.72 18.29 12.79 18.24 12.87C18.19 12.94 18.15 13.01 18.1 13.08C18.04 13.15 17.96 13.21 17.92 13.28C17.87 13.35 17.85 13.41 17.8 13.48C17.75 13.54 17.67 13.6 17.62 13.66C17.57 13.72 17.54 13.78 17.5 13.84C17.46 13.9 17.41 13.96 17.37 14.01C17.32 14.07 17.27 14.12 17.23 14.18C17.19 14.23 17.15 14.29 17.12 14.34C17.08 14.4 17.06 14.46 17.03 14.52C17 14.57 16.96 14.63 16.95 14.69C16.93 14.75 16.92 14.82 16.91 14.88C16.9 14.95 16.89 15.01 16.88 15.08C16.88 15.15 16.88 15.22 16.89 15.3C16.9 15.38 16.91 15.47 16.94 15.57C16.97 15.66 17.03 15.77 17.07 15.88C17.1 15.99 17.14 16.1 17.18 16.22C17.23 16.34 17.28 16.46 17.33 16.6C17.38 16.74 17.44 16.88 17.5 17.03C17.56 17.18 17.62 17.34 17.69 17.51C17.76 17.68 17.84 17.87 17.92 18.08C18 18.28 18.09 18.5 18.18 18.73C18.27 18.95 18.36 19.19 18.45 19.44C18.54 19.69 18.66 20 18.71 20.23C18.76 20.46 18.76 20.64 18.75 20.82C18.74 21 18.71 21.17 18.66 21.31C18.61 21.46 18.53 21.56 18.45 21.68C18.37 21.79 18.29 21.9 18.19 21.99C18.08 22.07 17.96 22.11 17.83 22.16C17.71 22.21 17.59 22.26 17.45 22.27C17.3 22.28 17.14 22.26 16.98 22.23C16.82 22.19 16.65 22.14 16.48 22.05C16.3 21.96 16.1 21.82 15.92 21.69C15.73 21.57 15.54 21.4 15.38 21.28C15.21 21.16 15.06 21.06 14.91 20.95C14.76 20.85 14.62 20.74 14.48 20.63C14.35 20.53 14.22 20.43 14.09 20.33C13.97 20.24 13.85 20.15 13.74 20.06C13.62 19.97 13.51 19.88 13.41 19.8C13.3 19.73 13.21 19.67 13.11 19.59C13.02 19.51 12.92 19.42 12.83 19.35C12.74 19.28 12.66 19.23 12.57 19.17C12.49 19.12 12.41 19.06 12.33 19C12.25 18.94 12.18 18.87 12.1 18.82C12.03 18.77 11.96 18.74 11.89 18.71C11.82 18.68 11.75 18.66 11.68 18.64C11.61 18.63 11.54 18.62 11.47 18.62C11.4 18.61 11.33 18.61 11.26 18.61C11.19 18.62 11.12 18.63 11.04 18.65C10.97 18.67 10.9 18.69 10.81 18.73C10.73 18.77 10.65 18.84 10.56 18.91C10.47 18.97 10.37 19.04 10.27 19.12C10.18 19.19 10.07 19.27 9.96 19.35C9.86 19.43 9.75 19.51 9.63 19.59C9.51 19.67 9.4 19.73 9.27 19.83C9.14 19.92 9 20.05 8.85 20.16C8.71 20.27 8.56 20.36 8.4 20.48C8.24 20.6 8.06 20.74 7.88 20.87C7.69 21 7.5 21.13 7.3 21.27C7.09 21.42 6.86 21.59 6.65 21.72C6.43 21.86 6.2 22 6 22.07C5.8 22.15 5.61 22.18 5.45 22.19C5.28 22.2 5.13 22.18 4.99 22.14C4.85 22.1 4.72 22.05 4.61 21.97C4.49 21.89 4.4 21.78 4.32 21.66C4.24 21.54 4.16 21.42 4.12 21.27C4.08 21.12 4.06 20.94 4.06 20.75C4.07 20.56 4.09 20.35 4.14 20.12C4.2 19.89 4.33 19.61 4.42 19.37C4.51 19.13 4.6 18.91 4.68 18.69C4.77 18.47 4.87 18.26 4.94 18.07C5.02 17.88 5.08 17.71 5.15 17.54C5.22 17.37 5.3 17.2 5.37 17.04C5.43 16.89 5.49 16.75 5.54 16.61C5.6 16.47 5.65 16.34 5.69 16.22C5.73 16.1 5.77 15.99 5.8 15.88C5.83 15.77 5.86 15.67 5.87 15.58C5.88 15.49 5.87 15.41 5.86 15.33C5.85 15.25 5.82 15.18 5.8 15.1C5.78 15.03 5.76 14.96 5.72 14.89C5.68 14.82 5.63 14.76 5.57 14.7C5.52 14.63 5.46 14.57 5.39 14.51C5.32 14.45 5.24 14.39 5.16 14.32C5.08 14.26 5 14.19 4.92 14.13C4.83 14.06 4.74 13.99 4.65 13.92C4.56 13.85 4.48 13.77 4.39 13.7C4.3 13.62 4.2 13.55 4.09 13.46C3.99 13.38 3.87 13.3 3.76 13.21C3.65 13.13 3.55 13.04 3.44 12.94C3.32 12.85 3.22 12.75 3.09 12.65C2.96 12.54 2.81 12.44 2.67 12.32C2.52 12.21 2.38 12.09 2.23 11.97C2.07 11.85 1.89 11.71 1.76 11.58C1.62 11.45 1.49 11.31 1.4 11.17C1.32 11.04 1.26 10.9 1.23 10.77C1.2 10.63 1.19 10.5 1.2 10.37C1.21 10.25 1.23 10.12 1.29 10C1.34 9.89 1.45 9.78 1.56 9.68C1.66 9.58 1.76 9.48 1.93 9.41C2.1 9.34 2.35 9.3 2.56 9.25C2.78 9.21 3 9.17 3.2 9.13C3.39 9.1 3.56 9.05 3.74 9.02C3.92 8.99 4.11 8.96 4.27 8.93C4.44 8.9 4.59 8.87 4.73 8.84C4.88 8.81 5 8.77 5.14 8.75C5.28 8.73 5.44 8.72 5.57 8.7C5.69 8.67 5.78 8.63 5.89 8.6C6.01 8.58 6.13 8.56 6.24 8.54C6.35 8.52 6.46 8.5 6.56 8.49C6.67 8.47 6.77 8.45 6.87 8.44C6.97 8.42 7.08 8.42 7.17 8.4C7.27 8.39 7.35 8.36 7.43 8.34C7.51 8.32 7.59 8.3 7.68 8.28C7.76 8.27 7.85 8.26 7.93 8.25C8.01 8.24 8.1 8.23 8.17 8.22C8.25 8.2 8.31 8.17 8.37 8.15C8.44 8.12 8.5 8.1 8.56 8.06C8.61 8.03 8.66 7.97 8.7 7.93C8.75 7.88 8.8 7.83 8.85 7.78C8.89 7.73 8.95 7.69 8.99 7.63C9.03 7.57 9.07 7.5 9.11 7.42C9.15 7.34 9.17 7.23 9.2 7.14C9.24 7.05 9.28 6.97 9.32 6.88C9.36 6.79 9.4 6.69 9.44 6.59C9.48 6.48 9.51 6.35 9.56 6.24C9.6 6.13 9.65 6.04 9.7 5.92C9.75 5.81 9.8 5.69 9.85 5.55C9.9 5.42 9.95 5.26 10.01 5.11C10.07 4.97 10.13 4.84 10.19 4.68C10.26 4.52 10.32 4.32 10.39 4.14C10.46 3.97 10.54 3.84 10.62 3.64C10.7 3.44 10.78 3.18 10.87 2.96C10.96 2.73 11.06 2.48 11.16 2.31C11.27 2.13 11.39 2 11.51 1.9C11.63 1.81 11.76 1.78 11.89 1.75C12.01 1.72 12.14 1.71 12.27 1.73C12.39 1.75 12.52 1.79 12.64 1.86C12.76 1.94 12.88 2.06 12.99 2.19C13.09 2.32 13.19 2.51 13.29 2.66C13.39 2.81 13.48 2.96 13.57 3.11C13.66 3.26 13.73 3.43 13.81 3.58C13.89 3.72 13.97 3.85 14.05 3.98C14.12 4.11 14.2 4.23 14.27 4.35C14.34 4.47 14.4 4.59 14.47 4.7C14.54 4.81 14.61 4.9 14.67 5C14.73 5.11 14.79 5.22 14.84 5.33C14.9 5.43 14.96 5.52 15.01 5.62C15.07 5.72 15.12 5.81 15.17 5.91C15.22 6 15.27 6.09 15.32 6.18C15.37 6.27 15.41 6.37 15.46 6.45C15.52 6.53 15.58 6.59 15.63 6.65C15.69 6.72 15.74 6.79 15.81 6.84C15.87 6.89 15.95 6.92 16.02 6.95C16.1 6.99 16.17 7.03 16.27 7.04C16.36 7.06 16.47 7.05 16.59 7.04C16.72 7.02 16.86 6.99 17.01 6.95C17.16 6.92 17.33 6.87 17.5 6.83C17.68 6.79 17.84 6.75 18.03 6.71C18.22 6.66 18.43 6.61 18.64 6.56C18.86 6.51 19.09 6.46 19.34 6.39C19.59 6.33 19.86 6.26 20.16 6.18C20.45 6.11 20.82 6 21.11 5.95C21.4 5.9 21.69 5.86 21.91 5.88C22.13 5.9 22.29 5.98 22.42 6.06C22.55 6.15 22.64 6.27 22.71 6.4C22.77 6.53 22.81 6.67 22.8 6.84C22.79 7.01 22.75 7.2 22.62 7.41C22.5 7.62 22.24 7.9 22.06 8.12C21.88 8.34 21.71 8.54 21.55 8.74C21.39 8.94 21.23 9.12 21.08 9.3C20.94 9.47 20.78 9.64 20.66 9.79C20.54 9.95 20.44 10.08 20.34 10.22C20.24 10.36 20.15 10.48 20.05 10.61C19.95 10.74 19.85 10.86 19.75 10.97C19.66 11.09 19.57 11.2 19.49 11.31C19.4 11.41 19.33 11.51 19.25 11.61C19.17 11.71 19.08 11.81 19 11.9C18.93 11.99 18.87 12.08 18.8 12.16C18.74 12.25 18.69 12.33 18.62 12.41C18.56 12.49 18.49 12.57 18.42 12.65Z'/%3E%3C/svg%3E"); }
 html[data-skin][data-game][data-game][data-game][data-game][data-game][data-game][data-game] body main.home.hub section.topic-group[data-game="wordsearch"][data-game][data-game][data-game] .list > li:nth-child(2) > a::before { width: 45.8px; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 50 24' fill='%23D5F577'%3E%3Cpath transform='translate(0 0)' d='M18.42 12.65C18.36 12.72 18.29 12.79 18.24 12.87C18.19 12.94 18.15 13.01 18.1 13.08C18.04 13.15 17.96 13.21 17.92 13.28C17.87 13.35 17.85 13.41 17.8 13.48C17.75 13.54 17.67 13.6 17.62 13.66C17.57 13.72 17.54 13.78 17.5 13.84C17.46 13.9 17.41 13.96 17.37 14.01C17.32 14.07 17.27 14.12 17.23 14.18C17.19 14.23 17.15 14.29 17.12 14.34C17.08 14.4 17.06 14.46 17.03 14.52C17 14.57 16.96 14.63 16.95 14.69C16.93 14.75 16.92 14.82 16.91 14.88C16.9 14.95 16.89 15.01 16.88 15.08C16.88 15.15 16.88 15.22 16.89 15.3C16.9 15.38 16.91 15.47 16.94 15.57C16.97 15.66 17.03 15.77 17.07 15.88C17.1 15.99 17.14 16.1 17.18 16.22C17.23 16.34 17.28 16.46 17.33 16.6C17.38 16.74 17.44 16.88 17.5 17.03C17.56 17.18 17.62 17.34 17.69 17.51C17.76 17.68 17.84 17.87 17.92 18.08C18 18.28 18.09 18.5 18.18 18.73C18.27 18.95 18.36 19.19 18.45 19.44C18.54 19.69 18.66 20 18.71 20.23C18.76 20.46 18.76 20.64 18.75 20.82C18.74 21 18.71 21.17 18.66 21.31C18.61 21.46 18.53 21.56 18.45 21.68C18.37 21.79 18.29 21.9 18.19 21.99C18.08 22.07 17.96 22.11 17.83 22.16C17.71 22.21 17.59 22.26 17.45 22.27C17.3 22.28 17.14 22.26 16.98 22.23C16.82 22.19 16.65 22.14 16.48 22.05C16.3 21.96 16.1 21.82 15.92 21.69C15.73 21.57 15.54 21.4 15.38 21.28C15.21 21.16 15.06 21.06 14.91 20.95C14.76 20.85 14.62 20.74 14.48 20.63C14.35 20.53 14.22 20.43 14.09 20.33C13.97 20.24 13.85 20.15 13.74 20.06C13.62 19.97 13.51 19.88 13.41 19.8C13.3 19.73 13.21 19.67 13.11 19.59C13.02 19.51 12.92 19.42 12.83 19.35C12.74 19.28 12.66 19.23 12.57 19.17C12.49 19.12 12.41 19.06 12.33 19C12.25 18.94 12.18 18.87 12.1 18.82C12.03 18.77 11.96 18.74 11.89 18.71C11.82 18.68 11.75 18.66 11.68 18.64C11.61 18.63 11.54 18.62 11.47 18.62C11.4 18.61 11.33 18.61 11.26 18.61C11.19 18.62 11.12 18.63 11.04 18.65C10.97 18.67 10.9 18.69 10.81 18.73C10.73 18.77 10.65 18.84 10.56 18.91C10.47 18.97 10.37 19.04 10.27 19.12C10.18 19.19 10.07 19.27 9.96 19.35C9.86 19.43 9.75 19.51 9.63 19.59C9.51 19.67 9.4 19.73 9.27 19.83C9.14 19.92 9 20.05 8.85 20.16C8.71 20.27 8.56 20.36 8.4 20.48C8.24 20.6 8.06 20.74 7.88 20.87C7.69 21 7.5 21.13 7.3 21.27C7.09 21.42 6.86 21.59 6.65 21.72C6.43 21.86 6.2 22 6 22.07C5.8 22.15 5.61 22.18 5.45 22.19C5.28 22.2 5.13 22.18 4.99 22.14C4.85 22.1 4.72 22.05 4.61 21.97C4.49 21.89 4.4 21.78 4.32 21.66C4.24 21.54 4.16 21.42 4.12 21.27C4.08 21.12 4.06 20.94 4.06 20.75C4.07 20.56 4.09 20.35 4.14 20.12C4.2 19.89 4.33 19.61 4.42 19.37C4.51 19.13 4.6 18.91 4.68 18.69C4.77 18.47 4.87 18.26 4.94 18.07C5.02 17.88 5.08 17.71 5.15 17.54C5.22 17.37 5.3 17.2 5.37 17.04C5.43 16.89 5.49 16.75 5.54 16.61C5.6 16.47 5.65 16.34 5.69 16.22C5.73 16.1 5.77 15.99 5.8 15.88C5.83 15.77 5.86 15.67 5.87 15.58C5.88 15.49 5.87 15.41 5.86 15.33C5.85 15.25 5.82 15.18 5.8 15.1C5.78 15.03 5.76 14.96 5.72 14.89C5.68 14.82 5.63 14.76 5.57 14.7C5.52 14.63 5.46 14.57 5.39 14.51C5.32 14.45 5.24 14.39 5.16 14.32C5.08 14.26 5 14.19 4.92 14.13C4.83 14.06 4.74 13.99 4.65 13.92C4.56 13.85 4.48 13.77 4.39 13.7C4.3 13.62 4.2 13.55 4.09 13.46C3.99 13.38 3.87 13.3 3.76 13.21C3.65 13.13 3.55 13.04 3.44 12.94C3.32 12.85 3.22 12.75 3.09 12.65C2.96 12.54 2.81 12.44 2.67 12.32C2.52 12.21 2.38 12.09 2.23 11.97C2.07 11.85 1.89 11.71 1.76 11.58C1.62 11.45 1.49 11.31 1.4 11.17C1.32 11.04 1.26 10.9 1.23 10.77C1.2 10.63 1.19 10.5 1.2 10.37C1.21 10.25 1.23 10.12 1.29 10C1.34 9.89 1.45 9.78 1.56 9.68C1.66 9.58 1.76 9.48 1.93 9.41C2.1 9.34 2.35 9.3 2.56 9.25C2.78 9.21 3 9.17 3.2 9.13C3.39 9.1 3.56 9.05 3.74 9.02C3.92 8.99 4.11 8.96 4.27 8.93C4.44 8.9 4.59 8.87 4.73 8.84C4.88 8.81 5 8.77 5.14 8.75C5.28 8.73 5.44 8.72 5.57 8.7C5.69 8.67 5.78 8.63 5.89 8.6C6.01 8.58 6.13 8.56 6.24 8.54C6.35 8.52 6.46 8.5 6.56 8.49C6.67 8.47 6.77 8.45 6.87 8.44C6.97 8.42 7.08 8.42 7.17 8.4C7.27 8.39 7.35 8.36 7.43 8.34C7.51 8.32 7.59 8.3 7.68 8.28C7.76 8.27 7.85 8.26 7.93 8.25C8.01 8.24 8.1 8.23 8.17 8.22C8.25 8.2 8.31 8.17 8.37 8.15C8.44 8.12 8.5 8.1 8.56 8.06C8.61 8.03 8.66 7.97 8.7 7.93C8.75 7.88 8.8 7.83 8.85 7.78C8.89 7.73 8.95 7.69 8.99 7.63C9.03 7.57 9.07 7.5 9.11 7.42C9.15 7.34 9.17 7.23 9.2 7.14C9.24 7.05 9.28 6.97 9.32 6.88C9.36 6.79 9.4 6.69 9.44 6.59C9.48 6.48 9.51 6.35 9.56 6.24C9.6 6.13 9.65 6.04 9.7 5.92C9.75 5.81 9.8 5.69 9.85 5.55C9.9 5.42 9.95 5.26 10.01 5.11C10.07 4.97 10.13 4.84 10.19 4.68C10.26 4.52 10.32 4.32 10.39 4.14C10.46 3.97 10.54 3.84 10.62 3.64C10.7 3.44 10.78 3.18 10.87 2.96C10.96 2.73 11.06 2.48 11.16 2.31C11.27 2.13 11.39 2 11.51 1.9C11.63 1.81 11.76 1.78 11.89 1.75C12.01 1.72 12.14 1.71 12.27 1.73C12.39 1.75 12.52 1.79 12.64 1.86C12.76 1.94 12.88 2.06 12.99 2.19C13.09 2.32 13.19 2.51 13.29 2.66C13.39 2.81 13.48 2.96 13.57 3.11C13.66 3.26 13.73 3.43 13.81 3.58C13.89 3.72 13.97 3.85 14.05 3.98C14.12 4.11 14.2 4.23 14.27 4.35C14.34 4.47 14.4 4.59 14.47 4.7C14.54 4.81 14.61 4.9 14.67 5C14.73 5.11 14.79 5.22 14.84 5.33C14.9 5.43 14.96 5.52 15.01 5.62C15.07 5.72 15.12 5.81 15.17 5.91C15.22 6 15.27 6.09 15.32 6.18C15.37 6.27 15.41 6.37 15.46 6.45C15.52 6.53 15.58 6.59 15.63 6.65C15.69 6.72 15.74 6.79 15.81 6.84C15.87 6.89 15.95 6.92 16.02 6.95C16.1 6.99 16.17 7.03 16.27 7.04C16.36 7.06 16.47 7.05 16.59 7.04C16.72 7.02 16.86 6.99 17.01 6.95C17.16 6.92 17.33 6.87 17.5 6.83C17.68 6.79 17.84 6.75 18.03 6.71C18.22 6.66 18.43 6.61 18.64 6.56C18.86 6.51 19.09 6.46 19.34 6.39C19.59 6.33 19.86 6.26 20.16 6.18C20.45 6.11 20.82 6 21.11 5.95C21.4 5.9 21.69 5.86 21.91 5.88C22.13 5.9 22.29 5.98 22.42 6.06C22.55 6.15 22.64 6.27 22.71 6.4C22.77 6.53 22.81 6.67 22.8 6.84C22.79 7.01 22.75 7.2 22.62 7.41C22.5 7.62 22.24 7.9 22.06 8.12C21.88 8.34 21.71 8.54 21.55 8.74C21.39 8.94 21.23 9.12 21.08 9.3C20.94 9.47 20.78 9.64 20.66 9.79C20.54 9.95 20.44 10.08 20.34 10.22C20.24 10.36 20.15 10.48 20.05 10.61C19.95 10.74 19.85 10.86 19.75 10.97C19.66 11.09 19.57 11.2 19.49 11.31C19.4 11.41 19.33 11.51 19.25 11.61C19.17 11.71 19.08 11.81 19 11.9C18.93 11.99 18.87 12.08 18.8 12.16C18.74 12.25 18.69 12.33 18.62 12.41C18.56 12.49 18.49 12.57 18.42 12.65Z'/%3E%3Cpath transform='translate(26 0)' d='M18.42 12.65C18.36 12.72 18.29 12.79 18.24 12.87C18.19 12.94 18.15 13.01 18.1 13.08C18.04 13.15 17.96 13.21 17.92 13.28C17.87 13.35 17.85 13.41 17.8 13.48C17.75 13.54 17.67 13.6 17.62 13.66C17.57 13.72 17.54 13.78 17.5 13.84C17.46 13.9 17.41 13.96 17.37 14.01C17.32 14.07 17.27 14.12 17.23 14.18C17.19 14.23 17.15 14.29 17.12 14.34C17.08 14.4 17.06 14.46 17.03 14.52C17 14.57 16.96 14.63 16.95 14.69C16.93 14.75 16.92 14.82 16.91 14.88C16.9 14.95 16.89 15.01 16.88 15.08C16.88 15.15 16.88 15.22 16.89 15.3C16.9 15.38 16.91 15.47 16.94 15.57C16.97 15.66 17.03 15.77 17.07 15.88C17.1 15.99 17.14 16.1 17.18 16.22C17.23 16.34 17.28 16.46 17.33 16.6C17.38 16.74 17.44 16.88 17.5 17.03C17.56 17.18 17.62 17.34 17.69 17.51C17.76 17.68 17.84 17.87 17.92 18.08C18 18.28 18.09 18.5 18.18 18.73C18.27 18.95 18.36 19.19 18.45 19.44C18.54 19.69 18.66 20 18.71 20.23C18.76 20.46 18.76 20.64 18.75 20.82C18.74 21 18.71 21.17 18.66 21.31C18.61 21.46 18.53 21.56 18.45 21.68C18.37 21.79 18.29 21.9 18.19 21.99C18.08 22.07 17.96 22.11 17.83 22.16C17.71 22.21 17.59 22.26 17.45 22.27C17.3 22.28 17.14 22.26 16.98 22.23C16.82 22.19 16.65 22.14 16.48 22.05C16.3 21.96 16.1 21.82 15.92 21.69C15.73 21.57 15.54 21.4 15.38 21.28C15.21 21.16 15.06 21.06 14.91 20.95C14.76 20.85 14.62 20.74 14.48 20.63C14.35 20.53 14.22 20.43 14.09 20.33C13.97 20.24 13.85 20.15 13.74 20.06C13.62 19.97 13.51 19.88 13.41 19.8C13.3 19.73 13.21 19.67 13.11 19.59C13.02 19.51 12.92 19.42 12.83 19.35C12.74 19.28 12.66 19.23 12.57 19.17C12.49 19.12 12.41 19.06 12.33 19C12.25 18.94 12.18 18.87 12.1 18.82C12.03 18.77 11.96 18.74 11.89 18.71C11.82 18.68 11.75 18.66 11.68 18.64C11.61 18.63 11.54 18.62 11.47 18.62C11.4 18.61 11.33 18.61 11.26 18.61C11.19 18.62 11.12 18.63 11.04 18.65C10.97 18.67 10.9 18.69 10.81 18.73C10.73 18.77 10.65 18.84 10.56 18.91C10.47 18.97 10.37 19.04 10.27 19.12C10.18 19.19 10.07 19.27 9.96 19.35C9.86 19.43 9.75 19.51 9.63 19.59C9.51 19.67 9.4 19.73 9.27 19.83C9.14 19.92 9 20.05 8.85 20.16C8.71 20.27 8.56 20.36 8.4 20.48C8.24 20.6 8.06 20.74 7.88 20.87C7.69 21 7.5 21.13 7.3 21.27C7.09 21.42 6.86 21.59 6.65 21.72C6.43 21.86 6.2 22 6 22.07C5.8 22.15 5.61 22.18 5.45 22.19C5.28 22.2 5.13 22.18 4.99 22.14C4.85 22.1 4.72 22.05 4.61 21.97C4.49 21.89 4.4 21.78 4.32 21.66C4.24 21.54 4.16 21.42 4.12 21.27C4.08 21.12 4.06 20.94 4.06 20.75C4.07 20.56 4.09 20.35 4.14 20.12C4.2 19.89 4.33 19.61 4.42 19.37C4.51 19.13 4.6 18.91 4.68 18.69C4.77 18.47 4.87 18.26 4.94 18.07C5.02 17.88 5.08 17.71 5.15 17.54C5.22 17.37 5.3 17.2 5.37 17.04C5.43 16.89 5.49 16.75 5.54 16.61C5.6 16.47 5.65 16.34 5.69 16.22C5.73 16.1 5.77 15.99 5.8 15.88C5.83 15.77 5.86 15.67 5.87 15.58C5.88 15.49 5.87 15.41 5.86 15.33C5.85 15.25 5.82 15.18 5.8 15.1C5.78 15.03 5.76 14.96 5.72 14.89C5.68 14.82 5.63 14.76 5.57 14.7C5.52 14.63 5.46 14.57 5.39 14.51C5.32 14.45 5.24 14.39 5.16 14.32C5.08 14.26 5 14.19 4.92 14.13C4.83 14.06 4.74 13.99 4.65 13.92C4.56 13.85 4.48 13.77 4.39 13.7C4.3 13.62 4.2 13.55 4.09 13.46C3.99 13.38 3.87 13.3 3.76 13.21C3.65 13.13 3.55 13.04 3.44 12.94C3.32 12.85 3.22 12.75 3.09 12.65C2.96 12.54 2.81 12.44 2.67 12.32C2.52 12.21 2.38 12.09 2.23 11.97C2.07 11.85 1.89 11.71 1.76 11.58C1.62 11.45 1.49 11.31 1.4 11.17C1.32 11.04 1.26 10.9 1.23 10.77C1.2 10.63 1.19 10.5 1.2 10.37C1.21 10.25 1.23 10.12 1.29 10C1.34 9.89 1.45 9.78 1.56 9.68C1.66 9.58 1.76 9.48 1.93 9.41C2.1 9.34 2.35 9.3 2.56 9.25C2.78 9.21 3 9.17 3.2 9.13C3.39 9.1 3.56 9.05 3.74 9.02C3.92 8.99 4.11 8.96 4.27 8.93C4.44 8.9 4.59 8.87 4.73 8.84C4.88 8.81 5 8.77 5.14 8.75C5.28 8.73 5.44 8.72 5.57 8.7C5.69 8.67 5.78 8.63 5.89 8.6C6.01 8.58 6.13 8.56 6.24 8.54C6.35 8.52 6.46 8.5 6.56 8.49C6.67 8.47 6.77 8.45 6.87 8.44C6.97 8.42 7.08 8.42 7.17 8.4C7.27 8.39 7.35 8.36 7.43 8.34C7.51 8.32 7.59 8.3 7.68 8.28C7.76 8.27 7.85 8.26 7.93 8.25C8.01 8.24 8.1 8.23 8.17 8.22C8.25 8.2 8.31 8.17 8.37 8.15C8.44 8.12 8.5 8.1 8.56 8.06C8.61 8.03 8.66 7.97 8.7 7.93C8.75 7.88 8.8 7.83 8.85 7.78C8.89 7.73 8.95 7.69 8.99 7.63C9.03 7.57 9.07 7.5 9.11 7.42C9.15 7.34 9.17 7.23 9.2 7.14C9.24 7.05 9.28 6.97 9.32 6.88C9.36 6.79 9.4 6.69 9.44 6.59C9.48 6.48 9.51 6.35 9.56 6.24C9.6 6.13 9.65 6.04 9.7 5.92C9.75 5.81 9.8 5.69 9.85 5.55C9.9 5.42 9.95 5.26 10.01 5.11C10.07 4.97 10.13 4.84 10.19 4.68C10.26 4.52 10.32 4.32 10.39 4.14C10.46 3.97 10.54 3.84 10.62 3.64C10.7 3.44 10.78 3.18 10.87 2.96C10.96 2.73 11.06 2.48 11.16 2.31C11.27 2.13 11.39 2 11.51 1.9C11.63 1.81 11.76 1.78 11.89 1.75C12.01 1.72 12.14 1.71 12.27 1.73C12.39 1.75 12.52 1.79 12.64 1.86C12.76 1.94 12.88 2.06 12.99 2.19C13.09 2.32 13.19 2.51 13.29 2.66C13.39 2.81 13.48 2.96 13.57 3.11C13.66 3.26 13.73 3.43 13.81 3.58C13.89 3.72 13.97 3.85 14.05 3.98C14.12 4.11 14.2 4.23 14.27 4.35C14.34 4.47 14.4 4.59 14.47 4.7C14.54 4.81 14.61 4.9 14.67 5C14.73 5.11 14.79 5.22 14.84 5.33C14.9 5.43 14.96 5.52 15.01 5.62C15.07 5.72 15.12 5.81 15.17 5.91C15.22 6 15.27 6.09 15.32 6.18C15.37 6.27 15.41 6.37 15.46 6.45C15.52 6.53 15.58 6.59 15.63 6.65C15.69 6.72 15.74 6.79 15.81 6.84C15.87 6.89 15.95 6.92 16.02 6.95C16.1 6.99 16.17 7.03 16.27 7.04C16.36 7.06 16.47 7.05 16.59 7.04C16.72 7.02 16.86 6.99 17.01 6.95C17.16 6.92 17.33 6.87 17.5 6.83C17.68 6.79 17.84 6.75 18.03 6.71C18.22 6.66 18.43 6.61 18.64 6.56C18.86 6.51 19.09 6.46 19.34 6.39C19.59 6.33 19.86 6.26 20.16 6.18C20.45 6.11 20.82 6 21.11 5.95C21.4 5.9 21.69 5.86 21.91 5.88C22.13 5.9 22.29 5.98 22.42 6.06C22.55 6.15 22.64 6.27 22.71 6.4C22.77 6.53 22.81 6.67 22.8 6.84C22.79 7.01 22.75 7.2 22.62 7.41C22.5 7.62 22.24 7.9 22.06 8.12C21.88 8.34 21.71 8.54 21.55 8.74C21.39 8.94 21.23 9.12 21.08 9.3C20.94 9.47 20.78 9.64 20.66 9.79C20.54 9.95 20.44 10.08 20.34 10.22C20.24 10.36 20.15 10.48 20.05 10.61C19.95 10.74 19.85 10.86 19.75 10.97C19.66 11.09 19.57 11.2 19.49 11.31C19.4 11.41 19.33 11.51 19.25 11.61C19.17 11.71 19.08 11.81 19 11.9C18.93 11.99 18.87 12.08 18.8 12.16C18.74 12.25 18.69 12.33 18.62 12.41C18.56 12.49 18.49 12.57 18.42 12.65Z'/%3E%3C/svg%3E"); }
 html[data-skin][data-game][data-game][data-game][data-game][data-game][data-game][data-game] body main.home.hub section.topic-group[data-game="wordsearch"][data-game][data-game][data-game] .list > li:nth-child(3) > a::before { width: 69.7px; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 76 24' fill='%23D5F577'%3E%3Cpath transform='translate(0 0)' d='M18.42 12.65C18.36 12.72 18.29 12.79 18.24 12.87C18.19 12.94 18.15 13.01 18.1 13.08C18.04 13.15 17.96 13.21 17.92 13.28C17.87 13.35 17.85 13.41 17.8 13.48C17.75 13.54 17.67 13.6 17.62 13.66C17.57 13.72 17.54 13.78 17.5 13.84C17.46 13.9 17.41 13.96 17.37 14.01C17.32 14.07 17.27 14.12 17.23 14.18C17.19 14.23 17.15 14.29 17.12 14.34C17.08 14.4 17.06 14.46 17.03 14.52C17 14.57 16.96 14.63 16.95 14.69C16.93 14.75 16.92 14.82 16.91 14.88C16.9 14.95 16.89 15.01 16.88 15.08C16.88 15.15 16.88 15.22 16.89 15.3C16.9 15.38 16.91 15.47 16.94 15.57C16.97 15.66 17.03 15.77 17.07 15.88C17.1 15.99 17.14 16.1 17.18 16.22C17.23 16.34 17.28 16.46 17.33 16.6C17.38 16.74 17.44 16.88 17.5 17.03C17.56 17.18 17.62 17.34 17.69 17.51C17.76 17.68 17.84 17.87 17.92 18.08C18 18.28 18.09 18.5 18.18 18.73C18.27 18.95 18.36 19.19 18.45 19.44C18.54 19.69 18.66 20 18.71 20.23C18.76 20.46 18.76 20.64 18.75 20.82C18.74 21 18.71 21.17 18.66 21.31C18.61 21.46 18.53 21.56 18.45 21.68C18.37 21.79 18.29 21.9 18.19 21.99C18.08 22.07 17.96 22.11 17.83 22.16C17.71 22.21 17.59 22.26 17.45 22.27C17.3 22.28 17.14 22.26 16.98 22.23C16.82 22.19 16.65 22.14 16.48 22.05C16.3 21.96 16.1 21.82 15.92 21.69C15.73 21.57 15.54 21.4 15.38 21.28C15.21 21.16 15.06 21.06 14.91 20.95C14.76 20.85 14.62 20.74 14.48 20.63C14.35 20.53 14.22 20.43 14.09 20.33C13.97 20.24 13.85 20.15 13.74 20.06C13.62 19.97 13.51 19.88 13.41 19.8C13.3 19.73 13.21 19.67 13.11 19.59C13.02 19.51 12.92 19.42 12.83 19.35C12.74 19.28 12.66 19.23 12.57 19.17C12.49 19.12 12.41 19.06 12.33 19C12.25 18.94 12.18 18.87 12.1 18.82C12.03 18.77 11.96 18.74 11.89 18.71C11.82 18.68 11.75 18.66 11.68 18.64C11.61 18.63 11.54 18.62 11.47 18.62C11.4 18.61 11.33 18.61 11.26 18.61C11.19 18.62 11.12 18.63 11.04 18.65C10.97 18.67 10.9 18.69 10.81 18.73C10.73 18.77 10.65 18.84 10.56 18.91C10.47 18.97 10.37 19.04 10.27 19.12C10.18 19.19 10.07 19.27 9.96 19.35C9.86 19.43 9.75 19.51 9.63 19.59C9.51 19.67 9.4 19.73 9.27 19.83C9.14 19.92 9 20.05 8.85 20.16C8.71 20.27 8.56 20.36 8.4 20.48C8.24 20.6 8.06 20.74 7.88 20.87C7.69 21 7.5 21.13 7.3 21.27C7.09 21.42 6.86 21.59 6.65 21.72C6.43 21.86 6.2 22 6 22.07C5.8 22.15 5.61 22.18 5.45 22.19C5.28 22.2 5.13 22.18 4.99 22.14C4.85 22.1 4.72 22.05 4.61 21.97C4.49 21.89 4.4 21.78 4.32 21.66C4.24 21.54 4.16 21.42 4.12 21.27C4.08 21.12 4.06 20.94 4.06 20.75C4.07 20.56 4.09 20.35 4.14 20.12C4.2 19.89 4.33 19.61 4.42 19.37C4.51 19.13 4.6 18.91 4.68 18.69C4.77 18.47 4.87 18.26 4.94 18.07C5.02 17.88 5.08 17.71 5.15 17.54C5.22 17.37 5.3 17.2 5.37 17.04C5.43 16.89 5.49 16.75 5.54 16.61C5.6 16.47 5.65 16.34 5.69 16.22C5.73 16.1 5.77 15.99 5.8 15.88C5.83 15.77 5.86 15.67 5.87 15.58C5.88 15.49 5.87 15.41 5.86 15.33C5.85 15.25 5.82 15.18 5.8 15.1C5.78 15.03 5.76 14.96 5.72 14.89C5.68 14.82 5.63 14.76 5.57 14.7C5.52 14.63 5.46 14.57 5.39 14.51C5.32 14.45 5.24 14.39 5.16 14.32C5.08 14.26 5 14.19 4.92 14.13C4.83 14.06 4.74 13.99 4.65 13.92C4.56 13.85 4.48 13.77 4.39 13.7C4.3 13.62 4.2 13.55 4.09 13.46C3.99 13.38 3.87 13.3 3.76 13.21C3.65 13.13 3.55 13.04 3.44 12.94C3.32 12.85 3.22 12.75 3.09 12.65C2.96 12.54 2.81 12.44 2.67 12.32C2.52 12.21 2.38 12.09 2.23 11.97C2.07 11.85 1.89 11.71 1.76 11.58C1.62 11.45 1.49 11.31 1.4 11.17C1.32 11.04 1.26 10.9 1.23 10.77C1.2 10.63 1.19 10.5 1.2 10.37C1.21 10.25 1.23 10.12 1.29 10C1.34 9.89 1.45 9.78 1.56 9.68C1.66 9.58 1.76 9.48 1.93 9.41C2.1 9.34 2.35 9.3 2.56 9.25C2.78 9.21 3 9.17 3.2 9.13C3.39 9.1 3.56 9.05 3.74 9.02C3.92 8.99 4.11 8.96 4.27 8.93C4.44 8.9 4.59 8.87 4.73 8.84C4.88 8.81 5 8.77 5.14 8.75C5.28 8.73 5.44 8.72 5.57 8.7C5.69 8.67 5.78 8.63 5.89 8.6C6.01 8.58 6.13 8.56 6.24 8.54C6.35 8.52 6.46 8.5 6.56 8.49C6.67 8.47 6.77 8.45 6.87 8.44C6.97 8.42 7.08 8.42 7.17 8.4C7.27 8.39 7.35 8.36 7.43 8.34C7.51 8.32 7.59 8.3 7.68 8.28C7.76 8.27 7.85 8.26 7.93 8.25C8.01 8.24 8.1 8.23 8.17 8.22C8.25 8.2 8.31 8.17 8.37 8.15C8.44 8.12 8.5 8.1 8.56 8.06C8.61 8.03 8.66 7.97 8.7 7.93C8.75 7.88 8.8 7.83 8.85 7.78C8.89 7.73 8.95 7.69 8.99 7.63C9.03 7.57 9.07 7.5 9.11 7.42C9.15 7.34 9.17 7.23 9.2 7.14C9.24 7.05 9.28 6.97 9.32 6.88C9.36 6.79 9.4 6.69 9.44 6.59C9.48 6.48 9.51 6.35 9.56 6.24C9.6 6.13 9.65 6.04 9.7 5.92C9.75 5.81 9.8 5.69 9.85 5.55C9.9 5.42 9.95 5.26 10.01 5.11C10.07 4.97 10.13 4.84 10.19 4.68C10.26 4.52 10.32 4.32 10.39 4.14C10.46 3.97 10.54 3.84 10.62 3.64C10.7 3.44 10.78 3.18 10.87 2.96C10.96 2.73 11.06 2.48 11.16 2.31C11.27 2.13 11.39 2 11.51 1.9C11.63 1.81 11.76 1.78 11.89 1.75C12.01 1.72 12.14 1.71 12.27 1.73C12.39 1.75 12.52 1.79 12.64 1.86C12.76 1.94 12.88 2.06 12.99 2.19C13.09 2.32 13.19 2.51 13.29 2.66C13.39 2.81 13.48 2.96 13.57 3.11C13.66 3.26 13.73 3.43 13.81 3.58C13.89 3.72 13.97 3.85 14.05 3.98C14.12 4.11 14.2 4.23 14.27 4.35C14.34 4.47 14.4 4.59 14.47 4.7C14.54 4.81 14.61 4.9 14.67 5C14.73 5.11 14.79 5.22 14.84 5.33C14.9 5.43 14.96 5.52 15.01 5.62C15.07 5.72 15.12 5.81 15.17 5.91C15.22 6 15.27 6.09 15.32 6.18C15.37 6.27 15.41 6.37 15.46 6.45C15.52 6.53 15.58 6.59 15.63 6.65C15.69 6.72 15.74 6.79 15.81 6.84C15.87 6.89 15.95 6.92 16.02 6.95C16.1 6.99 16.17 7.03 16.27 7.04C16.36 7.06 16.47 7.05 16.59 7.04C16.72 7.02 16.86 6.99 17.01 6.95C17.16 6.92 17.33 6.87 17.5 6.83C17.68 6.79 17.84 6.75 18.03 6.71C18.22 6.66 18.43 6.61 18.64 6.56C18.86 6.51 19.09 6.46 19.34 6.39C19.59 6.33 19.86 6.26 20.16 6.18C20.45 6.11 20.82 6 21.11 5.95C21.4 5.9 21.69 5.86 21.91 5.88C22.13 5.9 22.29 5.98 22.42 6.06C22.55 6.15 22.64 6.27 22.71 6.4C22.77 6.53 22.81 6.67 22.8 6.84C22.79 7.01 22.75 7.2 22.62 7.41C22.5 7.62 22.24 7.9 22.06 8.12C21.88 8.34 21.71 8.54 21.55 8.74C21.39 8.94 21.23 9.12 21.08 9.3C20.94 9.47 20.78 9.64 20.66 9.79C20.54 9.95 20.44 10.08 20.34 10.22C20.24 10.36 20.15 10.48 20.05 10.61C19.95 10.74 19.85 10.86 19.75 10.97C19.66 11.09 19.57 11.2 19.49 11.31C19.4 11.41 19.33 11.51 19.25 11.61C19.17 11.71 19.08 11.81 19 11.9C18.93 11.99 18.87 12.08 18.8 12.16C18.74 12.25 18.69 12.33 18.62 12.41C18.56 12.49 18.49 12.57 18.42 12.65Z'/%3E%3Cpath transform='translate(26 0)' d='M18.42 12.65C18.36 12.72 18.29 12.79 18.24 12.87C18.19 12.94 18.15 13.01 18.1 13.08C18.04 13.15 17.96 13.21 17.92 13.28C17.87 13.35 17.85 13.41 17.8 13.48C17.75 13.54 17.67 13.6 17.62 13.66C17.57 13.72 17.54 13.78 17.5 13.84C17.46 13.9 17.41 13.96 17.37 14.01C17.32 14.07 17.27 14.12 17.23 14.18C17.19 14.23 17.15 14.29 17.12 14.34C17.08 14.4 17.06 14.46 17.03 14.52C17 14.57 16.96 14.63 16.95 14.69C16.93 14.75 16.92 14.82 16.91 14.88C16.9 14.95 16.89 15.01 16.88 15.08C16.88 15.15 16.88 15.22 16.89 15.3C16.9 15.38 16.91 15.47 16.94 15.57C16.97 15.66 17.03 15.77 17.07 15.88C17.1 15.99 17.14 16.1 17.18 16.22C17.23 16.34 17.28 16.46 17.33 16.6C17.38 16.74 17.44 16.88 17.5 17.03C17.56 17.18 17.62 17.34 17.69 17.51C17.76 17.68 17.84 17.87 17.92 18.08C18 18.28 18.09 18.5 18.18 18.73C18.27 18.95 18.36 19.19 18.45 19.44C18.54 19.69 18.66 20 18.71 20.23C18.76 20.46 18.76 20.64 18.75 20.82C18.74 21 18.71 21.17 18.66 21.31C18.61 21.46 18.53 21.56 18.45 21.68C18.37 21.79 18.29 21.9 18.19 21.99C18.08 22.07 17.96 22.11 17.83 22.16C17.71 22.21 17.59 22.26 17.45 22.27C17.3 22.28 17.14 22.26 16.98 22.23C16.82 22.19 16.65 22.14 16.48 22.05C16.3 21.96 16.1 21.82 15.92 21.69C15.73 21.57 15.54 21.4 15.38 21.28C15.21 21.16 15.06 21.06 14.91 20.95C14.76 20.85 14.62 20.74 14.48 20.63C14.35 20.53 14.22 20.43 14.09 20.33C13.97 20.24 13.85 20.15 13.74 20.06C13.62 19.97 13.51 19.88 13.41 19.8C13.3 19.73 13.21 19.67 13.11 19.59C13.02 19.51 12.92 19.42 12.83 19.35C12.74 19.28 12.66 19.23 12.57 19.17C12.49 19.12 12.41 19.06 12.33 19C12.25 18.94 12.18 18.87 12.1 18.82C12.03 18.77 11.96 18.74 11.89 18.71C11.82 18.68 11.75 18.66 11.68 18.64C11.61 18.63 11.54 18.62 11.47 18.62C11.4 18.61 11.33 18.61 11.26 18.61C11.19 18.62 11.12 18.63 11.04 18.65C10.97 18.67 10.9 18.69 10.81 18.73C10.73 18.77 10.65 18.84 10.56 18.91C10.47 18.97 10.37 19.04 10.27 19.12C10.18 19.19 10.07 19.27 9.96 19.35C9.86 19.43 9.75 19.51 9.63 19.59C9.51 19.67 9.4 19.73 9.27 19.83C9.14 19.92 9 20.05 8.85 20.16C8.71 20.27 8.56 20.36 8.4 20.48C8.24 20.6 8.06 20.74 7.88 20.87C7.69 21 7.5 21.13 7.3 21.27C7.09 21.42 6.86 21.59 6.65 21.72C6.43 21.86 6.2 22 6 22.07C5.8 22.15 5.61 22.18 5.45 22.19C5.28 22.2 5.13 22.18 4.99 22.14C4.85 22.1 4.72 22.05 4.61 21.97C4.49 21.89 4.4 21.78 4.32 21.66C4.24 21.54 4.16 21.42 4.12 21.27C4.08 21.12 4.06 20.94 4.06 20.75C4.07 20.56 4.09 20.35 4.14 20.12C4.2 19.89 4.33 19.61 4.42 19.37C4.51 19.13 4.6 18.91 4.68 18.69C4.77 18.47 4.87 18.26 4.94 18.07C5.02 17.88 5.08 17.71 5.15 17.54C5.22 17.37 5.3 17.2 5.37 17.04C5.43 16.89 5.49 16.75 5.54 16.61C5.6 16.47 5.65 16.34 5.69 16.22C5.73 16.1 5.77 15.99 5.8 15.88C5.83 15.77 5.86 15.67 5.87 15.58C5.88 15.49 5.87 15.41 5.86 15.33C5.85 15.25 5.82 15.18 5.8 15.1C5.78 15.03 5.76 14.96 5.72 14.89C5.68 14.82 5.63 14.76 5.57 14.7C5.52 14.63 5.46 14.57 5.39 14.51C5.32 14.45 5.24 14.39 5.16 14.32C5.08 14.26 5 14.19 4.92 14.13C4.83 14.06 4.74 13.99 4.65 13.92C4.56 13.85 4.48 13.77 4.39 13.7C4.3 13.62 4.2 13.55 4.09 13.46C3.99 13.38 3.87 13.3 3.76 13.21C3.65 13.13 3.55 13.04 3.44 12.94C3.32 12.85 3.22 12.75 3.09 12.65C2.96 12.54 2.81 12.44 2.67 12.32C2.52 12.21 2.38 12.09 2.23 11.97C2.07 11.85 1.89 11.71 1.76 11.58C1.62 11.45 1.49 11.31 1.4 11.17C1.32 11.04 1.26 10.9 1.23 10.77C1.2 10.63 1.19 10.5 1.2 10.37C1.21 10.25 1.23 10.12 1.29 10C1.34 9.89 1.45 9.78 1.56 9.68C1.66 9.58 1.76 9.48 1.93 9.41C2.1 9.34 2.35 9.3 2.56 9.25C2.78 9.21 3 9.17 3.2 9.13C3.39 9.1 3.56 9.05 3.74 9.02C3.92 8.99 4.11 8.96 4.27 8.93C4.44 8.9 4.59 8.87 4.73 8.84C4.88 8.81 5 8.77 5.14 8.75C5.28 8.73 5.44 8.72 5.57 8.7C5.69 8.67 5.78 8.63 5.89 8.6C6.01 8.58 6.13 8.56 6.24 8.54C6.35 8.52 6.46 8.5 6.56 8.49C6.67 8.47 6.77 8.45 6.87 8.44C6.97 8.42 7.08 8.42 7.17 8.4C7.27 8.39 7.35 8.36 7.43 8.34C7.51 8.32 7.59 8.3 7.68 8.28C7.76 8.27 7.85 8.26 7.93 8.25C8.01 8.24 8.1 8.23 8.17 8.22C8.25 8.2 8.31 8.17 8.37 8.15C8.44 8.12 8.5 8.1 8.56 8.06C8.61 8.03 8.66 7.97 8.7 7.93C8.75 7.88 8.8 7.83 8.85 7.78C8.89 7.73 8.95 7.69 8.99 7.63C9.03 7.57 9.07 7.5 9.11 7.42C9.15 7.34 9.17 7.23 9.2 7.14C9.24 7.05 9.28 6.97 9.32 6.88C9.36 6.79 9.4 6.69 9.44 6.59C9.48 6.48 9.51 6.35 9.56 6.24C9.6 6.13 9.65 6.04 9.7 5.92C9.75 5.81 9.8 5.69 9.85 5.55C9.9 5.42 9.95 5.26 10.01 5.11C10.07 4.97 10.13 4.84 10.19 4.68C10.26 4.52 10.32 4.32 10.39 4.14C10.46 3.97 10.54 3.84 10.62 3.64C10.7 3.44 10.78 3.18 10.87 2.96C10.96 2.73 11.06 2.48 11.16 2.31C11.27 2.13 11.39 2 11.51 1.9C11.63 1.81 11.76 1.78 11.89 1.75C12.01 1.72 12.14 1.71 12.27 1.73C12.39 1.75 12.52 1.79 12.64 1.86C12.76 1.94 12.88 2.06 12.99 2.19C13.09 2.32 13.19 2.51 13.29 2.66C13.39 2.81 13.48 2.96 13.57 3.11C13.66 3.26 13.73 3.43 13.81 3.58C13.89 3.72 13.97 3.85 14.05 3.98C14.12 4.11 14.2 4.23 14.27 4.35C14.34 4.47 14.4 4.59 14.47 4.7C14.54 4.81 14.61 4.9 14.67 5C14.73 5.11 14.79 5.22 14.84 5.33C14.9 5.43 14.96 5.52 15.01 5.62C15.07 5.72 15.12 5.81 15.17 5.91C15.22 6 15.27 6.09 15.32 6.18C15.37 6.27 15.41 6.37 15.46 6.45C15.52 6.53 15.58 6.59 15.63 6.65C15.69 6.72 15.74 6.79 15.81 6.84C15.87 6.89 15.95 6.92 16.02 6.95C16.1 6.99 16.17 7.03 16.27 7.04C16.36 7.06 16.47 7.05 16.59 7.04C16.72 7.02 16.86 6.99 17.01 6.95C17.16 6.92 17.33 6.87 17.5 6.83C17.68 6.79 17.84 6.75 18.03 6.71C18.22 6.66 18.43 6.61 18.64 6.56C18.86 6.51 19.09 6.46 19.34 6.39C19.59 6.33 19.86 6.26 20.16 6.18C20.45 6.11 20.82 6 21.11 5.95C21.4 5.9 21.69 5.86 21.91 5.88C22.13 5.9 22.29 5.98 22.42 6.06C22.55 6.15 22.64 6.27 22.71 6.4C22.77 6.53 22.81 6.67 22.8 6.84C22.79 7.01 22.75 7.2 22.62 7.41C22.5 7.62 22.24 7.9 22.06 8.12C21.88 8.34 21.71 8.54 21.55 8.74C21.39 8.94 21.23 9.12 21.08 9.3C20.94 9.47 20.78 9.64 20.66 9.79C20.54 9.95 20.44 10.08 20.34 10.22C20.24 10.36 20.15 10.48 20.05 10.61C19.95 10.74 19.85 10.86 19.75 10.97C19.66 11.09 19.57 11.2 19.49 11.31C19.4 11.41 19.33 11.51 19.25 11.61C19.17 11.71 19.08 11.81 19 11.9C18.93 11.99 18.87 12.08 18.8 12.16C18.74 12.25 18.69 12.33 18.62 12.41C18.56 12.49 18.49 12.57 18.42 12.65Z'/%3E%3Cpath transform='translate(52 0)' d='M18.42 12.65C18.36 12.72 18.29 12.79 18.24 12.87C18.19 12.94 18.15 13.01 18.1 13.08C18.04 13.15 17.96 13.21 17.92 13.28C17.87 13.35 17.85 13.41 17.8 13.48C17.75 13.54 17.67 13.6 17.62 13.66C17.57 13.72 17.54 13.78 17.5 13.84C17.46 13.9 17.41 13.96 17.37 14.01C17.32 14.07 17.27 14.12 17.23 14.18C17.19 14.23 17.15 14.29 17.12 14.34C17.08 14.4 17.06 14.46 17.03 14.52C17 14.57 16.96 14.63 16.95 14.69C16.93 14.75 16.92 14.82 16.91 14.88C16.9 14.95 16.89 15.01 16.88 15.08C16.88 15.15 16.88 15.22 16.89 15.3C16.9 15.38 16.91 15.47 16.94 15.57C16.97 15.66 17.03 15.77 17.07 15.88C17.1 15.99 17.14 16.1 17.18 16.22C17.23 16.34 17.28 16.46 17.33 16.6C17.38 16.74 17.44 16.88 17.5 17.03C17.56 17.18 17.62 17.34 17.69 17.51C17.76 17.68 17.84 17.87 17.92 18.08C18 18.28 18.09 18.5 18.18 18.73C18.27 18.95 18.36 19.19 18.45 19.44C18.54 19.69 18.66 20 18.71 20.23C18.76 20.46 18.76 20.64 18.75 20.82C18.74 21 18.71 21.17 18.66 21.31C18.61 21.46 18.53 21.56 18.45 21.68C18.37 21.79 18.29 21.9 18.19 21.99C18.08 22.07 17.96 22.11 17.83 22.16C17.71 22.21 17.59 22.26 17.45 22.27C17.3 22.28 17.14 22.26 16.98 22.23C16.82 22.19 16.65 22.14 16.48 22.05C16.3 21.96 16.1 21.82 15.92 21.69C15.73 21.57 15.54 21.4 15.38 21.28C15.21 21.16 15.06 21.06 14.91 20.95C14.76 20.85 14.62 20.74 14.48 20.63C14.35 20.53 14.22 20.43 14.09 20.33C13.97 20.24 13.85 20.15 13.74 20.06C13.62 19.97 13.51 19.88 13.41 19.8C13.3 19.73 13.21 19.67 13.11 19.59C13.02 19.51 12.92 19.42 12.83 19.35C12.74 19.28 12.66 19.23 12.57 19.17C12.49 19.12 12.41 19.06 12.33 19C12.25 18.94 12.18 18.87 12.1 18.82C12.03 18.77 11.96 18.74 11.89 18.71C11.82 18.68 11.75 18.66 11.68 18.64C11.61 18.63 11.54 18.62 11.47 18.62C11.4 18.61 11.33 18.61 11.26 18.61C11.19 18.62 11.12 18.63 11.04 18.65C10.97 18.67 10.9 18.69 10.81 18.73C10.73 18.77 10.65 18.84 10.56 18.91C10.47 18.97 10.37 19.04 10.27 19.12C10.18 19.19 10.07 19.27 9.96 19.35C9.86 19.43 9.75 19.51 9.63 19.59C9.51 19.67 9.4 19.73 9.27 19.83C9.14 19.92 9 20.05 8.85 20.16C8.71 20.27 8.56 20.36 8.4 20.48C8.24 20.6 8.06 20.74 7.88 20.87C7.69 21 7.5 21.13 7.3 21.27C7.09 21.42 6.86 21.59 6.65 21.72C6.43 21.86 6.2 22 6 22.07C5.8 22.15 5.61 22.18 5.45 22.19C5.28 22.2 5.13 22.18 4.99 22.14C4.85 22.1 4.72 22.05 4.61 21.97C4.49 21.89 4.4 21.78 4.32 21.66C4.24 21.54 4.16 21.42 4.12 21.27C4.08 21.12 4.06 20.94 4.06 20.75C4.07 20.56 4.09 20.35 4.14 20.12C4.2 19.89 4.33 19.61 4.42 19.37C4.51 19.13 4.6 18.91 4.68 18.69C4.77 18.47 4.87 18.26 4.94 18.07C5.02 17.88 5.08 17.71 5.15 17.54C5.22 17.37 5.3 17.2 5.37 17.04C5.43 16.89 5.49 16.75 5.54 16.61C5.6 16.47 5.65 16.34 5.69 16.22C5.73 16.1 5.77 15.99 5.8 15.88C5.83 15.77 5.86 15.67 5.87 15.58C5.88 15.49 5.87 15.41 5.86 15.33C5.85 15.25 5.82 15.18 5.8 15.1C5.78 15.03 5.76 14.96 5.72 14.89C5.68 14.82 5.63 14.76 5.57 14.7C5.52 14.63 5.46 14.57 5.39 14.51C5.32 14.45 5.24 14.39 5.16 14.32C5.08 14.26 5 14.19 4.92 14.13C4.83 14.06 4.74 13.99 4.65 13.92C4.56 13.85 4.48 13.77 4.39 13.7C4.3 13.62 4.2 13.55 4.09 13.46C3.99 13.38 3.87 13.3 3.76 13.21C3.65 13.13 3.55 13.04 3.44 12.94C3.32 12.85 3.22 12.75 3.09 12.65C2.96 12.54 2.81 12.44 2.67 12.32C2.52 12.21 2.38 12.09 2.23 11.97C2.07 11.85 1.89 11.71 1.76 11.58C1.62 11.45 1.49 11.31 1.4 11.17C1.32 11.04 1.26 10.9 1.23 10.77C1.2 10.63 1.19 10.5 1.2 10.37C1.21 10.25 1.23 10.12 1.29 10C1.34 9.89 1.45 9.78 1.56 9.68C1.66 9.58 1.76 9.48 1.93 9.41C2.1 9.34 2.35 9.3 2.56 9.25C2.78 9.21 3 9.17 3.2 9.13C3.39 9.1 3.56 9.05 3.74 9.02C3.92 8.99 4.11 8.96 4.27 8.93C4.44 8.9 4.59 8.87 4.73 8.84C4.88 8.81 5 8.77 5.14 8.75C5.28 8.73 5.44 8.72 5.57 8.7C5.69 8.67 5.78 8.63 5.89 8.6C6.01 8.58 6.13 8.56 6.24 8.54C6.35 8.52 6.46 8.5 6.56 8.49C6.67 8.47 6.77 8.45 6.87 8.44C6.97 8.42 7.08 8.42 7.17 8.4C7.27 8.39 7.35 8.36 7.43 8.34C7.51 8.32 7.59 8.3 7.68 8.28C7.76 8.27 7.85 8.26 7.93 8.25C8.01 8.24 8.1 8.23 8.17 8.22C8.25 8.2 8.31 8.17 8.37 8.15C8.44 8.12 8.5 8.1 8.56 8.06C8.61 8.03 8.66 7.97 8.7 7.93C8.75 7.88 8.8 7.83 8.85 7.78C8.89 7.73 8.95 7.69 8.99 7.63C9.03 7.57 9.07 7.5 9.11 7.42C9.15 7.34 9.17 7.23 9.2 7.14C9.24 7.05 9.28 6.97 9.32 6.88C9.36 6.79 9.4 6.69 9.44 6.59C9.48 6.48 9.51 6.35 9.56 6.24C9.6 6.13 9.65 6.04 9.7 5.92C9.75 5.81 9.8 5.69 9.85 5.55C9.9 5.42 9.95 5.26 10.01 5.11C10.07 4.97 10.13 4.84 10.19 4.68C10.26 4.52 10.32 4.32 10.39 4.14C10.46 3.97 10.54 3.84 10.62 3.64C10.7 3.44 10.78 3.18 10.87 2.96C10.96 2.73 11.06 2.48 11.16 2.31C11.27 2.13 11.39 2 11.51 1.9C11.63 1.81 11.76 1.78 11.89 1.75C12.01 1.72 12.14 1.71 12.27 1.73C12.39 1.75 12.52 1.79 12.64 1.86C12.76 1.94 12.88 2.06 12.99 2.19C13.09 2.32 13.19 2.51 13.29 2.66C13.39 2.81 13.48 2.96 13.57 3.11C13.66 3.26 13.73 3.43 13.81 3.58C13.89 3.72 13.97 3.85 14.05 3.98C14.12 4.11 14.2 4.23 14.27 4.35C14.34 4.47 14.4 4.59 14.47 4.7C14.54 4.81 14.61 4.9 14.67 5C14.73 5.11 14.79 5.22 14.84 5.33C14.9 5.43 14.96 5.52 15.01 5.62C15.07 5.72 15.12 5.81 15.17 5.91C15.22 6 15.27 6.09 15.32 6.18C15.37 6.27 15.41 6.37 15.46 6.45C15.52 6.53 15.58 6.59 15.63 6.65C15.69 6.72 15.74 6.79 15.81 6.84C15.87 6.89 15.95 6.92 16.02 6.95C16.1 6.99 16.17 7.03 16.27 7.04C16.36 7.06 16.47 7.05 16.59 7.04C16.72 7.02 16.86 6.99 17.01 6.95C17.16 6.92 17.33 6.87 17.5 6.83C17.68 6.79 17.84 6.75 18.03 6.71C18.22 6.66 18.43 6.61 18.64 6.56C18.86 6.51 19.09 6.46 19.34 6.39C19.59 6.33 19.86 6.26 20.16 6.18C20.45 6.11 20.82 6 21.11 5.95C21.4 5.9 21.69 5.86 21.91 5.88C22.13 5.9 22.29 5.98 22.42 6.06C22.55 6.15 22.64 6.27 22.71 6.4C22.77 6.53 22.81 6.67 22.8 6.84C22.79 7.01 22.75 7.2 22.62 7.41C22.5 7.62 22.24 7.9 22.06 8.12C21.88 8.34 21.71 8.54 21.55 8.74C21.39 8.94 21.23 9.12 21.08 9.3C20.94 9.47 20.78 9.64 20.66 9.79C20.54 9.95 20.44 10.08 20.34 10.22C20.24 10.36 20.15 10.48 20.05 10.61C19.95 10.74 19.85 10.86 19.75 10.97C19.66 11.09 19.57 11.2 19.49 11.31C19.4 11.41 19.33 11.51 19.25 11.61C19.17 11.71 19.08 11.81 19 11.9C18.93 11.99 18.87 12.08 18.8 12.16C18.74 12.25 18.69 12.33 18.62 12.41C18.56 12.49 18.49 12.57 18.42 12.65Z'/%3E%3C/svg%3E"); }
 /* Home Scout cards: letter boards 2x2 / 3x3 / 5x5 instead of the old drawing (6 Dec) */
 html[data-skin][data-game][data-game][data-game][data-game][data-game][data-game][data-game] body main.home.hub section.topic-group[data-game="wordsearch"][data-game][data-game][data-game] .list > li > a > .kp-feat-art { display: none !important; }
-html[data-skin][data-game][data-game][data-game][data-game][data-game][data-game][data-game] body main.home.hub section.topic-group[data-game="wordsearch"][data-game][data-game][data-game] .list > li > a > .ws-board { position: absolute; left: 50%; top: 42%; transform: translate(-50%, -50%); height: 60%; max-height: 200px; aspect-ratio: 1; pointer-events: none; }
-html[data-skin][data-game][data-game][data-game][data-game][data-game][data-game][data-game] body main.home.hub section.topic-group[data-game="wordsearch"][data-game][data-game][data-game] .list > li > a > .ws-board svg { width: 100%; height: 100%; display: block; font-family: "Poppins", "Georgian Caps S", sans-serif; font-weight: 600; font-size: 15px; }
+html[data-skin][data-game][data-game][data-game][data-game][data-game][data-game][data-game] body main.home.hub section.topic-group[data-game="wordsearch"][data-game][data-game][data-game] .list > li > a > .ws-board { position: absolute; aspect-ratio: 1; pointer-events: none; }
+html[data-skin][data-game][data-game][data-game][data-game][data-game][data-game][data-game] body main.home.hub section.topic-group[data-game="wordsearch"][data-game][data-game][data-game] .list > li > a > .ws-board svg { width: 100%; height: 100%; display: block; font-family: "Poppins", "Georgian Caps S", sans-serif; font-weight: 600; }
 html[data-skin][data-game][data-game][data-game][data-game][data-game][data-game][data-game] body main.home.hub section.topic-group[data-game="wordsearch"][data-game][data-game][data-game] .list > li > a { min-height: 175px !important; }
 @media (max-width: 640px) { html[data-skin][data-game][data-game][data-game][data-game][data-game][data-game][data-game] body main.home.hub section.topic-group[data-game="wordsearch"][data-game][data-game][data-game] .list > li > a { min-height: 126px !important; } }
-html[data-skin][data-game][data-game][data-game][data-game][data-game][data-game][data-game] body main.home.hub section.topic-group[data-game="wordsearch"][data-game][data-game][data-game] .list > li > a > .ws-board { top: 45%; max-height: 172px; }
 @media (max-width: 640px) { html[data-skin][data-game][data-game][data-game][data-game][data-game][data-game][data-game] body main.home.hub section.topic-group[data-game="wordsearch"][data-game][data-game][data-game] .list > li > a > .ws-board { top: 43%; height: 54%; } }
 /* Top 5 game page (6 Dec): Saba's rounded heart for lives; the list card is lime with dark text instead of blue */
 html[data-skin][data-game][data-game][data-game][data-game][data-game][data-game] body .t5-heart svg { width: 22px !important; height: 20px !important; color: #FF0200; }
 html[data-skin][data-game="top5"][data-game][data-game][data-game][data-game][data-game][data-game] body .t5-card { --fill: #F3F8EB; --on-fill: var(--ink); background: #F3F8EB !important; color: var(--ink) !important; }
 html[data-skin][data-game="top5"][data-game][data-game][data-game][data-game][data-game][data-game] body .t5-card > :is(.t5-head, h2, h3, .t5-title, .t5-count, .t5-note, p), html[data-skin][data-game="top5"][data-game][data-game][data-game][data-game][data-game][data-game] body .t5-card * { color: var(--ink) !important; }
-html[data-skin][data-game][data-game][data-game][data-game][data-game][data-game][data-game] body main.home.hub section.topic-group[data-game="wordsearch"][data-game][data-game][data-game] .list > li > a > .ws-board { height: 46%; max-height: 150px; }
 html[data-skin][data-game][data-game][data-game][data-game][data-game][data-game][data-game] body main.home.hub section.topic-group[data-game="wordsearch"][data-game][data-game][data-game] .list > li > a > .ws-board svg { font-size: 15px; }
 /* Scout cards, shorter layout (6 Dec): stars top left, name bottom left, letter board on the right, centred top to bottom */
 html[data-skin][data-game][data-game][data-game][data-game][data-game][data-game][data-game] body main.home.hub section.topic-group[data-game="wordsearch"][data-game][data-game][data-game] .list > li > a::before { left: 16px !important; right: auto !important; background-position: left center !important; }
@@ -1956,8 +1864,6 @@ html[data-skin][data-game][data-game][data-game][data-game][data-game][data-game
 html[data-skin][data-game][data-game][data-game][data-game][data-game][data-game][data-game] body .sc-game .sc-tile { background: #F3F8EB !important; border: 0 !important; box-shadow: none !important; }
 html[data-skin][data-game][data-game][data-game][data-game][data-game][data-game][data-game] body .sc-game .sc-slot { background: rgba(255, 255, 255, .55) !important; border: 0 !important; }
 html[data-skin][data-game][data-game][data-game][data-game][data-game][data-game][data-game] body .sc-game #scClear { background: #F3F8EB !important; border: 0 !important; color: var(--ink) !important; }
-html[data-skin][data-game][data-game][data-game][data-game][data-game][data-game][data-game] body .sc-chips button { border: 0 !important; background: #F3F8EB !important; color: var(--ink) !important; }
-html[data-skin][data-game][data-game][data-game][data-game][data-game][data-game][data-game] body .sc-chips button:is([aria-pressed="true"], .on, .active, [aria-checked="true"]) { background: #0059FF !important; color: #fff !important; }
 /* Crossword: clue panel is a beige block, no outline */
 html[data-skin][data-game][data-game][data-game][data-game][data-game][data-game][data-game] body .clue-tabs.clue-tabs { border: 0 !important; background: #F3F8EB !important; }
 html[data-skin][data-game][data-game][data-game][data-game][data-game][data-game][data-game] body .clues.clues, html[data-skin][data-game][data-game][data-game][data-game][data-game][data-game][data-game] body .clues.clues section { border: 0 !important; background: #F3F8EB !important; }
@@ -1997,7 +1903,6 @@ html[data-skin][data-game][data-game][data-game][data-game][data-game][data-game
 html[data-skin][data-game][data-game][data-game][data-game][data-game][data-game][data-game] body main.home.hub section.topic-group[data-game="scramble"][data-game][data-game][data-game] .list > li:nth-child(2) > a > .kp-feat-art { background-image: url(/img/cards/scramble-active.svg?v=4); }
 /* Scramble page (6 Dec): no intro line and no "Minimum name length" label, only the length buttons (label kept for screen readers) */
 html[data-skin][data-game="scramble"][data-game][data-game][data-game][data-game][data-game][data-game] body main .page-head .intro { display: none !important; }
-html[data-skin][data-game="scramble"][data-game][data-game][data-game][data-game][data-game][data-game] body .sc-filter .sc-label { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 @media (min-width: 641px) { html[data-skin][data-game="scramble"][data-game][data-game][data-game][data-game][data-game][data-game] body main .page-head:not(:has(h1:not(:empty)), :has([data-pill]:not(:empty))) { display: none !important; } }
 /* Crossword level tags: easy lime + green, medium orange + lime, hard and very hard red + lime (6 Dec) */
 html[data-skin][data-game][data-game][data-game][data-game][data-game][data-game][data-game][data-game][data-game] body main.home .topic-group .list > li > a .level.level-medium.level.level { background: #FF6929 !important; border-color: #FF6929 !important; color: #D5F577 !important; }
@@ -2088,7 +1993,7 @@ html[data-skin][data-game][data-game][data-game][data-game][data-game][data-game
    The square you are typing in stays black, so it still stands out inside the lime word. */
 html[data-skin][data-game][data-game][data-game][data-game][data-game][data-game][data-game][data-game][data-game][data-game][data-game][data-game][data-game] body .cell.open.inword:not(.active), html[data-skin][data-game][data-game][data-game][data-game][data-game][data-game][data-game][data-game][data-game][data-game][data-game][data-game][data-game] body .cell.open.inword.solved:not(.active) { background: #D5F577 !important; border-color: var(--ink) !important; }
 html[data-skin][data-game][data-game][data-game][data-game][data-game][data-game][data-game][data-game][data-game][data-game][data-game][data-game][data-game] body .cell.open.inword:not(.active) :is(input, .num) { color: #1F1E1B !important; }
-html[data-skin][data-game][data-game][data-game][data-game][data-game][data-game][data-game][data-game][data-game][data-game][data-game][data-game][data-game] body :is(.clues li.current, .clue-bar, #kb .kbl .ci.cur) { background: #D5F577 !important; background-color: #D5F577 !important; }
+html[data-skin][data-game][data-game][data-game][data-game][data-game][data-game][data-game][data-game][data-game][data-game][data-game][data-game][data-game] body :is(.clues li.current, .clue-bar, #kb .kbl .ci.cur) { background: #D5F577 !important; }
 html[data-skin][data-game][data-game][data-game][data-game][data-game][data-game][data-game][data-game][data-game][data-game][data-game][data-game][data-game] body :is(.clues li.current, .clues li.current *, .clue-bar, .clue-bar *, #kb .kbl .ci.cur, #kb .kbl .ci.cur *) { color: #1F1E1B !important; background-color: transparent; }
 html[data-skin][data-game][data-game][data-game][data-game][data-game][data-game][data-game][data-game][data-game][data-game][data-game][data-game][data-game] body :is(.clues li.current, .clue-bar, #kb .kbl .ci.cur) { background-color: #D5F577 !important; }
 @media (hover: hover) and (min-width: 641px) { html[data-skin][data-game][data-game][data-game][data-game][data-game][data-game][data-game][data-game][data-game][data-game][data-game][data-game][data-game] body .cell.open.inword:not(.active):hover { background: #c3e55f !important; } }
