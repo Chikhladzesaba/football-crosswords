@@ -94,7 +94,8 @@
       if (!on) return;
       if (!box) build();
       cur = score; mine = ""; box.hidden = false; msg.textContent = "";
-      form.hidden = score < 1 || score > 500; // the database only accepts 1 to 500 btn.disabled = input.disabled = false; btn.textContent = t.save;
+      form.hidden = score < 1 || score > 500; // the database only accepts 1 to 500
+      btn.disabled = input.disabled = false; btn.textContent = t.save;
       refresh();
     }
   };
