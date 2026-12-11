@@ -2,15 +2,17 @@
 
 Usage:  python3 tools/build_daily.py            English Daily  (from the repo folder)
         python3 tools/build_daily.py ka         Georgian Daily
-Reads   crosswords.js (the puzzles of that language) and every <folder>/words.txt
+Reads   English: crosswords.js and every <folder>/words.txt
+        Georgian: tools/daily-clues-ka.txt, the Daily's own clues that stand alone (no crossword name in front)
 Writes  daily/YYYY-MM.js  (English) or dgis-krosvordi/YYYY-MM.js  (Georgian), one file per month;
         the page next to them loads the month it needs
 
 How a day is picked:
   - Difficulty follows the weekday: Mon/Tue Easy, Wed/Thu Medium, Fri/Sat Hard, Sun Very hard.
-  - Clues come from every crossword of that difficulty, least recently used first.
-  - Each clue starts with the crossword it comes from ("Lionel Messi: ..."), so "he" and "the club" make sense.
-  - No answer twice in one day, and no clue may contain another answer of the same day.
+  - Clues come from that difficulty, least recently used first.
+  - English: each clue starts with the crossword it comes from ("Lionel Messi: ..."), so "he" and "the club" make sense.
+  - No answer twice in one day, and no clue may contain another answer of the same day
+    (the Rosario clue names Messi, so Rosario and Messi are never in the same day). NEVER_TOGETHER adds pairs by hand.
 Days that already exist up to tomorrow are never changed, so a player's saved progress stays valid.
 Run it again after adding a crossword: only future days are rebuilt, with the new clues in the mix.
 """
@@ -21,31 +23,46 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 LANG = sys.argv[1] if len(sys.argv) > 1 else "en"
 OUT = ROOT / ("daily" if LANG == "en" else "dgis-krosvordi")
-# Georgian has fewer clues (about 430 against 770), so its Daily is built for a shorter time. Raise LAST when more crosswords are added.
+# Georgian has its own 150 clues (tools/daily-clues-ka.txt), so its Daily is built for a shorter time. Raise LAST when more clues are added.
 FIRST, LAST = (date(2026, 11, 11), date(2027, 12, 31)) if LANG == "en" else (date(2026, 11, 16), date(2027, 2, 28))
 LEVEL = {0: "Easy", 1: "Easy", 2: "Medium", 3: "Medium", 4: "Hard", 5: "Hard", 6: "Very hard"}  # Monday = 0
 SIZE = {"Easy": 8, "Medium": 9, "Hard": 10, "Very hard": 10}
 MAXCOLS, MAXROWS = 11, 11
-# Which crossword levels feed a day. Georgian has only about 44 Very hard clues, so Sundays also take Hard ones (Very hard first).
-FEED = {"Very hard": ("Very hard", "Hard")} if LANG == "ka" else {}
+# Which levels feed a day. Georgian has few Easy and Very hard clues, so those days also take the next level (own level first).
+FEED = {"Easy": ("Easy", "Medium"), "Very hard": ("Very hard", "Hard")} if LANG == "ka" else {}
 
-# ---- the pool: every clue of every English crossword ----
-blocks = re.findall(r"\{[^{}]*folder:[^{}]*\}", (ROOT / "crosswords.js").read_text(encoding="utf-8"))
-field = lambda b, k: (re.search(k + r':\s*"([^"]*)"', b) or [None, None])[1]
+# ---- the pool ----
 POOL = []
-for b in blocks:
-    if (field(b, "lang") or "en") != LANG:
-        continue
-    folder, name, level = field(b, "folder"), field(b, "name"), field(b, "difficulty")
-    for line in (ROOT / folder / "words.txt").read_text(encoding="utf-8").splitlines():
-        if "|" not in line or line.strip().startswith("#"):
+field = lambda b, k: (re.search(k + r':\s*"([^"]*)"', b) or [None, None])[1]
+if LANG == "ka":
+    # the Daily's own Georgian clues, sorted under "## Easy", "## Medium", "## Hard", "## Very hard"
+    level = "Medium"
+    for line in (ROOT / "tools" / "daily-clues-ka.txt").read_text(encoding="utf-8").splitlines():
+        line = line.strip()
+        if line.startswith("## "):
+            level = line[3:].strip()
+        elif "|" in line and not line.startswith("#"):
+            a, clue = [x.strip() for x in line.split("|", 1)]
+            if re.fullmatch(r"[ა-ჰ]+", a):
+                n = sum(1 for c in POOL if c["answer"] == a)  # an answer can have a second clue: daily/მესი/2
+                POOL.append({"answer": a, "clue": clue, "level": level, "key": f"daily/{a}" + (f"/{n + 1}" if n else "")})
+else:
+    # every clue of every English crossword
+    blocks = re.findall(r"\{[^{}]*folder:[^{}]*\}", (ROOT / "crosswords.js").read_text(encoding="utf-8"))
+    for b in blocks:
+        if (field(b, "lang") or "en") != LANG:
             continue
-        a, clue = [x.strip() for x in line.split("|", 1)]
-        a = a.lstrip("*").strip()
-        if LANG == "en":
-            a = a.upper()  # never for Georgian: Python would turn it into Mtavruli capitals
-        if (a.isascii() and a.isalpha()) if LANG == "en" else re.fullmatch(r"[ა-ჰ]+", a):
-            POOL.append({"answer": a, "clue": f"{name}: {clue}", "level": level, "key": f"{folder}/{a}"})
+        folder, name, level = field(b, "folder"), field(b, "name"), field(b, "difficulty")
+        for line in (ROOT / folder / "words.txt").read_text(encoding="utf-8").splitlines():
+            if "|" not in line or line.strip().startswith("#"):
+                continue
+            a, clue = [x.strip() for x in line.split("|", 1)]
+            a = a.lstrip("*").strip().upper()
+            if a.isascii() and a.isalpha():
+                POOL.append({"answer": a, "clue": f"{name}: {clue}", "level": level, "key": f"{folder}/{a}"})
+
+# Pairs that never go in the same day, when one clue points to the other answer in a way the name check misses.
+NEVER_TOGETHER = {frozenset(p) for p in [("მატერაცი", "ზიდანი")]}
 
 
 def plain(s):  # "Götze" -> "GOTZE", for comparing answers with clue text
@@ -55,7 +72,7 @@ def plain(s):  # "Götze" -> "GOTZE", for comparing answers with clue text
 # Georgian: a name changes its ending (კლოპი, კლოპის, კლოპთან, კლოპმა). These are the endings we know.
 KA_END = {v + e for v in ("", "ა", "ე", "ი", "ო", "უ") for e in (
     "", "ს", "მ", "ც", "ის", "ით", "ად", "ში", "ზე", "თან", "დან", "მდე", "სთან", "სთვის", "ისთვის", "თვის",
-    "გან", "სგან", "ისგან", "ისა", "სა", "ებ", "ები", "ებს", "ებმა", "ების", "ებში", "ებთან", "ებით")}
+    "მა", "გან", "სგან", "ისგან", "ისა", "სა", "ებ", "ები", "ებს", "ებმა", "ების", "ებში", "ებთან", "ებით")}
 KA_END |= {e + "ც" for e in list(KA_END)}
 
 
@@ -170,7 +187,8 @@ def make_day(d, attempts=400):
                 break
             if rng.random() < .35 or c["answer"] in seen:
                 continue
-            if any(gives_away(c["answer"], p["clue"]) or gives_away(p["answer"], c["clue"]) for p in pick):
+            if any(gives_away(c["answer"], p["clue"]) or gives_away(p["answer"], c["clue"])
+                   or frozenset((c["answer"], p["answer"])) in NEVER_TOGETHER for p in pick):
                 continue
             pick.append(c); seen.add(c["answer"])
         if len(pick) < SIZE[level]:
