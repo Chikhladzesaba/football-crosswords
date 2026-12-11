@@ -10,8 +10,8 @@
   const TABLE = "ball_scores";
 
   const T = {
-    en: { title: "This week's Top 5", name: "Your name", save: "Save", saving: "Saving…", saved: "Saved!", empty: "No scores yet this week. Be the first!", error: "The ranking didn't load. Try again later.", short: "At least 2 letters" },
-    ka: { title: "კვირის ტოპ 5", name: "სახელი", save: "შენახვა", saving: "ვინახავ…", saved: "შენახულია!", empty: "ამ კვირაში ჯერ არავის უთამაშია. იყავი პირველი!", error: "რეიტინგი ვერ ჩაიტვირთა. სცადე მოგვიანებით.", short: "მინიმუმ 2 ასო" }
+    en: { title: "This week's Top 5", name: "Your name", save: "Save", saving: "Saving…", saved: "Saved!", empty: "No scores yet this week. Be the first!", error: "The ranking didn't load. Try again later.", saveError: "Couldn't save. Try again.", short: "At least 2 letters" },
+    ka: { title: "კვირის ტოპ 5", name: "სახელი", save: "შენახვა", saving: "ინახება…", saved: "შენახულია!", empty: "ამ კვირაში ჯერ არავის უთამაშია. იყავი პირველი!", error: "რეიტინგი ვერ ჩაიტვირთა. სცადე მოგვიანებით.", saveError: "ვერ შევინახე. სცადე თავიდან.", short: "მინიმუმ 2 ასო" }
   };
   const lang = document.documentElement.lang === "ka" ? "ka" : "en", t = T[lang];
   const on = !!(SUPABASE_URL && SUPABASE_KEY);
@@ -24,19 +24,24 @@
     const mon = Date.UTC(tb.getUTCFullYear(), tb.getUTCMonth(), tb.getUTCDate() - back) - 4 * 3600e3;
     return new Date(mon).toISOString();
   }
+  // Every request gives up after 8 seconds, so the card never hangs on "Saving…"
+  function get(url, opts) {
+    const c = new AbortController(), timer = setTimeout(() => c.abort(), 8000);
+    return fetch(url, Object.assign({ signal: c.signal, cache: "no-store" }, opts)).finally(() => clearTimeout(timer));
+  }
   const clean = (s) => s.replace(/\s+/g, " ").trim().slice(0, 15);
 
   // Best score per name this week, highest first
   async function load() {
     const q = "?select=nickname,score,created_at&created_at=gte." + encodeURIComponent(weekStart()) + "&order=score.desc,created_at.asc&limit=300";
-    const res = await fetch(SUPABASE_URL + "/rest/v1/" + TABLE + q, { headers: H });
+    const res = await get(SUPABASE_URL + "/rest/v1/" + TABLE + q, { headers: H });
     if (!res.ok) throw new Error(res.status);
     const seen = new Set(), out = [];
     for (const row of await res.json()) { const k = row.nickname.toLowerCase(); if (!seen.has(k)) { seen.add(k); out.push(row); } }
     return out;
   }
   async function save(nickname, score) {
-    const res = await fetch(SUPABASE_URL + "/rest/v1/" + TABLE, { method: "POST", headers: Object.assign({ "Content-Type": "application/json", Prefer: "return=minimal" }, H), body: JSON.stringify({ nickname, score, lang }) });
+    const res = await get(SUPABASE_URL + "/rest/v1/" + TABLE, { method: "POST", headers: Object.assign({ "Content-Type": "application/json", Prefer: "return=minimal" }, H), body: JSON.stringify({ nickname, score, lang }) });
     if (!res.ok) throw new Error(res.status);
   }
 
@@ -61,7 +66,7 @@
         form.hidden = true; msg.textContent = "";
         if (window.kpTrack) kpTrack("score_saved", { game: "ball", puzzle_id: "ball", site_lang: lang, score: cur });
         refresh();
-      } catch (err) { btn.disabled = input.disabled = false; btn.textContent = t.save; msg.textContent = t.error; }
+      } catch (err) { btn.disabled = input.disabled = false; btn.textContent = t.save; msg.textContent = t.saveError; }
     });
   }
   function render(rows) {
