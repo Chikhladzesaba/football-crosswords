@@ -1410,7 +1410,7 @@ html[data-skin][data-game][data-game][data-game][data-game] body .site-footer { 
 @media (max-width: 640px) { html[data-skin][data-game][data-game][data-game][data-game] body #t5Form button[type="submit"] { background: var(--ink) !important; border-color: var(--ink) !important; color: #fff !important; } }
 /* Every page: the footer sits on the bottom edge of the screen when the page is short (same as Home), phone and computer */
 html[data-skin][data-game][data-game][data-game][data-game] body:not(.phone-play) { min-height: 100vh; min-height: 100dvh; display: flex; flex-direction: column; }
-html[data-skin][data-game][data-game][data-game][data-game] body:not(.phone-play) > :not(.kp-draw-bar, .kp-draw-cursor, .kp-draw-canvas, .kp-ballask, .kp-howto, .kp-ball-fly) { flex-shrink: 0; width: 100%; box-sizing: border-box; } /* floating layers keep their own size */
+html[data-skin][data-game][data-game][data-game][data-game] body:not(.phone-play) > :not(.kp-draw-bar, .kp-draw-cursor, .kp-draw-canvas, .kp-ballask, .kp-howto, .kp-ball-fly, .kp-consent) { flex-shrink: 0; width: 100%; box-sizing: border-box; } /* floating layers keep their own size */
 html[data-skin][data-game][data-game][data-game][data-game] body:not(.phone-play) > .site-footer { margin-top: 0 !important; order: 2; }
 /* a spacer before the footer: at least 40px, and it grows to push the footer down on short pages */
 html[data-skin][data-game][data-game][data-game][data-game] body:not(.phone-play)::after { content: ""; display: block; order: 1; flex: 1 0 40px; }
@@ -2186,6 +2186,7 @@ html[data-skin]:not(#z1):not(#z2) body .kp-consent { background: #F3F8EB !import
 html[data-skin]:not(#z1):not(#z2) body .kp-consent-icon { color: #058D69 !important; }
 html[data-skin]:not(#z1):not(#z2) body .kp-consent button { background: #058D69 !important; color: #D5F577 !important; border: 0 !important; border-radius: 999px !important; min-height: 44px !important; padding: 0 22px !important; font-weight: 600 !important; box-shadow: none !important; transition: background-color .25s, color .25s; }
 @media (hover: hover) and (min-width: 641px) { html[data-skin]:not(#z1):not(#z2) body .kp-consent button:hover { background: #0059FF !important; color: #D5F577 !important; } }
+@media (max-width: 640px) { html[data-skin]:not(#z1):not(#z2) body .kp-consent button { padding: 0 10px !important; white-space: nowrap; } }
 
 /* About, Contact, Privacy */
 html[data-skin]:not(#z1):not(#z2) body main.info h1 { display: flex !important; align-items: center; gap: 14px; }
