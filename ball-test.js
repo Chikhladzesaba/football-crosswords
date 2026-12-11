@@ -3,8 +3,8 @@
   // ---- Texts. Change the game name here (one line per language). ----
   const NAME = { en: "Ball Control Test", ka: "ბურთის კონტროლი" };
   const T = {
-    en: { start: "", hint: "Tap the ball to start. Don't let it drop! The further you go, the harder it gets. Good luck!", over: "You dropped the ball :(", score: "touches", best: "Best", again: "Play again", pops: ["Nice!", "Great!", "Wow!", "Legend!"] },
-    ka: { start: "", hint: "დაკლიკე ბურთს და დაიწყე. მთავარია, ბურთი არ დაგივარდეს! რაც უფრო შორს წახვალ, თამაში უფრო გართულდება. აბა, შენ იცი!", over: "ბურთი დაგივარდა :(", score: "შეხება", best: "რეკორდი", again: "ითამაშე თავიდან", pops: ["კარგია!", "შესანიშნავია!", "ყოჩაღ!", "უჰ!"] }
+    en: { start: "", hint: "Tap the ball to start. Don't let it drop! The further you go, the harder it gets. Good luck!", over: "You dropped the ball :(", score: "touches", best: "Your best", week: "Week's best", again: "Play again", pops: ["Nice!", "Great!", "Wow!", "Legend!"] },
+    ka: { start: "", hint: "დაკლიკე ბურთს და დაიწყე. მთავარია, ბურთი არ დაგივარდეს! რაც უფრო შორს წახვალ, თამაში უფრო გართულდება. აბა, შენ იცი!", over: "ბურთი დაგივარდა :(", score: "შეხება", best: "შენი რეკორდი", week: "კვირის რეკორდი", again: "ითამაშე თავიდან", pops: ["კარგია!", "შესანიშნავია!", "ყოჩაღ!", "უჰ!"] }
   };
   const MILESTONES = [10, 25, 50, 100];
   const lang = document.documentElement.lang === "ka" ? "ka" : "en"; let best = 0;
@@ -24,7 +24,8 @@
     document.documentElement.lang = lang;
     $("bt-name").textContent = NAME[lang];
     $("bt-hint").textContent = state === "ready" ? (t.start ? t.start + ". " : "") + t.hint : "";
-    $("bt-best").textContent = best ? t.best + ": " + best : "";
+    const wk = window.kpBallRank && kpBallRank.weekBest; // this week's top score from the ranking, if it loaded
+    $("bt-best").textContent = wk ? t.week + ":\n" + Math.max(wk, state === "over" ? score : 0) : best ? t.best + ":\n" + best : ""; // \n = line break on phones only (see ball-test.css)
     $("bt-score").innerHTML = state === "ready" ? "" : score + "<small>" + t.score + "</small>";
     $("bt-intro").hidden = state !== "ready";
     $("bt-card").hidden = state !== "over";
@@ -75,7 +76,7 @@
     const m = MILESTONES.indexOf(score); if (m > -1) { pops.push({ text: T[lang].pops[m], t: 0 }); spk++; drawField(); }
   }
   const track = (name, extra) => { if (window.kpTrack) kpTrack(name, Object.assign({ game: "ball", puzzle_id: "ball", site_lang: lang }, extra)); };
-  function end() { state = "over"; track("game_complete", { score: score, result: score > best ? "record" : "normal" }); if (score > best) { best = score; try { localStorage.setItem("kp-ball-best", best); } catch (e) {} } ui(); }
+  function end() { state = "over"; track("game_complete", { score: score, result: score > best ? "record" : "normal" }); if (score > best) { best = score; try { localStorage.setItem("kp-ball-best", best); } catch (e) {} } ui(); if (window.kpBallRank) kpBallRank.show(score); }
 
   cv.addEventListener("pointerdown", (e) => {
     e.preventDefault(); if (state === "over") return;
@@ -121,5 +122,5 @@
   function frame(now) { const dt = Math.min((now - last) / 1000 || 0, 1 / 20); last = now; step(dt); draw(dt); requestAnimationFrame(frame); }
 
   window.__ballTest = () => { return { state, score, x: ball.x, y: ball.y, vy: ball.vy, r, W, H }; }; // used for testing
-  size(); ui(); requestAnimationFrame(frame);
+  size(); ui(); if (window.kpBallRank) kpBallRank.onUpdate = ui; requestAnimationFrame(frame);
 })();

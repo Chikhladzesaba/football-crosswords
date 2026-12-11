@@ -56,3 +56,22 @@ html[data-skin][data-game][data-game][data-game][data-game][data-game][data-game
 @media (hover: hover) and (min-width: 641px) { html[data-skin][data-game][data-game][data-game][data-game][data-game][data-game] body .bt-wrap .bt-card button:hover{background:#0059FF!important;color:#D5F577!important} }
 html[data-skin][data-game][data-game][data-game][data-game][data-game][data-game] body .bt-wrap .bt-card .bt-leave{color:#fff!important}
 @media (hover: hover) and (min-width: 641px) { html[data-skin][data-game][data-game][data-game][data-game][data-game][data-game] body .bt-wrap .bt-card .bt-leave:hover{background:#D5F577!important;color:#058D69!important} }
+/* weekly ranking (ball-rank.js) inside the result card */
+.bt-card:has(.bt-rank:not([hidden])){top:50%;max-height:calc(100% - 24px);overflow-y:auto}
+.bt-rank{margin:0 0 14px;text-align:left}
+.bt-rank-form{display:flex;gap:8px}
+.bt-rank-form[hidden]{display:none}
+.bt-rank-msg{margin:6px 0 0;font-size:13px;color:#D5F577;min-height:0}
+.bt-rank-msg:empty{display:none}
+.bt-rank h3{margin:14px 0 6px;font-size:15px;font-weight:600;color:#fff}
+.bt-rank-place{margin:0 0 6px;font-size:14px;font-weight:600;color:#D5F577}
+.bt-rank-place:empty{display:none}
+.bt-rank ol{list-style:none;margin:0;padding:0;font-size:14px}
+.bt-rank li{display:flex;justify-content:space-between;gap:10px;padding:3px 8px;border-radius:8px;line-height:1.35}
+.bt-rank li span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bt-rank li.me{background:#D5F577;color:#058D69;font-weight:600}
+.bt-rank li.empty{display:block;opacity:.85}
+html[data-skin][data-game][data-game][data-game][data-game][data-game][data-game] body .bt-wrap .bt-card .bt-rank input{flex:1;min-width:0;min-height:48px;font:inherit;font-size:16px;color:#1F1E1B!important;background:#fff!important;border:0!important;border-radius:999px!important;padding:0 16px;box-shadow:none!important}
+html[data-skin][data-game][data-game][data-game][data-game][data-game][data-game] body .bt-wrap .bt-card .bt-rank button{width:auto;flex:none;padding:0 18px}
+.bt-rank li.gap{margin-top:8px}
+@media (max-width: 480px) { .bt-best{white-space:pre-line;text-align:center;line-height:1.2;padding:5px 12px;border-radius:14px} }
