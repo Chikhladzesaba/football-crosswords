@@ -75,3 +75,9 @@ html[data-skin][data-game][data-game][data-game][data-game][data-game][data-game
 html[data-skin][data-game][data-game][data-game][data-game][data-game][data-game] body .bt-wrap .bt-card .bt-rank button{width:auto;flex:none;padding:0 18px}
 .bt-rank li.gap{margin-top:8px}
 @media (max-width: 480px) { .bt-best{white-space:pre-line;text-align:center;line-height:1.2;padding:5px 12px;border-radius:14px} }
+
+/* back = round arrow button, same as the crossword back button, 44 px tap target */
+.bt-back{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;padding:0;margin-left:-4px;border-radius:999px;background:#F3F8EB;color:var(--ink)}
+.bt-back svg{display:block}
+.bt-back:focus-visible{outline:2px solid #0059FF;outline-offset:2px}
+@media (hover: hover) and (min-width: 641px) { .bt-back:hover{background:var(--ink);color:#fff} }
