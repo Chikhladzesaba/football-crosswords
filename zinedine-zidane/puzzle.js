@@ -2,7 +2,7 @@
 window.PUZZLE = {
   "id": "zinedine-zidane",
   "title": "Zinedine <em>Zidane</em>",
-  "intro": "From Marseille to Madrid, as player and as coach. Hard. Tap a square to start; tap it again to switch between across and down.",
+  "intro": "From Marseille to Madrid, as player and as coach. Medium. Tap a square to start; tap it again to switch between across and down.",
   "note": "Unofficial fan game. Names are written without accents or spaces.",
   "rows": 15,
   "cols": 15,

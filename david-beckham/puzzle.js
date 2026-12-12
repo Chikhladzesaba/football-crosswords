@@ -2,7 +2,7 @@
 window.PUZZLE = {
   "id": "david-beckham",
   "title": "David <em>Beckham</em>",
-  "intro": "From Leytonstone to Sir David, via Madrid, LA and Miami. Hard. Tap a square to start; tap it again to switch between across and down.",
+  "intro": "From Leytonstone to Sir David, via Madrid, LA and Miami. Medium. Tap a square to start; tap it again to switch between across and down.",
   "note": "Unofficial fan game. Names are written without accents or spaces.",
   "rows": 15,
   "cols": 15,
