@@ -2,7 +2,7 @@
 window.PUZZLE = {
   "id": "cristiano-ronaldo",
   "title": "Cristiano <em>Ronaldo</em>",
-  "intro": "From Madeira to Riyadh, with records broken everywhere. Hard. Tap a square to start; tap it again to switch between across and down.",
+  "intro": "From Madeira to Riyadh, with records broken everywhere. Medium. Tap a square to start; tap it again to switch between across and down.",
   "note": "Unofficial fan game. Names are written without accents or spaces.",
   "rows": 15,
   "cols": 15,
