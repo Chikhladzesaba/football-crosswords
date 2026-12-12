@@ -177,8 +177,8 @@
   // BALL-START
   // The ball in the masthead: click it and it drops, bounces slowly around the window; click (catch) it and it flies back to its place.
   const SITE = new URL(".", document.currentScript.src).href; // site root, for the link to the ball game
-  const BALL_TEXT = KA_LANG() ? { q: "გინდა „ბურთის კონტროლი“ ითამაშო?", yes: "კი", no: "არა", url: SITE + "burtis-kontroli/" }
-                              : { q: "Want to try the Ball Control Test?", yes: "Yes", no: "No", url: SITE + "ball-test/" };
+  const BALL_TEXT = KA_LANG() ? { q: "შეამოწმებ, რამდენ ხანს შეინარჩუნებ ბურთს ჰაერში?", yes: "კი, ვითამაშებ", no: "სხვა დროს", url: SITE + "burtis-kontroli/" }
+                              : { q: "Want to test how long you can keep the ball in the air?", yes: "Yes, let's play", no: "Maybe later", url: SITE + "ball-test/" };
   function KA_LANG() { return document.documentElement.lang === "ka"; }
   // Every time the ball falls, ask whether the person wants to play the ball game (Yes or No is not remembered, Saba 7 Dec).
   function kpBallAsk() {

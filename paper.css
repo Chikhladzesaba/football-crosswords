@@ -2225,6 +2225,7 @@ html[data-skin]:lang(ka):not(#z1):not(#z2) body .kp-ballask p { font-family: "Ge
 html[data-skin]:not(#z1):not(#z2) body .kp-ballask div { gap: 10px !important; }
 html[data-skin]:not(#z1):not(#z2) body .kp-ballask :is(a, button) { display: flex !important; align-items: center; justify-content: center; min-height: 48px !important; padding: 0 16px !important; border: 0 !important; border-radius: 999px !important; box-shadow: none !important; font-family: "Poppins", FiraGO, system-ui, sans-serif !important; font-weight: 600 !important; font-size: 16px !important; background: #fff !important; color: #058D69 !important; transition: background-color .25s, color .25s; }
 html[data-skin]:not(#z1):not(#z2) body .kp-ballask a.yes { background: #D5F577 !important; color: #058D69 !important; }
+html[data-skin]:not(#z1):not(#z2) body .kp-ballask :is(a, button) { padding: 0 8px !important; white-space: nowrap; } /* longer answers ("კი, ვითამაშებ") stay on one line on a 360 px phone */
 @media (hover: hover) and (min-width: 641px) { html[data-skin]:not(#z1):not(#z2) body .kp-ballask :is(a, button):hover { background: #0059FF !important; color: #D5F577 !important; } }
 
 /* Scramble end-of-round card (#scEnd) */
