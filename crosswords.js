@@ -2,7 +2,7 @@
 // After you change this file, raise the number in "crosswords.js?v=N" (index.html, ka/index.html, crosswords/index.html, ka/crosswords/index.html and crossword.js), so visitors get the new list at once.
 // To add a crossword: copy one { ... } block, change it, and keep the comma between blocks.
 //   folder     = the puzzle's folder name
-//   difficulty = "Easy", "Medium", "Hard" or "Very hard"
+//   difficulty = "Easy", "Medium" or "Hard"
 //   topic      = "International", "Champions League", "Club football" or "Legends"
 //   answers    = how many answers the puzzle has (layout.py prints this)
 //   lang       = "ka" for Georgian crosswords (no lang = English). Georgian ones are not shown on the English home page.
@@ -13,18 +13,18 @@ window.CROSSWORDS = [
   { folder: "euro-winners",           name: "Euro Winners",           difficulty: "Medium",    topic: "International",    answers: 17, about: "Champions and heroes of the European Championship." },
   { folder: "world-cup-final-heroes", name: "World Cup Final Heroes", difficulty: "Hard",      topic: "International",    answers: 19, about: "Scorers, keepers and moments from World Cup finals." },
   { folder: "champions-league-2000s", name: "Champions League 2000s", difficulty: "Hard",      topic: "Champions League", answers: 16, about: "Finals, heroes and heartbreak from 2000 to 2009." },
-  { folder: "champions-league-2010s", art: "ucl2010s", name: "Champions League 2010s", difficulty: "Very hard", topic: "Champions League", answers: 20, about: "Finals, comebacks and collapses from 2010 to 2019." },
+  { folder: "champions-league-2010s", art: "ucl2010s", name: "Champions League 2010s", difficulty: "Hard", topic: "Champions League", answers: 20, about: "Finals, comebacks and collapses from 2010 to 2019." },
   { folder: "champions-league-2020s", name: "Champions League 2020s", difficulty: "Hard",      topic: "Champions League", answers: 18, about: "Finals and big European nights from 2020 to 2026." },
   { folder: "premier-league-era",     name: "Premier League Era",     difficulty: "Hard",      topic: "Club football",    answers: 18, about: "Records, title races and famous moments since 1992." },
   { folder: "iconic-stadiums",        name: "Iconic Stadiums",        difficulty: "Medium",    topic: "Club football",    answers: 16, about: "Famous grounds and the nights that made them." },
   { folder: "ballon-dor-winners",     name: "Ballon d'Or Winners",    difficulty: "Medium",    topic: "Legends",          answers: 20, about: "Every winner from 1956 to 2025." },
   { folder: "legendary-managers",     name: "Legendary Managers",     difficulty: "Medium",    topic: "Legends",          answers: 17, about: "The coaches behind football's greatest teams." },
-  { folder: "ac-milan-history",       name: "AC Milan History",       difficulty: "Very hard", topic: "Club football",    answers: 19, about: "Founders, European nights and legends, from 1899 to the 2022 title." },
-  { folder: "arsenal-history", name: "Arsenal History", difficulty: "Very hard", topic: "Club football", answers: 17, about: "From Woolwich workers in 1886 to the Emirates." },
-  { folder: "bayern-munich-history", name: "Bayern Munich History", difficulty: "Very hard", topic: "Club football", answers: 17, about: "From a Munich café in 1900 to eleven titles in a row." },
-  { folder: "manchester-united-history", art: "united", name: "Manchester United History", difficulty: "Very hard", topic: "Club football", answers: 18, about: "From Newton Heath to the Treble and beyond." },
-  { folder: "harry-kane", name: "Harry Kane", difficulty: "Very hard", topic: "Legends", answers: 17, about: "From Chingford to Munich, with records broken on the way." },
-  { folder: "dennis-bergkamp", name: "Dennis Bergkamp", difficulty: "Very hard", topic: "Legends", answers: 16, about: "Ajax, Inter, Arsenal and the Netherlands." },
+  { folder: "ac-milan-history",       name: "AC Milan History",       difficulty: "Hard", topic: "Club football",    answers: 19, about: "Founders, European nights and legends, from 1899 to the 2022 title." },
+  { folder: "arsenal-history", name: "Arsenal History", difficulty: "Hard", topic: "Club football", answers: 17, about: "From Woolwich workers in 1886 to the Emirates." },
+  { folder: "bayern-munich-history", name: "Bayern Munich History", difficulty: "Hard", topic: "Club football", answers: 17, about: "From a Munich café in 1900 to eleven titles in a row." },
+  { folder: "manchester-united-history", art: "united", name: "Manchester United History", difficulty: "Hard", topic: "Club football", answers: 18, about: "From Newton Heath to the Treble and beyond." },
+  { folder: "harry-kane", name: "Harry Kane", difficulty: "Hard", topic: "Legends", answers: 17, about: "From Chingford to Munich, with records broken on the way." },
+  { folder: "dennis-bergkamp", name: "Dennis Bergkamp", difficulty: "Hard", topic: "Legends", answers: 16, about: "Ajax, Inter, Arsenal and the Netherlands." },
   { folder: "lionel-messi", name: "Lionel Messi", difficulty: "Hard", topic: "Legends", answers: 18, about: "From Rosario to Miami, with eight Ballon d'Ors on the way." },
   { folder: "cristiano-ronaldo", name: "Cristiano Ronaldo", difficulty: "Hard", topic: "Legends", answers: 18, about: "From Madeira to Riyadh, with records broken everywhere." },
   { folder: "diego-maradona", name: "Diego Maradona", difficulty: "Hard", topic: "Legends", answers: 17, about: "From Villa Fiorito to Naples and the 1986 World Cup." },
@@ -62,7 +62,7 @@ window.CROSSWORDS = [
   { folder: "ka-ac-milan-history", lang: "ka", twin: "ac-milan-history", name: "მილანის ისტორია", difficulty: "Hard", topic: "Club football", answers: 21, about: "იტალიის ერთ-ერთი ყველაზე ტიტულოვანი კლუბის ისტორია 1899 წლიდან." },
   { folder: "ka-georgia-national-team", lang: "ka", name: "საქართველოს ნაკრები", difficulty: "Hard", topic: "International", answers: 16, about: "საქართველოს ნაკრების მატჩები, მწვრთნელები და რეკორდები." },
   { folder: "evropis-chempionatebis-istoria", lang: "ka", name: "ევროპის ჩემპიონატების ისტორია", difficulty: "Hard", topic: "International", answers: 16, about: "ევროპის ჩემპიონატების ფინალები, გოლები და გმირები 1960-2021 წლებში." },
-  { folder: "ka-champions-league-2010s", lang: "ka", twin: "champions-league-2010s", art: "ucl2010s", name: "ჩემპიონთა ლიგა: 2010-იანები", difficulty: "Very hard", topic: "Champions League", answers: 21, about: "ჩემპიონთა ლიგის ფინალები და სენსაციები 2010-2019 წლებში." },
+  { folder: "ka-champions-league-2010s", lang: "ka", twin: "champions-league-2010s", art: "ucl2010s", name: "ჩემპიონთა ლიგა: 2010-იანები", difficulty: "Hard", topic: "Champions League", answers: 21, about: "ჩემპიონთა ლიგის ფინალები და სენსაციები 2010-2019 წლებში." },
   { folder: "ka-champions-league-2000s", lang: "ka", twin: "champions-league-2000s", name: "ჩემპიონთა ლიგა: 2000-იანები", difficulty: "Hard", topic: "Champions League", answers: 17, about: "ჩემპიონთა ლიგის ისტორია. 2000-2009 წლები." },
   { folder: "ka-transfers-1990s", lang: "ka", twin: "transfers-1990s", name: "ტრანსფერები 1990-იანებში", difficulty: "Hard", topic: "Club football", answers: 20, about: "ტრანსფერების ისტორია. 1990-1999 წლები." },
   { folder: "transferebi-2000s", lang: "ka", twin: "transfers-2000s", name: "ტრანსფერები 2000-იანებში", difficulty: "Hard", topic: "Club football", answers: 19, about: "ტრანსფერების ისტორია. 2000-იანები." },
@@ -77,6 +77,6 @@ window.CROSSWORDS = [
   { folder: "ka-world-cup-2022", lang: "ka", name: "მსოფლიო ჩემპიონატი 2022", difficulty: "Medium", topic: "International", answers: 17, about: "2022 წლის მსოფლიო ჩემპიონატის ისტორია" },
   { folder: "ka-world-stadiums", lang: "ka", name: "მსოფლიოს სტადიონები", difficulty: "Medium", topic: "Club football", answers: 15, about: "მსოფლიოს ცნობილი სტადიონები და მათი ისტორია." },
   { folder: "ka-top-scorers", lang: "ka", name: "ბომბარდირები", difficulty: "Medium", topic: "Legends", answers: 16, about: "ფეხბურთის საუკეთესო ბომბარდირები და მათი რეკორდები." },
-  { folder: "ka-world-cup-history", lang: "ka", name: "მსოფლიო ჩემპიონატების ისტორია", difficulty: "Very hard", topic: "International", answers: 16, about: "მსოფლიო ჩემპიონატების ისტორია 1930 წლიდან 1998 წლამდე." },
+  { folder: "ka-world-cup-history", lang: "ka", name: "მსოფლიო ჩემპიონატების ისტორია", difficulty: "Hard", topic: "International", answers: 16, about: "მსოფლიო ჩემპიონატების ისტორია 1930 წლიდან 1998 წლამდე." },
   { folder: "msoflio-chempionatis-maspindzlebi", lang: "ka", twin: "world-cup-hosts", name: "მსოფლიო ჩემპიონატის მასპინძლები", difficulty: "Medium", topic: "International", answers: 14, about: "მსოფლიო ჩემპიონატის მასპინძელი ქვეყნები." },
 ];

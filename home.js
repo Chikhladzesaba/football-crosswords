@@ -22,7 +22,7 @@
     count: (a, b) => (a === b ? `${b} crosswords` : `${a} of ${b} crosswords`),
   };
   const say = (v) => T[v] || v; // filter and level words in the page's language
-  const LEVELS = ["Easy", "Medium", "Hard", "Very hard"];
+  const LEVELS = ["Easy", "Medium", "Hard"];
   const TOPICS = ["International", "Champions League", "Club football", "Legends"];
   const chosen = { difficulty: "All", topic: "All", status: "All" };
 
@@ -207,7 +207,7 @@
   function dailyCard() {
     const d = new Date(), iso = d.toLocaleDateString("en-CA"), id = (KA ? "ka-daily-" : "daily-") + iso;
     if (KA && iso > "2027-02-28") return; // the Georgian Daily is generated up to this date (tools/build_daily.py ka)
-    const level = ["Very hard", "Easy", "Easy", "Medium", "Medium", "Hard", "Hard"][d.getDay()]; // same rule as tools/build_daily.py
+    const level = ["Hard", "Easy", "Easy", "Medium", "Medium", "Hard", "Hard"][d.getDay()]; // same rule as tools/build_daily.py
     const a = document.createElement("a");
     a.className = "daily-card"; a.href = KA ? "/dgis-krosvordi/" : "/daily/";
     const kicker = document.createElement("span"); kicker.className = "kicker";

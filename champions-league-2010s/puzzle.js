@@ -2,7 +2,7 @@
 window.PUZZLE = {
   "id": "champions-league-2010s",
   "title": "Champions League <em>2010s</em>",
-  "intro": "Finals, comebacks and collapses from 2010 to 2019. Very hard. Tap a square to start; tap it again to switch between across and down.",
+  "intro": "Finals, comebacks and collapses from 2010 to 2019. Hard. Tap a square to start; tap it again to switch between across and down.",
   "note": "Unofficial fan game, not affiliated with UEFA. Names are written without accents or spaces.",
   "rows": 15,
   "cols": 15,

@@ -2,7 +2,7 @@
 window.PUZZLE = {
   "id": "bayern-munich-history",
   "title": "Bayern Munich <em>History</em>",
-  "intro": "From a Munich café in 1900 to eleven titles in a row. Very hard. Tap a square to start; tap it again to switch between across and down.",
+  "intro": "From a Munich café in 1900 to eleven titles in a row. Hard. Tap a square to start; tap it again to switch between across and down.",
   "note": "Unofficial fan game, not affiliated with FC Bayern. Names are written without accents or spaces.",
   "rows": 15,
   "cols": 15,

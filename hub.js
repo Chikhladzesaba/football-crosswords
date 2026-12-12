@@ -29,7 +29,7 @@
     t5: { ucl: "Champions League", leagues: "Domestic leagues", wc: "World Cup", pl: "Premier League", laliga: "La Liga", seriea: "Serie A", bundesliga: "Bundesliga" },
     sc: { legends: "Legends", active: "Active players" }, players: (n) => n + " players", lists: (n) => n + (n === 1 ? " list" : " lists"), xw: (n) => n + (n === 1 ? " crossword" : " crosswords"),
     about: {
-      crosswords: "From Easy to Very hard: the World Cup, the Champions League, clubs and legends.",
+      crosswords: "From Easy to Hard: the World Cup, the Champions League, clubs and legends.",
       top5: "Guess the record holders, top scorers and leaders in a football Top 5.",
       scramble: "Mixed-up letters, one footballer. Put them back in order.",
       wordsearch: "Find the footballers, coaches, clubs and other words hidden in the grid.",

@@ -2,7 +2,7 @@
 window.PUZZLE = {
   "id": "ac-milan-history",
   "title": "AC Milan <em>History</em>",
-  "intro": "From an Englishman's club in 1899 to the Scudetto of 2022. Very hard. Tap a square to start; tap it again to switch between across and down.",
+  "intro": "From an Englishman's club in 1899 to the Scudetto of 2022. Hard. Tap a square to start; tap it again to switch between across and down.",
   "note": "Unofficial fan game, not affiliated with AC Milan. Names are written without accents or spaces.",
   "rows": 15,
   "cols": 15,

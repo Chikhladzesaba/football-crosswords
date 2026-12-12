@@ -8,7 +8,7 @@ Writes  daily/YYYY-MM.js  (English) or dgis-krosvordi/YYYY-MM.js  (Georgian), on
         the page next to them loads the month it needs
 
 How a day is picked:
-  - Difficulty follows the weekday: Mon/Tue Easy, Wed/Thu Medium, Fri/Sat Hard, Sun Very hard.
+  - Difficulty follows the weekday: Mon/Tue Easy, Wed/Thu Medium, Fri/Sat/Sun Hard.
   - Clues come from that difficulty, least recently used first.
   - English: each clue starts with the crossword it comes from ("Lionel Messi: ..."), so "he" and "the club" make sense.
   - No answer twice in one day, and no clue may contain another answer of the same day
@@ -25,17 +25,17 @@ LANG = sys.argv[1] if len(sys.argv) > 1 else "en"
 OUT = ROOT / ("daily" if LANG == "en" else "dgis-krosvordi")
 # Georgian has its own 150 clues (tools/daily-clues-ka.txt), so its Daily is built for a shorter time. Raise LAST when more clues are added.
 FIRST, LAST = (date(2026, 11, 11), date(2027, 12, 31)) if LANG == "en" else (date(2026, 11, 16), date(2027, 2, 28))
-LEVEL = {0: "Easy", 1: "Easy", 2: "Medium", 3: "Medium", 4: "Hard", 5: "Hard", 6: "Very hard"}  # Monday = 0
-SIZE = {"Easy": 8, "Medium": 9, "Hard": 10, "Very hard": 10}
+LEVEL = {0: "Easy", 1: "Easy", 2: "Medium", 3: "Medium", 4: "Hard", 5: "Hard", 6: "Hard"}  # Monday = 0
+SIZE = {"Easy": 8, "Medium": 9, "Hard": 10}
 MAXCOLS, MAXROWS = 11, 11
-# Which levels feed a day. Georgian has few Easy and Very hard clues, so those days also take the next level (own level first).
-FEED = {"Easy": ("Easy", "Medium"), "Very hard": ("Very hard", "Hard")} if LANG == "ka" else {}
+# Which levels feed a day. Georgian has few Easy clues, so Easy days also take the next level (own level first).
+FEED = {"Easy": ("Easy", "Medium")} if LANG == "ka" else {}
 
 # ---- the pool ----
 POOL = []
 field = lambda b, k: (re.search(k + r':\s*"([^"]*)"', b) or [None, None])[1]
 if LANG == "ka":
-    # the Daily's own Georgian clues, sorted under "## Easy", "## Medium", "## Hard", "## Very hard"
+    # the Daily's own Georgian clues, sorted under "## Easy", "## Medium", "## Hard"
     level = "Medium"
     for line in (ROOT / "tools" / "daily-clues-ka.txt").read_text(encoding="utf-8").splitlines():
         line = line.strip()

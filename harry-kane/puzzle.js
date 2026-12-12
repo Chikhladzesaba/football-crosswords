@@ -2,7 +2,7 @@
 window.PUZZLE = {
   "id": "harry-kane",
   "title": "Harry <em>Kane</em>",
-  "intro": "From Chingford to Munich, with records broken on the way. Very hard. Tap a square to start; tap it again to switch between across and down.",
+  "intro": "From Chingford to Munich, with records broken on the way. Hard. Tap a square to start; tap it again to switch between across and down.",
   "note": "Unofficial fan game. Names are written without accents or spaces.",
   "rows": 15,
   "cols": 15,
