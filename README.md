@@ -10,7 +10,7 @@ I love playing football games, and a short puzzle is one of the most fun ways to
 
 ## Games
 
-- **Crosswords:** almost 70 puzzles (English and Georgian) with filters for difficulty (Easy, Medium, Hard, Very hard) and topic: International, Champions League, Club football and Legends. There is also a Daily crossword.
+- **Crosswords:** almost 70 puzzles (English and Georgian) with filters for difficulty (Easy, Medium, Hard) and topic: International, Champions League, Club football and Legends. There is also a Daily crossword.
 - **Name Scramble:** unscramble the names of football players and clubs.
 - **Top 5:** guess the top five of a football list, such as top scorers or title winners.
 - **Word Search** (in Georgian: "სკაუტი"): find football words hidden in the grid.

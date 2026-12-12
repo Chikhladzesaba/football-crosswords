@@ -1,5 +1,5 @@
 title: Dennis <em>Bergkamp</em>
-intro: Ajax, Inter, Arsenal and the Netherlands: the career of the Iceman. Very hard. Tap a square to start; tap it again to switch between across and down.
+intro: Ajax, Inter, Arsenal and the Netherlands: the career of the Iceman. Hard. Tap a square to start; tap it again to switch between across and down.
 note: Unofficial fan game. Names are written without accents or spaces.
 maxcols: 15
 maxrows: 15

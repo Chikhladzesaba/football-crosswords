@@ -2,7 +2,7 @@
 window.PUZZLE = {
   "id": "arsenal-history",
   "title": "Arsenal <em>History</em>",
-  "intro": "From Woolwich workers in 1886 to the Emirates. Very hard. Tap a square to start; tap it again to switch between across and down.",
+  "intro": "From Woolwich workers in 1886 to the Emirates. Hard. Tap a square to start; tap it again to switch between across and down.",
   "note": "Unofficial fan game, not affiliated with Arsenal. Names are written without accents or spaces.",
   "rows": 15,
   "cols": 15,

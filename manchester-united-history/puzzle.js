@@ -2,7 +2,7 @@
 window.PUZZLE = {
   "id": "manchester-united-history",
   "title": "Manchester United <em>History</em>",
-  "intro": "From railway workers in 1878 to the Treble and beyond. Very hard. Tap a square to start; tap it again to switch between across and down.",
+  "intro": "From railway workers in 1878 to the Treble and beyond. Hard. Tap a square to start; tap it again to switch between across and down.",
   "note": "Unofficial fan game, not affiliated with Manchester United. Names are written without accents or spaces.",
   "rows": 15,
   "cols": 15,
