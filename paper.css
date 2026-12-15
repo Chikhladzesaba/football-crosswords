@@ -1185,8 +1185,9 @@ html[data-skin] body :is(.games-nav, .kp-menu-nav) a[data-game="crosswords"] { -
 html[data-skin] body :is(.games-nav, .kp-menu-nav) a[data-game="top5"] { --nav-fill: #0059FF; }
 html[data-skin] body :is(.games-nav, .kp-menu-nav) a[data-game="scramble"] { --nav-fill: #BBBEFF; }
 html[data-skin] body :is(.games-nav, .kp-menu-nav) a[data-game="wordsearch"] { --nav-fill: #FF6929; }
-html[data-skin] body :is(.games-nav, .kp-menu-nav) a:is([data-game="crosswords"], [data-game="top5"], [data-game="scramble"], [data-game="wordsearch"])[aria-current="page"][data-game][data-game] { background: var(--nav-fill) !important; color: #1c1a17 !important; border: 1.5px solid var(--nav-fill) !important; border-radius: 6px !important; font-weight: 700; }
-html[data-skin] body :is(.games-nav, .kp-menu-nav) a:is([data-game="crosswords"], [data-game="top5"], [data-game="scramble"], [data-game="wordsearch"])[aria-current="page"][data-game][data-game] :is(span, svg, .ico) { color: #1c1a17 !important; background: none !important; }
+html[data-skin] body :is(.games-nav, .kp-menu-nav) a[data-game="kvadrati"] { --nav-fill: #D5F577; }
+html[data-skin] body :is(.games-nav, .kp-menu-nav) a:is([data-game="crosswords"], [data-game="top5"], [data-game="scramble"], [data-game="wordsearch"], [data-game="kvadrati"])[aria-current="page"][data-game][data-game] { background: var(--nav-fill) !important; color: #1c1a17 !important; border: 1.5px solid var(--nav-fill) !important; border-radius: 6px !important; font-weight: 700; }
+html[data-skin] body :is(.games-nav, .kp-menu-nav) a:is([data-game="crosswords"], [data-game="top5"], [data-game="scramble"], [data-game="wordsearch"], [data-game="kvadrati"])[aria-current="page"][data-game][data-game] :is(span, svg, .ico) { color: #1c1a17 !important; background: none !important; }
 @media (min-width: 641px) { html[data-skin][data-game] body .games-nav a { min-height: 46px; box-sizing: border-box; align-items: center; } }
 
 /* Preview: green labels without outline on crossword cards */
@@ -1208,6 +1209,7 @@ html[data-skin][data-game][data-game][data-game][data-game] body :is(.hub .topic
 html[data-skin] body :is(.games-nav, .kp-menu-nav) a[data-game="all"] { --nav-fill: #F3F8EB; }
 html[data-skin][data-game][data-game] body :is(.games-nav, .kp-menu-nav) a[data-game][data-game] { border-radius: 999px !important; }
 html[data-skin][data-game][data-game] body .games-nav a[data-game][data-game] { padding-left: 18px; padding-right: 18px; transition: background-color .15s; }
+@media (min-width: 641px) and (max-width: 899px) { html[data-skin][data-game][data-game] body .games-nav a[data-game][data-game] { padding-left: 10px; padding-right: 10px; } } /* 6 menu items (კვადრატი added 15 Dec): narrower side padding so the menu stays one row on tablets */
 html[data-skin][data-game][data-game] body :is(.games-nav, .kp-menu-nav) a[data-game][data-game][aria-current="page"] { background: var(--nav-fill) !important; color: #1c1a17 !important; border-color: var(--nav-fill) !important; }
 html[data-skin][data-game][data-game] body :is(.games-nav, .kp-menu-nav) a[data-game][data-game][aria-current="page"] :is(span, svg, .ico) { color: #1c1a17 !important; background: none !important; }
 html[data-skin][data-game][data-game] body .games-nav a[data-game="all"][aria-current="page"] { font-weight: 700; }
@@ -1785,6 +1787,7 @@ html[data-skin] body :is(.games-nav, .kp-menu-nav) a[data-game="crosswords"] { -
 html[data-skin] body :is(.games-nav, .kp-menu-nav) a[data-game="top5"] { --nav-ink: #BBBEFF; }
 html[data-skin] body :is(.games-nav, .kp-menu-nav) a[data-game="scramble"] { --nav-ink: #0059FF; }
 html[data-skin] body :is(.games-nav, .kp-menu-nav) a[data-game="wordsearch"] { --nav-ink: #D5F577; }
+html[data-skin] body :is(.games-nav, .kp-menu-nav) a[data-game="kvadrati"] { --nav-ink: #FF6929; }
 @media (min-width: 641px) and (hover: hover) { html[data-skin][data-game][data-game][data-game][data-game][data-game][data-game][data-game] body :is(.games-nav, .kp-menu-nav) a[data-game][data-game][data-game][data-game]:hover, html[data-skin][data-game][data-game][data-game][data-game][data-game][data-game][data-game] body :is(.games-nav, .kp-menu-nav) a[data-game][data-game][data-game][data-game]:hover :is(span, svg, .ico, svg path) { color: var(--nav-ink) !important; } }
 /* Selected "All" item: green text and icon all the time (6 Dec) */
 html[data-skin][data-game][data-game][data-game][data-game][data-game][data-game][data-game][data-game] body :is(.games-nav, .kp-menu-nav) a[data-game="all"][aria-current="page"][data-game][data-game][data-game],
