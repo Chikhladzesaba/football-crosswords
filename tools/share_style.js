@@ -30,6 +30,7 @@ const THEMES = {
   top5: { bg: "#0059FF", fg: LIME, logo: "puzzles-logo-card-top5.svg", card: "top5" },
   scramble: { bg: "#BBBEFF", fg: "#0059FF", logo: "puzzles-logo-card-scramble.svg", card: "scramble" },
   wordsearch: { bg: "#FF6929", fg: LIME, logo: "puzzles-logo-card-wordsearch.svg", card: "wordsearch" },
+  kvadrati: { bg: LIME, fg: "#FF6929", logo: "puzzles-logo-card-kvadrati.svg" }, // კვადრატი / Rondo (15 Dec): lime + orange like its logo card; the picture is kvadratiArt below
 };
 const svgUri = (f) => "data:image/svg+xml;base64," + fs.readFileSync(path.join(ROOT, f)).toString("base64");
 
@@ -156,6 +157,18 @@ async function siteArt(browser) {
   return out;
 }
 
+// კვადრატი / Rondo: a 3x3 sliding board, white letter tiles on an off-white board, the last cell empty (15 Dec)
+function kvadratiArt(word) {
+  const ch = [...word], f = letterFont(word), t = 104, gap = 12, pad = 22, W = pad * 2 + t * 3 + gap * 2;
+  let o = `<rect x="0" y="0" width="${W}" height="${W}" rx="26" fill="#F3F8EB" stroke="none"/>`;
+  ch.slice(0, 8).forEach((c, i) => {
+    const x = pad + (i % 3) * (t + gap), y = pad + Math.floor(i / 3) * (t + gap);
+    o += `<rect x="${x}" y="${y + 4}" width="${t}" height="${t}" rx="16" fill="${INK}" opacity=".14" stroke="none"/>`;
+    o += `<rect x="${x}" y="${y}" width="${t}" height="${t}" rx="16" fill="${i < 3 ? "#BBBEFF" : WHITE}" stroke="none"/>`;
+    o += `<text x="${x + t / 2}" y="${y + t / 2 + (isKa(c) ? 20 : 19)}" text-anchor="middle" font-size="56" stroke="none" fill="${INK}" style="font-family:${f}">${c}</text>`;
+  });
+  return `<svg width="${W}" height="${W}" viewBox="0 0 ${W} ${W}">${o}</svg>`;
+}
 // the four game drawings in a 2x2 grid (All pages)
 // the four game cards of the home page (img/cards/*.svg on their game colour), 2 x 2
 function allArt() {
@@ -221,4 +234,4 @@ async function render(browser, spec, out) {
 }
 const page_ = page;
 
-module.exports = { ROOT, PAPER, INK, GREY, WHITE, BEIGE, LIME, GREEN, isKa, page, render, siteArt, top5Art, scrambleArt, wordsearchArt, gridArt, allArt, heroArt, cardArt };
+module.exports = { ROOT, PAPER, INK, GREY, WHITE, BEIGE, LIME, GREEN, isKa, page, render, siteArt, top5Art, scrambleArt, wordsearchArt, kvadratiArt, gridArt, allArt, heroArt, cardArt };

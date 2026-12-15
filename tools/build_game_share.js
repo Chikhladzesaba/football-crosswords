@@ -1,10 +1,11 @@
-// Share images (1200x630) for the All pages and the three other games (Top 5, Scramble, Word Search), EN + KA.
+// Share images (1200x630) for the All pages and the other games (Top 5, Scramble, Word Search, კვადრატი), EN + KA.
 // Each game image shows that game's card from the home page (8 Dec). They all use the style defined in tools/share_style.js (the only place that decides how an image looks).
 // Run from the repo root:  node tools/build_game_share.js
 // Writes: share.png, ka/share.png                                     (the All pages)
 //         top5/share.png, gamoicani-top5/share.png
 //         scramble/share.png, gamoicani-pekhburtelebis-gvarebi/share.png
 //         wordsearch/share.png, skauti/share.png
+//         rondo/share.png, kvadrati/share.png (კვადრატი, 15 Dec)
 // The Crosswords home images and all crossword puzzle images are made by tools/build_share.js.
 const path = require("path");
 const { chromium } = require("playwright");
@@ -27,6 +28,8 @@ const ROWS_KA = ["მესიბკ", "რალოზდ", "უგოტნა
     { out: "gamoicani-pekhburtelebis-gvarebi/share.png", title: ["დალაგობანა"], art: "", theme: "scramble" },
     { out: "wordsearch/share.png", title: ["Word", "Search"], art: "", theme: "wordsearch" },
     { out: "skauti/share.png", title: ["სკაუტი"], art: "", theme: "wordsearch" },
+    { out: "rondo/share.png", title: ["Rondo"], art: S.kvadratiArt("FOOTBALL"), theme: "kvadrati" },
+    { out: "kvadrati/share.png", title: ["კვადრატი"], art: S.kvadratiArt("ფეხბურთი"), theme: "kvadrati" },
   ];
   const only = process.argv[2] === "--out" ? process.argv[3] : null; // optional: write the files into another folder (for checking)
   for (const g of GAMES) {
