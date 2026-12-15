@@ -2275,3 +2275,20 @@ html[data-skin][data-game][data-game][data-game][data-game][data-game][data-game
 html[data-skin] body.phone-play #crossword > main > .kp-fb-game svg { width: 18px; height: 18px; color: #058D69; display: block; }
 html[data-skin] body.phone-play #crossword > main > .kp-fb-game .ico { display: flex; }
 html[data-skin][data-game][data-game][data-game][data-game][data-game][data-game][data-game][data-game] body.phone-play.hide-top:has(#crossword) #crossword > main > .kp-fb-game { height: 0 !important; padding: 0 !important; overflow: hidden !important; opacity: 0; pointer-events: none; }
+
+/* 16 Dec: Kvadrati (Rondo) section on the home page: one lime panel with two boards growing in size (hub.js kvBoard) */
+html[data-skin] .hub .kv-home-row { display: flex; align-items: flex-end; justify-content: space-around; gap: 12px; background: #D5F577; border-radius: 8px; padding: 32px 24px 22px; margin-top: 4px; }
+html[data-skin] .hub .kv-home-b { display: flex; flex-direction: column; align-items: center; gap: 12px; text-decoration: none; color: #1C1A17; min-width: 44px; transition: transform .15s; }
+html[data-skin] .hub .kv-home-art { display: block; }
+html[data-skin] .hub .kv-home-art svg { display: block; width: 100%; height: 100%; }
+html[data-skin] .hub .kv-home-b.n3 .kv-home-art { width: 104px; height: 104px; }
+html[data-skin] .hub .kv-home-b.n5 .kv-home-art { width: 160px; height: 160px; }
+html[data-skin] .hub .kv-home-l { font-weight: 700; font-size: 18px; font-family: var(--display, inherit); }
+@media (hover: hover) and (min-width: 641px) { html[data-skin] .hub .kv-home-b:hover { transform: translateY(-6px) rotate(-3deg); } }
+@media (max-width: 640px) {
+  html[data-skin] .hub .kv-home-row { padding: 22px 12px 16px; gap: 6px; }
+  html[data-skin] .hub .kv-home-b.n3 .kv-home-art { width: 64px; height: 64px; }
+  html[data-skin] .hub .kv-home-b.n5 .kv-home-art { width: 100px; height: 100px; }
+  html[data-skin] .hub .kv-home-l { font-size: 15px; }
+}
+html[data-skin][data-game][data-game][data-game][data-game][data-game][data-game][data-game] body main.home.hub section.topic-group[data-game="kvadrati"] h2 .kp-spot.hub-ico.hub-ico { color: #FF6929 !important; }
