@@ -2292,3 +2292,6 @@ html[data-skin] .hub .kv-home-l { font-weight: 700; font-size: 18px; font-family
   html[data-skin] .hub .kv-home-l { font-size: 15px; }
 }
 html[data-skin][data-game][data-game][data-game][data-game][data-game][data-game][data-game] body main.home.hub section.topic-group[data-game="kvadrati"] h2 .kp-spot.hub-ico.hub-ico { color: #FF6929 !important; }
+
+/* Desktop clue box: the Across/Down tab row must keep its full height. The clue list below it is long and the side column is a fixed-height flex column, so without this the tab row was squeezed (to about 34px) and the list slid over the tab names. */
+html[data-skin][data-game] body .side .clue-tabs { flex-shrink: 0; }
