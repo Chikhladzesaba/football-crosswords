@@ -1,0 +1,160 @@
+# The English Daily's own clues. One line: ANSWER | clue
+# Each clue must make sense on its own (no "he" or "the club" without a name). Level by heading: ## Easy, ## Medium, ## Hard.
+# After adding or changing a clue: python3 tools/build_daily.py
+# An answer can appear twice, with a different clue.
+
+## Easy
+CELTIC | Scottish club that in 1967 became the first British winner of the European Cup.
+BERGKAMP | Arsenal's Dutch magician whose fear of flying meant he often travelled to European away games by car or train.
+CLASICO | The name for every match between Real Madrid and Barcelona.
+MARSEILLE | The first French club to win the Champions League.
+DELPIERO | Juve's No. 10 and captain who stayed when the club was sent down to Serie B in 2006.
+BLACKBURN | Small Lancashire club that pipped Manchester United to the Premier League title in 1995.
+LIVERPOOL | This club won its first Premier League title in 2020.
+PORTO | Portuguese city that hosted the 2021 Champions League final after it was moved from Istanbul.
+URUGUAY | Won the first World Cup at home in 1930, then stunned Brazil at the Maracanã in 1950 to win a second.
+OLDFIRM | The name of the Glasgow derby between Celtic and Rangers.
+BAGGIO | Italy's star whose goals carried the team to the 1994 World Cup final, where he missed the deciding penalty in the shootout.
+BARCELONA | Catalan club with five Champions League titles and the motto "More than a club".
+PELE | The only player to win the World Cup three times.
+MARADONA | Argentine who brought Napoli their first two league titles. After his death, the club's stadium was named after him.
+NEYMAR | Joined PSG just months after scoring twice against them in a 6-1 comeback.
+ROONEY | Scored a hat-trick against Fenerbahçe on his Manchester United debut.
+RIVALDO | In 2001 his last-day hat-trick against Valencia, finished with a late bicycle kick, sent Barcelona into the Champions League.
+WENGER | "Arsène Who?" asked a London paper when he arrived from Japan in 1996. In 2003-04 his team won the league without losing a game.
+LEICESTER | Bookmakers had this English club at 5000-1 before the season they became champions.
+
+## Medium
+PEPE | Former Real Madrid defender who became the oldest player in Euro history when he played at Euro 2024, aged 41.
+ANCELOTTI | The coach who has won the league in all five of Europe's top leagues.
+ROSARIO | Argentine city where Lionel Messi was born and played as a boy for Newell's Old Boys.
+EUSEBIO | Mozambique-born Benfica legend who won the 1965 Ballon d'Or.
+BECKENBAUER | Germany's "Kaiser", who won the World Cup as captain and then as coach.
+PLATINI | French midfielder who scored nine goals at Euro 1984.
+PAISLEY | Bill Shankly's successor at Liverpool, who won the European Cup three times.
+MOURINHO | Portuguese coach who sprinted down the Old Trafford touchline in celebration in 2004.
+SALAH | Liverpool's "Egyptian King", who scored 32 Premier League goals in 2017-18.
+BEST | Manchester United's "Fifth Beatle" from Northern Ireland, winner of the 1968 Ballon d'Or.
+CHARLTON | United legend who survived the 1958 Munich air crash and won the World Cup with England in 1966.
+FOWLER | Liverpool's homegrown striker, known on the Kop simply as "God".
+LUSAIL | Qatari stadium where Messi finally lifted the World Cup in the 2022 final.
+MULLER | German goal machine who scored the winner in the 1974 World Cup final.
+GUTTMANN | Hungarian coach who left Benfica in 1962 saying they would not be European champions for a hundred years. They have lost eight European finals since.
+ENGLAND | Won the World Cup at home in 1966, with a Geoff Hurst hat-trick in the final.
+CAMPNOU | Barcelona's home since 1957 and the biggest stadium in Europe.
+PUYOL | Barcelona's long-haired captain who headed the winner against Germany in the 2010 World Cup semi-final.
+BENITEZ | Spanish coach who won La Liga twice with Valencia and the 2005 Champions League with Liverpool.
+KLOPP | German coach who ended Liverpool's 30-year wait to be champions of England.
+RONALDINHO | Brazilian magician who was applauded even by Real Madrid fans at the Bernabéu in 2005.
+SOLSKJAER | Norwegian striker who came off the bench in the 1999 Champions League final and scored United's winner against Bayern in stoppage time.
+ANTONELA | First name of Lionel Messi's wife, whom he first met as a boy in Rosario.
+KROOS | German midfielder who won the Champions League six times and retired after Euro 2024.
+MIKAUTADZE | Georgian striker who scored in all three of his country's group games at Euro 2024.
+BOUNOU | Morocco goalkeeper who saved two penalties in the shootout against Spain in the 2022 World Cup last 16.
+PAPIN | Marseille striker who was top scorer in the French league five seasons in a row.
+HAPPEL | Austrian coach who won the European Cup with two different clubs, Feyenoord and Hamburg.
+ARGENTINA | Hosted the 1978 World Cup and won it.
+BALE | Welsh forward who came off the bench in the 2018 Champions League final and scored a bicycle kick three minutes later.
+BENZEMA | French striker who won the Ballon d'Or at 34.
+GIGGS | Won the Premier League 13 times, a record that still stands.
+MBAPPE | Has scored more goals in World Cup finals than any other player.
+YASHIN | The only goalkeeper to win the Ballon d'Or.
+YAMAL | The youngest goalscorer in Euro history.
+INIESTA | Midfielder who scored the winner in the 2010 World Cup final.
+CANNAVARO | Italian defender who won the 2006 Ballon d'Or after captaining his country to the world title.
+KLOSE | German striker who scored his 16th World Cup goal in the 7-1 against Brazil in 2014.
+CRUYFF | Dutch legend whose name was given to one of football's most famous turns.
+LEWANDOWSKI | Polish striker who came on at half-time for Bayern in 2015 and scored five against Wolfsburg in nine minutes.
+MARTINEZ | Argentina goalkeeper who saved from Kolo Muani at the very end of the 2022 World Cup final, then stopped Coman's penalty in the shootout.
+MESSI | Argentine whose solo goal against Getafe in 2007 reminded everyone of Maradona's in 1986.
+CRISTIANO | Sporting's 18-year-old winger who tormented United's defenders in a 2003 friendly so badly that the players urged Ferguson to sign him.
+MODRIC | Named the worst signing of the La Liga season by a Spanish newspaper poll in 2012. Six years later he won the Ballon d'Or.
+PUSKAS | Arrived at Real Madrid aged 31 and overweight after a ban, then scored four goals in a European Cup final two years later.
+GERRARD | The only player to score in all four finals: FA Cup, League Cup, UEFA Cup and Champions League.
+RAMOS | This Spanish defender has more red cards than anyone in La Liga history.
+ALISSON | The first goalkeeper in Liverpool's history to score in a competitive match.
+STOICHKOV | Scored six goals at the 1994 World Cup and took Bulgaria to the semi-finals.
+SEEDORF | The only player to win the Champions League with three different clubs: Ajax, Real Madrid and Milan.
+FIGO | Florentino Pérez promised before the club election that if he failed to bring this player from Barcelona, he would pay members' season tickets himself.
+DISTEFANO | Kidnapped in Venezuela during a Real Madrid tour in 1963 and released a few days later.
+ZAGALLO | Won the World Cup four times: twice as a player, once as head coach and once as assistant. His lucky number was 13.
+POZZO | The only coach to win the World Cup twice. Between the two titles he also won Olympic gold with Italy in 1936.
+FERGUSON | Before joining United, he beat Real Madrid with Aberdeen in the 1983 Cup Winners' Cup final.
+SACCHI | Milan coach who never played professionally. His reply to critics: "You don't have to have been a horse to be a good jockey."
+CLOUGH | Lasted only 44 days at Leeds, then won the European Cup twice in a row with Nottingham Forest.
+BUSBY | Rebuilt Manchester United after the Munich air crash and won the European Cup in 1968.
+AKHALKATSI | The first president of the Georgian Football Federation.
+AZTECA | Mexico City stadium that has hosted two World Cup finals.
+MARACANA | Stadium where Pelé scored his "1000th" goal in 1969. People still argue whether it really was the thousandth.
+BOMBONERA | Boca's stadium, whose name means "chocolate box" in Spanish.
+ANFIELD | Liverpool's stadium.
+WEMBLEY | England became world champions here in 1966.
+NAPKIN | Sold at auction in 2024 for almost a million dollars because Messi's first agreement with Barcelona was written on it.
+JAPAN | At the 2022 World Cup this team beat two former world champions in its group.
+
+## Hard
+WEAH | The first African to win the Ballon d'Or, and later president of his country.
+SHEARER | English striker whose record of 260 Premier League goals still stands.
+LENTINI | Winger Milan bought from Torino in 1992 for a world record fee.
+MADEIRA | Portuguese island where Cristiano Ronaldo was born. Its airport now carries his name.
+PANENKA | A way of taking a penalty, named after a Czech player.
+MATERAZZI | Defender Zidane headbutted in the chest in the 2006 World Cup final.
+WIMBLEDON | The club 21-year-old Beckham scored against from his own half in 1996.
+INZAGHI | Milan striker who lived on the edge of offside.
+HAALAND | Norwegian striker who scored 36 Premier League goals in 2022-23.
+TREZEGUET | French striker who scored the golden goal winner in the Euro 2000 final.
+KAKA | Milan's Brazilian, who won the 2007 Ballon d'Or. For the next ten years only Messi and Ronaldo won it.
+BOSMAN | Belgian midfielder whose 1995 court case let him move for free after his contract with Liège ran out.
+RIJKAARD | Member of Milan's Dutch trio, alongside Gullit and Van Basten.
+BARESI | Milan captain whose No. 6 shirt nobody at the club wears any more.
+CAPELLO | Italian coach whose Milan won Serie A in 1991-92 without losing a single game.
+CHARISTEAS | Greek striker whose header beat hosts Portugal in the Euro 2004 final and gave Greece a shock title.
+DENMARK | Called up for Euro 1992 just ten days before the start, replacing Yugoslavia. Then beat Germany 2-0 in the final to become European champions.
+BIERHOFF | German who scored the first golden goal in history, in the Euro 96 final.
+EDER | Euro 2016 final hero who came off the bench and scored from distance against France in extra time to make Portugal European champions.
+METREVELI | Georgian who scored against Yugoslavia in the first ever Euro final, in 1960.
+MILANELLO | Milan's training ground, near Varese.
+GURULI | The first Georgian to play and score in France's top division.
+ANELKA | French striker who played for more than ten clubs, including Arsenal, Real Madrid and Chelsea.
+BROOKLYN | David Beckham's eldest son, named after a part of New York.
+FUNCHAL | Capital of Madeira and Cristiano Ronaldo's home town, which also has a museum dedicated to him.
+BERBATOV | Bulgarian striker who scored five goals in one game against Blackburn in 2010.
+DECO | Brazilian-born Portugal midfielder who won the Champions League with two clubs: Porto in 2004 and Barcelona in 2006.
+DONNARUMMA | Italy goalkeeper who saved two penalties against England in the Euro 2020 final at Wembley and was named player of the tournament.
+LIEDHOLM | Swede who was the "Li" of Milan's famous Gre-No-Li trio and later came back to coach the club.
+COURTOIS | Belgian goalkeeper who kept a clean sheet against Liverpool in the 2022 Champions League final and was named man of the match.
+GIRESSE | Platini's teammate in France's Euro 1984 winning side, who later coached Georgia in 2004-05.
+STAM | United's Dutch defender who won the league, the FA Cup and the Champions League in one season in 1999.
+JUVENTUS | Italy's most successful club, which won Serie A nine years in a row but has lost seven European Cup finals.
+HENRY | Arsenal's all-time top scorer, with 228 goals.
+DIDA | Milan's Brazilian goalkeeper who saved three Juventus penalties in the 2003 Champions League final.
+DUDEK | Liverpool's Polish goalkeeper who stopped Shevchenko three times in the 2005 Champions League final, the last one the deciding penalty.
+VANBASTEN | Won three Ballons d'Or but played his last game at 28 because of injury.
+ZIDANE | Frenchman who won the Champions League with Real Madrid as a player and as a coach.
+CANTONA | This French striker retired at 30 and became a film actor.
+MALDINI | Milan's legendary captain. The club retired his No. 3 shirt; only his sons may wear it.
+RONALDO | Brazil's "Phenomenon", who came back from terrible injuries and scored eight goals to win the 2002 World Cup.
+SHEVCHENKO | Took Ukraine to the World Cup quarter-finals as a player and to the Euro quarter-finals as a coach.
+SCHMEICHEL | The first goalkeeper to score in the Premier League.
+TERRY | Wore No. 26 at Chelsea and left the pitch in the 26th minute of his farewell game.
+SIU | The shout Cristiano Ronaldo uses to celebrate his goals.
+BUFFON | Goalkeeper who went to five World Cups and retired at 45.
+CASILLAS | Came off the bench aged 20 in the 2002 Champions League final and saved Real Madrid in the closing minutes.
+GULLIT | Dedicated his 1987 Ballon d'Or to Nelson Mandela, who was still in prison.
+TORRES | Rounded Valdés at the Camp Nou late on in 2012 and sent Chelsea into the Champions League final.
+KINKLADZE | Georgian midfielder who also played for Boca Juniors on loan before moving to England.
+KETSBAIA | Scored Georgia's first ever goal in a qualifying match.
+CHIVADZE | Georgia's head coach from 1993 to 1997.
+SHERIFF | Moldovan club that beat Real Madrid at the Bernabéu.
+LEVERKUSEN | In 2002 this club was close to three titles, but lost two finals and threw away the league in the last rounds.
+GREECE | Before becoming shock European champions, this team had never won a match at a major tournament.
+MANDZUKIC | Croatian striker who scored in two Champions League finals: for Bayern in 2013 and for Juventus in 2017.
+BATISTUTA | Fiorentina's Argentine striker, for whom fans even put up a bronze statue in Florence.
+CECH | Chelsea goalkeeper who always wore a helmet after a head injury.
+LEONIDAS | Brazilian striker who was top scorer at the 1938 World Cup.
+DROGBA | In the 2012 Champions League final he equalised in the 88th minute, then scored the deciding penalty.
+WIJNALDUM | Liverpool's Dutch midfielder who came off the bench in the 4-0 win over Barcelona in 2019 and scored twice in two minutes.
+ROSSI | Failed to score in his first four games at the 1982 World Cup, then hit a hat-trick against Brazil.
+ROBBEN | Everyone knew he would cut in from the right and shoot with his left, yet nobody could stop him.
+MILLA | The oldest goalscorer in World Cup history.
+ZOFF | The oldest player to win the World Cup.
