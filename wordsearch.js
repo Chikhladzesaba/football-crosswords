@@ -66,9 +66,9 @@
 
   root.innerHTML = `
     <main class="narrow">
-      <div class="page-head"><div class="ph-text"><h1>${TEXT.h1}</h1><p class="intro">${TEXT.intro}</p></div><div class="meta"><div class="ws-time ws-top"><span id="wsRecH"></span></div></div></div>
+      <div class="page-head"><div class="ph-text"><h1>${TEXT.h1}</h1><p class="intro">${TEXT.intro}</p></div><div class="meta"><div class="ws-time ws-cnt-top"><span id="wsCountTop"></span></div><div class="ws-time ws-top"><span id="wsRecH"></span></div></div></div>
       <div class="ws-game" id="wsGame">
-        <div class="ws-filter filters" id="wsFilter"><span class="ws-count"><span id="wsCount"></span><span class="ws-sep" aria-hidden="true">|</span><span id="wsTime" aria-label="${TEXT.ariaTime}">0:00</span></span></div>
+        <div class="ws-filter filters" id="wsFilter"><span class="ws-count"><span class="ws-cnt-bar" id="wsCount"></span><span class="ws-sep ws-cnt-bar" aria-hidden="true">|</span><span id="wsTime" aria-label="${TEXT.ariaTime}">0:00</span></span></div>
         <div class="ws-grid" id="wsGrid" role="grid" aria-label="${TEXT.ariaGrid}"></div>
         <p class="ws-msg" id="wsMsg" aria-live="polite"></p>
         <div class="ws-words" id="wsWords"></div>
@@ -304,7 +304,7 @@
       box.appendChild(g);
     }
   }
-  const drawCount = () => { $("wsCount").textContent = TEXT.found(found.filter(Boolean).length, placed.length); };
+  const drawCount = () => { $("wsCount").textContent = $("wsCountTop").textContent = TEXT.found(found.filter(Boolean).length, placed.length); };
   function say(t, kind) { const m = $("wsMsg"); m.textContent = t; m.className = "ws-msg" + (kind ? " " + kind : ""); }
 
   // ---- Selecting a word ----
