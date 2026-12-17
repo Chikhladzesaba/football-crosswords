@@ -34,7 +34,7 @@
   const root = new URL(".", document.currentScript.src).href; // folder that holds nav.js = the site root
   const first = location.pathname.split("/").filter(Boolean)[0] || "";
   const GAME_OF = { top5: "top5", "gamoicani-top5": "top5", scramble: "scramble", "gamoicani-pekhburtelebis-gvarebi": "scramble",
-    wordsearch: "wordsearch", "skauti": "wordsearch", kvadrati: "kvadrati", rondo: "kvadrati" }; // კვადრატი / Rondo: live since 15 Dec, in the menu since 15 Dec (not on the home page yet)
+    wordsearch: "wordsearch", "skauti": "wordsearch", kvadrati: "kvadrati", rondo: "kvadrati", dribling: "dribbling", dribble: "dribbling" }; // კვადრატი / Rondo: live since 15 Dec, in the menu since 15 Dec (not on the home page yet)
   const seg = location.pathname.split("/").filter(Boolean);
   const isAllPage = seg.length === 0 || (seg.length === 1 && (first === "en" || first === "ka")); // the front pages: / (Georgian), /en/ (English) and /ka/ (forwards to /)
   const cur = isAllPage ? "all" : (GAME_OF[first] || "crosswords"); // every other folder is a crossword (or the crosswords home pages /crosswords/ and /ka/crosswords/)
@@ -66,17 +66,17 @@
   document.body.insertBefore(nav, document.body.firstChild);
 
   // Language switch + (on phones) the small top bar with the brand name. The switch goes to the same game in the other language.
-  const ALT = KA ? { all: "en/", crosswords: "crosswords/", top5: "top5/", scramble: "scramble/", wordsearch: "wordsearch/", kvadrati: "rondo/" }
-                 : { all: "", crosswords: "ka/crosswords/", top5: "gamoicani-top5/", scramble: "gamoicani-pekhburtelebis-gvarebi/", wordsearch: "skauti/", kvadrati: "kvadrati/" };
+  const ALT = KA ? { all: "en/", crosswords: "crosswords/", top5: "top5/", scramble: "scramble/", wordsearch: "wordsearch/", kvadrati: "rondo/", dribbling: "dribble/" }
+                 : { all: "", crosswords: "ka/crosswords/", top5: "gamoicani-top5/", scramble: "gamoicani-pekhburtelebis-gvarebi/", wordsearch: "skauti/", kvadrati: "kvadrati/", dribbling: "dribling/" };
   const alt = root + (document.documentElement.dataset.alt != null ? document.documentElement.dataset.alt : ALT[cur]); // info pages say where their other-language version is (data-alt)
   const LANG = KA ? '<a href="' + alt + '" hreflang="en" lang="en" title="English">ENG</a><span class="sep">|</span><span aria-current="true">ქა</span>'
                   : '<span aria-current="true">Eng</span><span class="sep">|</span><a href="' + alt + '" hreflang="ka" lang="ka" title="ქართული">Geo</a>';
   const top = document.createElement("div");
   top.className = "topbar";
-  top.innerHTML = '<a class="brand" href="' + root + (KA ? "" : "en/") + '"><img class="kp-logo kp-logo-card" src="/puzzles-logo-card' + ({ crosswords: "-crosswords", top5: "-top5", scramble: "-scramble", wordsearch: "-wordsearch", kvadrati: "-kvadrati" }[document.documentElement.dataset.page === "info" ? "" : document.documentElement.dataset.game] || "") + '.svg?v=2" alt="Puzzles.ge" width="149" height="113"></a><span class="top-right"><span class="pill-slot"></span><nav class="lang-switch" aria-label="' + (KA ? "ენა" : "Language") + '">' + LANG + "</nav></span>";
+  top.innerHTML = '<a class="brand" href="' + root + (KA ? "" : "en/") + '"><img class="kp-logo kp-logo-card" src="/puzzles-logo-card' + ({ crosswords: "-crosswords", top5: "-top5", scramble: "-scramble", wordsearch: "-wordsearch", kvadrati: "-kvadrati", dribbling: "-dribbling" }[document.documentElement.dataset.page === "info" ? "" : document.documentElement.dataset.game] || "") + '.svg?v=2" alt="Puzzles.ge" width="149" height="113"></a><span class="top-right"><span class="pill-slot"></span><nav class="lang-switch" aria-label="' + (KA ? "ენა" : "Language") + '">' + LANG + "</nav></span>";
   document.body.insertBefore(top, document.body.firstChild);
   document.documentElement.classList.add("with-top");
-  document.write('<script src="/paper.js?v=27"><\/script>'); // loads the live newspaper look (see line 4)
+  document.write('<script src="/paper.js?v=28"><\/script>'); // loads the live newspaper look (see line 4)
 
   // Footer with the About / Contact / Privacy links, added to every page. Hidden while playing a crossword on a phone (the page is a fixed-size app there).
   const FT = KA ? { about: "ჩვენ შესახებ", contact: "კონტაქტი", privacy: "კონფიდენციალურობა" }

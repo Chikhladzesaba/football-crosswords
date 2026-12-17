@@ -30,7 +30,8 @@ const THEMES = {
   top5: { bg: "#0059FF", fg: LIME, logo: "puzzles-logo-card-top5.svg", card: "top5" },
   scramble: { bg: "#BBBEFF", fg: "#0059FF", logo: "puzzles-logo-card-scramble.svg", card: "scramble" },
   wordsearch: { bg: "#FF6929", fg: LIME, logo: "puzzles-logo-card-wordsearch.svg", card: "wordsearch" },
-  kvadrati: { bg: LIME, fg: "#FF6929", logo: "puzzles-logo-card-kvadrati.svg" }, // კვადრატი / Rondo (15 Dec): lime + orange like its logo card; the picture is kvadratiArt below
+  kvadrati: { bg: LIME, fg: "#FF6929", logo: "puzzles-logo-card-kvadrati.svg" },
+  dribbling: { bg: "#8EE3D0", fg: "#0059FF", logo: "puzzles-logo-card-dribbling.svg" }, // დრიბლინგი / Dribble (17 Dec): mint + blue like its logo card; the picture is dribblingArt below // კვადრატი / Rondo (15 Dec): lime + orange like its logo card; the picture is kvadratiArt below
 };
 const svgUri = (f) => "data:image/svg+xml;base64," + fs.readFileSync(path.join(ROOT, f)).toString("base64");
 
@@ -169,6 +170,17 @@ function kvadratiArt(word) {
   });
   return `<svg width="${W}" height="${W}" viewBox="0 0 ${W} ${W}">${o}</svg>`;
 }
+// დრიბლინგი / Dribble: the home card drawing, 2x2 off-white tiles with the blue ball and its line looping through all four (17 Dec)
+function dribblingArt() {
+  const t = 160, gap = 20, W = t * 2 + gap, c = (k) => t / 2 + k * (t + gap);
+  let o = "";
+  for (let i = 0; i < 4; i++) {
+    const x = (i % 2) * (t + gap), y = Math.floor(i / 2) * (t + gap);
+    o += `<rect x="${x}" y="${y + 6}" width="${t}" height="${t}" rx="28" fill="${INK}" opacity=".14" stroke="none"/><rect x="${x}" y="${y}" width="${t}" height="${t}" rx="28" fill="#F3F8EB" stroke="none"/>`;
+  }
+  o += `<path d="M${c(0)} ${c(0)}H${c(1)}V${c(1)}H${c(0)}" fill="none" stroke="#0059FF" stroke-width="32" stroke-linecap="round" stroke-linejoin="round"/><circle cx="${c(0)}" cy="${c(0)}" r="40" fill="#0059FF" stroke="none"/>`;
+  return `<svg width="${W}" height="${W + 6}" viewBox="0 0 ${W} ${W + 6}">${o}</svg>`;
+}
 // the four game drawings in a 2x2 grid (All pages)
 // the four game cards of the home page (img/cards/*.svg on their game colour), 2 x 2
 function allArt() {
@@ -234,4 +246,4 @@ async function render(browser, spec, out) {
 }
 const page_ = page;
 
-module.exports = { ROOT, PAPER, INK, GREY, WHITE, BEIGE, LIME, GREEN, isKa, page, render, siteArt, top5Art, scrambleArt, wordsearchArt, kvadratiArt, gridArt, allArt, heroArt, cardArt };
+module.exports = { ROOT, PAPER, INK, GREY, WHITE, BEIGE, LIME, GREEN, isKa, page, render, siteArt, top5Art, scrambleArt, wordsearchArt, kvadratiArt, dribblingArt, gridArt, allArt, heroArt, cardArt };
