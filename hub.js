@@ -1,4 +1,4 @@
-// "All" page: one section per game (Crosswords, Top 5, Scramble, Word Search, Kvadrati).
+// "All" page: a row of game cards (Crosswords, Top 5, Scramble, Word Search, Kvadrati, Dribbling), then one section per game.
 // Each section = a big card with a drawing + "See more", and 3 small preview cards. Everything is read from the same lists the games use,
 // so you never need to edit this file when you add a crossword or a Top 5 list.
 (function () {
@@ -120,7 +120,18 @@
     if (window.KPArt && window.KPArt.feature) a.appendChild(window.KPArt.feature("hub:" + id));
     li.appendChild(a); gul.appendChild(li);
   });
+  // The two newer games (Kvadrati, Dribbling) get the same big card, with their drawing made right here
+  const NEW = KA
+    ? [{ id: "kvadrati", name: "კვადრატი", path: "kvadrati/" }, { id: "dribbling", name: "დრიბლინგი", path: "dribbling/" }]
+    : [{ id: "kvadrati", name: "Rondo", path: "rondo/" }, { id: "dribbling", name: "Dribble", path: "dribble/" }];
+  NEW.forEach((g) => {
+    const li = document.createElement("li"), a = document.createElement("a"); a.href = BASE + g.path; li.className = "feature"; li.dataset.g = g.id;
+    const name = document.createElement("span"); name.className = "name"; name.textContent = g.name;
+    const art = document.createElement("span"); art.className = "kp-feat-art kp-new-art"; art.innerHTML = g.id === "kvadrati" ? kvCard() : drCard();
+    a.append(name, art); li.appendChild(a); gul.appendChild(li);
+  });
   gamesSec.appendChild(gul); groups.appendChild(gamesSec);
+  carousel(gamesSec, gul);
 
   // ---- 2. One section per game: a box per category, the first one highlighted with a drawing ----
   ORDER.forEach((id) => {
@@ -143,7 +154,6 @@
   });
 
   // ---- 3. Kvadrati (Rondo): one lime panel with two boards that grow in size (3x3, 5x5). Each opens the game in that size (#3 / #5).
-  //         Not in the game cards row at the top yet (Saba decides how later).
   {
     const KV = KA ? { name: "კვადრატი", path: "kvadrati/" } : { name: "Rondo", path: "rondo/" };
     const sec = document.createElement("section"); sec.className = "topic-group kv-home"; sec.dataset.game = "kvadrati";
@@ -159,6 +169,57 @@
       row.appendChild(a);
     });
     sec.append(h, row); groups.appendChild(sec);
+  }
+
+  // Game card drawing for Kvadrati: 3x3 letter tiles spelling FOOTBALL / ფეხბურთი, top row periwinkle, last cell empty, no shadows
+  function kvCard() {
+    const L = KA ? ["ფ", "ე", "ხ", "ბ", "უ", "რ", "თ", "ი"] : ["F", "O", "O", "T", "B", "A", "L", "L"];
+    let s = '<svg viewBox="22 22 206 206" aria-hidden="true">';
+    L.forEach((ch, i) => { const x = 34 + (i % 3) * 62, y = 34 + Math.floor(i / 3) * 62;
+      s += '<rect x="' + x + '" y="' + y + '" width="54" height="54" rx="9" fill="' + (i < 3 ? "#BBBEFF" : "#F3F8EB") + '"/><text x="' + (x + 27) + '" y="' + (y + 37) + '" font-size="28" text-anchor="middle" fill="#1F1E1B" font-family="Georgian Caps, Poppins, sans-serif" font-weight="' + (KA ? 400 : 600) + '">' + ch + "</text>"; });
+    return s + "</svg>";
+  }
+
+  // Game card drawing for Dribbling: four tiles and the blue ball with its route through them, no shadows
+  function drCard() {
+    let s = '<svg viewBox="22 22 206 206" aria-hidden="true">';
+    for (let i = 0; i < 4; i++) s += '<rect x="' + (40 + (i % 2) * 90) + '" y="' + (40 + Math.floor(i / 2) * 90) + '" width="80" height="80" rx="14" fill="#F3F8EB"/>';
+    return s + '<path d="M80 80H170V170H80" fill="none" stroke="#0059FF" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/><circle cx="80" cy="80" r="20" fill="#0059FF"/></svg>';
+  }
+
+  // The game cards row on wider screens is a carousel: 4 cards visible (2 on tablets), round arrows outside the row,
+  // dots under it, and it moves one card every 4.5 s by itself. It stops while the mouse or keyboard is on it, for 8 s after
+  // the visitor scrolls, swipes or clicks an arrow or dot, when the tab is hidden, and never moves for "reduce motion".
+  // Phones (760px and less) show the 6 cards in 2 columns instead, so nothing moves there.
+  function carousel(sec, l) {
+    const wide = matchMedia("(min-width: 761px)"), rm = matchMedia("(prefers-reduced-motion: reduce)");
+    const arrow = (d) => { const b = document.createElement("button"); b.type = "button"; b.className = "kp-arr " + (d < 0 ? "l" : "r");
+      b.setAttribute("aria-label", d < 0 ? (KA ? "წინა" : "Previous") : (KA ? "შემდეგი" : "Next"));
+      b.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="' + (d < 0 ? "M15 5l-7 7 7 7" : "M9 5l7 7-7 7") + '"/></svg>';
+      b.addEventListener("click", () => { hold(); go(idx() + d); }); sec.appendChild(b); return b; };
+    const L = arrow(-1), R = arrow(1);
+    const dots = document.createElement("div"); dots.className = "kp-dots"; sec.appendChild(dots);
+    const step = () => { const c = l.children; return c.length > 1 ? c[1].getBoundingClientRect().left - c[0].getBoundingClientRect().left : l.clientWidth; };
+    const pages = () => { const max = l.scrollWidth - l.clientWidth; return max <= 4 ? 1 : Math.round(max / step()) + 1; };
+    const idx = () => Math.round(l.scrollLeft / step());
+    const go = (i) => { const n = pages(); l.scrollTo({ left: ((i % n) + n) % n * step(), behavior: rm.matches ? "auto" : "smooth" }); };
+    let hov = false, until = 0; const hold = () => { until = Date.now() + 8000; };
+    function upd() {
+      const n = wide.matches ? pages() : 1;
+      if (dots.children.length !== (n > 1 ? n : 0)) {
+        dots.innerHTML = "";
+        if (n > 1) for (let i = 0; i < n; i++) { const b = document.createElement("button"); b.type = "button"; b.setAttribute("aria-label", (KA ? "ქარდები " : "Cards ") + (i + 1)); b.innerHTML = "<i></i>"; b.addEventListener("click", () => { hold(); go(i); }); dots.appendChild(b); }
+      }
+      const k = idx(); [...dots.children].forEach((b, i) => b.classList.toggle("on", i === k));
+      const off = Math.min(68, Math.max(0, sec.getBoundingClientRect().left - 6)); L.style.left = -off + "px"; R.style.right = -off + "px"; // arrows sit outside the row when there is room
+      L.classList.toggle("on", n > 1 && l.scrollLeft > 4); R.classList.toggle("on", n > 1 && l.scrollLeft < l.scrollWidth - l.clientWidth - 4);
+    }
+    l.addEventListener("scroll", upd, { passive: true }); addEventListener("resize", upd);
+    l.addEventListener("mouseenter", () => { hov = true; }); l.addEventListener("mouseleave", () => { hov = false; });
+    sec.addEventListener("focusin", () => { hov = true; }); sec.addEventListener("focusout", () => { hov = false; });
+    ["touchstart", "wheel", "pointerdown"].forEach((e) => l.addEventListener(e, hold, { passive: true }));
+    setInterval(() => { if (!wide.matches || hov || document.hidden || rm.matches || Date.now() < until || pages() < 2) return; go(idx() + 1); }, 4500);
+    upd(); setTimeout(upd, 400);
   }
 
   // A small kvadrati board: off-white, no outlines, top row periwinkle, a soft shadow under each tile, the orange star ball in the empty last cell

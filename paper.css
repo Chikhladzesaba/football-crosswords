@@ -2295,3 +2295,38 @@ html[data-skin][data-game][data-game][data-game][data-game][data-game][data-game
 
 /* Desktop clue box: the Across/Down tab row must keep its full height. The clue list below it is long and the side column is a fixed-height flex column, so without this the tab row was squeezed (to about 34px) and the list slid over the tab names. */
 html[data-skin][data-game] body .side .clue-tabs { flex-shrink: 0; }
+
+/* Home game cards row with 6 games (17 Dec). Kvadrati + Dribbling cards in their own colour pairs, no shadows.
+   Wider screens: a sideways carousel (4 cards visible from 1000px, 2 on tablets) with round arrows outside the row and dots under it (hub.js moves it).
+   Phones (760px and less): all 6 cards in 2 columns, smaller drawings and names. */
+html[data-skin][data-game][data-game][data-game][data-game][data-game][data-game][data-game] body main.hub .hub-games .list li.feature[data-g="kvadrati"] a { background-color: #D5F577 !important; border-color: #D5F577 !important; }
+html[data-skin][data-game][data-game][data-game][data-game][data-game][data-game][data-game] body main.hub .hub-games .list li.feature[data-g="dribbling"] a { background-color: #8EE3D0 !important; border-color: #8EE3D0 !important; }
+html[data-skin][data-skin][data-game][data-game][data-game][data-game][data-game][data-game][data-game] body main.hub .hub-games .list li.feature[data-g="kvadrati"] a .name { color: #FF6929 !important; }
+html[data-skin][data-skin][data-game][data-game][data-game][data-game][data-game][data-game][data-game] body main.hub .hub-games .list li.feature[data-g="dribbling"] a .name { color: #0059FF !important; }
+html[data-skin][data-game][data-game][data-game][data-game][data-game][data-game][data-game] body main.hub .hub-games .list li.feature .kp-feat-art.kp-new-art { background: none !important; }
+html[data-skin][data-game][data-game][data-game][data-game][data-game][data-game][data-game] body main.hub .hub-games .list li.feature .kp-feat-art.kp-new-art svg { display: block !important; width: 100%; height: 100%; }
+html[data-skin] body main.hub .hub-games { position: relative; }
+@media (min-width: 761px) {
+  html[data-skin][data-game][data-game][data-game][data-game][data-game][data-game][data-game] body main.hub .hub-games .list { display: grid !important; grid-template-columns: none !important; grid-auto-flow: column !important; grid-auto-columns: calc((100% - 16px) / 2) !important; gap: 16px !important; overflow-x: auto !important; scroll-snap-type: x mandatory; scrollbar-width: none; margin: -24px -16px !important; padding: 24px 16px !important; scroll-padding-left: 16px; } /* the padding keeps room for the hover tilt */
+  html[data-skin][data-game][data-game][data-game][data-game][data-game][data-game][data-game] body main.hub .hub-games .list::-webkit-scrollbar { display: none; }
+  html[data-skin][data-game][data-game][data-game][data-game][data-game][data-game][data-game] body main.hub .hub-games .list > li { scroll-snap-align: start; }
+}
+@media (min-width: 1000px) {
+  html[data-skin][data-game][data-game][data-game][data-game][data-game][data-game][data-game] body main.hub .hub-games .list { grid-auto-columns: calc((100% - 48px) / 4) !important; }
+}
+html[data-skin] body main.hub .hub-games .kp-arr { display: none; position: absolute; top: 50%; z-index: 3; width: 44px; height: 44px; margin-top: -40px; padding: 0 !important; border: 0 !important; border-radius: 50% !important; background: #F3F8EB !important; color: #1C1A17 !important; box-shadow: none !important; cursor: pointer; align-items: center; justify-content: center; }
+html[data-skin] body main.hub .hub-games .kp-arr svg { width: 22px; height: 22px; display: block; }
+@media (hover: hover) { html[data-skin] body main.hub .hub-games .kp-arr:hover { background: #1C1A17 !important; color: #fff !important; } }
+@media (min-width: 1000px) { html[data-skin] body main.hub .hub-games .kp-arr.on { display: flex; } }
+html[data-skin] body main.hub .hub-games .kp-dots { display: flex; justify-content: center; margin-top: 6px; }
+html[data-skin] body main.hub .hub-games .kp-dots button { width: 28px; height: 44px; padding: 0 !important; border: 0 !important; background: transparent !important; box-shadow: none !important; display: flex; align-items: center; justify-content: center; cursor: pointer; }
+html[data-skin] body main.hub .hub-games .kp-dots i { display: block; width: 8px; height: 8px; border-radius: 999px; background: rgba(28, 26, 23, .25); transition: width .2s; }
+html[data-skin] body main.hub .hub-games .kp-dots .on i { width: 22px; background: #1C1A17; }
+@media (max-width: 760px) {
+  html[data-skin][data-game][data-game][data-game][data-game][data-game][data-game][data-game] body main.hub .hub-games .list { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 12px !important; }
+  html[data-skin][data-game][data-game][data-game][data-game][data-game][data-game][data-game] body main.hub .hub-games .list li.feature a { min-height: 196px !important; padding: 14px 10px !important; }
+  html[data-skin][data-game][data-game][data-game][data-game][data-game][data-game][data-game] body main.hub .hub-games .list li.feature .kp-feat-art { height: 128px !important; width: 100% !important; min-height: 0 !important; background-size: contain !important; background-position: center !important; }
+  html[data-skin][data-game][data-game][data-game][data-game][data-game][data-game][data-game][data-game][data-game][data-game][data-game][data-game][data-game] body main.hub .hub-games .list li.feature a .name.name { font-size: 11px !important; }
+  html[lang="en"][data-skin][data-game][data-game][data-game][data-game][data-game][data-game][data-game][data-game][data-game][data-game][data-game][data-game][data-game][data-game] body main.hub .hub-games .list li.feature a .name.name { font-size: 15px !important; } /* English names were 21px, Georgian 16px: both 30% smaller */
+  html[data-skin] body main.hub .hub-games .kp-dots { display: none; }
+}
