@@ -4,7 +4,7 @@
 (function(){
 var root=document.getElementById("wordsearch");if(!root)return;
 var KA=document.documentElement.lang=="ka";
-var T=KA?{h1:"დრიბლინგი",intro:"ბურთით ყველა უჯრა უნდა გაიარო და კარამდე მიხვიდე.",sq:"უჯრა: ",best:"რეკორდი: ",rT:"შენი საუკეთესო შედეგი",rX:"დახურვა",wB:"ახალი რეკორდი! 🏆",wO:"შენი რეკორდი: %t",undo:"↶ უკან",reset:"თავიდან",next:"ახალი თამაში",chg:"სირთულის შეცვლა",how:"თამაშის წესები",level:"სირთულე",levels:{easy:"მარტივი",medium:"საშუალო",hard:"რთული"},
+var T=KA?{h1:"დრიბლინგი",intro:"ბურთით ყველა უჯრა უნდა გაიარო და კარამდე მიხვიდე.",sq:"უჯრა: ",best:"რეკორდი: ",rT:"შენი რეკორდი",rX:"დახურვა",wB:"ახალი რეკორდი! 🏆",wO:"შენი რეკორდი: %t",undo:"↶ უკან",reset:"თავიდან",next:"ახალი თამაში",chg:"სირთულის შეცვლა",how:"თამაშის წესები",level:"სირთულე",levels:{easy:"მარტივი",medium:"საშუალო",hard:"რთული"},
 rules:["დაიწყე ბურთიდან, ნომრების მიხედვით ყველა უჯრა გაიარე და კარამდე მიდი.","თუ შეგეშალა, უკან დაბრუნდი და უკეთესი ვარიანტი იპოვე.","დაფის ზომისა და ნომრების რაოდენობის მიხედვით შეგიძლია თამაშის სირთულე შეცვალო."],
 wrong:"ჯერ %n ნომერი უნდა გაიარო.",early:"კარამდე ყველა უჯრა უნდა გაიარო.",wT:"გოოოლი! ⚽",wS:"გილოცავ! კარამდე %t-ში მიხვედი.",wC:"დახურვა",good:"გოლი! კარამდე %t-ში მიხვედი."}
 :{h1:"Dribble",intro:"Dribble the ball through every square and reach the goal.",sq:"Squares: ",best:"Best: ",rT:"Your best times",rX:"Close",wB:"New record! 🏆",wO:"Your best: %t",undo:"↶ Undo",reset:"Start again",next:"New game",chg:"Change level",how:"How to play",level:"Level",levels:{easy:"Easy",medium:"Medium",hard:"Hard"},
