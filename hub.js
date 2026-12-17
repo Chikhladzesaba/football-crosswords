@@ -171,12 +171,12 @@
     sec.append(h, row); groups.appendChild(sec);
   }
 
-  // Game card drawing for Kvadrati: 3x3 letter tiles spelling FOOTBALL / ფეხბურთი, top row periwinkle, last cell empty, no shadows
+  // Game card drawing for Kvadrati: 3x3 letter tiles spelling FOOTBALL / ფეხბურთი, top row orange with lime letters, last cell empty, no shadows
   function kvCard() {
     const L = KA ? ["ფ", "ე", "ხ", "ბ", "უ", "რ", "თ", "ი"] : ["F", "O", "O", "T", "B", "A", "L", "L"];
     let s = '<svg viewBox="22 22 206 206" aria-hidden="true">';
     L.forEach((ch, i) => { const x = 34 + (i % 3) * 62, y = 34 + Math.floor(i / 3) * 62;
-      s += '<rect x="' + x + '" y="' + y + '" width="54" height="54" rx="9" fill="' + (i < 3 ? "#BBBEFF" : "#F3F8EB") + '"/><text x="' + (x + 27) + '" y="' + (y + 37) + '" font-size="28" text-anchor="middle" fill="#1F1E1B" font-family="Georgian Caps, Poppins, sans-serif" font-weight="' + (KA ? 400 : 600) + '">' + ch + "</text>"; });
+      s += '<rect x="' + x + '" y="' + y + '" width="54" height="54" rx="9" fill="' + (i < 3 ? "#FF6929" : "#F3F8EB") + '"/><text x="' + (x + 27) + '" y="' + (y + 37) + '" font-size="28" text-anchor="middle" fill="' + (i < 3 ? "#D5F577" : "#1F1E1B") + '" font-family="Georgian Caps, Poppins, sans-serif" font-weight="' + (KA ? 400 : 600) + '">' + ch + "</text>"; });
     return s + "</svg>";
   }
 
