@@ -255,6 +255,7 @@
       ov = document.createElement("div"); ov.className = "kp-menu"; ov.setAttribute("role", "dialog"); ov.setAttribute("aria-label", KA ? "მენიუ" : "Menu");
       const nav = document.createElement("nav"); nav.className = "kp-menu-nav";
       document.querySelectorAll(".games-nav a").forEach((a) => nav.appendChild(a.cloneNode(true)));
+      nav.innerHTML = nav.innerHTML.replace(/kpi-/g, "kpm-"); // own mask ids: the desktop menu copy is hidden on phones, which made the Scout icon show as a plain square
       const tools = document.createElement("div"); tools.className = "kp-menu-tools";
       ov.append(nav, tools); document.body.appendChild(ov);
     }
