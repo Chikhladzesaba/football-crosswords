@@ -17,7 +17,7 @@
   window.__kpShow = () => { cssOk = true; tryShow(); };
   const FONTS = ka ? ["ranchers", "firago-bold", "noto-sans-georgian-bold"] : ["ranchers", "poppins-400", "poppins-600"];
   document.write(FONTS.map((f) => '<link rel="preload" href="/fonts/paper/' + f + '.woff2" as="font" type="font/woff2" crossorigin>').join("") +
-    '<link rel="stylesheet" href="/paper.css?v=78" onload="__kpShow()" onerror="__kpShow()">');
+    '<link rel="stylesheet" href="/paper.css?v=79" onload="__kpShow()" onerror="__kpShow()">');
 })();
 (function () {
   const KA = document.documentElement.lang === "ka";
@@ -34,7 +34,7 @@
   const root = new URL(".", document.currentScript.src).href; // folder that holds nav.js = the site root
   const first = location.pathname.split("/").filter(Boolean)[0] || "";
   const GAME_OF = { top5: "top5", "gamoicani-top5": "top5", scramble: "scramble", "gamoicani-pekhburtelebis-gvarebi": "scramble",
-    wordsearch: "wordsearch", "skauti": "wordsearch", kvadrati: "kvadrati", rondo: "kvadrati", dribbling: "dribbling", dribble: "dribbling" }; // კვადრატი / Rondo: live since 15 Dec, in the menu since 15 Dec (not on the home page yet)
+    wordsearch: "wordsearch", "skauti": "wordsearch", kvadrati: "kvadrati", rondo: "kvadrati", dribbling: "dribbling", dribble: "dribbling" }; // კვადრატი / Rondo in the menu since 15 Dec, დრიბლინგი / Dribble since 17 Dec
   const seg = location.pathname.split("/").filter(Boolean);
   const isAllPage = seg.length === 0 || (seg.length === 1 && (first === "en" || first === "ka")); // the front pages: / (Georgian), /en/ (English) and /ka/ (forwards to /)
   const cur = isAllPage ? "all" : (GAME_OF[first] || "crosswords"); // every other folder is a crossword (or the crosswords home pages /crosswords/ and /ka/crosswords/)
@@ -50,10 +50,11 @@
     feedback: S('<path d="M5 4.5h14a2.5 2.5 0 0 1 2.5 2.5v8a2.5 2.5 0 0 1 -2.5 2.5h-8l-4.5 3.5v-3.5h-1.5a2.5 2.5 0 0 1 -2.5 -2.5v-8a2.5 2.5 0 0 1 2.5 -2.5z"/><path d="M8 9.5h8M8 13h5"/>', 1.8),
     wordsearch: F('<defs><mask id="kpi-ws" maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24"><rect width="24" height="24" fill="#fff"/><circle cx="11" cy="10.6" r="4.1" fill="none" stroke="#000" stroke-width="2"/><path d="M14 13.7l3.4 3.4" stroke="#000" stroke-width="2.2" stroke-linecap="round"/></mask></defs><path mask="url(#kpi-ws)" d="M7 3h10a5 5 0 0 1 5 5v8a5 5 0 0 1 -5 5h-10a5 5 0 0 1 -5 -5v-8a5 5 0 0 1 5 -5z"/>'),
     kvadrati: F('<rect x="0.6" y="0" width="11.1" height="11.4" rx="2.65"/><rect x="12.35" y="0" width="11.05" height="11.4" rx="2.65"/><rect x="0.9" y="12.35" width="11.1" height="11.4" rx="2.65" transform="rotate(-8 6.45 18.05)"/><path d="M13.7 15.25c0-.62.69-.98 1.2-.61l3.85 2.76a.75.75 0 0 1 0 1.22l-3.85 2.76c-.51.37-1.2.01-1.2-.61z"/>'), // კვადრატი / Rondo: three tiles (one tilted) and a play arrow (15 Dec, made with ChatGPT)
+    dribbling: F('<defs><mask id="kpi-dr" maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24"><rect width="24" height="24" fill="#fff"/><path d="M7.6 7.6H16.4V16.4H8.6" fill="none" stroke="#000" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="7.6" cy="7.6" r="2.7" fill="#000"/></mask></defs><path mask="url(#kpi-dr)" d="M7 2h10a5 5 0 0 1 5 5v10a5 5 0 0 1 -5 5h-10a5 5 0 0 1 -5 -5v-10a5 5 0 0 1 5 -5z"/>'), // დრიბლინგი / Dribble: a filled tile with the ball and its path cut out, like the game page's title icon (17 Dec)
   };
   const ITEMS = KA
-    ? [["all", "ყველა", ""], ["crosswords", "კროსვორდი", "ka/crosswords/"], ["top5", "Top 5", "gamoicani-top5/"], ["scramble", "დალაგობანა", "gamoicani-pekhburtelebis-gvarebi/"], ["wordsearch", "სკაუტი", "skauti/"], ["kvadrati", "კვადრატი", "kvadrati/"]]
-    : [["all", "All", "en/"], ["crosswords", "Crosswords", "crosswords/"], ["top5", "Top 5", "top5/"], ["scramble", "Scramble", "scramble/"], ["wordsearch", "Word Search", "wordsearch/"], ["kvadrati", "Rondo", "rondo/"]];
+    ? [["all", "ყველა", ""], ["crosswords", "კროსვორდი", "ka/crosswords/"], ["top5", "Top 5", "gamoicani-top5/"], ["scramble", "დალაგობანა", "gamoicani-pekhburtelebis-gvarebi/"], ["wordsearch", "სკაუტი", "skauti/"], ["kvadrati", "კვადრატი", "kvadrati/"], ["dribbling", "დრიბლინგი", "dribbling/"]]
+    : [["all", "All", "en/"], ["crosswords", "Crosswords", "crosswords/"], ["top5", "Top 5", "top5/"], ["scramble", "Scramble", "scramble/"], ["wordsearch", "Word Search", "wordsearch/"], ["kvadrati", "Rondo", "rondo/"], ["dribbling", "Dribble", "dribble/"]];
   window.KPNav = { ICON: ICON }; // hub.js draws the same icons beside each section title
   const nav = document.createElement("nav");
   nav.className = "games-nav"; nav.setAttribute("aria-label", KA ? "თამაშები" : "Games");
@@ -76,7 +77,7 @@
   top.innerHTML = '<a class="brand" href="' + root + (KA ? "" : "en/") + '"><img class="kp-logo kp-logo-card" src="/puzzles-logo-card' + ({ crosswords: "-crosswords", top5: "-top5", scramble: "-scramble", wordsearch: "-wordsearch", kvadrati: "-kvadrati", dribbling: "-dribbling" }[document.documentElement.dataset.page === "info" ? "" : document.documentElement.dataset.game] || "") + '.svg?v=2" alt="Puzzles.ge" width="149" height="113"></a><span class="top-right"><span class="pill-slot"></span><nav class="lang-switch" aria-label="' + (KA ? "ენა" : "Language") + '">' + LANG + "</nav></span>";
   document.body.insertBefore(top, document.body.firstChild);
   document.documentElement.classList.add("with-top");
-  document.write('<script src="/paper.js?v=28"><\/script>'); // loads the live newspaper look (see line 4)
+  document.write('<script src="/paper.js?v=29"><\/script>'); // loads the live newspaper look (see line 4)
 
   // Footer with the About / Contact / Privacy links, added to every page. Hidden while playing a crossword on a phone (the page is a fixed-size app there).
   const FT = KA ? { about: "ჩვენ შესახებ", contact: "კონტაქტი", privacy: "კონფიდენციალურობა" }
