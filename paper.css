@@ -2332,8 +2332,15 @@ html[data-skin] body main.hub .hub-games .kp-dots .on i { width: 22px; backgroun
   html[lang="en"][data-skin][data-game][data-game][data-game][data-game][data-game][data-game][data-game][data-game][data-game][data-game][data-game][data-game][data-game][data-game] body main.hub .hub-games .list li.feature a .name.name { font-size: 15px !important; } /* English names were 21px, Georgian 16px: both 30% smaller */
   html[data-skin] body main.hub .hub-games .kp-dots { display: none; }
 }
-/* Desktop menu with 7 games (17 Dec, დრიბლინგი added): a little less space around each item so all fit on one row next to ENG | ქა; on narrower screens the last item moves to a 2nd row instead of running under the language switch */
+/* Desktop menu with 7 games (17 Dec, დრიბლინგი added): smaller icons, no extra letter spacing, items spread evenly across the row so it doesn't feel cramped. Room on the right for ENG | ქა on game pages; on narrow screens the last item moves to a 2nd row */
 @media (min-width: 641px) {
-  html[data-skin] body .games-nav.games-nav a[data-game] { padding-left: 10px !important; padding-right: 10px !important; }
-  html[data-skin] body .games-nav.games-nav { column-gap: 4px !important; padding-right: 72px !important; }
+  html[data-skin][data-game] body .games-nav.games-nav.games-nav { justify-content: space-between !important; column-gap: 0 !important; padding-right: 88px !important; }
+  html[data-skin][data-game] body .games-nav.games-nav.games-nav a[data-game] { padding-left: 8px !important; padding-right: 8px !important; gap: 6px !important; letter-spacing: 0 !important; }
+  html[data-skin][data-game] body .games-nav.games-nav.games-nav svg { width: 16px !important; height: 16px !important; }
+  html[data-skin][data-game] body .games-nav.games-nav.games-nav .ico { width: auto !important; }
+}
+/* Smaller laptops and tablets (641 to 1000 px): slightly smaller names so all 7 still fit on one row */
+@media (min-width: 641px) and (max-width: 1000px) {
+  html[data-skin][data-game] body .games-nav.games-nav.games-nav { padding-right: 96px !important; }
+  html[data-skin][data-game] body .games-nav.games-nav.games-nav a[data-game] { padding-left: 6px !important; padding-right: 6px !important; gap: 5px !important; font-size: 12px !important; }
 }
