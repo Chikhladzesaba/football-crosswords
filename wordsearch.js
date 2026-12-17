@@ -54,7 +54,8 @@
     lostTitle: "Not this time",
     lostText: (f, t) => (f ? `You found ${f} of ${t}. The rest are marked in the grid.` : "You didn't find any this time. The words are marked in the grid."),
     perfect: "⭐ With no help!",
-    best: (b) => `Your record: ${b}`, newBest: "New record! 🎉",
+    best: (b) => `Your record: ${b}`, newBest: "New record! 🏆",
+    recTitle: "Your best times", recClose: "Close", recHints: (h) => (h ? `${h} hint${h === 1 ? "" : "s"}` : "no hints"),
     share: "Share", againWon: "New game", againLost: "Try again", seeGrid: "See the grid",
     copied: "Copied! Paste it anywhere to share.",
     shareTitle: "⚽ Word Search",
@@ -65,9 +66,9 @@
 
   root.innerHTML = `
     <main class="narrow">
-      <div class="page-head"><div class="ph-text"><h1>${TEXT.h1}</h1><p class="intro">${TEXT.intro}</p></div><div class="meta"><div class="ws-time" id="wsTime" aria-label="${TEXT.ariaTime}">0:00</div></div></div>
+      <div class="page-head"><div class="ph-text"><h1>${TEXT.h1}</h1><p class="intro">${TEXT.intro}</p></div><div class="meta"><div class="ws-time ws-top"><span id="wsRecH"></span></div></div></div>
       <div class="ws-game" id="wsGame">
-        <div class="ws-filter filters" id="wsFilter"><span class="ws-count" id="wsCount"></span></div>
+        <div class="ws-filter filters" id="wsFilter"><span class="ws-count"><span id="wsCount"></span><span class="ws-sep" aria-hidden="true">|</span><span id="wsTime" aria-label="${TEXT.ariaTime}">0:00</span></span></div>
         <div class="ws-grid" id="wsGrid" role="grid" aria-label="${TEXT.ariaGrid}"></div>
         <p class="ws-msg" id="wsMsg" aria-live="polite"></p>
         <div class="ws-words" id="wsWords"></div>
@@ -87,6 +88,13 @@
         <p>${TEXT.askText}</p>
         <button class="primary" id="wsAskNo" type="button">${TEXT.askNo}</button>
         <button id="wsAskYes" type="button">${TEXT.askYes}</button>
+      </div>
+    </div>
+    <div class="ws-modal" id="wsRec" hidden>
+      <div class="ws-modal-card" role="dialog" aria-modal="true" aria-labelledby="wsRecTitle">
+        <h2 id="wsRecTitle">${TEXT.recTitle}</h2>
+        <table class="ws-recs" id="wsRecList"></table>
+        <button class="primary" id="wsRecX" type="button">${TEXT.recClose}</button>
       </div>
     </div>
     <div class="ws-modal" id="wsModal" hidden>
@@ -147,7 +155,19 @@
     try { old = JSON.parse(localStorage.getItem(BEST_KEY)) || undefined; } catch (e) {}
     if (old && !(result.hints < old.hints || (result.hints === old.hints && result.time < old.time))) return { best: old, isNew: false };
     try { localStorage.setItem(BEST_KEY, JSON.stringify(result)); } catch (e) { return { best: undefined, isNew: false }; }
-    return old ? { best: result, isNew: true } : { best: undefined, isNew: false }; // first win: nothing to compare with yet
+    drawRecord();
+    return { best: result, isNew: true, first: !old }; // the first win on a level is a new record too
+  }
+
+  // ---- Record button next to the title (🏆 best time on this level) and the popup with all three levels ----
+  const readBest = (lv) => { const k = "kp-wordsearch-best-" + (document.documentElement.lang === "ka" ? "ka" : "en") + (lv === "easy" ? "" : "-" + lv); try { return JSON.parse(localStorage.getItem(k)) || null; } catch (e) { return null; } };
+  function drawRecord() {
+    const b = readBest(level);
+    $("wsRecH").innerHTML = `<button type="button" class="ws-rec" id="wsRecB" aria-label="${TEXT.recTitle}"><span class="rin"><svg viewBox="2.6 2.5 18.8 18.5" aria-hidden="true"><g fill="#FF6929"><path d="M6.5 2.5h11v6.8a5.5 5.5 0 0 1-11 0z"/><rect x="10.8" y="14" width="2.4" height="3.6"/><rect x="7" y="17.4" width="10" height="3.6" rx="1.2"/></g><path d="M6.6 4.6H3.8v1.6a3.8 3.8 0 0 0 3.6 3.8M17.4 4.6h2.8v1.6a3.8 3.8 0 0 1-3.6 3.8" fill="none" stroke="#FF6929" stroke-width="2" stroke-linecap="round"/></svg><span>${b ? clock(b.time) : "–"}</span></span></button>`;
+  }
+  function showRecords() {
+    $("wsRecList").innerHTML = LEVELS.map((v) => { const b = readBest(v); return `<tr><th>${TEXT.levels[v]}</th><td>${b ? `<b>${clock(b.time)}</b>${v === "hard" ? "" : `<small>${TEXT.recHints(b.hints)}</small>`}` : "–"}</td></tr>`; }).join("");
+    $("wsRec").hidden = false; $("wsRecX").focus();
   }
 
   // How many times does a word appear in the grid (any direction, also backwards)? It must be exactly once.
@@ -256,7 +276,7 @@
     $("wsHint").disabled = false; $("wsGive").disabled = false;
     $("wsWords").hidden = level !== "easy";   // Medium and Hard: no word list
     $("wsHint").hidden = level === "hard";     // Hard: no hint
-    drawFilter();
+    drawFilter(); drawRecord();
     $("wsMsg").textContent = ""; $("wsMsg").className = "ws-msg";
     drawGrid(); drawWords(); drawCount();
     startTs = Date.now(); $("wsTime").textContent = "0:00";
@@ -409,7 +429,7 @@
 
   function modal(won) {
     const n = found.filter(Boolean).length;
-    if (began) track("game_complete", { result: record.isNew ? "record" : won ? "win" : "lose", found: n, total: placed.length, hints_used: hints, duration_sec: timeSec });
+    if (began) track("game_complete", { result: record.isNew && !record.first ? "record" : won ? "win" : "lose", found: n, total: placed.length, hints_used: hints, duration_sec: timeSec });
     $("wsModalTitle").textContent = won ? TEXT.wonTitle : TEXT.lostTitle;
     $("wsModalText").textContent = won ? TEXT.wonText(timeText, hints, placed.length) : TEXT.lostText(n, placed.length);
     const { best, isNew } = record;
@@ -449,7 +469,10 @@
   $("wsShare").addEventListener("click", share);
   $("wsAgain").addEventListener("click", newGame);
   $("wsSee").addEventListener("click", () => { $("wsModal").hidden = true; });
-  document.addEventListener("keydown", (e) => { if (e.key === "Escape") { $("wsModal").hidden = true; $("wsAsk").hidden = true; askLevel = null; } });
+  $("wsRecH").addEventListener("click", (e) => { if (e.target.closest("#wsRecB")) showRecords(); });
+  $("wsRecX").addEventListener("click", () => { $("wsRec").hidden = true; });
+  $("wsRec").addEventListener("click", (e) => { if (e.target === e.currentTarget) e.currentTarget.hidden = true; });
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape") { $("wsModal").hidden = true; $("wsRec").hidden = true; $("wsAsk").hidden = true; askLevel = null; } });
 
   newGame();
 })();

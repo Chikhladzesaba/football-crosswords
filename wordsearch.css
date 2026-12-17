@@ -141,3 +141,18 @@ html[data-skin][data-game][data-game][data-game][data-game][data-game][data-game
 @media (max-width: 640px) { html[data-skin][data-game][data-game][data-game][data-game] body #wordsearch .page-head > .meta { order: 2; flex: none; margin: 0 0 0 auto; padding: 0; border: 0; } html[data-skin][data-game][data-game][data-game][data-game] body #wordsearch .page-head .ws-time { font-size: 15px; font-weight: 500; } }
 /* Level menu: a very light shadow, so it stands apart from the grid behind it (same colour) */
 html[data-skin][data-game][data-game][data-game][data-game][data-game][data-game][data-game][data-game][data-game][data-game][data-game][data-game] body #wordsearch .ws-filter .dd .chips { box-shadow: 0 2px 8px rgba(0, 0, 0, .08) !important; }
+/* Top right of the title: words found | 🏆 record. The record opens a popup with the best time of each level (saved only in this browser). */
+html[data-skin][data-game][data-game][data-game][data-game][data-game][data-game] body .ws-top { display: inline-flex; align-items: center; white-space: nowrap; font-variant-numeric: tabular-nums; font-size: 15px; font-weight: 500; color: var(--ink); }
+html[data-skin][data-game][data-game][data-game][data-game][data-game][data-game][data-game][data-game] body .ws-top .ws-sep { opacity: .35; margin: 0 6px 0 10px !important; padding-left: 0 !important; border: 0 !important; }
+html[data-skin][data-game][data-game][data-game][data-game][data-game][data-game][data-game] body .ws-rec { display: inline-flex; align-items: center; font: inherit; color: inherit; background: none; border: 0; padding: 0 4px; min-height: 44px; min-width: 44px; cursor: pointer; white-space: nowrap; }
+html[data-skin][data-game][data-game][data-game][data-game][data-game][data-game][data-game] body .ws-rec .rin { display: inline-flex; align-items: center; gap: .35em; line-height: 1; padding-bottom: 5px; border-bottom: 2px dotted currentColor; font-variant-numeric: tabular-nums; }
+html[data-skin][data-game][data-game][data-game][data-game][data-game][data-game][data-game] body .ws-rec svg { display: block; flex: 0 0 auto; width: auto; height: .95em; }
+html[data-skin][data-game][data-game][data-game][data-game][data-game][data-game][data-game] body .ws-recs { width: 100%; border-collapse: collapse; margin: 8px 0 18px; font-size: 16px; }
+html[data-skin][data-game][data-game][data-game][data-game][data-game][data-game][data-game] body .ws-recs :is(th, td) { padding: 10px 4px; border-bottom: 1px solid rgba(255, 255, 255, .25); font-weight: 400; }
+html[data-skin][data-game][data-game][data-game][data-game][data-game][data-game][data-game] body .ws-recs th { text-align: left; }
+html[data-skin][data-game][data-game][data-game][data-game][data-game][data-game][data-game] body .ws-recs td { text-align: right; }
+html[data-skin][data-game][data-game][data-game][data-game][data-game][data-game][data-game] body .ws-recs b { display: block; white-space: nowrap; font-variant-numeric: tabular-nums; font-weight: 600; }
+html[data-skin][data-game][data-game][data-game][data-game][data-game][data-game][data-game] body .ws-recs small { display: block; opacity: .7; font-size: 13px; }
+#wordsearch #wsTime { font-variant-numeric: tabular-nums; }
+html[data-skin] body .ws-top > :not(#wsRecH) { padding-bottom: 7px; }
+html[data-skin] body #wordsearch .ws-count .ws-sep { opacity: .35; margin: 0 8px; }
