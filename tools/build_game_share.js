@@ -6,7 +6,7 @@
 //         scramble/share.png, gamoicani-pekhburtelebis-gvarebi/share.png
 //         wordsearch/share.png, skauti/share.png
 //         rondo/share.png, kvadrati/share.png (კვადრატი, 15 Dec)
-//         dribble/share.png, dribling/share.png (დრიბლინგი, 17 Dec)
+//         dribble/share.png, dribbling/share.png (დრიბლინგი, 17 Dec)
 // The Crosswords home images and all crossword puzzle images are made by tools/build_share.js.
 const path = require("path");
 const { chromium } = require("playwright");
@@ -32,7 +32,7 @@ const ROWS_KA = ["მესიბკ", "რალოზდ", "უგოტნა
     { out: "rondo/share.png", title: ["Rondo"], art: S.kvadratiArt("FOOTBALL"), theme: "kvadrati" },
     { out: "kvadrati/share.png", title: ["კვადრატი"], art: S.kvadratiArt("ფეხბურთი"), theme: "kvadrati" },
     { out: "dribble/share.png", title: ["Dribble"], art: S.dribblingArt(), theme: "dribbling" },
-    { out: "dribling/share.png", title: ["დრიბლინგი"], art: S.dribblingArt(), theme: "dribbling" },
+    { out: "dribbling/share.png", title: ["დრიბლინგი"], art: S.dribblingArt(), theme: "dribbling" },
   ];
   const only = process.argv[2] === "--out" ? process.argv[3] : null; // optional: write the files into another folder (for checking)
   for (const g of GAMES) {

@@ -34,7 +34,7 @@
   const root = new URL(".", document.currentScript.src).href; // folder that holds nav.js = the site root
   const first = location.pathname.split("/").filter(Boolean)[0] || "";
   const GAME_OF = { top5: "top5", "gamoicani-top5": "top5", scramble: "scramble", "gamoicani-pekhburtelebis-gvarebi": "scramble",
-    wordsearch: "wordsearch", "skauti": "wordsearch", kvadrati: "kvadrati", rondo: "kvadrati", dribling: "dribbling", dribble: "dribbling" }; // კვადრატი / Rondo: live since 15 Dec, in the menu since 15 Dec (not on the home page yet)
+    wordsearch: "wordsearch", "skauti": "wordsearch", kvadrati: "kvadrati", rondo: "kvadrati", dribbling: "dribbling", dribble: "dribbling" }; // კვადრატი / Rondo: live since 15 Dec, in the menu since 15 Dec (not on the home page yet)
   const seg = location.pathname.split("/").filter(Boolean);
   const isAllPage = seg.length === 0 || (seg.length === 1 && (first === "en" || first === "ka")); // the front pages: / (Georgian), /en/ (English) and /ka/ (forwards to /)
   const cur = isAllPage ? "all" : (GAME_OF[first] || "crosswords"); // every other folder is a crossword (or the crosswords home pages /crosswords/ and /ka/crosswords/)
@@ -67,7 +67,7 @@
 
   // Language switch + (on phones) the small top bar with the brand name. The switch goes to the same game in the other language.
   const ALT = KA ? { all: "en/", crosswords: "crosswords/", top5: "top5/", scramble: "scramble/", wordsearch: "wordsearch/", kvadrati: "rondo/", dribbling: "dribble/" }
-                 : { all: "", crosswords: "ka/crosswords/", top5: "gamoicani-top5/", scramble: "gamoicani-pekhburtelebis-gvarebi/", wordsearch: "skauti/", kvadrati: "kvadrati/", dribbling: "dribling/" };
+                 : { all: "", crosswords: "ka/crosswords/", top5: "gamoicani-top5/", scramble: "gamoicani-pekhburtelebis-gvarebi/", wordsearch: "skauti/", kvadrati: "kvadrati/", dribbling: "dribbling/" };
   const alt = root + (document.documentElement.dataset.alt != null ? document.documentElement.dataset.alt : ALT[cur]); // info pages say where their other-language version is (data-alt)
   const LANG = KA ? '<a href="' + alt + '" hreflang="en" lang="en" title="English">ENG</a><span class="sep">|</span><span aria-current="true">ქა</span>'
                   : '<span aria-current="true">Eng</span><span class="sep">|</span><a href="' + alt + '" hreflang="ka" lang="ka" title="ქართული">Geo</a>';
