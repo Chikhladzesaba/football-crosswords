@@ -156,3 +156,8 @@ html[data-skin][data-game][data-game][data-game][data-game][data-game][data-game
 #wordsearch #wsTime { font-variant-numeric: tabular-nums; }
 html[data-skin] body .ws-top > :not(#wsRecH) { padding-bottom: 7px; }
 html[data-skin] body #wordsearch .ws-count .ws-sep { opacity: .35; margin: 0 8px; }
+/* Words found: on phones in the level bar next to the time, on computers at the top next to the record (more room there) */
+@media (max-width: 640px) { html[data-skin] body .ws-cnt-top { display: none !important; } }
+html[data-skin] body .ws-cnt-top { font-size: 15px; font-weight: 500; color: var(--ink); font-variant-numeric: tabular-nums; }
+html[data-skin] body .ws-cnt-top > span { padding-bottom: 7px; }
+@media (min-width: 641px) { html[data-skin] body #wordsearch .ws-count .ws-cnt-bar { display: none !important; } }
