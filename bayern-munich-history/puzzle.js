@@ -40,7 +40,7 @@ window.PUZZLE = {
       "row": 2,
       "col": 10,
       "dir": "A",
-      "clue": "Coach whose side won six trophies in one season, from the 2020 Champions League to the 2021 Club World Cup."
+      "clue": "Coach who won all six trophies on offer with the club."
     },
     {
       "answer": "ALLIANZ",

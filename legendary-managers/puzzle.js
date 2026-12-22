@@ -61,7 +61,7 @@ window.PUZZLE = {
       "row": 5,
       "col": 5,
       "dir": "A",
-      "clue": "Argentine who has coached Atlético Madrid since 2011."
+      "clue": "Argentine who led Atlético Madrid to league titles in 2014 and 2021."
     },
     {
       "answer": "DESCHAMPS",
@@ -96,7 +96,7 @@ window.PUZZLE = {
       "row": 8,
       "col": 1,
       "dir": "A",
-      "clue": "Won trebles with two different clubs."
+      "clue": "Won trebles with Barcelona and Manchester City."
     },
     {
       "answer": "KLOPP",
