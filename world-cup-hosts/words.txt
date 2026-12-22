@@ -1,9 +1,8 @@
 title: World Cup <em>Hosts</em>
-intro: Every country that has hosted the men's World Cup, 1930 to 2026. Medium. Tap a square to start; tap it again to switch between across and down.
+intro: Countries that have hosted the men's World Cup, from 1930 to 2026. Medium. Tap a square to start; tap it again to switch between across and down.
 note: Unofficial fan game, not affiliated with FIFA. Names are written without accents or spaces.
 maxcols: 15
 maxrows: 15
-seed: 2
 
 # ANSWER | clue  (one per line, answer = letters only; * = must include)
 URUGUAY | Hosted the first World Cup, in 1930, and won it.
@@ -21,6 +20,5 @@ SPAIN | Hosted in 1982, with an orange called Naranjito as the mascot.
 USA | Hosted in 1994 and co-hosted in 2026, the first World Cup with 48 teams.
 JAPAN | Co-hosted in 2002 with South Korea. The final was in Yokohama.
 SOUTHAFRICA | Hosted the first World Cup in Africa, in 2010.
-RUSSIA | Hosted in 2018. The final was at the Luzhniki Stadium in Moscow.
 QATAR | Hosted the first World Cup played in November and December, in 2022.
 CANADA | Hosted men's World Cup games for the first time in 2026, with two other countries.

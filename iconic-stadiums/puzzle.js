@@ -8,116 +8,116 @@ window.PUZZLE = {
   "cols": 15,
   "words": [
     {
-      "answer": "ALLIANZ",
+      "answer": "HIGHBURY",
       "row": 0,
-      "col": 0,
+      "col": 3,
       "dir": "A",
-      "clue": "Munich stadium whose outer shell lights up."
+      "clue": "Arsenal's home until 2006."
     },
     {
-      "answer": "AZTECA",
+      "answer": "GOODISON",
       "row": 0,
-      "col": 4,
+      "col": 5,
       "dir": "D",
-      "clue": "The first stadium to host two World Cup finals."
+      "clue": "Everton's home until 2025."
     },
     {
       "answer": "SANSIRO",
       "row": 1,
-      "col": 7,
+      "col": 1,
       "dir": "D",
       "clue": "Shared by Milan and Inter."
     },
     {
-      "answer": "VELODROME",
-      "row": 1,
-      "col": 10,
+      "answer": "CAMPNOU",
+      "row": 2,
+      "col": 0,
+      "dir": "A",
+      "clue": "Barcelona's home since 1957."
+    },
+    {
+      "answer": "AZTECA",
+      "row": 2,
+      "col": 8,
       "dir": "D",
-      "clue": "Marseille's home, named after the cycling track it once had."
+      "clue": "The first stadium to host two World Cup finals."
+    },
+    {
+      "answer": "ATATURK",
+      "row": 2,
+      "col": 8,
+      "dir": "A",
+      "clue": "Istanbul stadium of the 2005 Champions League final."
+    },
+    {
+      "answer": "BERNABEU",
+      "row": 4,
+      "col": 12,
+      "dir": "D",
+      "clue": "Real Madrid's home, named after a former club president."
+    },
+    {
+      "answer": "WEMBLEY",
+      "row": 5,
+      "col": 7,
+      "dir": "A",
+      "clue": "Its twin towers were demolished in the early 2000s."
+    },
+    {
+      "answer": "BOMBONERA",
+      "row": 7,
+      "col": 0,
+      "dir": "A",
+      "clue": "Boca Juniors' home, \"the chocolate box\"."
+    },
+    {
+      "answer": "MARACANA",
+      "row": 7,
+      "col": 2,
+      "dir": "D",
+      "clue": "Hosted the deciding matches of the 1950 and 2014 World Cups."
+    },
+    {
+      "answer": "OLIMPICO",
+      "row": 7,
+      "col": 14,
+      "dir": "D",
+      "clue": "Rome stadium shared by Roma and Lazio."
+    },
+    {
+      "answer": "LUSAIL",
+      "row": 8,
+      "col": 9,
+      "dir": "A",
+      "clue": "Qatari stadium where Messi finally lifted the World Cup."
+    },
+    {
+      "answer": "ANFIELD",
+      "row": 10,
+      "col": 2,
+      "dir": "A",
+      "clue": "Home of the Kop."
     },
     {
       "answer": "DEKUIP",
-      "row": 2,
+      "row": 11,
       "col": 9,
       "dir": "A",
       "clue": "Feyenoord's home in Rotterdam, nicknamed \"the Tub\"."
     },
     {
-      "answer": "ANFIELD",
-      "row": 5,
-      "col": 4,
-      "dir": "A",
-      "clue": "Home of the Kop."
-    },
-    {
-      "answer": "LUZHNIKI",
-      "row": 6,
+      "answer": "ALLIANZ",
+      "row": 12,
       "col": 2,
-      "dir": "D",
-      "clue": "Hosted the 2018 World Cup final."
-    },
-    {
-      "answer": "WEMBLEY",
-      "row": 6,
-      "col": 12,
-      "dir": "D",
-      "clue": "Its twin towers were demolished in the early 2000s."
-    },
-    {
-      "answer": "CAMPNOU",
-      "row": 6,
-      "col": 14,
-      "dir": "D",
-      "clue": "Barcelona's home since 1957."
-    },
-    {
-      "answer": "OLIMPICO",
-      "row": 7,
-      "col": 0,
-      "dir": "D",
-      "clue": "Rome stadium shared by Roma and Lazio."
-    },
-    {
-      "answer": "BOMBONERA",
-      "row": 7,
-      "col": 6,
       "dir": "A",
-      "clue": "Boca Juniors' home, \"the chocolate box\"."
-    },
-    {
-      "answer": "BERNABEU",
-      "row": 7,
-      "col": 6,
-      "dir": "D",
-      "clue": "Real Madrid's home, named after a former club president."
-    },
-    {
-      "answer": "MARACANA",
-      "row": 7,
-      "col": 8,
-      "dir": "D",
-      "clue": "Hosted the deciding matches of the 1950 and 2014 World Cups."
+      "clue": "Munich stadium whose outer shell lights up."
     },
     {
       "answer": "HAMPDEN",
-      "row": 8,
-      "col": 4,
-      "dir": "D",
-      "clue": "Glasgow stadium where Real Madrid beat Eintracht Frankfurt 7–3 in 1960."
-    },
-    {
-      "answer": "MONUMENTAL",
-      "row": 10,
-      "col": 0,
-      "dir": "A",
-      "clue": "River Plate's home and the 1978 World Cup final venue."
-    },
-    {
-      "answer": "ATATURK",
       "row": 14,
-      "col": 8,
+      "col": 1,
       "dir": "A",
-      "clue": "Istanbul stadium of the 2005 Champions League final."
+      "clue": "Glasgow stadium where Real Madrid beat Eintracht Frankfurt 7–3 in 1960."
     }
   ]
 };

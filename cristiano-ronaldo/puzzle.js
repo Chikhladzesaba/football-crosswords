@@ -8,130 +8,130 @@ window.PUZZLE = {
   "cols": 15,
   "words": [
     {
-      "answer": "PARIS",
+      "answer": "GEORGINA",
       "row": 0,
-      "col": 1,
+      "col": 0,
       "dir": "A",
-      "clue": "Went off injured in the Euro 2016 final, which Portugal still won."
+      "clue": "His wife, ___ Rodríguez. They married in 2026."
     },
     {
-      "answer": "ALNASSR",
+      "answer": "NACIONAL",
       "row": 0,
-      "col": 2,
+      "col": 6,
       "dir": "D",
-      "clue": "Saudi club he joined in 2023."
-    },
-    {
-      "answer": "SPORTING",
-      "row": 0,
-      "col": 7,
-      "dir": "D",
-      "clue": "Club where he made his debut, in Portugal's capital."
-    },
-    {
-      "answer": "MADEIRA",
-      "row": 1,
-      "col": 9,
-      "dir": "D",
-      "clue": "Portuguese island where he was born in 1985."
-    },
-    {
-      "answer": "MOSCOW",
-      "row": 1,
-      "col": 9,
-      "dir": "A",
-      "clue": "City where he scored in the 2008 Champions League final."
+      "clue": "Club from his home town he joined at ten."
     },
     {
       "answer": "SEVEN",
-      "row": 1,
-      "col": 11,
+      "row": 0,
+      "col": 10,
       "dir": "D",
       "clue": "Shirt number he made famous at Manchester United."
     },
     {
-      "answer": "REALMADRID",
-      "row": 3,
-      "col": 0,
-      "dir": "A",
-      "clue": "Club he joined in 2009 for a world-record fee."
-    },
-    {
       "answer": "EDER",
-      "row": 4,
-      "col": 9,
-      "dir": "A",
+      "row": 1,
+      "col": 14,
+      "dir": "D",
       "clue": "Substitute who scored the winner in the Euro 2016 final."
     },
     {
-      "answer": "BICYCLEKICK",
-      "row": 4,
-      "col": 14,
+      "answer": "REALMADRID",
+      "row": 2,
+      "col": 8,
       "dir": "D",
-      "clue": "His 2018 goal in Turin that home fans applauded."
+      "clue": "Club he joined in 2009 for a world-record fee."
     },
     {
       "answer": "JUVENTUS",
-      "row": 5,
-      "col": 4,
+      "row": 3,
+      "col": 3,
       "dir": "D",
       "clue": "Club he joined in 2018."
     },
     {
-      "answer": "FERGUSON",
-      "row": 6,
-      "col": 0,
-      "dir": "A",
-      "clue": "Manager who signed him in 2003, after he starred against United in a friendly."
-    },
-    {
       "answer": "FIVE",
-      "row": 6,
-      "col": 0,
-      "dir": "D",
+      "row": 3,
+      "col": 5,
+      "dir": "A",
       "clue": "Number of Ballon d'Ors he has won."
     },
     {
-      "answer": "GEORGINA",
-      "row": 6,
-      "col": 12,
-      "dir": "D",
-      "clue": "His wife, ___ Rodríguez. They married in 2026."
+      "answer": "ALNASSR",
+      "row": 4,
+      "col": 8,
+      "dir": "A",
+      "clue": "Saudi club he joined in 2023."
     },
     {
-      "answer": "FUNCHAL",
-      "row": 8,
-      "col": 2,
+      "answer": "MADEIRA",
+      "row": 6,
+      "col": 0,
+      "dir": "A",
+      "clue": "Portuguese island where he was born in 1985."
+    },
+    {
+      "answer": "ANDORINHA",
+      "row": 6,
+      "col": 13,
       "dir": "D",
-      "clue": "Capital of the Portuguese island where he was born, and his home town."
+      "clue": "His first boyhood club."
+    },
+    {
+      "answer": "FERGUSON",
+      "row": 7,
+      "col": 10,
+      "dir": "D",
+      "clue": "Manager who signed him in 2003, after he starred against United in a friendly."
     },
     {
       "answer": "DAEI",
       "row": 8,
-      "col": 10,
-      "dir": "D",
+      "col": 8,
+      "dir": "A",
       "clue": "Ali ___, the Iran striker he passed as men's top international scorer."
     },
     {
-      "answer": "NATIONSLEAGUE",
+      "answer": "PARIS",
+      "row": 9,
+      "col": 1,
+      "dir": "D",
+      "clue": "Went off injured in the Euro 2016 final, which Portugal still won."
+    },
+    {
+      "answer": "ROONEY",
+      "row": 9,
+      "col": 5,
+      "dir": "D",
+      "clue": "His United teammate who was sent off at the 2006 World Cup, just before his famous wink."
+    },
+    {
+      "answer": "SPORTING",
       "row": 10,
-      "col": 2,
+      "col": 3,
       "dir": "A",
-      "clue": "Portugal won its first edition at home in 2019."
+      "clue": "Club where he made his debut, in Portugal's capital."
     },
     {
       "answer": "SIU",
-      "row": 12,
-      "col": 4,
+      "row": 11,
+      "col": 12,
       "dir": "A",
       "clue": "The shout that goes with his famous goal celebration."
     },
     {
       "answer": "LISBON",
-      "row": 14,
-      "col": 2,
+      "row": 12,
+      "col": 0,
       "dir": "A",
       "clue": "Scored a penalty in the 2014 Champions League final there."
+    },
+    {
+      "answer": "FUNCHAL",
+      "row": 14,
+      "col": 8,
+      "dir": "A",
+      "clue": "Capital of the Portuguese island where he was born, and his home town."
     }
   ]
 };

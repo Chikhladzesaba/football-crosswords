@@ -8,123 +8,130 @@ window.PUZZLE = {
   "cols": 15,
   "words": [
     {
-      "answer": "SHEARER",
+      "answer": "MILLWALL",
       "row": 0,
       "col": 1,
+      "dir": "A",
+      "clue": "Loan club where he was named young player of the season."
+    },
+    {
+      "answer": "LEICESTER",
+      "row": 0,
+      "col": 3,
       "dir": "D",
-      "clue": "The only player with more Premier League goals."
+      "clue": "Loan club in the Championship in 2013."
     },
     {
       "answer": "ARSENAL",
-      "row": 0,
+      "row": 1,
       "col": 9,
       "dir": "D",
       "clue": "Club that released him from its academy at eight."
     },
     {
-      "answer": "MILLWALL",
-      "row": 0,
+      "answer": "WEMBLEY",
+      "row": 1,
       "col": 11,
       "dir": "D",
-      "clue": "Loan club where he was named young player of the season."
-    },
-    {
-      "answer": "BERLIN",
-      "row": 1,
-      "col": 7,
-      "dir": "A",
-      "clue": "Lost the Euro 2024 final there."
-    },
-    {
-      "answer": "BAYERN",
-      "row": 3,
-      "col": 5,
-      "dir": "D",
-      "clue": "Joined in 2023 as the club's record signing."
-    },
-    {
-      "answer": "BUNDESLIGA",
-      "row": 3,
-      "col": 5,
-      "dir": "A",
-      "clue": "Scored 36 goals in his first season there, a debut record."
-    },
-    {
-      "answer": "POCHETTINO",
-      "row": 5,
-      "col": 3,
-      "dir": "D",
-      "clue": "Coach who made him a first-team regular."
+      "clue": "Lost the Euro 2020 final on penalties there."
     },
     {
       "answer": "QATAR",
-      "row": 5,
-      "col": 8,
+      "row": 2,
+      "col": 5,
       "dir": "A",
       "clue": "Missed a late penalty against France in the quarter-final there."
     },
     {
-      "answer": "ROONEY",
-      "row": 6,
-      "col": 1,
-      "dir": "A",
-      "clue": "England's record scorer before him."
-    },
-    {
-      "answer": "TOTTENHAM",
-      "row": 6,
-      "col": 14,
-      "dir": "D",
-      "clue": "Club he left in 2023 as its all-time top scorer."
-    },
-    {
       "answer": "CHINGFORD",
-      "row": 8,
-      "col": 2,
-      "dir": "A",
+      "row": 3,
+      "col": 1,
+      "dir": "D",
       "clue": "Area of east London where he grew up."
     },
     {
-      "answer": "GREAVES",
-      "row": 8,
-      "col": 6,
+      "answer": "ROONEY",
+      "row": 3,
+      "col": 13,
       "dir": "D",
-      "clue": "Spurs record scorer he passed in 2023."
+      "clue": "England's record scorer before him."
+    },
+    {
+      "answer": "GOLDENBOOT",
+      "row": 4,
+      "col": 5,
+      "dir": "A",
+      "clue": "Award he won at the 2018 World Cup with six goals."
     },
     {
       "answer": "ORIENT",
-      "row": 8,
-      "col": 8,
+      "row": 4,
+      "col": 6,
       "dir": "D",
       "clue": "Leyton ___, his first loan club."
     },
     {
-      "answer": "RUSSIA",
-      "row": 8,
-      "col": 12,
-      "dir": "D",
-      "clue": "Host of the World Cup where he won the Golden Boot."
-    },
-    {
-      "answer": "SOUTHGATE",
-      "row": 11,
-      "col": 0,
-      "dir": "A",
-      "clue": "England manager who made him captain."
-    },
-    {
-      "answer": "NORWICH",
-      "row": 12,
+      "answer": "BAYERN",
+      "row": 6,
       "col": 8,
       "dir": "A",
-      "clue": "Loan club in the 2012–13 season, in the Premier League."
+      "clue": "Joined in 2023 as the club's record signing."
+    },
+    {
+      "answer": "GREAVES",
+      "row": 7,
+      "col": 1,
+      "dir": "A",
+      "clue": "Spurs record scorer he passed in 2023."
+    },
+    {
+      "answer": "SHEARER",
+      "row": 8,
+      "col": 10,
+      "dir": "D",
+      "clue": "The only player with more Premier League goals."
     },
     {
       "answer": "SON",
-      "row": 13,
-      "col": 1,
+      "row": 9,
+      "col": 0,
       "dir": "A",
       "clue": "South Korean teammate in a record number of Premier League goal combinations."
+    },
+    {
+      "answer": "TOTTENHAM",
+      "row": 9,
+      "col": 4,
+      "dir": "A",
+      "clue": "Club he left in 2023 as its all-time top scorer."
+    },
+    {
+      "answer": "TUCHEL",
+      "row": 9,
+      "col": 4,
+      "dir": "D",
+      "clue": "His first coach in Munich, later England manager."
+    },
+    {
+      "answer": "BERLIN",
+      "row": 12,
+      "col": 8,
+      "dir": "A",
+      "clue": "Lost the Euro 2024 final there."
+    },
+    {
+      "answer": "NAPLES",
+      "row": 13,
+      "col": 0,
+      "dir": "A",
+      "clue": "City where he broke England's scoring record."
+    },
+    {
+      "answer": "NORWICH",
+      "row": 14,
+      "col": 8,
+      "dir": "A",
+      "clue": "Loan club in the 2012–13 season, in the Premier League."
     }
   ]
 };

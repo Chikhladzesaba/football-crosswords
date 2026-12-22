@@ -23,7 +23,7 @@ window.CROSSWORDS = [
   { folder: "arsenal-history", name: "Arsenal History", difficulty: "Hard", topic: "Club football", answers: 18, about: "From Woolwich workers in 1886 to the Emirates." },
   { folder: "bayern-munich-history", name: "Bayern Munich History", difficulty: "Hard", topic: "Club football", answers: 18, about: "From a Munich café in 1900 to eleven titles in a row." },
   { folder: "manchester-united-history", art: "united", name: "Manchester United History", difficulty: "Hard", topic: "Club football", answers: 19, about: "From Newton Heath to the Treble and beyond." },
-  { folder: "harry-kane", name: "Harry Kane", difficulty: "Hard", topic: "Legends", answers: 17, about: "From Chingford to Munich, with records broken on the way." },
+  { folder: "harry-kane", name: "Harry Kane", difficulty: "Hard", topic: "Legends", answers: 18, about: "From Chingford to Munich, with records broken on the way." },
   { folder: "dennis-bergkamp", name: "Dennis Bergkamp", difficulty: "Hard", topic: "Legends", answers: 17, about: "Ajax, Inter, Arsenal and the Netherlands." },
   { folder: "lionel-messi", name: "Lionel Messi", difficulty: "Hard", topic: "Legends", answers: 18, about: "From Rosario to Miami, with eight Ballon d'Ors on the way." },
   { folder: "cristiano-ronaldo", name: "Cristiano Ronaldo", difficulty: "Medium", topic: "Legends", answers: 18, about: "From Madeira to Riyadh, with records broken everywhere." },
@@ -46,7 +46,7 @@ window.CROSSWORDS = [
   { folder: "ronaldinho", name: "Ronaldinho", difficulty: "Medium", topic: "Legends", answers: 14, about: "From Brazil to Barcelona, with a smile all the way." },
   { folder: "thierry-henry", name: "Thierry Henry", difficulty: "Medium", topic: "Legends", answers: 15, about: "From the Paris suburbs to Arsenal legend, and on to the dugout." },
   { folder: "pele", name: "Pelé", difficulty: "Medium", topic: "Legends", answers: 14, about: "Brazil's greatest, from a small town to world fame." },
-  { folder: "world-cup-hosts", name: "World Cup Hosts", difficulty: "Medium", topic: "International", answers: 18, about: "Every country that has hosted the men's World Cup, 1930 to 2026." },
+  { folder: "world-cup-hosts", name: "World Cup Hosts", difficulty: "Medium", topic: "International", answers: 17, about: "Countries that have hosted the men's World Cup, from 1930 to 2026." },
   { folder: "liverpool-history", name: "Liverpool History", difficulty: "Medium", topic: "Club football", answers: 16, about: "From the 1892 founding to a 20th league title." },
   { folder: "chelsea-history", name: "Chelsea History", difficulty: "Medium", topic: "Club football", answers: 15, about: "From 1905 to world champions in 2025." },
   // ---- Georgian (ქართული) ----
