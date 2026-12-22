@@ -96,7 +96,7 @@ window.PUZZLE = {
       "row": 9,
       "col": 0,
       "dir": "D",
-      "clue": "Hosted men's World Cup games for the first time in 2026, with two neighbours."
+      "clue": "Hosted men's World Cup games for the first time in 2026, with two other countries."
     },
     {
       "answer": "SWITZERLAND",

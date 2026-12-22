@@ -110,7 +110,7 @@ window.PUZZLE = {
       "row": 12,
       "col": 8,
       "dir": "A",
-      "clue": "Roma's number 10 for his whole career."
+      "clue": "Wore Roma's number 10 for twenty years."
     }
   ]
 };

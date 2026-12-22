@@ -96,7 +96,7 @@ window.PUZZLE = {
       "row": 6,
       "col": 12,
       "dir": "D",
-      "clue": "His partner, ___ Rodriguez."
+      "clue": "His wife, ___ Rodríguez. They married in 2026."
     },
     {
       "answer": "FUNCHAL",

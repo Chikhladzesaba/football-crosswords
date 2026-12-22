@@ -40,7 +40,7 @@ window.PUZZLE = {
       "row": 2,
       "col": 12,
       "dir": "D",
-      "clue": "Won the Golden Boot four times."
+      "clue": "Arsenal striker who won the Golden Boot four times."
     },
     {
       "answer": "CENTURIONS",

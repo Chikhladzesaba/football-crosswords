@@ -2,7 +2,7 @@
 window.PUZZLE = {
   "id": "ballon-dor-winners",
   "title": "Ballon d'Or <em>Winners</em>",
-  "intro": "Every winner from 1956 to 2025. Medium. Tap a square to start; tap it again to switch between across and down.",
+  "intro": "Famous winners from 1956 to today. Medium. Tap a square to start; tap it again to switch between across and down.",
   "note": "Unofficial fan game. Names are written without accents or spaces.",
   "rows": 15,
   "cols": 15,

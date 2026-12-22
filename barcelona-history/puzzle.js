@@ -19,7 +19,7 @@ window.PUZZLE = {
       "row": 0,
       "col": 12,
       "dir": "D",
-      "clue": "Teenager from the academy who starred for Spain at Euro 2024."
+      "clue": "Winger who turned 17 the day before the Euro 2024 final."
     },
     {
       "answer": "DREAMTEAM",
