@@ -19,21 +19,21 @@ window.PUZZLE = {
       "row": 0,
       "col": 2,
       "dir": "D",
-      "clue": "His last club, in 2013."
+      "clue": "His last club, where he gave his salary to charity."
     },
     {
       "answer": "INTERMIAMI",
       "row": 0,
       "col": 5,
       "dir": "D",
-      "clue": "Club he co-owns."
+      "clue": "Club he co-owns, where Messi arrived in 2023."
     },
     {
       "answer": "WIMBLEDON",
       "row": 1,
       "col": 9,
       "dir": "D",
-      "clue": "Scored from his own half against them in 1996."
+      "clue": "Beaten by his goal from his own half in 1996."
     },
     {
       "answer": "TBILISI",
@@ -61,7 +61,7 @@ window.PUZZLE = {
       "row": 4,
       "col": 14,
       "dir": "D",
-      "clue": "His wife."
+      "clue": "His wife, once known as \"Posh Spice\"."
     },
     {
       "answer": "GALAXY",
@@ -75,28 +75,28 @@ window.PUZZLE = {
       "row": 6,
       "col": 0,
       "dir": "D",
-      "clue": "Free kick against them sent England to the 2002 World Cup."
+      "clue": "His stoppage-time free kick against this team sent England to the 2002 World Cup."
     },
     {
       "answer": "REALMADRID",
       "row": 7,
       "col": 0,
       "dir": "A",
-      "clue": "Club he joined in 2003."
+      "clue": "Club where he wore No. 23, like Michael Jordan."
     },
     {
       "answer": "BOOT",
       "row": 7,
       "col": 11,
       "dir": "A",
-      "clue": "Object that cut his eye in the dressing room in 2003."
+      "clue": "Alex Ferguson kicked it in the dressing room in 2003 and it cut him above the eye."
     },
     {
       "answer": "SIMEONE",
       "row": 9,
       "col": 4,
       "dir": "A",
-      "clue": "Argentine he was sent off for kicking at in 1998."
+      "clue": "Argentine he kicked out at in 1998, which got him sent off."
     },
     {
       "answer": "BARCELONA",
@@ -110,14 +110,14 @@ window.PUZZLE = {
       "row": 11,
       "col": 6,
       "dir": "D",
-      "clue": "___ It Like Beckham, a 2002 film named after him."
+      "clue": "What the girl in a 2002 film wants to do \"like Beckham\"."
     },
     {
       "answer": "PRESTON",
       "row": 13,
       "col": 0,
       "dir": "A",
-      "clue": "Club he joined on loan in 1995."
+      "clue": "Club where he scored straight from a corner on his loan debut in 1995."
     },
     {
       "answer": "UNICEF",

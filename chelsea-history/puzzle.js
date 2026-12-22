@@ -12,7 +12,7 @@ window.PUZZLE = {
       "row": 0,
       "col": 5,
       "dir": "D",
-      "clue": "John ___, centre-back and long-time captain."
+      "clue": "Wore No. 26 and left the pitch in the 26th minute of his farewell game."
     },
     {
       "answer": "MUNICH",
@@ -40,7 +40,7 @@ window.PUZZLE = {
       "row": 3,
       "col": 0,
       "dir": "A",
-      "clue": "Midfielder who is the club's record scorer, with 211 goals, and later managed the team."
+      "clue": "Midfielder who scored more goals for the club than any striker, 211 in all."
     },
     {
       "answer": "PORTO",
@@ -75,7 +75,7 @@ window.PUZZLE = {
       "row": 6,
       "col": 4,
       "dir": "D",
-      "clue": "English forward who scored twice as Chelsea beat PSG 3-0 in July 2025."
+      "clue": "Celebrates goals by rubbing his arms as if he were freezing."
     },
     {
       "answer": "ABRAMOVICH",
@@ -96,14 +96,14 @@ window.PUZZLE = {
       "row": 10,
       "col": 0,
       "dir": "A",
-      "clue": "Ted ___, manager when they won their first league title, in 1955."
+      "clue": "Manager of the first league title, in 1955. A Canadian rapper has the same name."
     },
     {
       "answer": "BRIDGE",
       "row": 11,
       "col": 7,
       "dir": "A",
-      "clue": "Stamford ___, home ground since the club was founded in 1905."
+      "clue": "Comes after \"Stamford\" in the name of the stadium."
     },
     {
       "answer": "PENSIONERS",

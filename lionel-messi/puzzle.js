@@ -12,7 +12,7 @@ window.PUZZLE = {
       "row": 0,
       "col": 0,
       "dir": "A",
-      "clue": "Won the 2021 Copa América final there, against Brazil."
+      "clue": "Rio stadium where he won the 2021 Copa América."
     },
     {
       "answer": "ROSARIO",
@@ -26,7 +26,7 @@ window.PUZZLE = {
       "row": 0,
       "col": 12,
       "dir": "D",
-      "clue": "His nickname: \"La ___\", the flea."
+      "clue": "Nickname that means \"flea\" in Spanish."
     },
     {
       "answer": "NAPKIN",
@@ -40,7 +40,7 @@ window.PUZZLE = {
       "row": 2,
       "col": 8,
       "dir": "A",
-      "clue": "___ Old Boys, his boyhood club in his home city."
+      "clue": "Comes before \"Old Boys\" in the name of his boyhood club."
     },
     {
       "answer": "GUARDIOLA",
@@ -54,14 +54,14 @@ window.PUZZLE = {
       "row": 3,
       "col": 5,
       "dir": "D",
-      "clue": "Club he joined in 2023."
+      "clue": "Club where he plays in pink."
     },
     {
       "answer": "PSG",
       "row": 4,
       "col": 8,
       "dir": "A",
-      "clue": "Club he joined in 2021 after leaving Barcelona."
+      "clue": "Club that signed him in 2021, days after he left Barcelona in tears."
     },
     {
       "answer": "EIGHT",
@@ -89,7 +89,7 @@ window.PUZZLE = {
       "row": 8,
       "col": 1,
       "dir": "D",
-      "clue": "Scored in the 2011 Champions League final there."
+      "clue": "Stadium where he scored in the 2011 Champions League final."
     },
     {
       "answer": "LAMASIA",
@@ -110,7 +110,7 @@ window.PUZZLE = {
       "row": 11,
       "col": 7,
       "dir": "A",
-      "clue": "As a child he was treated for a ___ hormone deficiency."
+      "clue": "Kind of hormone he had to inject every night as a boy."
     },
     {
       "answer": "ROME",

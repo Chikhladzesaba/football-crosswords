@@ -6,27 +6,27 @@ maxrows: 15
 
 # ANSWER | clue  (one per line, answer = letters only)
 *MATTHEWS | Won the very first award in 1956, aged 41.
-*DISTEFANO | Real Madrid's Argentine-born forward, winner in 1957 and 1959.
+*DISTEFANO | Two-time winner who was kidnapped in Venezuela in 1963 and released a few days later.
 *YASHIN | The only goalkeeper ever to win it, in 1963.
-EUSEBIO | Benfica's "Black Panther", winner in 1965.
-CHARLTON | Manchester United forward who won it in 1966, the year his country won the World Cup.
-BEST | Northern Irish winger who won it in 1968, the year his club won the European Cup.
-MULLER | West German striker, winner in 1970.
+EUSEBIO | Mozambique-born Benfica legend who won it in 1965.
+CHARLTON | Survived the Munich air crash in 1958 and won the award eight years later.
+BEST | Manchester United's "Fifth Beatle" from Northern Ireland.
+MULLER | The first German to win it, in 1970.
 *CRUYFF | The first player to win it three times.
-BECKENBAUER | "Der Kaiser", winner in 1972 and 1976.
+BECKENBAUER | The only defender to win it twice.
 KEEGAN | Won it in 1978 and 1979 while playing for Hamburg.
 *PLATINI | Won it three years in a row, from 1983 to 1985.
 *VANBASTEN | Dutch striker who won it three times before an ankle injury ended his career early.
-PAPIN | Marseille striker, winner in 1991.
+PAPIN | Marseille striker who was top scorer in the French league five seasons in a row.
 *WEAH | The first African winner, in 1995, and later president of his country.
-SAMMER | German sweeper, winner in 1996.
-RIVALDO | Barcelona's Brazilian, winner in 1999.
+SAMMER | Sweeper who won it in 1996, the year Germany won the Euro.
+RIVALDO | His last-day hat-trick against Valencia in 2001 ended with an overhead kick.
 FIGO | Won it in 2000, the year he moved from Barcelona to Real Madrid.
-OWEN | Liverpool striker, winner in 2001.
-NEDVED | Czech midfielder, winner in 2003.
+OWEN | His two late goals won the 2001 FA Cup final, and he won the award that December.
+NEDVED | Missed the 2003 Champions League final through suspension but won the award that year.
 CANNAVARO | Defender who won it in 2006 after captaining the world champions.
 KAKA | Milan's Brazilian, the last winner before two players shared the next ten awards.
-*MODRIC | Broke the Messi–Ronaldo run in 2018.
+*MODRIC | Voted the worst signing of the season in Spain in 2012, he won the award six years later.
 BENZEMA | Won it in 2022, aged 34.
 *MESSI | Record eight-time winner.
 *RODRI | Midfielder who won it in 2024 while out injured.

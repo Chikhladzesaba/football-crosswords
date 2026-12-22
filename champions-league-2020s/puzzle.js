@@ -47,7 +47,7 @@ window.PUZZLE = {
       "row": 2,
       "col": 7,
       "dir": "A",
-      "clue": "Hosted the 2026 final."
+      "clue": "Hosted the final for the first time in 2026, in a stadium named after Puskás."
     },
     {
       "answer": "PORTO",
@@ -103,7 +103,7 @@ window.PUZZLE = {
       "row": 8,
       "col": 3,
       "dir": "D",
-      "clue": "Lost the 2026 final on penalties."
+      "clue": "Waited 20 years for a second Champions League final, then lost it on penalties."
     },
     {
       "answer": "CARVAJAL",

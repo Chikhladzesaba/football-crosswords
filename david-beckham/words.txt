@@ -7,22 +7,22 @@ maxrows: 15
 # ANSWER | clue  (one per line, answer = letters only; * = must include)
 *TBILISI | City where he first saw his future wife on TV, during an England trip in 1996.
 *LEYTONSTONE | Area of east London where he was born in 1975.
-PRESTON | Club he joined on loan in 1995.
-*WIMBLEDON | Scored from his own half against them in 1996.
-*SIMEONE | Argentine he was sent off for kicking at in 1998.
+PRESTON | Club where he scored straight from a corner on his loan debut in 1995.
+*WIMBLEDON | Beaten by his goal from his own half in 1996.
+*SIMEONE | Argentine he kicked out at in 1998, which got him sent off.
 SAINTETIENNE | French city where he was sent off against Argentina at the 1998 World Cup.
 BARCELONA | City of the 1999 final, where his corners set up both late goals.
-GREECE | Free kick against them sent England to the 2002 World Cup.
+GREECE | His stoppage-time free kick against this team sent England to the 2002 World Cup.
 METATARSAL | Foot bone he broke shortly before the 2002 World Cup.
 CAPTAIN | Role he held for England from 2000 to 2006.
-BOOT | Object that cut his eye in the dressing room in 2003.
-*REALMADRID | Club he joined in 2003.
-CAPELLO | Coach who won the Spanish league with him in 2007.
+BOOT | Alex Ferguson kicked it in the dressing room in 2003 and it cut him above the eye.
+*REALMADRID | Club where he wore No. 23, like Michael Jordan.
+CAPELLO | Coach who dropped him, then brought him back and won the 2007 league title.
 *GALAXY | Los Angeles club he joined in 2007.
 MILAN | Italian club where he spent two loan spells.
-PSG | His last club, in 2013.
-*INTERMIAMI | Club he co-owns.
-VICTORIA | His wife.
-BEND | ___ It Like Beckham, a 2002 film named after him.
+PSG | His last club, where he gave his salary to charity.
+*INTERMIAMI | Club he co-owns, where Messi arrived in 2023.
+VICTORIA | His wife, once known as "Posh Spice".
+BEND | What the girl in a 2002 film wants to do "like Beckham".
 UNICEF | Charity he has served as goodwill ambassador.
 KNIGHTHOOD | Honour he received from King Charles in 2025.

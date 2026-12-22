@@ -47,7 +47,7 @@ window.PUZZLE = {
       "row": 2,
       "col": 0,
       "dir": "A",
-      "clue": "Went off injured early in a final his side still won."
+      "clue": "Went off injured early in the 2016 final, then shouted instructions from the touchline."
     },
     {
       "answer": "DONNARUMMA",

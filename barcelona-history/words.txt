@@ -9,22 +9,22 @@ maxrows: 15
 *BLAUGRANA | Name for the club's blue and deep red colours.
 MESQUEUNCLUB | The club's motto, "more than a club", in Catalan.
 LESCORTS | Stadium the club used before 1957.
-KUBALA | Hungarian-born star of the 1950s.
-*CRUYFF | Dutch star who returned to coach the club.
+KUBALA | Hungarian-born striker who scored seven goals in one league game in 1952.
+*CRUYFF | Gave his son the Catalan name Jordi while Franco still ruled Spain.
 DREAMTEAM | Nickname of the side that won four league titles in a row in the early 1990s.
 *KOEMAN | Scored the free kick that won the 1992 European Cup.
 SAMPDORIA | Italian club beaten 1–0 after extra time in the 1992 European Cup final.
 WEMBLEY | Stadium of the 1992 and 2011 final wins.
 RONALDINHO | Brazilian applauded by Real Madrid fans in 2005.
 RIJKAARD | Coach who won the 2006 Champions League in Paris.
-*GUARDIOLA | Coach of the 2009 sextuple.
+*GUARDIOLA | Ball boy at the club who later coached it to six trophies in one year.
 *INIESTA | Scored the late goal at Stamford Bridge in 2009.
-*XAVI | Midfielder who later coached the club.
-*LAMASIA | The club's famous academy.
+*XAVI | Midfielder who came back as coach and won the league in 2023.
+*LAMASIA | Academy whose name means "the farmhouse".
 REMONTADA | Name for the 6–1 comeback against PSG in 2017.
 SERGIROBERTO | Scored the sixth goal, in stoppage time, of the 6–1 comeback against PSG in 2017.
 MONTJUIC | Hill where the club played while its stadium was rebuilt.
 CULES | Nickname for the club's fans.
 SPOTIFY | Company in the stadium's name since 2022.
 FLICK | German coach who won the league in his first season, 2024–25.
-YAMAL | Winger who turned 17 the day before the Euro 2024 final.
+YAMAL | Was only 15 when he made his first-team debut in 2023.

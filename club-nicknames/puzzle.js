@@ -12,28 +12,28 @@ window.PUZZLE = {
       "row": 0,
       "col": 0,
       "dir": "A",
-      "clue": "Wolverhampton Wanderers."
+      "clue": "English club in gold and black with a wild animal's head on the badge."
     },
     {
       "answer": "VILLANS",
       "row": 0,
       "col": 3,
       "dir": "D",
-      "clue": "Aston Villa."
+      "clue": "Birmingham club in claret and blue, European champions in 1982."
     },
     {
       "answer": "REDS",
       "row": 1,
       "col": 11,
       "dir": "D",
-      "clue": "Liverpool, after their red shirts."
+      "clue": "Liverpool, whose shorts and socks also turned this colour under Bill Shankly."
     },
     {
       "answer": "HAMMERS",
       "row": 2,
       "col": 1,
       "dir": "D",
-      "clue": "West Ham United, who have crossed hammers on their badge."
+      "clue": "West Ham, a club started by shipyard workers."
     },
     {
       "answer": "MAGPIES",
@@ -54,7 +54,7 @@ window.PUZZLE = {
       "row": 4,
       "col": 10,
       "dir": "D",
-      "clue": "Manchester United, who have a devil on their badge."
+      "clue": "Manchester United, a name first used by a rugby team in Salford."
     },
     {
       "answer": "SAINTS",
@@ -75,7 +75,7 @@ window.PUZZLE = {
       "row": 8,
       "col": 1,
       "dir": "A",
-      "clue": "Tottenham Hotspur."
+      "clue": "Tottenham, whose badge is a cockerel standing on a ball."
     },
     {
       "answer": "FOXES",
@@ -89,14 +89,14 @@ window.PUZZLE = {
       "row": 10,
       "col": 4,
       "dir": "A",
-      "clue": "Chelsea, after their blue shirts."
+      "clue": "Chelsea, after the colour of their shirts."
     },
     {
       "answer": "CITIZENS",
       "row": 12,
       "col": 0,
       "dir": "A",
-      "clue": "Manchester City, often shortened to \"City\"."
+      "clue": "The sky-blue half of Manchester."
     }
   ]
 };

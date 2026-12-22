@@ -7,21 +7,21 @@ maxrows: 15
 # ANSWER | clue  (one per line, answer = letters only; * = must include)
 *MADEIRA | Portuguese island where he was born in 1985.
 FUNCHAL | Capital of the Portuguese island where he was born, and his home town.
-ANDORINHA | His first boyhood club.
+ANDORINHA | Local club where he first played and his father was the kit man.
 NACIONAL | Club from his home town he joined at ten.
 *SPORTING | Club where he made his debut, in Portugal's capital.
 *FERGUSON | Manager who signed him in 2003, after he starred against United in a friendly.
-SEVEN | Shirt number he made famous at Manchester United.
+SEVEN | Shirt number he was given at Manchester United, although he had asked for 28.
 *ROONEY | His United teammate who was sent off at the 2006 World Cup, just before his famous wink.
 FIVE | Number of Ballon d'Ors he has won.
-*REALMADRID | Club he joined in 2009 for a world-record fee.
-LISBON | Scored a penalty in the 2014 Champions League final there.
+*REALMADRID | Club that presented him to about 80,000 fans in 2009.
+LISBON | City where he scored a penalty in the 2014 Champions League final.
 BICYCLEKICK | His 2018 goal in Turin that home fans applauded.
-*JUVENTUS | Club he joined in 2018.
-PARIS | Went off injured in the Euro 2016 final, which Portugal still won.
+*JUVENTUS | Club he joined months after its fans applauded his goal against them.
+PARIS | City where he went off injured in the Euro 2016 final, which Portugal still won.
 EDER | Substitute who scored the winner in the Euro 2016 final.
 NATIONSLEAGUE | Portugal won its first edition at home in 2019.
-DAEI | Ali ___, the Iran striker he passed as men's top international scorer.
+DAEI | Iran striker whose record of 109 international goals he broke in 2021.
 *ALNASSR | Saudi club he joined in 2023.
 SIU | The shout that goes with his famous goal celebration.
-GEORGINA | His wife, ___ Rodríguez. They married in 2026.
+GEORGINA | First name of his wife, who was working in a Gucci shop when they met.

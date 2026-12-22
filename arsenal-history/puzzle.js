@@ -26,7 +26,7 @@ window.PUZZLE = {
       "row": 0,
       "col": 14,
       "dir": "D",
-      "clue": "___ Road: the Tube station renamed \"Arsenal\" in 1932."
+      "clue": "Road whose Tube station was renamed \"Arsenal\" in 1932."
     },
     {
       "answer": "FABREGAS",
@@ -47,14 +47,14 @@ window.PUZZLE = {
       "row": 3,
       "col": 2,
       "dir": "A",
-      "clue": "Goalkeeper lobbed from near halfway in the 1995 Cup Winners' Cup final, yet a three-time league champion with the club."
+      "clue": "Goalkeeper with a ponytail who won the league in 1991, 1998 and 2002."
     },
     {
       "answer": "GEORGE",
       "row": 4,
       "col": 9,
       "dir": "A",
-      "clue": "Charlie ___, long-haired scorer of the 1971 FA Cup final winner that completed a double."
+      "clue": "Long-haired local boy who won the 1971 FA Cup final, then lay flat on his back to celebrate."
     },
     {
       "answer": "CHAPMAN",
@@ -68,7 +68,7 @@ window.PUZZLE = {
       "row": 6,
       "col": 3,
       "dir": "A",
-      "clue": "Record scorer with 228 goals."
+      "clue": "Arrived as a struggling winger and left as the club's record scorer."
     },
     {
       "answer": "HORNBY",
@@ -82,7 +82,7 @@ window.PUZZLE = {
       "row": 8,
       "col": 7,
       "dir": "A",
-      "clue": "Michael ___, whose last-minute goal at Anfield won the 1989 title."
+      "clue": "\"It's up for grabs now!\" shouted the commentator as he ran through at Anfield in 1989."
     },
     {
       "answer": "ARTETA",

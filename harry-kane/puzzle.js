@@ -33,14 +33,14 @@ window.PUZZLE = {
       "row": 1,
       "col": 11,
       "dir": "D",
-      "clue": "Lost the Euro 2020 final on penalties there."
+      "clue": "Stadium where he lost the Euro 2020 final on penalties."
     },
     {
       "answer": "QATAR",
       "row": 2,
       "col": 5,
       "dir": "A",
-      "clue": "Missed a late penalty against France in the quarter-final there."
+      "clue": "Country where he missed a late penalty against France in a World Cup quarter-final."
     },
     {
       "answer": "CHINGFORD",
@@ -68,14 +68,14 @@ window.PUZZLE = {
       "row": 4,
       "col": 6,
       "dir": "D",
-      "clue": "Leyton ___, his first loan club."
+      "clue": "Comes after \"Leyton\" in the name of his first loan club."
     },
     {
       "answer": "BAYERN",
       "row": 6,
       "col": 8,
       "dir": "A",
-      "clue": "Joined in 2023 as the club's record signing."
+      "clue": "Club that made him its record signing in 2023."
     },
     {
       "answer": "GREAVES",
@@ -117,7 +117,7 @@ window.PUZZLE = {
       "row": 12,
       "col": 8,
       "dir": "A",
-      "clue": "Lost the Euro 2024 final there."
+      "clue": "City where he lost the Euro 2024 final."
     },
     {
       "answer": "NAPLES",

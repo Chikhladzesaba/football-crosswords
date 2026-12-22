@@ -47,7 +47,7 @@ window.PUZZLE = {
       "row": 3,
       "col": 3,
       "dir": "A",
-      "clue": "Survived the crash and won the European Cup ten years later."
+      "clue": "Was twice given the last rites in 1958, then won the European Cup ten years later."
     },
     {
       "answer": "BECKHAM",
@@ -68,7 +68,7 @@ window.PUZZLE = {
       "row": 4,
       "col": 8,
       "dir": "A",
-      "clue": "John Henry ___, brewery owner who rescued the club and renamed it in 1902."
+      "clue": "Brewery owner who, the story goes, saved the club in 1902 after finding its captain's lost dog."
     },
     {
       "answer": "LAW",
@@ -82,7 +82,7 @@ window.PUZZLE = {
       "row": 7,
       "col": 5,
       "dir": "A",
-      "clue": "Duncan ___, young star who died 15 days after the 1958 air crash, aged 21."
+      "clue": "Young star who died 15 days after the 1958 air crash, aged 21."
     },
     {
       "answer": "AMORIM",
@@ -117,7 +117,7 @@ window.PUZZLE = {
       "row": 10,
       "col": 6,
       "dir": "A",
-      "clue": "Manager who won 13 league titles."
+      "clue": "Manager whose \"squeaky-bum time\" ended up in the dictionary."
     },
     {
       "answer": "CANTONA",

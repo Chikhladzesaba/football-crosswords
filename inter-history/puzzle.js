@@ -26,28 +26,28 @@ window.PUZZLE = {
       "row": 0,
       "col": 6,
       "dir": "A",
-      "clue": "Dutch playmaker of the 2010 Champions League winners."
+      "clue": "Dutchman who won the Champions League in 2010 and lost the World Cup final weeks later."
     },
     {
       "answer": "MOURINHO",
       "row": 1,
       "col": 4,
       "dir": "D",
-      "clue": "Portuguese coach of the 2010 Champions League winners."
+      "clue": "Coach who hugged Materazzi in tears and left right after winning the 2010 final."
     },
     {
       "answer": "MAZZOLA",
       "row": 2,
       "col": 0,
       "dir": "A",
-      "clue": "Sandro ___, scorer of two goals in the 1964 European Cup final."
+      "clue": "Scored twice in the 1964 European Cup final, 15 years after his father died in the Superga air crash."
     },
     {
       "answer": "MEAZZA",
       "row": 2,
       "col": 10,
       "dir": "D",
-      "clue": "Forward whose name the stadium also carries."
+      "clue": "Two-time World Cup winner whose name the stadium officially carries."
     },
     {
       "answer": "MILAN",
@@ -89,7 +89,7 @@ window.PUZZLE = {
       "row": 7,
       "col": 0,
       "dir": "D",
-      "clue": "The stadium's more common name."
+      "clue": "City district that gives the stadium its everyday name."
     },
     {
       "answer": "MILITO",
@@ -103,7 +103,7 @@ window.PUZZLE = {
       "row": 7,
       "col": 4,
       "dir": "A",
-      "clue": "Helenio ___, coach of the \"Grande Inter\" of the 1960s."
+      "clue": "Coach of the \"Grande Inter\", nicknamed \"Il Mago\", the magician."
     },
     {
       "answer": "BAYERN",
@@ -117,7 +117,7 @@ window.PUZZLE = {
       "row": 10,
       "col": 8,
       "dir": "A",
-      "clue": "Simone ___, coach in two Champions League finals."
+      "clue": "Coach who lost two Champions League finals, in 2023 and 2025."
     },
     {
       "answer": "ISTANBUL",

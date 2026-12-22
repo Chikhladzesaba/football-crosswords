@@ -12,14 +12,14 @@ window.PUZZLE = {
       "row": 0,
       "col": 3,
       "dir": "D",
-      "clue": "Coach of the 2009 sextuple."
+      "clue": "Ball boy at the club who later coached it to six trophies in one year."
     },
     {
       "answer": "YAMAL",
       "row": 0,
       "col": 12,
       "dir": "D",
-      "clue": "Winger who turned 17 the day before the Euro 2024 final."
+      "clue": "Was only 15 when he made his first-team debut in 2023."
     },
     {
       "answer": "DREAMTEAM",
@@ -40,14 +40,14 @@ window.PUZZLE = {
       "row": 1,
       "col": 7,
       "dir": "A",
-      "clue": "Hungarian-born star of the 1950s."
+      "clue": "Hungarian-born striker who scored seven goals in one league game in 1952."
     },
     {
       "answer": "XAVI",
       "row": 2,
       "col": 2,
       "dir": "A",
-      "clue": "Midfielder who later coached the club."
+      "clue": "Midfielder who came back as coach and won the league in 2023."
     },
     {
       "answer": "REMONTADA",
@@ -68,7 +68,7 @@ window.PUZZLE = {
       "row": 7,
       "col": 6,
       "dir": "D",
-      "clue": "Dutch star who returned to coach the club."
+      "clue": "Gave his son the Catalan name Jordi while Franco still ruled Spain."
     },
     {
       "answer": "GAMPER",
@@ -96,7 +96,7 @@ window.PUZZLE = {
       "row": 8,
       "col": 2,
       "dir": "D",
-      "clue": "The club's famous academy."
+      "clue": "Academy whose name means \"the farmhouse\"."
     },
     {
       "answer": "WEMBLEY",

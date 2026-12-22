@@ -61,7 +61,7 @@ window.PUZZLE = {
       "row": 5,
       "col": 5,
       "dir": "A",
-      "clue": "Brazil's sport ___, a government job he held from 1995 to 1998."
+      "clue": "Government job he held from 1995 to 1998, in charge of sport."
     },
     {
       "answer": "TRESCORACOES",
@@ -89,14 +89,14 @@ window.PUZZLE = {
       "row": 11,
       "col": 1,
       "dir": "A",
-      "clue": "1981 war film he made with Sylvester Stallone and Michael Caine, also called \"Escape to ___\"."
+      "clue": "1981 war film he made with Sylvester Stallone and Michael Caine."
     },
     {
       "answer": "EDSON",
       "row": 12,
       "col": 9,
       "dir": "A",
-      "clue": "His first name at birth."
+      "clue": "His first name, after the inventor of the light bulb."
     },
     {
       "answer": "SANTOS",

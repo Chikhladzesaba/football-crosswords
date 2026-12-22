@@ -19,42 +19,42 @@ window.PUZZLE = {
       "row": 0,
       "col": 9,
       "dir": "D",
-      "clue": "Brazilian who joined Manchester City on deadline day in 2008."
+      "clue": "Said \"Chelsea\" by mistake when talking about his 2008 move to Manchester City."
     },
     {
       "answer": "FERDINAND",
       "row": 1,
       "col": 7,
       "dir": "D",
-      "clue": "Defender who moved from Leeds to Manchester United in 2002."
+      "clue": "Twice became the world's most expensive defender, with Leeds and then with Manchester United."
     },
     {
       "answer": "KAKA",
       "row": 2,
       "col": 0,
       "dir": "D",
-      "clue": "Brazilian who left Milan for Real Madrid in 2009."
+      "clue": "Almost joined Manchester City in January 2009, then signed for Real Madrid that summer."
     },
     {
       "answer": "ZIDANE",
       "row": 2,
       "col": 3,
       "dir": "D",
-      "clue": "His 2001 move from Juventus to Real Madrid set a world record."
+      "clue": "Said yes to Real Madrid on a napkin passed across a dinner table."
     },
     {
       "answer": "BERBATOV",
       "row": 2,
       "col": 6,
       "dir": "A",
-      "clue": "Bulgarian who moved from Tottenham to Manchester United in 2008."
+      "clue": "Bulgarian whom Alex Ferguson picked up at the airport himself on deadline day in 2008."
     },
     {
       "answer": "FIGO",
       "row": 3,
       "col": 2,
       "dir": "A",
-      "clue": "Crossed from Barcelona to Real Madrid in 2000."
+      "clue": "Changed sides in Spain's biggest rivalry in 2000 and later had a pig's head thrown at him."
     },
     {
       "answer": "NEDVED",
@@ -75,21 +75,21 @@ window.PUZZLE = {
       "row": 6,
       "col": 12,
       "dir": "D",
-      "clue": "Brazilian who left Inter for Real Madrid in 2002."
+      "clue": "Won the World Cup in 2002 and joined Real Madrid the same summer."
     },
     {
       "answer": "BECKHAM",
       "row": 7,
       "col": 2,
       "dir": "A",
-      "clue": "Moved from Manchester United to Real Madrid in 2003."
+      "clue": "Chose Real Madrid in 2003 after his club had already agreed a fee with Barcelona."
     },
     {
       "answer": "BUFFON",
       "row": 7,
       "col": 2,
       "dir": "D",
-      "clue": "Goalkeeper who joined Juventus from Parma in 2001."
+      "clue": "Joined Juventus in 2001 for a goalkeeper record fee that stood for more than 15 years."
     },
     {
       "answer": "EIGHTY",
@@ -103,7 +103,7 @@ window.PUZZLE = {
       "row": 7,
       "col": 10,
       "dir": "A",
-      "clue": "Cameroonian who left Barcelona for Inter in 2009."
+      "clue": "Moved to Inter in 2009 and won the treble for the second year in a row."
     },
     {
       "answer": "HENRY",
@@ -117,28 +117,28 @@ window.PUZZLE = {
       "row": 9,
       "col": 7,
       "dir": "A",
-      "clue": "Ivorian who joined Chelsea from Marseille in 2004."
+      "clue": "Chelsea's record signing in 2004, who won them the Champions League eight years later."
     },
     {
       "answer": "VERON",
       "row": 10,
       "col": 4,
       "dir": "D",
-      "clue": "Argentine who joined Manchester United from Lazio in 2001."
+      "clue": "Argentine midfielder who broke the British transfer record in 2001 but lasted only two seasons at Manchester United."
     },
     {
       "answer": "ROONEY",
       "row": 11,
       "col": 0,
       "dir": "A",
-      "clue": "Teenager who moved from Everton to Manchester United in 2004."
+      "clue": "Teenager who left his boyhood club Everton in 2004 and scored a hat-trick on his debut for the new one."
     },
     {
       "answer": "TORRES",
       "row": 13,
       "col": 3,
       "dir": "A",
-      "clue": "Spanish striker who joined Liverpool from Atletico Madrid in 2007."
+      "clue": "Had \"We'll never walk alone\" written inside his Atlético armband, then joined Liverpool in 2007."
     }
   ]
 };

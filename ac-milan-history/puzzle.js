@@ -12,7 +12,7 @@ window.PUZZLE = {
       "row": 0,
       "col": 0,
       "dir": "D",
-      "clue": "Scored the winning penalty at Old Trafford in 2003 and won the Ballon d'Or a year later."
+      "clue": "His penalty at Old Trafford in 2003 decided an all-Italian Champions League final."
     },
     {
       "answer": "INZAGHI",
@@ -26,7 +26,7 @@ window.PUZZLE = {
       "row": 0,
       "col": 7,
       "dir": "D",
-      "clue": "Ballon d'Or winner in 1987, his first year at the club."
+      "clue": "Dedicated his 1987 Ballon d'Or to Nelson Mandela, who was still in prison."
     },
     {
       "answer": "PRATI",
@@ -54,7 +54,7 @@ window.PUZZLE = {
       "row": 2,
       "col": 9,
       "dir": "A",
-      "clue": "Won the Ballon d'Or in 1995, his first season at the club."
+      "clue": "Ran from his own penalty area to the other end to score against Verona."
     },
     {
       "answer": "RIVERA",
@@ -75,14 +75,14 @@ window.PUZZLE = {
       "row": 6,
       "col": 6,
       "dir": "D",
-      "clue": "Scored both goals in the 1963 final and 14 in that campaign, a record for decades."
+      "clue": "Scored 14 goals in the 1962–63 European Cup, a record that stood for 51 years."
     },
     {
       "answer": "KAKA",
       "row": 6,
       "col": 9,
       "dir": "D",
-      "clue": "Brazilian who won the Ballon d'Or in 2007, the year of the seventh European Cup."
+      "clue": "The last man to win the Ballon d'Or before Messi and Ronaldo took the next ten."
     },
     {
       "answer": "CAPELLO",
@@ -103,14 +103,14 @@ window.PUZZLE = {
       "row": 7,
       "col": 8,
       "dir": "A",
-      "clue": "Scored twice in the 4–0 final against Barcelona in Athens."
+      "clue": "Scored twice against Barcelona in the 1994 Champions League final."
     },
     {
       "answer": "VANBASTEN",
       "row": 9,
       "col": 5,
       "dir": "A",
-      "clue": "Scored twice in the 1989 final and won the Ballon d'Or three times while at the club."
+      "clue": "Won three Ballons d'Or but played his last game at 28 because of injury."
     },
     {
       "answer": "SACCHI",

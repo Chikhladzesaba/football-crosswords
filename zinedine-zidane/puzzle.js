@@ -26,7 +26,7 @@ window.PUZZLE = {
       "row": 1,
       "col": 11,
       "dir": "D",
-      "clue": "Scored two headers against them in the 1998 World Cup final."
+      "clue": "Beaten by his two headers in the 1998 World Cup final."
     },
     {
       "answer": "BALLONDOR",
@@ -54,7 +54,7 @@ window.PUZZLE = {
       "row": 2,
       "col": 13,
       "dir": "D",
-      "clue": "Club where he made his professional debut."
+      "clue": "Club whose president gave him a red car for his first goal."
     },
     {
       "answer": "THREE",
@@ -103,7 +103,7 @@ window.PUZZLE = {
       "row": 10,
       "col": 8,
       "dir": "D",
-      "clue": "His coach in Turin."
+      "clue": "Coach in Turin who later led Italy against him in the 2006 World Cup final."
     },
     {
       "answer": "ENZO",
@@ -124,7 +124,7 @@ window.PUZZLE = {
       "row": 14,
       "col": 7,
       "dir": "A",
-      "clue": "His nickname."
+      "clue": "His nickname, two syllables with a Z in each."
     }
   ]
 };

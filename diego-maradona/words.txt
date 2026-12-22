@@ -6,9 +6,9 @@ maxrows: 15
 
 # ANSWER | clue  (one per line, answer = letters only; * = must include)
 *LANUS | Buenos Aires suburb where he was born in 1960.
-FIORITO | Villa ___, the poor neighbourhood where he grew up.
-CEBOLLITAS | "Los ___", the boys' team that made him famous.
-*ARGENTINOS | ___ Juniors, where he made his debut in 1976.
+FIORITO | Poor neighbourhood where he grew up in a house with no running water.
+CEBOLLITAS | Boys' team whose name means "Little Onions".
+*ARGENTINOS | First word in the name of his first club, whose stadium is now named after him.
 *BOCA | Club he joined in 1981 and won the league with.
 BARCELONA | Club he joined in 1982 for a world-record fee.
 GOIKOETXEA | Athletic Bilbao defender who broke his ankle in 1983.
@@ -23,5 +23,5 @@ BURRUCHAGA | Scored the 1986 final winner from his pass.
 ROME | City where Argentina lost the 1990 World Cup final.
 SEVILLA | Spanish club he played for in 1992–93.
 NEWELLS | Rosario club where he played briefly in 1993.
-PELUSA | His childhood nickname.
+PELUSA | Childhood nickname that means "fluff", after his thick hair.
 GIMNASIA | La Plata club he was coaching at the end of his life.

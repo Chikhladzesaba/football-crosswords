@@ -26,7 +26,7 @@ window.PUZZLE = {
       "row": 0,
       "col": 8,
       "dir": "D",
-      "clue": "Won three European Cups with Liverpool."
+      "clue": "Liverpool manager who won three European Cups in nine years."
     },
     {
       "answer": "HAPPEL",
@@ -40,7 +40,7 @@ window.PUZZLE = {
       "row": 1,
       "col": 11,
       "dir": "D",
-      "clue": "Managed the 2003–04 Invincibles."
+      "clue": "Frenchman known as \"the Professor\", who managed Arsenal for 22 years."
     },
     {
       "answer": "ANCELOTTI",
@@ -54,14 +54,14 @@ window.PUZZLE = {
       "row": 3,
       "col": 8,
       "dir": "A",
-      "clue": "Built Liverpool after arriving in 1959."
+      "clue": "Scot who said football was much more important than life and death."
     },
     {
       "answer": "SIMEONE",
       "row": 5,
       "col": 5,
       "dir": "A",
-      "clue": "Argentine who led Atlético Madrid to league titles in 2014 and 2021."
+      "clue": "Argentine who won the Spanish league with Atlético Madrid as a player in 1996 and as their coach in 2014."
     },
     {
       "answer": "DESCHAMPS",
@@ -75,42 +75,42 @@ window.PUZZLE = {
       "row": 6,
       "col": 4,
       "dir": "D",
-      "clue": "Won 13 league titles at Old Trafford."
+      "clue": "Chewed gum through 26 years and 13 league titles at one club."
     },
     {
       "answer": "MOURINHO",
       "row": 7,
       "col": 7,
       "dir": "D",
-      "clue": "Won the Champions League with Porto and Inter."
+      "clue": "Portuguese who sprinted down the Old Trafford touchline in celebration in 2004."
     },
     {
       "answer": "SACCHI",
       "row": 7,
       "col": 9,
       "dir": "D",
-      "clue": "Built the great Milan side that won two European Cups in a row."
+      "clue": "Milan coach who never played professionally. His reply: \"You don't have to have been a horse to be a good jockey.\""
     },
     {
       "answer": "GUARDIOLA",
       "row": 8,
       "col": 1,
       "dir": "A",
-      "clue": "Won trebles with Barcelona and Manchester City."
+      "clue": "Won the treble with Barcelona in his first season as a top-flight coach."
     },
     {
       "answer": "KLOPP",
       "row": 9,
       "col": 0,
       "dir": "D",
-      "clue": "Gegenpressing coach of Dortmund and Liverpool."
+      "clue": "Called himself \"the normal one\" when he arrived in England."
     },
     {
       "answer": "CLOUGH",
       "row": 9,
       "col": 9,
       "dir": "A",
-      "clue": "Won back-to-back European Cups with Nottingham Forest."
+      "clue": "Lasted only 44 days at Leeds, then won two European Cups in a row with Nottingham Forest."
     },
     {
       "answer": "MICHELS",
@@ -131,7 +131,7 @@ window.PUZZLE = {
       "row": 14,
       "col": 5,
       "dir": "A",
-      "clue": "Coached Brazil to the 2002 World Cup."
+      "clue": "\"Big Phil\", who coached Brazil to the 2002 World Cup."
     }
   ]
 };

@@ -12,7 +12,7 @@ window.PUZZLE = {
       "row": 0,
       "col": 7,
       "dir": "A",
-      "clue": "Liverpool striker, winner in 2001."
+      "clue": "His two late goals won the 2001 FA Cup final, and he won the award that December."
     },
     {
       "answer": "WEAH",
@@ -54,7 +54,7 @@ window.PUZZLE = {
       "row": 4,
       "col": 14,
       "dir": "D",
-      "clue": "Manchester United forward who won it in 1966, the year his country won the World Cup."
+      "clue": "Survived the Munich air crash in 1958 and won the award eight years later."
     },
     {
       "answer": "RODRI",
@@ -68,14 +68,14 @@ window.PUZZLE = {
       "row": 5,
       "col": 3,
       "dir": "D",
-      "clue": "Real Madrid's Argentine-born forward, winner in 1957 and 1959."
+      "clue": "Two-time winner who was kidnapped in Venezuela in 1963 and released a few days later."
     },
     {
       "answer": "MODRIC",
       "row": 5,
       "col": 7,
       "dir": "A",
-      "clue": "Broke the Messi–Ronaldo run in 2018."
+      "clue": "Voted the worst signing of the season in Spain in 2012, he won the award six years later."
     },
     {
       "answer": "DEMBELE",
@@ -96,7 +96,7 @@ window.PUZZLE = {
       "row": 7,
       "col": 9,
       "dir": "A",
-      "clue": "West German striker, winner in 1970."
+      "clue": "The first German to win it, in 1970."
     },
     {
       "answer": "KEEGAN",
@@ -110,7 +110,7 @@ window.PUZZLE = {
       "row": 9,
       "col": 12,
       "dir": "D",
-      "clue": "Czech midfielder, winner in 2003."
+      "clue": "Missed the 2003 Champions League final through suspension but won the award that year."
     },
     {
       "answer": "KAKA",
@@ -138,14 +138,14 @@ window.PUZZLE = {
       "row": 13,
       "col": 5,
       "dir": "A",
-      "clue": "Marseille striker, winner in 1991."
+      "clue": "Marseille striker who was top scorer in the French league five seasons in a row."
     },
     {
       "answer": "BEST",
       "row": 13,
       "col": 11,
       "dir": "A",
-      "clue": "Northern Irish winger who won it in 1968, the year his club won the European Cup."
+      "clue": "Manchester United's \"Fifth Beatle\" from Northern Ireland."
     }
   ]
 };

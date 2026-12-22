@@ -12,7 +12,7 @@ window.PUZZLE = {
       "row": 0,
       "col": 3,
       "dir": "A",
-      "clue": "Arsenal's home until 2006."
+      "clue": "Old Arsenal stadium that was turned into flats."
     },
     {
       "answer": "GOODISON",
@@ -33,7 +33,7 @@ window.PUZZLE = {
       "row": 2,
       "col": 0,
       "dir": "A",
-      "clue": "Barcelona's home since 1957."
+      "clue": "Its name simply means \"new field\" in Catalan."
     },
     {
       "answer": "AZTECA",

@@ -96,7 +96,7 @@ window.PUZZLE = {
       "row": 8,
       "col": 8,
       "dir": "A",
-      "clue": "Came off the bench to score in extra time in 2014."
+      "clue": "Was told by his coach to show the world he was better than Messi, then scored the 2014 winner."
     },
     {
       "answer": "ZIDANE",

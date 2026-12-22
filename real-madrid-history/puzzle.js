@@ -33,7 +33,7 @@ window.PUZZLE = {
       "row": 1,
       "col": 1,
       "dir": "D",
-      "clue": "French forward who joined in 2024."
+      "clue": "Had Cristiano Ronaldo posters on his bedroom wall as a boy, and joined in 2024."
     },
     {
       "answer": "CASTILLA",
@@ -47,7 +47,7 @@ window.PUZZLE = {
       "row": 2,
       "col": 6,
       "dir": "D",
-      "clue": "Argentine-born star of the European Cups won from 1956 to 1960."
+      "clue": "Kidnapped in Venezuela during a club tour in 1963 and released a few days later."
     },
     {
       "answer": "GALACTICOS",
@@ -82,7 +82,7 @@ window.PUZZLE = {
       "row": 7,
       "col": 4,
       "dir": "D",
-      "clue": "Florentino ___, president behind the star signings of the early 2000s."
+      "clue": "President who won the 2000 election by promising to bring Figo from Barcelona."
     },
     {
       "answer": "DECIMA",
@@ -96,7 +96,7 @@ window.PUZZLE = {
       "row": 7,
       "col": 12,
       "dir": "D",
-      "clue": "King ___ XIII, who gave the club its \"Real\" (royal) title in 1920."
+      "clue": "First name of the king who gave the club its \"Real\" title in 1920."
     },
     {
       "answer": "KYIV",
@@ -110,7 +110,7 @@ window.PUZZLE = {
       "row": 8,
       "col": 1,
       "dir": "A",
-      "clue": "Nickname of the young 1966 European champions."
+      "clue": "Nickname of the young 1966 European champions, taken from a Beatles song."
     },
     {
       "answer": "WEMBLEY",

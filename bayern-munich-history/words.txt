@@ -5,25 +5,25 @@ maxcols: 15
 maxrows: 15
 
 # ANSWER | clue  (one per line, answer = letters only; * = must include)
-*GISELA | Café ___: the Munich café where the club was founded in 1900.
-JOHN | Franz ___, the club's first president.
+*GISELA | Name of the Munich café where the club was founded in 1900.
+JOHN | The club's first president, a photographer whose surname is a common English first name.
 *LANDAUER | Jewish president who led the club to its first title in 1932 and was forced out under the Nazis.
-*BECKENBAUER | Captain of three European Cups in a row, from 1974 to 1976.
-MAIER | Sepp ___, goalkeeper of the three European Cups in a row from 1974 to 1976.
-*MULLER | Gerd ___, whose 40-goal Bundesliga season stood as the record for 49 years.
+*BECKENBAUER | Played on in a 1970 World Cup semi-final with his arm in a sling.
+MAIER | Goalkeeper who once dived after a duck during a match.
+*MULLER | His 40 Bundesliga goals in 1971–72 stayed a record for 49 years.
 *LEWANDOWSKI | Scored 41 Bundesliga goals in 2020–21, a new single-season record.
-HOENESS | Uli ___, former player who became general manager at 27 and later president.
+HOENESS | Became general manager at 27, after injury ended his playing career.
 RUMMENIGGE | Two-time Ballon d'Or winner who later ran the club as chief executive.
-HOLLYWOOD | "FC ___": nickname for the dramatic, quarrelling Bayern of the 1990s.
+HOLLYWOOD | Film capital in the nickname of the dramatic, quarrelling Bayern of the 1990s.
 SOLSKJAER | Scored the stoppage-time winner against Bayern in the 1999 final.
 *KAHN | Saved three penalties in the 2001 shootout in Milan.
 ROBBEN | Scored an 89th-minute winner at Wembley in 2013, a year after missing a penalty in a final.
-*HEYNCKES | Coach of the 2013 treble.
+*HEYNCKES | Came out of retirement at 72 to coach the club for a fourth time.
 FLICK | Coach who won all six trophies on offer with the club.
 BARCELONA | Beaten 8–2 in a 2020 quarter-final in Lisbon.
 COMAN | Scored the only goal of the 2020 final in Lisbon.
 RAUMDEUTER | "Space interpreter": the role a long-serving Bayern forward invented for himself.
-SABENER | ___ Straße: the club's training ground.
+SABENER | Street in Munich where the club trains.
 ALLIANZ | Stadium shared with 1860 Munich until 2017.
 LEVERKUSEN | Ended Bayern's run of 11 straight Bundesliga titles in 2024, unbeaten.
 KOMPANY | Belgian coach appointed in 2024, straight after a relegation with Burnley.

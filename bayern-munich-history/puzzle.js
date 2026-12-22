@@ -19,7 +19,7 @@ window.PUZZLE = {
       "row": 0,
       "col": 6,
       "dir": "A",
-      "clue": "Uli ___, former player who became general manager at 27 and later president."
+      "clue": "Became general manager at 27, after injury ended his playing career."
     },
     {
       "answer": "SOLSKJAER",
@@ -33,7 +33,7 @@ window.PUZZLE = {
       "row": 2,
       "col": 1,
       "dir": "D",
-      "clue": "Café ___: the Munich café where the club was founded in 1900."
+      "clue": "Name of the Munich café where the club was founded in 1900."
     },
     {
       "answer": "FLICK",
@@ -61,7 +61,7 @@ window.PUZZLE = {
       "row": 5,
       "col": 0,
       "dir": "A",
-      "clue": "Coach of the 2013 treble."
+      "clue": "Came out of retirement at 72 to coach the club for a fourth time."
     },
     {
       "answer": "KOMPANY",
@@ -96,14 +96,14 @@ window.PUZZLE = {
       "row": 9,
       "col": 4,
       "dir": "D",
-      "clue": "Gerd ___, whose 40-goal Bundesliga season stood as the record for 49 years."
+      "clue": "His 40 Bundesliga goals in 1971–72 stayed a record for 49 years."
     },
     {
       "answer": "JOHN",
       "row": 10,
       "col": 8,
       "dir": "D",
-      "clue": "Franz ___, the club's first president."
+      "clue": "The club's first president, a photographer whose surname is a common English first name."
     },
     {
       "answer": "COMAN",
@@ -117,21 +117,21 @@ window.PUZZLE = {
       "row": 10,
       "col": 12,
       "dir": "D",
-      "clue": "Sepp ___, goalkeeper of the three European Cups in a row from 1974 to 1976."
+      "clue": "Goalkeeper who once dived after a duck during a match."
     },
     {
       "answer": "HOLLYWOOD",
       "row": 11,
       "col": 1,
       "dir": "A",
-      "clue": "\"FC ___\": nickname for the dramatic, quarrelling Bayern of the 1990s."
+      "clue": "Film capital in the nickname of the dramatic, quarrelling Bayern of the 1990s."
     },
     {
       "answer": "BECKENBAUER",
       "row": 13,
       "col": 3,
       "dir": "A",
-      "clue": "Captain of three European Cups in a row, from 1974 to 1976."
+      "clue": "Played on in a 1970 World Cup semi-final with his arm in a sling."
     }
   ]
 };

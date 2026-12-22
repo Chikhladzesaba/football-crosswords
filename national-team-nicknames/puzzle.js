@@ -19,28 +19,28 @@ window.PUZZLE = {
       "row": 0,
       "col": 8,
       "dir": "D",
-      "clue": "Australia."
+      "clue": "Australia, a mix of the sport's name and a jumping animal."
     },
     {
       "answer": "BLACKSTARS",
       "row": 2,
       "col": 0,
       "dir": "D",
-      "clue": "Ghana."
+      "clue": "Ghana, after the symbol in the middle of its flag."
     },
     {
       "answer": "THREELIONS",
       "row": 2,
       "col": 5,
       "dir": "D",
-      "clue": "England, after the lions on the badge."
+      "clue": "England, after the animals on the badge."
     },
     {
       "answer": "SUPEREAGLES",
       "row": 3,
       "col": 3,
       "dir": "D",
-      "clue": "Nigeria."
+      "clue": "Nigeria, after a bird of prey."
     },
     {
       "answer": "ALBICELESTE",

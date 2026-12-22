@@ -12,21 +12,21 @@ window.PUZZLE = {
       "row": 0,
       "col": 0,
       "dir": "D",
-      "clue": "Liberian who moved from Paris Saint-Germain to Milan in 1995."
+      "clue": "Liberian who moved from Paris to Milan in 1995 and won the Ballon d'Or months later."
     },
     {
       "answer": "GULLIT",
       "row": 0,
       "col": 3,
       "dir": "D",
-      "clue": "Dutch star who joined Chelsea on a free transfer in 1995."
+      "clue": "Came to Chelsea on a free transfer in 1995 and was their player-manager a year later."
     },
     {
       "answer": "COLE",
       "row": 0,
       "col": 9,
       "dir": "D",
-      "clue": "Andy ___, who moved from Newcastle to Manchester United in 1995."
+      "clue": "After his sale in 1995, Kevin Keegan came out to explain it to angry Newcastle fans outside the stadium."
     },
     {
       "answer": "VIERI",
@@ -47,21 +47,21 @@ window.PUZZLE = {
       "row": 1,
       "col": 8,
       "dir": "A",
-      "clue": "Italian who joined Chelsea from Parma in 1996."
+      "clue": "Little Italian who joined Chelsea in 1996 and was voted Footballer of the Year in his first season."
     },
     {
       "answer": "ANELKA",
       "row": 2,
       "col": 0,
       "dir": "A",
-      "clue": "French striker sold by Arsenal to Real Madrid in 1999."
+      "clue": "Arsenal bought him for £500,000 and sold him to Real Madrid two years later for over £20 million."
     },
     {
       "answer": "SHEARER",
       "row": 3,
       "col": 7,
       "dir": "A",
-      "clue": "Joined his home-town club Newcastle in 1996 for a world record."
+      "clue": "Joined his home-town club for a world record fee in 1996, although Manchester United wanted him too."
     },
     {
       "answer": "SCHMEICHEL",
@@ -103,14 +103,14 @@ window.PUZZLE = {
       "row": 8,
       "col": 13,
       "dir": "D",
-      "clue": "Dane who moved from Barcelona to Real Madrid in 1994."
+      "clue": "Won the Clásico 5-0 with Barcelona, then 5-0 with Real Madrid a year later."
     },
     {
       "answer": "CANTONA",
       "row": 9,
       "col": 7,
       "dir": "A",
-      "clue": "Frenchman who moved from Leeds to Manchester United in 1992."
+      "clue": "Signed in 1992 after Leeds phoned Manchester United to ask about a different player, Denis Irwin."
     },
     {
       "answer": "PAPIN",
@@ -131,14 +131,14 @@ window.PUZZLE = {
       "row": 13,
       "col": 2,
       "dir": "A",
-      "clue": "Dutch defender who joined Manchester United from PSV in 1998."
+      "clue": "Dutch defender bought by Manchester United in 1998 and sold in 2001, soon after his book came out."
     },
     {
       "answer": "BERGKAMP",
       "row": 14,
       "col": 6,
       "dir": "A",
-      "clue": "Dutchman who joined Arsenal from Inter in 1995."
+      "clue": "Dutchman who joined Arsenal in 1995 and refused to fly to games."
     }
   ]
 };

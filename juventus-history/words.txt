@@ -9,7 +9,7 @@ maxrows: 15
 PINK | Colour of the club's first shirts.
 *NOTTSCOUNTY | English club whose shirts inspired the black and white stripes.
 *AGNELLI | Family that has controlled the club since 1923.
-FIAT | Car company whose founding family has controlled the club since 1923.
+FIAT | Car maker where a union called a strike over the signing of Cristiano Ronaldo in 2018.
 BIANCONERI | Nickname meaning "the white-blacks".
 VECCHIASIGNORA | "Old Lady", the club's other nickname, in Italian.
 SIVORI | Argentine-born forward who won the 1961 Ballon d'Or.
@@ -21,8 +21,8 @@ LIPPI | Coach who won the 1996 Champions League with the club.
 DELLEALPI | Stadium the club used from 1990 to 2006.
 *CALCIOPOLI | 2006 scandal that sent the club down.
 SERIEB | Division they won in 2007 on the way back.
-*DELPIERO | Record appearance-maker who stayed in the lower division.
-*BUFFON | Goalkeeper who stayed with the club in Serie B in 2006–07.
+*DELPIERO | Captain who said a true gentleman never leaves his lady, and stayed after relegation.
+*BUFFON | Goalkeeper who came back for more at 41, after a year in Paris.
 CONTE | Coach who began a run of titles in 2012.
 NINE | League titles in a row, from 2012 to 2020.
 BERLIN | City of the 2015 Champions League final, lost to Barcelona.

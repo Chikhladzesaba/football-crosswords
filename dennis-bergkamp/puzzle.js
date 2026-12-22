@@ -47,7 +47,7 @@ window.PUZZLE = {
       "row": 3,
       "col": 2,
       "dir": "A",
-      "clue": "Club whose academy he came through."
+      "clue": "Boyhood club named after a hero of the Trojan War."
     },
     {
       "answer": "RIOCH",
@@ -89,14 +89,14 @@ window.PUZZLE = {
       "row": 8,
       "col": 14,
       "dir": "D",
-      "clue": "Gave him his debut in 1986, at the club whose academy he came through."
+      "clue": "Gave him his debut in 1986, when he was 17."
     },
     {
       "answer": "DEBOER",
       "row": 9,
       "col": 7,
       "dir": "D",
-      "clue": "Frank ___, whose long pass set up his 1998 World Cup winner against Argentina."
+      "clue": "Hit the long pass that set up his 1998 World Cup winner against Argentina."
     },
     {
       "answer": "WENGER",
@@ -117,7 +117,7 @@ window.PUZZLE = {
       "row": 11,
       "col": 10,
       "dir": "A",
-      "clue": "French partner in a famous attacking duo."
+      "clue": "Frenchman who called him the best player he ever played with."
     },
     {
       "answer": "SCHMEICHEL",

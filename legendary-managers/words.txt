@@ -5,25 +5,25 @@ maxcols: 15
 maxrows: 15
 
 # ANSWER | clue  (one per line, answer = letters only)
-*FERGUSON | Won 13 league titles at Old Trafford.
-WENGER | Managed the 2003–04 Invincibles.
-SHANKLY | Built Liverpool after arriving in 1959.
-PAISLEY | Won three European Cups with Liverpool.
+*FERGUSON | Chewed gum through 26 years and 13 league titles at one club.
+WENGER | Frenchman known as "the Professor", who managed Arsenal for 22 years.
+SHANKLY | Scot who said football was much more important than life and death.
+PAISLEY | Liverpool manager who won three European Cups in nine years.
 BUSBY | Rebuilt Manchester United after the Munich air disaster and won the 1968 European Cup.
-*CLOUGH | Won back-to-back European Cups with Nottingham Forest.
-*SACCHI | Built the great Milan side that won two European Cups in a row.
+*CLOUGH | Lasted only 44 days at Leeds, then won two European Cups in a row with Nottingham Forest.
+*SACCHI | Milan coach who never played professionally. His reply: "You don't have to have been a horse to be a good jockey."
 *MICHELS | "Total Football" pioneer who won Euro 1988 with the Netherlands.
-HERRERA | Helenio, whose Inter won two European Cups with catenaccio.
+HERRERA | Coach whose "Grande Inter" won two European Cups with catenaccio.
 POZZO | The only coach to win two World Cups.
-ZAGALLO | Won the World Cup twice as a player and once as a coach.
+ZAGALLO | Brazilian who won the World Cup as a player and as a coach, and believed 13 was his lucky number.
 *BECKENBAUER | Won the World Cup as captain in 1974 and as coach in 1990.
 DESCHAMPS | Won the World Cup as captain in 1998 and as coach in 2018.
 HAPPEL | Won the European Cup with Feyenoord and Hamburg.
-GUTTMANN | Left Benfica with a famous curse.
-*GUARDIOLA | Won trebles with Barcelona and Manchester City.
-*MOURINHO | Won the Champions League with Porto and Inter.
-KLOPP | Gegenpressing coach of Dortmund and Liverpool.
+GUTTMANN | Left Benfica in 1962 saying they would not be European champions for a hundred years.
+*GUARDIOLA | Won the treble with Barcelona in his first season as a top-flight coach.
+*MOURINHO | Portuguese who sprinted down the Old Trafford touchline in celebration in 2004.
+KLOPP | Called himself "the normal one" when he arrived in England.
 ANCELOTTI | Won league titles in all five of Europe's top leagues.
-SIMEONE | Argentine who led Atlético Madrid to league titles in 2014 and 2021.
-SCOLARI | Coached Brazil to the 2002 World Cup.
-DELBOSQUE | Won the 2010 World Cup and Euro 2012 with Spain.
+SIMEONE | Argentine who won the Spanish league with Atlético Madrid as a player in 1996 and as their coach in 2014.
+SCOLARI | "Big Phil", who coached Brazil to the 2002 World Cup.
+DELBOSQUE | Coach with a famous moustache who won the 2010 World Cup with Spain.

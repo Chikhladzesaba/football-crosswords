@@ -54,7 +54,7 @@ window.PUZZLE = {
       "row": 6,
       "col": 0,
       "dir": "A",
-      "clue": "Managed the 5,000–1 champions."
+      "clue": "Manager who took his players for pizza after a clean sheet, then won the title with them."
     },
     {
       "answer": "DERBY",

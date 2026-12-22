@@ -54,7 +54,7 @@ window.PUZZLE = {
       "row": 4,
       "col": 1,
       "dir": "D",
-      "clue": "\"Los ___\", the boys' team that made him famous."
+      "clue": "Boys' team whose name means \"Little Onions\"."
     },
     {
       "answer": "NEWELLS",
@@ -117,14 +117,14 @@ window.PUZZLE = {
       "row": 12,
       "col": 1,
       "dir": "A",
-      "clue": "___ Juniors, where he made his debut in 1976."
+      "clue": "First word in the name of his first club, whose stadium is now named after him."
     },
     {
       "answer": "FIORITO",
       "row": 14,
       "col": 8,
       "dir": "A",
-      "clue": "Villa ___, the poor neighbourhood where he grew up."
+      "clue": "Poor neighbourhood where he grew up in a house with no running water."
     }
   ]
 };

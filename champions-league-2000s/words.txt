@@ -5,15 +5,15 @@ maxcols: 15
 maxrows: 15
 
 # ANSWER | clue  (one per line, answer = letters only)
-KAHN | Bayern's goalkeeper saved three penalties in the 2001 shootout at San Siro.
+KAHN | Saved three penalties in the 2001 final shootout, then went to comfort the beaten goalkeeper.
 DIDA | Brazilian goalkeeper who saved three Juventus penalties in the all-Italian shootout at Old Trafford in 2003.
-DUDEK | His double save in extra time and the stop that won the shootout made him the hero of 2005.
+DUDEK | Wobbled on his line with "spaghetti legs" to put off the penalty takers in 2005.
 ISTANBUL | City where Liverpool came back from 3–0 down at half-time.
-MALDINI | Milan's captain, son of a European Cup-winning captain, scored inside the first minute of the 2005 final.
-INZAGHI | Scored both Milan goals in the 2007 final in Athens; the first was a Pirlo free-kick that deflected in off him.
+MALDINI | Captain who scored in the first minute of the 2005 final and still lost.
+INZAGHI | Scored twice in the 2007 final, the first when a Pirlo free kick hit him and went in.
 LEHMANN | Arsenal goalkeeper who became the first player sent off in a Champions League final.
 LARSSON | Swedish striker who came off the bench in Paris in 2006 and set up both Barcelona goals.
-MORIENTES | Scored the opener in the 2000 final, then reached the 2004 final on loan at Monaco after knocking his parent club out.
+MORIENTES | Reached the 2004 final with Monaco after knocking out the club that had loaned him.
 LEVERKUSEN | Lost the 2002 final, in a season they also finished runners-up in the Bundesliga and the German Cup.
 # didn't fit: HAMPDEN | Glasgow stadium where Zidane's left-footed volley decided the 2002 final.
 DECO | Scored in Porto's 2004 final win, then moved to Barcelona and lifted the trophy again two years later.

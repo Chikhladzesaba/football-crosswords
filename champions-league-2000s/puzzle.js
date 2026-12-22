@@ -33,7 +33,7 @@ window.PUZZLE = {
       "row": 1,
       "col": 3,
       "dir": "D",
-      "clue": "Scored both Milan goals in the 2007 final in Athens; the first was a Pirlo free-kick that deflected in off him."
+      "clue": "Scored twice in the 2007 final, the first when a Pirlo free kick hit him and went in."
     },
     {
       "answer": "LEHMANN",
@@ -75,14 +75,14 @@ window.PUZZLE = {
       "row": 8,
       "col": 8,
       "dir": "A",
-      "clue": "Milan's captain, son of a European Cup-winning captain, scored inside the first minute of the 2005 final."
+      "clue": "Captain who scored in the first minute of the 2005 final and still lost."
     },
     {
       "answer": "DUDEK",
       "row": 8,
       "col": 11,
       "dir": "D",
-      "clue": "His double save in extra time and the stop that won the shootout made him the hero of 2005."
+      "clue": "Wobbled on his line with \"spaghetti legs\" to put off the penalty takers in 2005."
     },
     {
       "answer": "TERRY",
@@ -110,14 +110,14 @@ window.PUZZLE = {
       "row": 11,
       "col": 13,
       "dir": "D",
-      "clue": "Bayern's goalkeeper saved three penalties in the 2001 shootout at San Siro."
+      "clue": "Saved three penalties in the 2001 final shootout, then went to comfort the beaten goalkeeper."
     },
     {
       "answer": "MORIENTES",
       "row": 13,
       "col": 0,
       "dir": "A",
-      "clue": "Scored the opener in the 2000 final, then reached the 2004 final on loan at Monaco after knocking his parent club out."
+      "clue": "Reached the 2004 final with Monaco after knocking out the club that had loaned him."
     }
   ]
 };

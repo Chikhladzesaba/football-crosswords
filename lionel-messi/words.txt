@@ -6,7 +6,7 @@ maxrows: 15
 
 # ANSWER | clue  (one per line, answer = letters only; * = must include)
 *ROSARIO | Argentine city where he was born in 1987.
-NEWELLS | ___ Old Boys, his boyhood club in his home city.
+NEWELLS | Comes before "Old Boys" in the name of his boyhood club.
 *NAPKIN | Barcelona's first agreement with him was famously written on one.
 REXACH | Barcelona director who signed his first agreement with the club in 2000.
 *LAMASIA | Barcelona's academy, where he arrived at 13.
@@ -15,13 +15,13 @@ ALBACETE | Opponent when he scored his first official Barcelona goal, in 2005.
 GETAFE | Club he dribbled through from halfway in a famous 2007 cup goal.
 *GUARDIOLA | Coach who turned him into a false nine.
 ROME | City where he headed a goal in the 2009 Champions League final.
-WEMBLEY | Scored in the 2011 Champions League final there.
+WEMBLEY | Stadium where he scored in the 2011 Champions League final.
 *EIGHT | Number of Ballon d'Ors he has won, a record.
-MARACANA | Won the 2021 Copa América final there, against Brazil.
+MARACANA | Rio stadium where he won the 2021 Copa América.
 *LUSAIL | Stadium where he finally won the World Cup, in 2022.
-PSG | Club he joined in 2021 after leaving Barcelona.
-*INTERMIAMI | Club he joined in 2023.
+PSG | Club that signed him in 2021, days after he left Barcelona in tears.
+*INTERMIAMI | Club where he plays in pink.
 LEAGUESCUP | His first trophy in the United States, won in 2023.
 ANTONELA | His wife, whom he has known since childhood.
-PULGA | His nickname: "La ___", the flea.
-GROWTH | As a child he was treated for a ___ hormone deficiency.
+PULGA | Nickname that means "flea" in Spanish.
+GROWTH | Kind of hormone he had to inject every night as a boy.

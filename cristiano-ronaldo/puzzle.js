@@ -12,7 +12,7 @@ window.PUZZLE = {
       "row": 0,
       "col": 0,
       "dir": "A",
-      "clue": "His wife, ___ Rodríguez. They married in 2026."
+      "clue": "First name of his wife, who was working in a Gucci shop when they met."
     },
     {
       "answer": "NACIONAL",
@@ -26,7 +26,7 @@ window.PUZZLE = {
       "row": 0,
       "col": 10,
       "dir": "D",
-      "clue": "Shirt number he made famous at Manchester United."
+      "clue": "Shirt number he was given at Manchester United, although he had asked for 28."
     },
     {
       "answer": "EDER",
@@ -40,14 +40,14 @@ window.PUZZLE = {
       "row": 2,
       "col": 8,
       "dir": "D",
-      "clue": "Club he joined in 2009 for a world-record fee."
+      "clue": "Club that presented him to about 80,000 fans in 2009."
     },
     {
       "answer": "JUVENTUS",
       "row": 3,
       "col": 3,
       "dir": "D",
-      "clue": "Club he joined in 2018."
+      "clue": "Club he joined months after its fans applauded his goal against them."
     },
     {
       "answer": "FIVE",
@@ -75,7 +75,7 @@ window.PUZZLE = {
       "row": 6,
       "col": 13,
       "dir": "D",
-      "clue": "His first boyhood club."
+      "clue": "Local club where he first played and his father was the kit man."
     },
     {
       "answer": "FERGUSON",
@@ -89,14 +89,14 @@ window.PUZZLE = {
       "row": 8,
       "col": 8,
       "dir": "A",
-      "clue": "Ali ___, the Iran striker he passed as men's top international scorer."
+      "clue": "Iran striker whose record of 109 international goals he broke in 2021."
     },
     {
       "answer": "PARIS",
       "row": 9,
       "col": 1,
       "dir": "D",
-      "clue": "Went off injured in the Euro 2016 final, which Portugal still won."
+      "clue": "City where he went off injured in the Euro 2016 final, which Portugal still won."
     },
     {
       "answer": "ROONEY",
@@ -124,7 +124,7 @@ window.PUZZLE = {
       "row": 12,
       "col": 0,
       "dir": "A",
-      "clue": "Scored a penalty in the 2014 Champions League final there."
+      "clue": "City where he scored a penalty in the 2014 Champions League final."
     },
     {
       "answer": "FUNCHAL",

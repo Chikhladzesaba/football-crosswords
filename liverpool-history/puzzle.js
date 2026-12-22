@@ -26,7 +26,7 @@ window.PUZZLE = {
       "row": 1,
       "col": 3,
       "dir": "D",
-      "clue": "Bird on the club badge."
+      "clue": "Mythical creature on the club badge."
     },
     {
       "answer": "ISTANBUL",
@@ -54,7 +54,7 @@ window.PUZZLE = {
       "row": 4,
       "col": 9,
       "dir": "A",
-      "clue": "\"You'll Never Walk ___\", the club's anthem."
+      "clue": "Last word in the title of the club's anthem."
     },
     {
       "answer": "GERRARD",
@@ -89,7 +89,7 @@ window.PUZZLE = {
       "row": 8,
       "col": 3,
       "dir": "A",
-      "clue": "Ian ___, club record scorer with 346 goals."
+      "clue": "Welsh striker who scored a club record 346 goals."
     },
     {
       "answer": "KLOPP",

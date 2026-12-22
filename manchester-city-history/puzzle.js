@@ -82,7 +82,7 @@ window.PUZZLE = {
       "row": 6,
       "col": 6,
       "dir": "D",
-      "clue": "Manager who arrived in 2016."
+      "clue": "Manager who won nothing in his first season, then six league titles in the next seven."
     },
     {
       "answer": "TRAUTMANN",
@@ -124,7 +124,7 @@ window.PUZZLE = {
       "row": 11,
       "col": 11,
       "dir": "A",
-      "clue": "Colin ___, midfielder of the 1968 title-winning team."
+      "clue": "Midfielder nicknamed \"Nijinsky\" after a racehorse, because he never stopped running."
     },
     {
       "answer": "RODRI",

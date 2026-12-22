@@ -96,7 +96,7 @@ window.PUZZLE = {
       "row": 9,
       "col": 5,
       "dir": "D",
-      "clue": "Roberto de ___, his older brother and agent."
+      "clue": "Older brother and agent, who was a professional footballer too."
     },
     {
       "answer": "CHELSEA",

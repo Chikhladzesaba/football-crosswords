@@ -40,7 +40,7 @@ window.PUZZLE = {
       "row": 2,
       "col": 7,
       "dir": "A",
-      "clue": "Hosted in 1974, as West Germany, and in 2006."
+      "clue": "Hosted twice, in 1974 and 2006, and won the first time."
     },
     {
       "answer": "ENGLAND",
@@ -54,7 +54,7 @@ window.PUZZLE = {
       "row": 4,
       "col": 0,
       "dir": "A",
-      "clue": "Hosted in 1950 and 2014."
+      "clue": "Hosted twice and had its heart broken both times, in 1950 and 2014."
     },
     {
       "answer": "SWITZERLAND",
@@ -75,7 +75,7 @@ window.PUZZLE = {
       "row": 6,
       "col": 3,
       "dir": "A",
-      "clue": "Hosted the first World Cup in Africa, in 2010."
+      "clue": "Hosts in 2010, when the whole world learned what a vuvuzela was."
     },
     {
       "answer": "SPAIN",
@@ -110,7 +110,7 @@ window.PUZZLE = {
       "row": 9,
       "col": 9,
       "dir": "A",
-      "clue": "Hosts in 1958. The final was played at the Råsunda Stadium near Stockholm."
+      "clue": "Hosts in 1958 who reached the final and lost it 5–2."
     },
     {
       "answer": "CANADA",
@@ -124,7 +124,7 @@ window.PUZZLE = {
       "row": 12,
       "col": 4,
       "dir": "A",
-      "clue": "Hosted in 1934 and again in 1990."
+      "clue": "Won at home in 1934, then lost a home semi-final on penalties in 1990."
     }
   ]
 };

@@ -5,18 +5,18 @@ maxcols: 13
 maxrows: 13
 
 # ANSWER | clue  (one per line, answer = letters only; * = must include)
-*PELE | Brazil's number 10 who won three World Cups.
-*MARADONA | Argentina's number 10 at the 1986 World Cup.
-ZICO | Brazil's number 10 at the 1982 World Cup.
-PLATINI | France's number 10 when they won Euro 1984.
+*PELE | The only player to win the World Cup three times.
+*MARADONA | Scored the "Hand of God" goal in 1986.
+ZICO | Brazil's number 10 at the 1982 World Cup, who later coached Japan.
+PLATINI | France's number 10, who scored nine goals at Euro 1984.
 *BAGGIO | Italy's number 10 with the ponytail at the 1994 World Cup.
-*MESSI | Barcelona and Argentina's number 10.
+*MESSI | Left Barcelona in tears in 2021 and became world champion a year later.
 RONALDINHO | Barcelona's smiling Brazilian number 10.
-TOTTI | Wore Roma's number 10 for twenty years.
-DELPIERO | Juventus' number 10 for many years.
-RIVALDO | Brazil's number 10 when they won the 2002 World Cup.
-NEYMAR | Brazil's number 10 and record goalscorer.
-ROONEY | Manchester United's number 10, and the club's record scorer.
-BERGKAMP | Arsenal's Dutch number 10.
-MODRIC | Croatia's number 10 and captain.
+TOTTI | Roma's number 10, who never played for another club.
+DELPIERO | Juve's number 10 and captain, who stayed when the club was sent down to Serie B in 2006.
+RIVALDO | Brazil's number 10 in 2002, who fell holding his face when the ball hit his leg.
+NEYMAR | Joined PSG just months after scoring twice against them in a 6-1 comeback.
+ROONEY | Manchester United's number 10, who scored a hat-trick on his debut for the club.
+BERGKAMP | Arsenal's Dutch number 10, who refused to fly.
+MODRIC | Croatia's number 10, who won the Ballon d'Or in 2018.
 HAGI | Romania's number 10, known at home as "Regele" (the King), who starred at the 1994 World Cup.

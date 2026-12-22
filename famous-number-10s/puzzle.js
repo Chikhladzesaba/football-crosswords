@@ -12,49 +12,49 @@ window.PUZZLE = {
       "row": 0,
       "col": 1,
       "dir": "D",
-      "clue": "Arsenal's Dutch number 10."
+      "clue": "Arsenal's Dutch number 10, who refused to fly."
     },
     {
       "answer": "NEYMAR",
       "row": 1,
       "col": 0,
       "dir": "A",
-      "clue": "Brazil's number 10 and record goalscorer."
+      "clue": "Joined PSG just months after scoring twice against them in a 6-1 comeback."
     },
     {
       "answer": "MODRIC",
       "row": 1,
       "col": 3,
       "dir": "D",
-      "clue": "Croatia's number 10 and captain."
+      "clue": "Croatia's number 10, who won the Ballon d'Or in 2018."
     },
     {
       "answer": "ROONEY",
       "row": 1,
       "col": 5,
       "dir": "D",
-      "clue": "Manchester United's number 10, and the club's record scorer."
+      "clue": "Manchester United's number 10, who scored a hat-trick on his debut for the club."
     },
     {
       "answer": "ZICO",
       "row": 1,
       "col": 12,
       "dir": "D",
-      "clue": "Brazil's number 10 at the 1982 World Cup."
+      "clue": "Brazil's number 10 at the 1982 World Cup, who later coached Japan."
     },
     {
       "answer": "DELPIERO",
       "row": 2,
       "col": 7,
       "dir": "D",
-      "clue": "Juventus' number 10 for many years."
+      "clue": "Juve's number 10 and captain, who stayed when the club was sent down to Serie B in 2006."
     },
     {
       "answer": "RIVALDO",
       "row": 3,
       "col": 9,
       "dir": "D",
-      "clue": "Brazil's number 10 when they won the 2002 World Cup."
+      "clue": "Brazil's number 10 in 2002, who fell holding his face when the ball hit his leg."
     },
     {
       "answer": "RONALDINHO",
@@ -75,28 +75,28 @@ window.PUZZLE = {
       "row": 6,
       "col": 12,
       "dir": "D",
-      "clue": "France's number 10 when they won Euro 1984."
+      "clue": "France's number 10, who scored nine goals at Euro 1984."
     },
     {
       "answer": "MARADONA",
       "row": 8,
       "col": 5,
       "dir": "A",
-      "clue": "Argentina's number 10 at the 1986 World Cup."
+      "clue": "Scored the \"Hand of God\" goal in 1986."
     },
     {
       "answer": "MESSI",
       "row": 8,
       "col": 5,
       "dir": "D",
-      "clue": "Barcelona and Argentina's number 10."
+      "clue": "Left Barcelona in tears in 2021 and became world champion a year later."
     },
     {
       "answer": "PELE",
       "row": 9,
       "col": 2,
       "dir": "A",
-      "clue": "Brazil's number 10 who won three World Cups."
+      "clue": "The only player to win the World Cup three times."
     },
     {
       "answer": "BAGGIO",
@@ -110,7 +110,7 @@ window.PUZZLE = {
       "row": 12,
       "col": 8,
       "dir": "A",
-      "clue": "Wore Roma's number 10 for twenty years."
+      "clue": "Roma's number 10, who never played for another club."
     }
   ]
 };

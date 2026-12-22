@@ -7,7 +7,7 @@ maxrows: 15
 # ANSWER | clue  (one per line, answer = letters only; * = must include)
 *CHINGFORD | Area of east London where he grew up.
 ARSENAL | Club that released him from its academy at eight.
-*ORIENT | Leyton ___, his first loan club.
+*ORIENT | Comes after "Leyton" in the name of his first loan club.
 MILLWALL | Loan club where he was named young player of the season.
 NORWICH | Loan club in the 2012–13 season, in the Premier League.
 LEICESTER | Loan club in the Championship in 2013.
@@ -19,10 +19,10 @@ SHEARER | The only player with more Premier League goals.
 *ROONEY | England's record scorer before him.
 NAPLES | City where he broke England's scoring record.
 *GOLDENBOOT | Award he won at the 2018 World Cup with six goals.
-QATAR | Missed a late penalty against France in the quarter-final there.
-WEMBLEY | Lost the Euro 2020 final on penalties there.
-BERLIN | Lost the Euro 2024 final there.
+QATAR | Country where he missed a late penalty against France in a World Cup quarter-final.
+WEMBLEY | Stadium where he lost the Euro 2020 final on penalties.
+BERLIN | City where he lost the Euro 2024 final.
 SOUTHGATE | England manager who made him captain.
-*BAYERN | Joined in 2023 as the club's record signing.
-BUNDESLIGA | Scored 36 goals in his first season there, a debut record.
+*BAYERN | Club that made him its record signing in 2023.
+BUNDESLIGA | League where he scored 36 goals in his first season, a debut record.
 TUCHEL | His first coach in Munich, later England manager.

@@ -9,12 +9,12 @@ maxrows: 14
 *LESBLEUS | France, "the Blues".
 *SELECAO | Brazil, "the Selection".
 ORANJE | The Netherlands, after their orange shirts.
-*THREELIONS | England, after the lions on the badge.
+*THREELIONS | England, after the animals on the badge.
 LAROJA | Spain, "the Red One".
 ALBICELESTE | Argentina, after their white and sky-blue shirts.
-SOCCEROOS | Australia.
-SUPEREAGLES | Nigeria.
-BLACKSTARS | Ghana.
+SOCCEROOS | Australia, a mix of the sport's name and a jumping animal.
+SUPEREAGLES | Nigeria, after a bird of prey.
+BLACKSTARS | Ghana, after the symbol in the middle of its flag.
 ELTRI | Mexico, after their three-coloured flag.
 VATRENI | Croatia, "the Blazers".
 ATLASLIONS | Morocco, World Cup semi-finalists in 2022.

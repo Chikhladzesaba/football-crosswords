@@ -33,7 +33,7 @@ window.PUZZLE = {
       "row": 1,
       "col": 11,
       "dir": "D",
-      "clue": "Goalkeeper who stayed with the club in Serie B in 2006–07."
+      "clue": "Goalkeeper who came back for more at 41, after a year in Paris."
     },
     {
       "answer": "NINE",
@@ -68,14 +68,14 @@ window.PUZZLE = {
       "row": 4,
       "col": 11,
       "dir": "A",
-      "clue": "Car company whose founding family has controlled the club since 1923."
+      "clue": "Car maker where a union called a strike over the signing of Cristiano Ronaldo in 2018."
     },
     {
       "answer": "DELPIERO",
       "row": 5,
       "col": 4,
       "dir": "A",
-      "clue": "Record appearance-maker who stayed in the lower division."
+      "clue": "Captain who said a true gentleman never leaves his lady, and stayed after relegation."
     },
     {
       "answer": "PLATINI",
