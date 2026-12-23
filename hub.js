@@ -21,7 +21,6 @@
     count: { crosswords: (n) => n + " კროსვორდი", top5: (n) => n + " სია", scramble: (n) => n + " ფეხბურთელი", wordsearch: (n) => n + " თემა" },
     more: "მეტის ნახვა →", level: { Easy: "მარტივი", Medium: "საშუალო", Hard: "რთული", "Very hard": "ძალიან რთული" },
     answers: () => "", letters: (n) => n + " ასო", unscramble: "გამოიცანი ფეხბურთელის გვარი", words: (n) => n + " სიტყვა",
-    cats: { players: "ფეხბურთელები", coaches: "მწვრთნელები", stadiums: "სტადიონები", teams: "გუნდები" },
     solved: "✓ ამოხსნილი",
   } : {
     names: { crosswords: "Crosswords", top5: "Top 5", scramble: "Scramble", wordsearch: "Word Search" },
@@ -37,25 +36,14 @@
     count: { crosswords: (n) => n + " crosswords", top5: (n) => n + " lists", scramble: (n) => n + " footballers", wordsearch: (n) => n + " themes" },
     more: "See more →", level: {},
     answers: (n) => n + " answers", letters: (n) => n + " letters", unscramble: "Unscramble the footballer", words: (n) => n + " words",
-    cats: { players: "Players", coaches: "Coaches", stadiums: "Stadiums", teams: "Teams" },
     solved: "✓ Solved",
   };
   const ORDER = ["crosswords", "top5", "scramble", "wordsearch"];
-  const read = (k) => { try { return JSON.parse(localStorage.getItem(k)) || {}; } catch (e) { return {}; } };
-  const solved = read("crossword:solved");
-
-  // A random-looking but fixed pick for the day, so the Scramble previews change daily and don't jump around on reload
-  const day = Math.floor(Date.now() / 864e5);
-  const rng = (seed) => () => { seed = (seed + 0x6d2b79f5) | 0; let t = Math.imul(seed ^ (seed >>> 15), 1 | seed); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
-  const rand = rng(day);
-  const mixWord = (w) => { const l = [...w]; for (let k = 0; k < 12; k++) { for (let i = l.length - 1; i > 0; i--) { const j = Math.floor(rand() * (i + 1)); [l[i], l[j]] = [l[j], l[i]]; } if (l.join("") !== w) break; } return l; };
 
   // ---- Categories of each game: [{ name, tag, about, href, art }], the first one is the big highlighted box ----
   const crosswords = (window.CROSSWORDS || []).filter((c) => (c.lang || "en") === (KA ? "ka" : "en"));
   const top5 = window.TOP5_LISTS || [];
   const scr = window.SCRAMBLE_NAMES || [];
-  const pool = window.WORDSEARCH_WORDS || [];
-  const wsCats = ((window.WORDSEARCH_TEXT || {}).cats) || T.cats;
   const TOPICS = ["International", "Champions League", "Club football", "Legends"];
   const highlightFirst = (arr, i) => (i > 0 ? [arr[i]].concat(arr.slice(0, i), arr.slice(i + 1)) : arr);
   const list2 = (a) => a.slice(0, 2).join(" · ");
@@ -71,7 +59,6 @@
     name: T.t5[x.g], tag: T.lists(x.items.length), about: list2(x.items.map((l) => l.title)), art: i === 0 ? "Champions League" : "",
     href: BASE + PATH.top5 + "?group=" + x.g }));
 
-  const nm = (n) => (KA ? n.ka : n.en);
   const legends = scr.filter((n) => !n.a), active = scr.filter((n) => n.a);
   const scCats = [{ name: T.sc.legends, tag: T.players(legends.length), about: "", art: "Legends", href: BASE + PATH.scramble + "?who=retired" },
                   { name: T.sc.active, tag: T.players(active.length), about: "", art: "hub:scramble", href: BASE + PATH.scramble + "?who=active" }].filter((c) => !c.tag.startsWith("0"));
@@ -113,7 +100,6 @@
   const gamesSec = document.createElement("section"); gamesSec.className = "topic-group hub-games";
   const gul = document.createElement("ul"); gul.className = "list";
   ORDER.forEach((id) => {
-    const d = DATA[id];
     const li = document.createElement("li"), a = document.createElement("a"); a.href = BASE + PATH[id]; li.className = "feature"; li.dataset.g = id;
     const name = document.createElement("span"); name.className = "name"; name.textContent = T.names[id];
     a.append(name);

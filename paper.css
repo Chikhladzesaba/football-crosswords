@@ -1,6 +1,4 @@
-/* Puzzles.ge: newspaper art direction (visual test, local only).
-   Two skins on <html data-skin="bw|color">. Loaded after every other stylesheet, so it only overrides.
-   Delete the two lines at the top of nav.js and nothing of this runs. */
+/* Puzzles.ge: the site's newspaper look. Loaded by nav.js on every page, after every other stylesheet, so it overrides them. */
 
 @font-face { font-family: "Ranchers"; font-weight: 400; font-display: swap; src: url("/fonts/paper/ranchers.woff2") format("woff2"); }
 @font-face { font-family: "Poppins"; font-weight: 400; font-display: swap; src: url("/fonts/paper/poppins-400.woff2") format("woff2"); }
@@ -66,17 +64,8 @@ html[data-skin] .top-right { display: flex; align-items: center; gap: 14px; }
   html[data-skin] .games-nav a[aria-current="page"] { background: none; color: var(--ink); }
   html[data-skin] .games-nav a[aria-current="page"] svg { color: var(--ink); }
   html[data-skin] .games-nav a[aria-current="page"] .ico { background: var(--accent-soft); border-radius: 4px 9px 5px 10px / 9px 4px 10px 5px; }
-  html[data-skin] .kp-skin button span.x { display: none; }
 }
 
-/* ============ Skin toggle ============ */
-.kp-skin { display: inline-flex; border: 1.5px solid var(--rule); border-radius: 4px 8px 5px 9px / 8px 4px 9px 5px; overflow: hidden; background: var(--card); }
-.kp-skin button { border: 0 !important; display: inline-flex; align-items: center; gap: 5px; padding: 4px 9px; border: 0; border-radius: 0; background: none; font-size: 12px; font-weight: 400; color: var(--ink); line-height: 1.2; cursor: pointer; }
-html[data-skin] .kp-skin button { border: 0; border-radius: 0; }
-@media (min-width: 641px) and (hover: hover){.kp-skin button:hover{ background: var(--accent-soft); color: var(--ink); border-color: var(--rule); }}
-.kp-skin button[aria-pressed="true"] { background: none; }
-.kp-skin svg { width: 14px; height: 14px; }
-.kp-skin button[aria-pressed="true"][data-s="bw"] svg { color: var(--paper); }
 
 /* ============ Buttons, chips, cards: ink outlines, slightly wobbly corners ============ */
 html[data-skin] button { border: 1.5px solid var(--ink); border-radius: 5px 9px 6px 10px / 9px 5px 10px 6px; background: var(--card); color: var(--ink); font-weight: 400; }
@@ -254,7 +243,7 @@ html[data-skin] h1 { letter-spacing: .01em; }
 html[data-skin] .clues h3 { font-family: var(--body); font-weight: 500; letter-spacing: .12em; }
 html[data-skin] .clues li .n, html[data-skin] .num { font-family: var(--display); font-weight: 400; }
 html[data-skin] .chip[aria-pressed="true"], html[data-skin] button.primary { font-weight: 500; }
-html[data-skin] .games-nav a, html[data-skin] .kp-skin button, html[data-skin] .lang-switch { font-family: var(--body); }
+html[data-skin] .games-nav a, html[data-skin] .lang-switch { font-family: var(--body); }
 /* Georgian uses FiraGO (neither chosen font has Georgian letters) */
 /* Georgian version: titles in Gugeshashvili Rachveli, everything else in FiraGO */
 html[data-skin][data-game][data-game][data-game]:lang(ka) { --display: "Georgian Caps", "FiraGO Title", "FiraGO", system-ui, sans-serif; --serif: "FiraGO", system-ui, sans-serif; --body: "FiraGO", system-ui, sans-serif; }
@@ -264,13 +253,6 @@ html[data-skin]:lang(ka) h1, html[data-skin]:lang(ka) h2, html[data-skin]:lang(k
 html[data-skin] .sc-game .actions button, html[data-skin] .ws-game .actions button, html[data-skin] .t5-game .actions button { border: 1.5px solid var(--ink); border-radius: 5px 9px 6px 10px / 9px 5px 10px 6px; color: var(--ink); }
 html[data-skin] .sc-game .actions button.primary, html[data-skin] .ws-game .actions button.primary, html[data-skin] .t5-game .actions button.primary { color: var(--paper); }
 
-@media (min-width: 641px) and (hover: hover){html[data-skin] .kp-skin button:hover{ background: none; }}
-html[data-skin] .kp-skin button + button { border-left: 0; }
-html[data-skin] .kp-skin .dot { display: block; width: 16px; height: 16px; border-radius: 50%; border: 1.5px solid transparent; box-shadow: inset 0 0 0 2px var(--paper); }
-html[data-skin] .kp-skin button[data-s="black"] .dot { background: #1c1a17; }
-html[data-skin] .kp-skin button[data-s="red"] .dot { background: #c0301c; }
-html[data-skin] .kp-skin button[data-s="blue"] .dot { background: #1f4fa8; }
-html[data-skin] .kp-skin button[aria-pressed="true"] .dot { border-color: var(--ink); }
 
 /* English site name keeps the English title font (Ranchers) on Georgian pages too */
 html[data-skin][data-game][data-game][data-game]:lang(ka) .topbar .brand { font-family: "Ranchers", system-ui, sans-serif; letter-spacing: .02em; }
@@ -286,7 +268,6 @@ html[data-skin] svg.kp-art [fill="currentColor"] { fill: var(--ink) !important; 
 @media (min-width: 641px) and (hover: hover){/* ===== Buttons: on hover the colours always reverse ===== */
 html[data-skin][data-game][data-game][data-game] button:not(:disabled):hover{ background: var(--ink); color: var(--paper); border-color: var(--ink); opacity: 1; }}
 @media (min-width: 641px) and (hover: hover){html[data-skin][data-game][data-game][data-game] button.primary:not(:disabled):hover, html[data-skin][data-game][data-game][data-game] #scHint:not(:disabled):hover, html[data-skin][data-game][data-game][data-game] #wsHint:not(:disabled):hover, html[data-skin][data-game][data-game][data-game] .chip[aria-pressed="true"]:hover, html[data-skin][data-game][data-game][data-game] .actions button[aria-pressed="true"]:hover { background: var(--card); color: var(--ink); border-color: var(--ink); }}
-@media (min-width: 641px) and (hover: hover){html[data-skin][data-game][data-game][data-game] .kp-skin button:hover{ background: none; color: var(--ink); }}
 
 /* ===== Word search: every letter in its own box ===== */
 html[data-skin][data-game][data-game][data-game] .ws-grid { gap: 4px; padding: 12px; }
@@ -624,16 +605,12 @@ html:lang(ka) .kp-cell-r .kp-date { text-transform: none; letter-spacing: .06em;
 .kp-cell-r .kp-pen .kp-art { width: 42px; height: 42px; filter: url(#kp-rough); display: block; }
 .kp-cell-r .kp-est { font-size: 13px; letter-spacing: .12em; color: var(--muted); }
 @media (min-width: 641px) {
-  /* the colour dots (left) and the language switch (right) move up into the strip above the nameplate */
+  /* the language switch (right) moves up into the strip above the nameplate */
   html[data-skin][data-game][data-game][data-game] body:not(:has(#crossword)) .top-right { top: -176px !important; height: 40px !important; left: 16px; right: 16px; justify-content: space-between; align-items: center; }
-  html[data-skin][data-game][data-game][data-game] body:not(:has(#crossword)) .top-right .kp-skin { border: 0; background: none; border-radius: 0; padding: 0; }
-  html[data-skin][data-game][data-game][data-game] body:not(:has(#crossword)) .top-right .kp-skin button { padding: 4px; }
   html[data-skin][data-game][data-game][data-game] body:not(:has(#crossword)) .games-nav { border-top: 0; }
 }
 @media (min-width: 641px) {
   html[data-skin][data-game][data-game][data-game] body:not(:has(#crossword)) .games-nav { max-width: 968px; padding-left: 0; padding-right: 0; }
-  html[data-skin][data-game][data-game][data-game] body:not(:has(#crossword)) .top-right .kp-skin { gap: 10px; }
-  html[data-skin][data-game][data-game][data-game] body:not(:has(#crossword)) .top-right .kp-skin .dot { width: 20px; height: 20px; }
   .kp-cell-r .kp-pen .kp-art { width: 54px; height: 54px; }
 }
 
@@ -756,7 +733,6 @@ html[data-skin][data-game][data-game][data-game] .ws-modal-card,
 html[data-skin][data-game][data-game][data-game] .filters .dd .chips { border-radius: 6px; }
 /* buttons (including dropdown triggers, text inputs that act as fields, share and call-to-action links) */
 html[data-skin][data-game][data-game][data-game] button:not(.dot):not(.chip-x), html[data-skin][data-game][data-game][data-game] .chip, html[data-skin][data-game][data-game][data-game] .filters .dd-trigger, html[data-skin][data-game][data-game][data-game] main.info .cta a, html[data-skin][data-game][data-game][data-game] .kp-share.kp-share a, html[data-skin][data-game][data-game][data-game] .kp-share.kp-share button, html[data-skin][data-game][data-game][data-game] .sc-game .actions button, html[data-skin][data-game][data-game][data-game] .ws-game .actions button, html[data-skin][data-game][data-game][data-game] .t5-game .actions button, html[data-skin][data-game][data-game][data-game] .t5-input, html[data-skin][data-game][data-game][data-game] body.phone-play #kb button, html[data-skin][data-game][data-game][data-game] body.phone-play #kb .kba, html[data-skin][data-game][data-game][data-game] body.phone-play #kb .kbl { border-radius: 6px; }
-html[data-skin][data-game][data-game][data-game] .kp-skin button { border-radius: 0; }
 html[data-skin][data-game][data-game][data-game] .filters .dd .chip { border-radius: 6px; }
 /* tags: fully rounded */
 html[data-skin][data-game][data-game][data-game] .level,
@@ -799,9 +775,6 @@ html[data-skin] .hub .topic-group h2 .hub-name { font-style: normal; color: inhe
   html[data-skin] .kp-menu-nav a[aria-current="page"] { background: var(--ink); color: var(--paper); }
   html[data-skin]:lang(ka) .kp-menu-nav a { font-weight: 400; letter-spacing: 0; }
   html[data-skin] .kp-menu-tools { margin-top: auto; display: flex; align-items: center; justify-content: space-between; padding-top: 20px; border-top: 1.5px solid var(--rule); }
-  html[data-skin] .kp-menu .kp-skin { border: 0; background: none; border-radius: 0; gap: 12px; padding: 0; }
-  html[data-skin] .kp-menu .kp-skin button { padding: 4px; }
-  html[data-skin] .kp-menu .kp-skin .dot { width: 24px; height: 24px; }
   html[data-skin] .kp-menu .lang-switch { font-size: 16px; display: flex; gap: 8px; align-items: center; }
 }
 @keyframes kp-hint-s { 0%, 38%, 100% { transform: translateY(0); } 14% { transform: translateY(-5px); } 24% { transform: translateY(0) scale(1.05, .95); } 31% { transform: translateY(-2px); } }
@@ -940,16 +913,13 @@ html[data-skin][data-game][data-game][data-game][data-game] .cell.open.solved.ac
 html[data-skin][data-game][data-game][data-game][data-game] .cell.open.solved.active input { color: #fff; }
 html[data-skin][data-game][data-game][data-game][data-game] .clues li.done .num, html[data-skin][data-game][data-game][data-game][data-game] #kb .kbl .ci.done b { color: #14643a; }
 
-/* ===== Open game pages (computer): no big masthead. Row 1: game tabs, colour dots and language. Row 2: Back link and progress / time / score. ===== */
+/* ===== Open game pages (computer): no big masthead. Row 1: game tabs and language. Row 2: Back link and progress / time / score. ===== */
 .kp-subbar { display: none; }
 @media (min-width: 641px) {
   html[data-skin][data-game][data-game][data-game] body:has(#crossword, #top5, #scramble, #wordsearch):not(.phone-play) .kp-mast { display: none; }
   html[data-skin][data-game][data-game][data-game] body:has(#crossword, #top5, #scramble, #wordsearch):not(.phone-play) .games-nav { max-width: 968px; margin: 14px auto 0; padding: 12px 0; border-top: 1.5px solid var(--rule); border-bottom: 1.5px solid var(--rule); align-items: center; }
   html[data-skin][data-game][data-game][data-game] body:has(#crossword, #top5, #scramble, #wordsearch):not(.phone-play) .games-nav a { margin: 0; padding-top: 11px; padding-bottom: 11px; }
   html[data-skin][data-game][data-game][data-game] body:has(#crossword, #top5, #scramble, #wordsearch):not(.phone-play) .top-right { top: 14px !important; height: 43px !important; left: 16px !important; right: 16px !important; justify-content: flex-end; align-items: center; gap: 22px; }
-  html[data-skin][data-game][data-game][data-game] body:has(#crossword, #top5, #scramble, #wordsearch):not(.phone-play) .top-right .kp-skin { border: 0; background: none; border-radius: 0; gap: 10px; padding: 0; }
-  html[data-skin][data-game][data-game][data-game] body:has(#crossword, #top5, #scramble, #wordsearch):not(.phone-play) .top-right .kp-skin button { padding: 4px; }
-  html[data-skin][data-game][data-game][data-game] body:has(#crossword, #top5, #scramble, #wordsearch):not(.phone-play) .top-right .kp-skin .dot { width: 20px; height: 20px; }
   html[data-skin][data-game][data-game][data-game] body:has(#crossword, #top5, #scramble, #wordsearch):not(.phone-play) .kp-subbar { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; gap: 16px; max-width: 968px; min-height: 50px; margin: 0 auto 8px; border-bottom: 1.5px solid var(--rule); }
   html[data-skin][data-game][data-game][data-game] body:has(#crossword, #top5, #scramble, #wordsearch):not(.phone-play) .kp-sub-r { display: flex; align-items: center; justify-content: flex-end; gap: 22px; grid-column: 3; }
   html[data-skin][data-game][data-game][data-game] body:has(#crossword, #top5, #scramble, #wordsearch):not(.phone-play) .kp-subbar .back { grid-column: 1; justify-self: start; }
@@ -1072,7 +1042,7 @@ html[data-skin][data-game][data-game][data-game] body .word-tools { flex-wrap: n
 html[data-skin][data-game][data-game][data-game] body .word-tools button:not(.ibtn) { flex: 1 1 auto; text-align: center; }
 html[data-skin][data-game][data-game][data-game] body .word-tools .ibtn { flex: 0 0 42px; max-width: 42px; }
 @media (max-width: 760px) { html[data-skin][data-game][data-game][data-game] body.phone-play:has(#crossword) .word-tools .ibtn { flex: 0 0 38px; max-width: 38px; } }
-/* The right-hand box with the colour dots and language switch stretches across the whole strip: let clicks pass through it to the game tabs */
+/* The right-hand box with the language switch stretches across the whole strip: let clicks pass through it to the game tabs */
 @media (min-width: 641px) {
   html[data-skin] .top-right { pointer-events: none; }
   html[data-skin] .top-right > * { pointer-events: auto; }
@@ -1333,7 +1303,7 @@ html[data-skin] body #btnLetter.hint-ic svg { display: block; filter: none !impo
 
 /* Smooth hovers: one shared ease for every hover and selected state */
 html[data-skin] { --ease-hover: cubic-bezier(.22, .61, .36, 1); --dur-hover: .28s; }
-html[data-skin] body :is(a, button, summary, li, .chip, .sc-chip, .sc-tile, .dd-trigger, .kp-cell-l, .t5-row, .cell, .daily-card, .next-card, .intro, .show-more, .quiet, .reset, .ibtn, .kp-burger),
+html[data-skin] body :is(a, button, summary, li, .chip, .sc-tile, .dd-trigger, .kp-cell-l, .t5-row, .cell, .daily-card, .next-card, .intro, .show-more, .quiet, .reset, .ibtn, .kp-burger),
 html[data-skin] body :is(button, a) svg, html[data-skin] body :is(button, a) svg * {
   transition-property: background-color, color, border-color, outline-color, box-shadow, transform, opacity, fill, stroke !important;
   transition-duration: var(--dur-hover) !important;
@@ -1454,7 +1424,7 @@ html[data-skin][data-game][data-game][data-game][data-game][data-game] body main
 /* Test: English UI titles in Poppins SemiBold instead of Ranchers. The logo and the illustrations keep Ranchers. */
 @font-face { font-family: "Poppins Title"; font-weight: 100 900; font-display: swap; src: url("/fonts/paper/poppins-600.woff2") format("woff2"); }
 html[data-skin][data-game][data-game][data-game][data-game]:not(:lang(ka)) { --display: "Poppins Title", "FiraGO", system-ui, sans-serif; }
-html[data-skin][data-game][data-game][data-game][data-game]:not(:lang(ka)) :is(.kp-title, .kp-name, .topbar .brand, .kp-menu .brand, svg) { --display: "Ranchers", "FiraGO", system-ui, sans-serif; }
+html[data-skin][data-game][data-game][data-game][data-game]:not(:lang(ka)) :is(.kp-name, .topbar .brand, .kp-menu .brand, svg) { --display: "Ranchers", "FiraGO", system-ui, sans-serif; }
 /* With the Poppins titles, the big first card's title is the same size as the other cards in its section */
 html[data-skin][data-game][data-game][data-game][data-game]:not(:lang(ka)) body .topic-group .list li.feature .name { font-size: 21px !important; line-height: 1.15 !important; }
 /* With the Poppins titles, titles keep their normal case (tags stay in capitals) instead of capitals */
@@ -1465,7 +1435,7 @@ html[data-skin][data-game][data-game][data-game][data-game]:lang(ka) body :is(.n
 html[data-skin][data-game][data-game][data-game][data-game]:lang(ka) body .topic-group .list li.feature .name { font-size: 17px !important; line-height: 1.25 !important; }
 @font-face { font-family: "Georgian Title"; font-weight: 100 900; font-display: swap; size-adjust: 121%; unicode-range: U+10A0-10FF, U+1C90-1CBF, U+2D00-2D2F; src: url("/fonts/paper/noto-sans-georgian-600-caps.woff2") format("woff2"); }
 html[data-skin][data-game][data-game][data-game][data-game]:lang(ka) { --display: "Georgian Title", "Poppins Title L", "FiraGO", system-ui, sans-serif; --body: "Poppins", "FiraGO", system-ui, sans-serif; --serif: "Poppins", "FiraGO", system-ui, sans-serif; } /* Latin letters and numbers in Georgian pages use Poppins, like the English site */ /* Noto Sans Georgian SemiBold capitals, drawn 21% larger (two +10% steps) */
-html[data-skin][data-game][data-game][data-game][data-game]:lang(ka) :is(.level, .hub-all, .show-more, .sc-tile, .ws-cell, .cell .num, .t5-rank, .clues .n, .kp-title, .kp-name, .topbar .brand, .kp-menu .brand, svg) { --display: "Georgian Caps S", "Poppins Title S", "FiraGO", system-ui, sans-serif; }
+html[data-skin][data-game][data-game][data-game][data-game]:lang(ka) :is(.level, .hub-all, .show-more, .sc-tile, .ws-cell, .cell .num, .t5-rank, .clues .n, .kp-name, .topbar .brand, .kp-menu .brand, svg) { --display: "Georgian Caps S", "Poppins Title S", "FiraGO", system-ui, sans-serif; }
 html[data-skin][data-game][data-game][data-game][data-game]:lang(ka) body :is(.games-nav a, .kp-menu-nav a, .games-nav a *, .kp-menu-nav a *) { font-family: "Georgian Caps S", "Poppins S", "FiraGO", system-ui, sans-serif !important; font-weight: 500 !important; text-transform: uppercase; letter-spacing: .04em; } /* Georgian menu items in capitals, like English (browsers do not capitalise Georgian, so the capitals font draws them) */
 /* Size steps for the Georgian test: titles 21% larger, menu items, "See more" and tags 10% smaller */
 @font-face { font-family: "Poppins Title L"; font-weight: 100 900; font-display: swap; size-adjust: 121%; src: url("/fonts/paper/poppins-600.woff2") format("woff2"); }
@@ -1620,17 +1590,12 @@ html[data-skin][data-game][data-game][data-game][data-game][data-game] body .ws-
   html[data-skin][data-game][data-game][data-game][data-game][data-game][data-game] body.phone-play.own-kb .meta::before, html[data-skin][data-game][data-game][data-game][data-game][data-game][data-game] body.phone-play.own-kb .meta::after { display: none !important; }
 }
 
-/* ===== New logo (puzzles-logo.svg): replaces the "Puzzles.ge" text in the desktop nameplate and the phone top bar ===== */
+/* ===== Logo (puzzles-logo-card.svg and one per game): replaces the "Puzzles.ge" text in the desktop nameplate and the phone top bar ===== */
 .kp-logo { display: block; height: auto; }
 .kp-mast-grid .kp-name .kp-logo-wrap { position: relative; display: block; width: 280px; max-width: calc(100% - 32px); }
 .kp-mast-grid .kp-name .kp-logo { width: 100%; }
-/* the blue dot sits exactly where it is in puzzles-logo.svg (887 x 247); paper.js drops it inside the logo box on click, a second click slides it back */
-.kp-dot { position: absolute; left: 57.12%; top: 49.93%; width: 14.28%; height: 49.93%; cursor: pointer; z-index: 2; transition: transform .55s cubic-bezier(.2, .8, .25, 1); }
-.kp-dot svg { display: block; width: 100%; height: 100%; }
-.kp-dot.is-out { transition: none; }
 .topbar .brand { line-height: 0; }
-/* Phone: the 2-row logo (puzzles-logo-phone.svg: PUZZ / LES.GE, same tiles as the desktop logo) fits inside the header with 10px padding on all four sides.
-   The header keeps its original height (75px): 54px logo + 2 x 10px padding + 1px line. --kp-logo-h is the one number to change. */
+/* Phone: the logo card fills the header height. --kp-logo-h is the one number to change. */
 @media (max-width: 640px) {
   html { --kp-logo-h: 74px; } /* 7 Dec: the logo card fills the whole header height (Saba) */
   .topbar .brand .kp-logo { width: auto; height: var(--kp-logo-h); max-width: 100%; }
@@ -1689,7 +1654,7 @@ html[data-skin][data-game][data-game][data-game][data-game][data-game][data-game
 html[data-skin][data-game][data-game][data-game][data-game][data-game][data-game] body :is(.actions .ibtn, .sc-game .actions #scSkip, .ws-cell.hint, #kb .kba[data-id="btnLetter"]) { color: #fff !important; }
 @media (hover: hover) { @media (hover: hover) and (min-width: 641px) { html[data-skin][data-game][data-game][data-game][data-game][data-game][data-game] body :is(.actions .ibtn:hover, .actions #btnLetter:hover, .actions #btnReveal:not(:disabled):hover, .sc-game .actions #scSkip:not(:disabled):hover) { color: #fff !important; } } }
 @media (hover: hover) and (min-width: 641px) { html[data-skin][data-game][data-game][data-game][data-game][data-game][data-game] body main a.daily-card.daily-card.daily-card.daily-card:not(:hover),html[data-skin][data-game][data-game][data-game][data-game][data-game][data-game] body main a.daily-card.daily-card.daily-card.daily-card:not(:hover) :is(.kicker, .name, .status, .cta, .meta-line) { color: #fff !important; } }
-html[data-skin][data-game][data-game][data-game][data-game][data-game][data-game] body .t5-card > :is(.t5-head, h2, h3, .t5-title, .t5-count, .t5-note, p) { color: #fff !important; }
+html[data-skin][data-game][data-game][data-game][data-game][data-game][data-game] body .t5-card > :is(h2, h3, .t5-title, p) { color: #fff !important; }
 /* new section drawings (6 Dec): thick ink outline like the game cards */
 html[data-skin] body svg.kp-art g.kp-new :is(path, rect, circle, text) { vector-effect: none; stroke-width: 5px !important; }
 html[data-skin] body svg.kp-art g.kp-new .w22 { stroke-width: 22px !important; }
@@ -1840,7 +1805,7 @@ html[data-skin][data-game][data-game][data-game][data-game][data-game][data-game
 /* Top 5 game page (6 Dec): Saba's rounded heart for lives; the list card is lime with dark text instead of blue */
 html[data-skin][data-game][data-game][data-game][data-game][data-game][data-game] body .t5-heart svg { width: 22px !important; height: 20px !important; color: #FF0200; }
 html[data-skin][data-game="top5"][data-game][data-game][data-game][data-game][data-game][data-game] body .t5-card { --fill: #F3F8EB; --on-fill: var(--ink); background: #F3F8EB !important; color: var(--ink) !important; }
-html[data-skin][data-game="top5"][data-game][data-game][data-game][data-game][data-game][data-game] body .t5-card > :is(.t5-head, h2, h3, .t5-title, .t5-count, .t5-note, p), html[data-skin][data-game="top5"][data-game][data-game][data-game][data-game][data-game][data-game] body .t5-card * { color: var(--ink) !important; }
+html[data-skin][data-game="top5"][data-game][data-game][data-game][data-game][data-game][data-game] body .t5-card > :is(h2, h3, .t5-title, p), html[data-skin][data-game="top5"][data-game][data-game][data-game][data-game][data-game][data-game] body .t5-card * { color: var(--ink) !important; }
 html[data-skin][data-game][data-game][data-game][data-game][data-game][data-game][data-game] body main.home.hub section.topic-group[data-game="wordsearch"][data-game][data-game][data-game] .list > li > a > .ws-board svg { font-size: 15px; }
 /* Scout cards, shorter layout (6 Dec): stars top left, name bottom left, letter board on the right, centred top to bottom */
 html[data-skin][data-game][data-game][data-game][data-game][data-game][data-game][data-game] body main.home.hub section.topic-group[data-game="wordsearch"][data-game][data-game][data-game] .list > li > a::before { left: 16px !important; right: auto !important; background-position: left center !important; }

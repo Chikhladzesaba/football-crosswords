@@ -214,7 +214,6 @@
   }
   root.querySelectorAll(".clue-tabs button").forEach((b) => b.addEventListener("click", () => showTab(b.dataset.d)));
 
-  let started = false; // the first word is selected automatically when the page opens; the word buttons wait for a real selection
   let onDirChange = () => {};
   function select(cell, dir) {
     if (!cell.words[dir]) dir = other(dir);
@@ -880,7 +879,6 @@
   try { if (localStorage.getItem("crossword:autocheck") === "1" && !state.done) { state.auto = true; state.autoUsed = true; $("btnAuto").setAttribute("aria-pressed", "true"); } } catch (e) {}
   afterChange();
   select(words[0].cells[0], words[0].dir);
-  started = true;
   withList(showNext); // "Play more crosswords" under the puzzle
   // Phone: stretch the grid to the same left and right edge as the header (logo and burger menu). Squares stay whole pixels:
   // the few leftover pixels are shared out one by one, so some columns are 1px wider.

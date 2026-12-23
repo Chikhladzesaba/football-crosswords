@@ -17,7 +17,7 @@
   window.__kpShow = () => { cssOk = true; tryShow(); };
   const FONTS = ka ? ["noto-sans-georgian-bold"] : ["poppins-400", "poppins-600"];
   document.write(FONTS.map((f) => '<link rel="preload" href="/fonts/paper/' + f + '.woff2" as="font" type="font/woff2" crossorigin>').join("") +
-    '<link rel="stylesheet" href="/paper.css?v=80" onload="__kpShow()" onerror="__kpShow()">');
+    '<link rel="stylesheet" href="/paper.css?v=81" onload="__kpShow()" onerror="__kpShow()">');
 })();
 (function () {
   const KA = document.documentElement.lang === "ka";
@@ -77,7 +77,7 @@
   top.innerHTML = '<a class="brand" href="' + root + (KA ? "" : "en/") + '"><img class="kp-logo kp-logo-card" src="/puzzles-logo-card' + ({ crosswords: "-crosswords", top5: "-top5", scramble: "-scramble", wordsearch: "-wordsearch", kvadrati: "-kvadrati", dribbling: "-dribbling" }[document.documentElement.dataset.page === "info" ? "" : document.documentElement.dataset.game] || "") + '.svg?v=2" alt="Puzzles.ge" width="149" height="113"></a><span class="top-right"><span class="pill-slot"></span><nav class="lang-switch" aria-label="' + (KA ? "ენა" : "Language") + '">' + LANG + "</nav></span>";
   document.body.insertBefore(top, document.body.firstChild);
   document.documentElement.classList.add("with-top");
-  document.write('<script src="/paper.js?v=29"><\/script>'); // loads the live newspaper look (see line 4)
+  document.write('<script src="/paper.js?v=30"><\/script>'); // loads the live newspaper look (see line 4)
 
   // Footer with the About / Contact / Privacy links, added to every page. Hidden while playing a crossword on a phone (the page is a fixed-size app there).
   const FT = KA ? { about: "ჩვენ შესახებ", contact: "კონტაქტი", privacy: "კონფიდენციალურობა" }
@@ -127,20 +127,6 @@
   cs.src = root + "consent.js?v=6";
   document.head.appendChild(cs);
 
-  // On a phone the round / progress pill sits in the top bar (as in the design); on a computer it stays beside the heading.
-  const mq = window.matchMedia("(max-width: 640px)");
-  let pillHome = null;
-  const placePill = () => {
-    const pill = document.querySelector("[data-pill]");
-    if (!pill) return;
-    const slot = top.querySelector(".pill-slot");
-    if (false) { // phones: the pill stays under the title so the logo fits in the header
-      if (pill.parentNode !== slot) { pillHome = { parent: pill.parentNode, next: pill.nextSibling }; slot.appendChild(pill); }
-    } else if (pillHome && pill.parentNode === slot) { pillHome.parent.insertBefore(pill, pillHome.next); }
-  };
-  document.addEventListener("DOMContentLoaded", placePill);
-  (mq.addEventListener ? mq.addEventListener("change", placePill) : mq.addListener(placePill));
-  if (document.readyState !== "loading") placePill();
   // On a phone the on-screen keyboard would sit on top of the bar, so hide the bar while the keyboard is open.
   // A keyboard is open when a text field has focus AND the visible part of the page has become clearly shorter
   // (a field that was focused by the page itself on load does not open a keyboard, so the bar stays).

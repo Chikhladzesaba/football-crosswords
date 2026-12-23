@@ -111,7 +111,7 @@
     c.restore();
   }
   function draw(dt) {
-    ctx.clearRect(0, 0, W, H); const ink = COL.ink, soft = COL.soft, hf = Math.max(0, Math.min(1, (groundY - ball.y) / (H * .6)));
+    ctx.clearRect(0, 0, W, H); const ink = COL.ink, hf = Math.max(0, Math.min(1, (groundY - ball.y) / (H * .6)));
     ctx.fillStyle = ink; ctx.globalAlpha = .28 - hf * .15; ctx.beginPath(); ctx.ellipse(ball.x, groundY + (H - groundY) * .28, r * (1.1 - hf * .45), r * .3 * (1.1 - hf * .45), 0, 0, 7); ctx.fill(); ctx.globalAlpha = 1;
     drawBall(ctx, ball.x, ball.y, r, ball.rot);
     sparks = sparks.filter((o) => (o.t += dt * 2.6) < 1);
