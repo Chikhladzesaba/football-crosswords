@@ -1,6 +1,4 @@
 /* Top 5 game. Uses the colours and buttons from crossword.css. */
-.t5-head { margin-bottom: 14px; }
-.t5-kicker { font-size: 13px; font-weight: 500; color: var(--accent); text-transform: uppercase; letter-spacing: .04em; margin: 0 0 4px; }
 .t5-title { font-size: 24px; font-weight: 500; line-height: 1.2; margin: 0 0 6px; }
 .t5-asof { font-size: 13px; color: var(--muted); margin: 0; }
 
@@ -19,8 +17,6 @@
 .t5-row.missed .t5-rank { background: #d5d9e2; color: var(--muted); }
 
 .t5-lives { display: flex; align-items: center; gap: 6px; font-size: 14px; color: var(--muted); }
-.t5-dot { width: 12px; height: 12px; border-radius: 50%; background: var(--red-ink); }
-.t5-dot.lost { background: #d5d9e2; }
 
 .t5-form { display: flex; gap: 8px; margin-bottom: 8px; }
 .t5-form[hidden], .t5-next[hidden], .t5-tip[hidden] { display: none !important; }
@@ -35,8 +31,6 @@
 .t5-game .actions { justify-content: center; }
 .t5-game.shake .t5-form { animation: t5-shake .4s; }
 
-.t5-note { font-size: 13px; color: var(--muted); margin: 0 0 8px; }
-.t5-note a { color: var(--muted); }
 
 @keyframes t5-pop { 0% { transform: scale(.97); } 60% { transform: scale(1.02); } 100% { transform: scale(1); } }
 @keyframes t5-shake { 25% { transform: translateX(-6px); } 75% { transform: translateX(6px); } }
@@ -55,7 +49,6 @@
 .t5-pip { width: 28px; height: 6px; border-radius: 3px; background: var(--border); }
 .t5-pip.now { background: var(--accent); }
 .t5-pip.done { background: var(--green-ink); }
-.t5-note { margin: 0 0 12px; }
 
 .t5-modal { position: fixed; inset: 0; z-index: 50; display: flex; align-items: center; justify-content: center; padding: 20px; background: rgba(17, 24, 39, .55); animation: t5-fade .2s; }
 .t5-modal[hidden] { display: none; }
@@ -70,8 +63,6 @@
 @media (min-width: 641px) and (hover: hover){.t5-modal-card .t5-link:hover{ text-decoration: underline; }}
 @keyframes t5-fade { from { opacity: 0; } to { opacity: 1; } }
 
-/* Georgian has no capitals: text-transform would turn the letters into Mtavruli, so switch it off */
-html:lang(ka) .t5-kicker { text-transform: none; letter-spacing: 0; }
 
 /* Layout from the design: a white card with the list on the left, lives + answer box + links on the right */
 .t5-game { display: flex; flex-wrap: wrap; gap: 24px; align-items: flex-start; }
@@ -87,14 +78,10 @@ html:lang(ka) .t5-kicker { text-transform: none; letter-spacing: 0; }
 .t5-row.found .t5-rank { background: var(--main); color: #fff; }
 .t5-row.found .t5-val { color: var(--head); }
 .t5-lives { justify-content: space-between; color: var(--head); }
-.t5-dots { display: flex; gap: 6px; }
-.t5-dot { width: 16px; height: 16px; background: var(--main); }
-.t5-dot.lost { background: var(--border); }
 .t5-input { border: 1px solid var(--line2); padding: 13px 16px; }
 .t5-input::placeholder { color: var(--ph); opacity: 1; }
 .t5-form { margin: 0; }
 .t5-msg { margin: 0; min-height: 0; }
-.t5-note { margin: 0; }
 .t5-game .actions { justify-content: flex-start; gap: 18px; }
 .t5-game .actions button { background: none; border: 0; padding: 0; font-size: 14px; color: var(--head); text-decoration: underline; cursor: pointer; }
 .t5-game .actions button:disabled { opacity: .4; }

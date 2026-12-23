@@ -18,7 +18,7 @@ root.innerHTML='<main class="narrow"><div class="page-head"><div class="ph-text"
 '<div class="ws-modal" id="drRec" hidden><div class="ws-modal-card" role="dialog" aria-modal="true" aria-labelledby="drRT"><h2 id="drRT">'+T.rT+'</h2><ul class="dr-recs" id="drRL"></ul><button type="button" class="primary" id="drRX">'+T.rX+'</button></div></div><div class="ws-modal" id="drModal" hidden><div class="ws-modal-card" role="dialog" aria-modal="true" aria-labelledby="drMT"><h2 id="drMT"></h2><p id="drMP"></p><p class="ws-best" id="drMB"></p><button type="button" class="primary" id="drMN">'+T.next+'</button><button type="button" class="dr-chg" id="drMG" aria-expanded="false" aria-controls="drMO">'+T.chg+' <span aria-hidden="true">▾</span></button><div class="dr-other" id="drMO" hidden></div><button type="button" class="ws-link" id="drMC">'+T.wC+'</button></div></div>'+
 '<details class="ws-rules"><summary>'+T.how+'</summary><ul>'+T.rules.map(function(r){return "<li>"+r+"</li>"}).join("")+'</ul></details></main>';
 (function(){var pm=root.querySelector(".page-head .meta");if(pm&&document.querySelector(".kp-subbar .meta"))pm.remove()})();
-var $=function(i){return document.getElementById(i)},L=(/^#?(easy|medium|hard)$/.exec(location.hash)||[0,"easy"])[1],n,N,path,numAt,goal,done,wins=0;
+var $=function(i){return document.getElementById(i)},L=(/^#?(easy|medium|hard)$/.exec(location.hash)||[0,"easy"])[1],n,N,path,numAt,goal,done;
 function nb(c){var r=(c/n)|0,k=c%n,a=[];if(r>0)a.push(c-n);if(r<n-1)a.push(c+n);if(k>0)a.push(c-1);if(k<n-1)a.push(c+1);return a}
 function edge(c){var r=(c/n)|0,k=c%n;return r==0||k==0||r==n-1||k==n-1}
 function hamPath(){for(var t=0;t<5000;t++){var seen=new Uint8Array(N),c=(Math.random()*N)|0,p=[c];seen[c]=1;

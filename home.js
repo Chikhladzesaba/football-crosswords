@@ -227,20 +227,6 @@
     filters.parentNode.insertBefore(a, filters);
   }
 
-  // ---- The Scramble game (scramble/ and gamoicani-pekhburtelebis-gvarebi/), a card above the crosswords ----
-  function gameCard() {
-    if (KA) return; // Georgian home: the game bar at the top already links to the games
-    const a = document.createElement("a");
-    a.className = "daily-card"; a.href = KA ? "/gamoicani-pekhburtelebis-gvarebi/" : "/scramble/";
-    const kicker = document.createElement("span"); kicker.className = "kicker"; kicker.textContent = KA ? "ახალი თამაში" : "New game";
-    const name = document.createElement("span"); name.className = "name"; name.textContent = KA ? "დალაგობანა" : "Name Scramble";
-    const st = document.createElement("span"); st.className = "status cta";
-    st.textContent = KA ? "დაალაგე არეული ასოები და გამოიცანი ფეხბურთელების გვარები · ითამაშე →" : "Guess the player from mixed-up letters · Play →";
-    a.append(kicker, name, st);
-    const filters = document.querySelector(".filters");
-    filters.parentNode.insertBefore(a, filters);
-  }
-
   // ?topic=Legends ("Show more") opens a page of its own: just a back link and every crossword of that topic
   const wanted = new URLSearchParams(location.search).get("topic");
   if (wanted && TOPICS.includes(wanted)) {

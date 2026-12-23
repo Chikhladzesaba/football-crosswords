@@ -12,11 +12,6 @@ const path = require("path");
 const { chromium } = require("playwright");
 const S = require("./share_style");
 
-const HITS_EN = [[0, 0], [0, 1], [0, 2], [0, 3], [0, 4], [4, 1], [4, 2], [4, 3], [4, 4]]; // MESSI and another word
-const HITS_KA = [[0, 0], [0, 1], [0, 2], [0, 3], [4, 1], [4, 2], [4, 3], [4, 4]];       // მესი and another word
-const ROWS_EN = ["MESSIK", "RALOZD", "UGOTNA", "BENFIC", "LKLOPP", "ASTROH"];
-const ROWS_KA = ["მესიბკ", "რალოზდ", "უგოტნა", "ბენფიკ", "ლკლოპი", "ასტროხ"];
-
 (async () => {
   const browser = await chromium.launch();
   const site = await S.siteArt(browser);

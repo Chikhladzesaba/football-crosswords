@@ -43,9 +43,6 @@ main.narrow { max-width: 640px; }
 h1 { font-weight: 500; font-size: 40px; line-height: 1.1; margin: 0 0 8px; }
 h1 em { font-style: normal; }
 
-/* Home pages: English <-> Georgian switch, top right */
-/* (the home pages load crossword.css?v=2 so phones fetch this new version instead of an old saved copy) */
-
 .back { display: inline-block; color: var(--accent); text-decoration: none; font-size: 14px; margin-bottom: 12px; }
 @media (min-width: 641px) and (hover: hover){.back:hover{ text-decoration: underline; }}
 
@@ -225,9 +222,6 @@ html:lang(ka) .clues li { overflow-wrap: anywhere; }
 }
 .topic-group .list .meta-line { flex-wrap: wrap; row-gap: 4px; }
 .topic-group .list .size, .topic-group .list .status { white-space: nowrap; }
-.see-all { margin-left: auto; padding: 0; border: 0; background: none; font-size: 14px; font-weight: 400; color: var(--accent); }
-@media (min-width: 641px) and (hover: hover){.see-all:hover{ color: var(--accent); text-decoration: underline; }}
-@media (min-width: 561px) { .see-all { display: none; } } /* computers already show every card */
 @media (max-width: 560px) {
   .one-topic .topic-group .list { flex-direction: column; overflow: visible; margin: 0; padding: 0; }
   .one-topic .topic-group .list li { flex: none; }
@@ -434,7 +428,6 @@ main.home .intro { font-size: 17px; margin: 0 0 20px; padding: 0; border: 0; }
   #kb .kba { flex: none; max-width: none; height: 30px; padding: 0 11px; border-radius: 15px; background: #fff; box-shadow: none; border: 1px solid #b9cfe9; font: 400 12.5px/1 "FiraGO", system-ui, sans-serif; color: var(--ink); white-space: nowrap; }
   #kb .kba.main { background: #006aff; border-color: #006aff; color: #fff; }
   #kb .kba[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: #fff; }
-  #kb .kbx { flex: 0 0 38px; max-width: none; height: 30px; padding: 0; background: none; box-shadow: none; display: flex; align-items: center; justify-content: center; color: #3d5573; }
   #kb .kbl { position: relative; height: 164px; overflow-y: auto; -webkit-overflow-scrolling: touch; margin: 0 -2px; background: #fff; border-radius: 8px; padding: 0 8px 6px; }
   #kb .kbl h4 { margin: 0; padding: 10px 2px 4px; font: 600 11px/1 "FiraGO", system-ui, sans-serif; color: #3d5573; letter-spacing: .04em; text-transform: uppercase; }
   #kb .kbl .ci { display: flex; gap: 8px; align-items: flex-start; flex: none; width: 100%; max-width: none; height: auto; min-height: 38px; padding: 8px 6px; margin: 0; border-radius: 8px; background: none; box-shadow: none; text-align: left; font: 400 14px/1.3 "FiraGO", system-ui, sans-serif; color: var(--ink); }
@@ -442,7 +435,5 @@ main.home .intro { font-size: 17px; margin: 0 0 20px; padding: 0; border: 0; }
   #kb .kbl .ci.cur { background: #e3efff; }
   #kb .kbl .ci.done { color: #14975a; }
   #kb .ctl .on { background: #e3efff; }
-  #kb .ctl .w1 { flex: 0 0 64px; }
-  #kb .ctl .w2 { flex: 0 0 52px; }
 }
 @media (pointer: coarse) { .cell.active input:focus-visible { outline: none; } } /* the dark ring around the selected square stuck out of the grid on phones */
