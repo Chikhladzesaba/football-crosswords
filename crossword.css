@@ -1,7 +1,7 @@
 /* FiraGO (bBox Type), SIL Open Font License 1.1. Original files, unchanged; license in fonts/OFL.txt */
-@font-face { font-family: "FiraGO"; font-weight: 350; font-display: swap; src: url("fonts/FiraGO-Book.woff2") format("woff2"); }
-@font-face { font-family: "FiraGO"; font-weight: 400; font-display: swap; src: url("fonts/FiraGO-Regular.woff2") format("woff2"); }
-@font-face { font-family: "FiraGO"; font-weight: 500; font-display: swap; src: url("fonts/FiraGO-Medium.woff2") format("woff2"); }
+@font-face { font-family: "FiraGO"; font-weight: 350; font-display: swap; src: url("fonts/firago-book-small.woff2") format("woff2"); }
+@font-face { font-family: "FiraGO"; font-weight: 400; font-display: swap; src: url("fonts/firago-regular-small.woff2") format("woff2"); }
+@font-face { font-family: "FiraGO"; font-weight: 500; font-display: swap; src: url("fonts/firago-medium-small.woff2") format("woff2"); }
 
 /* Football Crosswords — shared look for every puzzle and the home page.
    Same colours and fonts as Guess the Player. Change something here and every crossword changes with it. */
