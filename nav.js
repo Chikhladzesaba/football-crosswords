@@ -15,7 +15,7 @@
   de.style.visibility = "hidden";
   setTimeout(show, 2500);
   window.__kpShow = () => { cssOk = true; tryShow(); };
-  const FONTS = ka ? ["ranchers", "firago-bold", "noto-sans-georgian-bold"] : ["ranchers", "poppins-400", "poppins-600"];
+  const FONTS = ka ? ["noto-sans-georgian-bold"] : ["poppins-400", "poppins-600"];
   document.write(FONTS.map((f) => '<link rel="preload" href="/fonts/paper/' + f + '.woff2" as="font" type="font/woff2" crossorigin>').join("") +
     '<link rel="stylesheet" href="/paper.css?v=80" onload="__kpShow()" onerror="__kpShow()">');
 })();
