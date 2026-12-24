@@ -1,6 +1,6 @@
-// Ball control weekly ranking (Top 5), stored in Supabase.
+// Ball control monthly ranking (Top 5), stored in Supabase.
 // The game (ball-test.js) calls kpBallRank.show(score) when the ball drops.
-// The week starts on Monday 00:00 Tbilisi time. Old scores stay in the table; we only show this week's.
+// It starts over on the 1st of each month, 00:00 Tbilisi time. Old scores stay in the table; we only show this month's.
 // The key below is the PUBLIC "publishable" key. It is safe in a public repo because Row Level Security
 // in Supabase only lets visitors read scores and add new ones (no editing, no deleting).
 // Never put the secret key here.
@@ -10,19 +10,17 @@
   const TABLE = "ball_scores";
 
   const T = {
-    en: { title: "This week's Top 5", name: "Your name", save: "Save", saving: "Saving…", saved: "Saved!", empty: "No scores yet this week. Be the first!", error: "The ranking didn't load. Try again later.", saveError: "Couldn't save. Try again.", short: "At least 2 letters" },
-    ka: { title: "კვირის ტოპ 5", name: "სახელი", save: "შენახვა", saving: "ინახება…", saved: "შენახულია!", empty: "ამ კვირაში ჯერ არავის უთამაშია. იყავი პირველი!", error: "რეიტინგი ვერ ჩაიტვირთა. სცადე მოგვიანებით.", saveError: "ვერ შევინახე. სცადე თავიდან.", short: "მინიმუმ 2 ასო" }
+    en: { title: "This month's Top 5", name: "Your name", save: "Save", saving: "Saving…", saved: "Saved!", empty: "No scores yet this month. Be the first!", error: "The ranking didn't load. Try again later.", saveError: "Couldn't save. Try again.", short: "At least 2 letters" },
+    ka: { title: "თვის ტოპ 5", name: "სახელი", save: "შენახვა", saving: "ინახება…", saved: "შენახულია!", empty: "ამ თვეში ჯერ არავის უთამაშია. იყავი პირველი!", error: "რეიტინგი ვერ ჩაიტვირთა. სცადე მოგვიანებით.", saveError: "ვერ შევინახე. სცადე თავიდან.", short: "მინიმუმ 2 ასო" }
   };
   const lang = document.documentElement.lang === "ka" ? "ka" : "en", t = T[lang];
   const on = !!(SUPABASE_URL && SUPABASE_KEY);
   const H = { apikey: SUPABASE_KEY, Authorization: "Bearer " + SUPABASE_KEY };
 
-  // Monday 00:00 in Tbilisi (UTC+4 all year), as a UTC time string
-  function weekStart() {
+  // The 1st of this month, 00:00 in Tbilisi (UTC+4 all year), as a UTC time string
+  function monthStart() {
     const tb = new Date(Date.now() + 4 * 3600e3);
-    const back = (tb.getUTCDay() + 6) % 7;
-    const mon = Date.UTC(tb.getUTCFullYear(), tb.getUTCMonth(), tb.getUTCDate() - back) - 4 * 3600e3;
-    return new Date(mon).toISOString();
+    return new Date(Date.UTC(tb.getUTCFullYear(), tb.getUTCMonth(), 1) - 4 * 3600e3).toISOString();
   }
   // Every request gives up after 8 seconds, so the card never hangs on "Saving…"
   function get(url, opts) {
@@ -31,9 +29,9 @@
   }
   const clean = (s) => s.replace(/\s+/g, " ").trim().slice(0, 15);
 
-  // Best score per name this week, highest first
+  // Best score per name this month, highest first
   async function load() {
-    const q = "?select=nickname,score,created_at&created_at=gte." + encodeURIComponent(weekStart()) + "&order=score.desc,created_at.asc&limit=300";
+    const q = "?select=nickname,score,created_at&created_at=gte." + encodeURIComponent(monthStart()) + "&order=score.desc,created_at.asc&limit=300";
     const res = await get(SUPABASE_URL + "/rest/v1/" + TABLE + q, { headers: H });
     if (!res.ok) throw new Error(res.status);
     const seen = new Set(), out = [];
@@ -84,12 +82,12 @@
     if (at < 0 && mine) place.textContent = t.saved; // saved, but too far down to show
   }
   async function refresh() {
-    try { const rows = await load(); render(rows); setWeek(rows); } catch (e) { list.textContent = ""; place.textContent = ""; msg.textContent = t.error; }
+    try { const rows = await load(); render(rows); setMonth(rows); } catch (e) { list.textContent = ""; place.textContent = ""; msg.textContent = t.error; }
   }
 
-  function setWeek(rows) { api.weekBest = rows.length ? rows[0].score : 0; if (api.onUpdate) api.onUpdate(); }
+  function setMonth(rows) { api.monthBest = rows.length ? rows[0].score : 0; if (api.onUpdate) api.onUpdate(); }
   const api = window.kpBallRank = {
-    weekBest: 0, onUpdate: null,
+    monthBest: 0, onUpdate: null,
     show(score) {
       if (!on) return;
       if (!box) build();
@@ -99,5 +97,5 @@
       refresh();
     }
   };
-  if (on) load().then(setWeek, () => {}); // fill "Week's best" at the top before the first game
+  if (on) load().then(setMonth, () => {}); // fill "Month's best" at the top before the first game
 })();

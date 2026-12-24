@@ -3,8 +3,8 @@
   // ---- Texts. Change the game name here (one line per language). ----
   const NAME = { en: "Ball Control Test", ka: "ბურთის კონტროლი" };
   const T = {
-    en: { start: "", hint: "Tap the ball to start. Don't let it drop! The further you go, the harder it gets. Good luck!", over: "You dropped the ball :(", score: "touches", best: "Your best", week: "Week's best", again: "Play again", pops: ["Nice!", "Great!", "Wow!", "Legend!"] },
-    ka: { start: "", hint: "დაკლიკე ბურთს და დაიწყე. მთავარია, ბურთი არ დაგივარდეს! რაც უფრო შორს წახვალ, თამაში უფრო გართულდება. აბა, შენ იცი!", over: "ბურთი დაგივარდა :(", score: "შეხება", best: "შენი რეკორდი", week: "კვირის რეკორდი", again: "ითამაშე თავიდან", pops: ["კარგია!", "შესანიშნავია!", "ყოჩაღ!", "უჰ!"] }
+    en: { start: "", hint: "Tap the ball to start. Don't let it drop! The further you go, the harder it gets. Good luck!", over: "You dropped the ball :(", score: "touches", best: "Your best", month: "Month's best", again: "Play again", pops: ["Nice!", "Great!", "Wow!", "Legend!"] },
+    ka: { start: "", hint: "დაკლიკე ბურთს და დაიწყე. მთავარია, ბურთი არ დაგივარდეს! რაც უფრო შორს წახვალ, თამაში უფრო გართულდება. აბა, შენ იცი!", over: "ბურთი დაგივარდა :(", score: "შეხება", best: "შენი რეკორდი", month: "თვის რეკორდი", again: "ითამაშე თავიდან", pops: ["კარგია!", "შესანიშნავია!", "ყოჩაღ!", "უჰ!"] }
   };
   const MILESTONES = [10, 25, 50, 100];
   const lang = document.documentElement.lang === "ka" ? "ka" : "en"; let best = 0;
@@ -24,8 +24,8 @@
     document.documentElement.lang = lang;
     $("bt-name").textContent = NAME[lang];
     $("bt-hint").textContent = state === "ready" ? (t.start ? t.start + ". " : "") + t.hint : "";
-    const wk = window.kpBallRank && kpBallRank.weekBest; // this week's top score from the ranking, if it loaded
-    $("bt-best").textContent = wk ? t.week + ":\n" + Math.max(wk, state === "over" ? score : 0) : best ? t.best + ":\n" + best : ""; // \n = line break on phones only (see ball-test.css)
+    const mb = window.kpBallRank && kpBallRank.monthBest; // this month's top score from the ranking, if it loaded
+    $("bt-best").textContent = mb ? t.month + ":\n" + Math.max(mb, state === "over" ? score : 0) : best ? t.best + ":\n" + best : ""; // \n = line break on phones only (see ball-test.css)
     $("bt-score").innerHTML = state === "ready" ? "" : score + "<small>" + t.score + "</small>";
     $("bt-intro").hidden = state !== "ready";
     $("bt-card").hidden = state !== "over";
