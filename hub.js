@@ -139,7 +139,7 @@
     sec.append(h, ul); groups.appendChild(sec);
   });
 
-  // ---- 3. Kvadrati (Rondo): one lime panel with two boards that grow in size (3x3, 5x5). Each opens the game in that size (#3 / #5).
+  // ---- 3. Kvadrati (Rondo): two lime cards (3x3, 5x5), like the Scramble cards. Each opens the game in that size (#3 / #5).
   {
     const KV = KA ? { name: "კვადრატი", path: "kvadrati/" } : { name: "Rondo", path: "rondo/" };
     const sec = document.createElement("section"); sec.className = "topic-group kv-home"; sec.dataset.game = "kvadrati";
