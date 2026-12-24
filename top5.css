@@ -129,3 +129,21 @@
 #top5 #t5Duel[hidden] { display: none; }
 #top5 #t5Duel b { display: block; font-size: 18px; line-height: 1.3; color: #058D69 !important; }
 #top5 #t5Duel span { display: block; margin-top: 4px; font-size: 15px; }
+
+/* Duel button next to the topic choice, and its small window with the rules */
+#top5 #t5Filter { flex-flow: row nowrap !important; align-items: center; gap: 8px; }
+#top5 #t5Filter .filter-group { flex: 1 1 0 !important; min-width: 0; width: auto !important; }
+#top5 #t5DuelTitle { font-size: 22px !important; line-height: 1.25; margin-bottom: 16px; }
+#top5 #t5DuelBtn { flex: none; display: inline-flex; align-items: center; gap: 7px; width: auto; min-height: 44px; margin: 0; padding: 0 14px; border: 0 !important; background: #0059FF !important; color: #D5F577 !important; font-size: 15px; font-weight: 600; cursor: pointer; }
+#top5 #t5DuelBtn[aria-pressed="true"] { background: #D5F577 !important; color: #0059FF !important; }
+#top5 #t5DuelBtn[aria-pressed="true"] span::after { content: " ✓"; } /* on: a tick too, so colour is not the only sign */
+#top5 #t5DuelBox ol { margin: 0 0 16px; padding: 0; list-style: none; counter-reset: duel; text-align: left; color: #fff; }
+#top5 #t5DuelBox li { counter-increment: duel; position: relative; margin: 0 0 12px; padding: 3px 0 0 42px; min-height: 30px; font-size: 16px; line-height: 1.4; }
+#top5 #t5DuelBox li::before { content: counter(duel); position: absolute; left: 0; top: 0; width: 30px; height: 30px; border-radius: 50%; background: #D5F577; color: #058D69; font-weight: 600; text-align: center; line-height: 30px; }
+#top5 #t5DuelBox .t5-link { min-height: 44px; }
+/* After a list: "Challenge a friend" under "Next list" */
+#top5 #t5Send { display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; margin: 0 0 12px; border: 0 !important; font-weight: 600; cursor: pointer; }
+html[data-skin][data-game][data-game][data-game][data-game][data-game][data-game][data-game][data-game] body #top5 #t5Send { background: #0059FF !important; }
+:is(html[data-skin][data-game][data-game][data-game][data-game][data-game][data-game][data-game][data-game] body #top5 #t5Send, html[data-skin][data-game][data-game][data-game][data-game][data-game][data-game][data-game][data-game] body #top5 #t5Send *) { color: #D5F577 !important; }
+#top5 #t5Best { margin: 0 0 12px; font-size: 15px; line-height: 1.4; }
+#top5 #t5Best[hidden], #top5 #t5Scores:empty { display: none; }
