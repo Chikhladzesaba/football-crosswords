@@ -56,7 +56,7 @@ html[data-skin][data-game][data-game][data-game][data-game][data-game][data-game
 @media (hover: hover) and (min-width: 641px) { html[data-skin][data-game][data-game][data-game][data-game][data-game][data-game] body .bt-wrap .bt-card button:hover{background:#0059FF!important;color:#D5F577!important} }
 html[data-skin][data-game][data-game][data-game][data-game][data-game][data-game] body .bt-wrap .bt-card .bt-leave{color:#fff!important}
 @media (hover: hover) and (min-width: 641px) { html[data-skin][data-game][data-game][data-game][data-game][data-game][data-game] body .bt-wrap .bt-card .bt-leave:hover{background:#D5F577!important;color:#058D69!important} }
-/* weekly ranking (ball-rank.js) inside the result card */
+/* monthly ranking (ball-rank.js) inside the result card */
 .bt-card:has(.bt-rank:not([hidden])){top:50%;max-height:calc(100% - 24px);overflow-y:auto}
 .bt-rank{margin:0 0 14px;text-align:left}
 .bt-rank-form{display:flex;gap:8px}
