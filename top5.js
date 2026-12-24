@@ -8,6 +8,7 @@
   if (!root || !LISTS.length) return;
 
   const plural = (n) => (n === 1 ? "" : "s");
+  const withHints = (h) => (h ? `${h} hint${plural(h)}` : "no hints");
   const TEXT = Object.assign({
     backHref: "/en/", back: "← All games",
     h1: "Guess the <em>Top 5</em>",
@@ -43,12 +44,13 @@
     pasteInMessenger: "The text and link are copied. Paste them in the Messenger chat.",
     emailNote: "Your email app opens with the text ready. If it does not, use Copy.",
     emailSubject: () => "I challenge you to a duel!",
-    challengeText: (score, total) => `I challenge you to a duel! This is my score in guessing the football Top 5s: ${score}/${total}. See if you can beat me.`,
-    invited: (score, total) => `A friend challenged you to a duel${score === null ? "" : ` and got ${score}/${total}`}. You get the same 3 lists.`,
+    challengeText: (score, total, h) => `I challenge you to a duel! This is my score in guessing the football Top 5s: ${score}/${total}, ${withHints(h)}. See if you can beat me.`,
+    invited: (score, total, h) => `A friend challenged you to a duel${score === null ? "" : ` and got ${score}/${total}`}${h === null ? "" : `, ${withHints(h)}`}. You get the same 3 lists.${h === null ? "" : " If the scores are equal, fewer hints win."}`,
     duelWon: "You won the duel! 🏆", duelDraw: "It's a draw! 🤝", duelLost: "Your friend won this duel.",
-    duelScores: (mine, friend, total) => `You ${mine}/${total}, your friend ${friend}/${total}`,
+    duelFewer: "Same score, but you used fewer hints.", duelMore: "Same score, but your friend used fewer hints.",
+    duelYou: "You", duelFriend: "Your friend", withHints,
     reply: "Send the result to your friend",
-    replyText: (mine, friend, total) => `The duel is over! Me: ${mine}/${total}, you: ${friend}/${total}. ${mine > friend ? "I won!" : mine < friend ? "You won!" : "It's a draw!"}`,
+    replyText: (mine, friend, result) => `The duel is over! Me: ${mine}. You: ${friend}. ${result > 0 ? "I won!" : result < 0 ? "You won!" : "It's a draw!"}`,
     replySubject: "The duel is over!",
     picture: { title: "Guess the Top 5", lines: (score, total) => ["Let's duel!", `My score: ${score}/${total}`] },
   }, window.TOP5_TEXT || {});
@@ -92,7 +94,7 @@
       <div class="t5-modal-card" role="dialog" aria-modal="true" aria-labelledby="t5ModalTitle">
         <h2 id="t5ModalTitle"></h2>
         <p id="t5ModalText"></p>
-        <p id="t5Duel" hidden><b></b><span></span></p>
+        <p id="t5Duel" hidden></p>
         <ul class="t5-scores" id="t5Scores"></ul>
         <p class="win-perfect" id="t5Perfect" hidden>${TEXT.perfect}</p>
         <button class="primary" id="t5Share" type="button">${TEXT.challenge}</button>
@@ -164,10 +166,13 @@
   const shortId = (l) => l.twin || l.id;
   let invite = (new URLSearchParams(location.search).get("play") || "").split(".").map((id) => LISTS.findIndex((l) => shortId(l) === id));
   if (invite.length !== ROUNDS || invite.includes(-1) || new Set(invite).size !== ROUNDS) invite = null; // a broken link opens a normal game
-  // &s=12 in the link is the friend's score, so both can be compared at the end without a server. (It can be changed by hand in the link: fine between friends, not for prizes.)
+  // &s=12&h=4 in the link is the friend's score and number of hints, so both can be compared at the end without a server. (It can be changed by hand in the link: fine between friends, not for prizes.)
   const inviteTotal = invite ? invite.reduce((a, i) => a + LISTS[i].items.length, 0) : 0;
   let friendScore = invite && /^\d{1,2}$/.test(new URLSearchParams(location.search).get("s") || "") ? Number(new URLSearchParams(location.search).get("s")) : null;
   if (friendScore > inviteTotal) friendScore = null;
+  let friendHints = friendScore !== null && /^\d{1,3}$/.test(new URLSearchParams(location.search).get("h") || "") ? Number(new URLSearchParams(location.search).get("h")) : null; // null = an older link without hints
+  // Who won: more names first. Everybody can reach the full score with hints, so with equal scores fewer hints win. 1 = the player, -1 = the friend, 0 = a draw
+  const duelResult = () => Math.sign(score() - friendScore) || (friendHints === null ? 0 : Math.sign(friendHints - hints));
   let invited = false; // true while the player is on the friend's lists
   // ---- ANALYTICS (Google Analytics events; see consent.js) ----
   // Every event carries: which game, which puzzle, which language. "began" makes game_start fire once per game, on the player's first real action.
@@ -233,9 +238,9 @@
     if (w >= 0) idx = [w, ...idx.filter((i) => i !== w)];
     invited = !!invite;
     run = invite || idx.slice(0, ROUNDS); invite = null; useWanted = false; // the friend's lists are played once, "Play again" picks new ones
-    if (!invited) friendScore = null;
-    if (!invited && new URLSearchParams(location.search).has("play")) { try { const u = new URL(location.href); u.searchParams.delete("play"); u.searchParams.delete("s"); history.replaceState(null, "", u); } catch (e) {} }
-    $("t5Intro").textContent = invited ? TEXT.invited(friendScore, inviteTotal) : TEXT.intro;
+    if (!invited) friendScore = friendHints = null;
+    if (!invited && new URLSearchParams(location.search).has("play")) { try { const u = new URL(location.href); u.searchParams.delete("play"); u.searchParams.delete("s"); u.searchParams.delete("h"); history.replaceState(null, "", u); } catch (e) {} }
+    $("t5Intro").textContent = invited ? TEXT.invited(friendScore, inviteTotal, friendHints) : TEXT.intro;
     round = 0; hints = 0; done = 0; points = []; began = false;
     $("t5Modal").hidden = true;
     start(LISTS[run[0]]);
@@ -406,8 +411,10 @@
     const duel = friendScore !== null, box = $("t5Duel"); // the player came from a friend's link: show who won
     box.hidden = !duel;
     if (duel) {
-      box.querySelector("b").textContent = s > friendScore ? TEXT.duelWon : s < friendScore ? TEXT.duelLost : TEXT.duelDraw;
-      box.querySelector("span").textContent = TEXT.duelScores(s, friendScore, max);
+      const won = duelResult();
+      const lines = [`${TEXT.duelYou}: ${resultLine(s, max, hints)}`, `${TEXT.duelFriend}: ${resultLine(friendScore, max, friendHints)}`];
+      if (won && s === friendScore) lines.unshift(won > 0 ? TEXT.duelFewer : TEXT.duelMore);
+      box.innerHTML = `<b>${won > 0 ? TEXT.duelWon : won < 0 ? TEXT.duelLost : TEXT.duelDraw}</b>` + lines.map((l) => `<span>${l}</span>`).join("");
     }
     $("t5Share").textContent = duel ? TEXT.reply : TEXT.challenge;
     $("t5Perfect").hidden = !(s > 0 && hints === 0);
@@ -418,10 +425,11 @@
     preparePicture();
   }
 
+  const resultLine = (s, max, h) => `${s}/${max}` + (h === null ? "" : `, ${TEXT.withHints(h)}`); // "12/15, 4 hints"
   const onPhone = () => matchMedia("(pointer: coarse)").matches;
   // The link opens the same 3 lists for the friend. The utm_ parts let Google Analytics count visits that came from a challenge.
   const challengeUrl = () => location.origin + (document.documentElement.lang === "ka" ? "/gamoicani-top5/" : "/top5/") +
-    "?play=" + run.map((i) => shortId(LISTS[i])).join(".") + "&s=" + score() + "&utm_source=friend_challenge&utm_medium=share&utm_campaign=challenge";
+    "?play=" + run.map((i) => shortId(LISTS[i])).join(".") + "&s=" + score() + "&h=" + hints + "&utm_source=friend_challenge&utm_medium=share&utm_campaign=challenge";
   function showNote(text) {
     const note = $("t5ShareNote");
     note.textContent = text; note.hidden = false;
@@ -448,7 +456,7 @@
     // After a duel the message carries the result back to the friend, and its link opens a new game instead of the same lists
     const s = score(), max = maxScore(), duel = friendScore !== null, enc = encodeURIComponent;
     const url = duel ? challengeUrl().replace(/play=.*&utm_source/, "utm_source") : challengeUrl();
-    const full = `${duel ? TEXT.replyText(s, friendScore, max) : TEXT.challengeText(s, max)}\n${url}`;
+    const full = `${duel ? TEXT.replyText(resultLine(s, max, hints), resultLine(friendScore, max, friendHints), duelResult()) : TEXT.challengeText(s, max, hints)}\n${url}`;
     const subject = duel ? TEXT.replySubject : TEXT.emailSubject(s, max);
     const box = $("t5Invite"); box.innerHTML = "";
     const copyAll = async (done) => { try { await navigator.clipboard.writeText(full); showNote(done); } catch (e) { showNote(full); } };
@@ -503,7 +511,7 @@
     // Georgian letters come from the Georgian title font, digits and Latin letters from Poppins (the Georgian font file has no digits)
     const font = (px) => `400 ${px}px "Poppins Title", "Georgian Title M", sans-serif`;
     const lines = TEXT.picture.lines(s, max), titles = run.map((i) => LISTS[i].title);
-    await document.fonts.load(font(40), [TEXT.picture.title, ...lines, ...titles, "0123456789/?."].join(" "));
+    await document.fonts.load(font(40), [TEXT.picture.title, TEXT.withHints(hints), ...lines, ...titles, "0123456789/?."].join(" "));
     const logo = new Image(); logo.src = "/puzzles-logo-card-top5.svg"; await logo.decode();
 
     const c = document.createElement("canvas"); c.width = W; c.height = H;
@@ -545,8 +553,9 @@
       }
     });
 
-    g.textAlign = "center"; g.fillStyle = INK; g.font = font(48);
-    g.fillText("puzzles.ge", W / 2, H - 62);
+    g.fillStyle = INK; g.font = font(40);
+    g.textAlign = "left"; g.fillText(TEXT.withHints(hints), M, H - 62);
+    g.textAlign = "right"; g.fillText("puzzles.ge", W - M, H - 62);
     const blob = await new Promise((ok, no) => c.toBlob((b) => (b ? ok(b) : no(new Error("no picture"))), "image/png"));
     return new File([blob], "puzzles-top5.png", { type: "image/png" });
   }
@@ -555,7 +564,7 @@
     if (!picture) return;
     track("share", { method: "image" });
     if (canSharePicture()) {
-      try { await navigator.share({ files: [picture], text: `${TEXT.challengeText(score(), maxScore())}\n${challengeUrl()}` }); return; } catch (e) { if (e.name === "AbortError") return; }
+      try { await navigator.share({ files: [picture], text: `${TEXT.challengeText(score(), maxScore(), hints)}\n${challengeUrl()}` }); return; } catch (e) { if (e.name === "AbortError") return; }
     }
     const a = document.createElement("a"), href = URL.createObjectURL(picture); // computers: the picture is saved as a file
     a.href = href; a.download = picture.name; a.click();

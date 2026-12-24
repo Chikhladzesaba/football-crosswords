@@ -5,6 +5,7 @@
 // name = what we show. alt = other ways to type it (Georgian spellings, surnames, English names). Case and spaces do not matter.
 // A Georgian name ending in -ი also works without it (კეინ = კეინი), top5.js does that by itself.
 const ORD = ["პირველ", "მეორე", "მესამე", "მეოთხე", "მეხუთე"];
+const HINTS = (h) => (h ? `${h} მინიშნებით` : "მინიშნების გარეშე");
 window.TOP5_TEXT = {
   backHref: "/", back: "← სხვა თამაშები",
   h1: "გამოიცანი ტოპ 5",
@@ -40,12 +41,13 @@ window.TOP5_TEXT = {
   pasteInMessenger: "ტექსტი და ბმული დაკოპირდა. ჩასვი მესენჯერის ჩატში.",
   emailNote: "შენი ფოსტა გაიხსნება, ტექსტი უკვე ჩაწერილია. თუ არ გაიხსნა, დააკოპირე.",
   emailSubject: () => "დუელში გიწვევ!",
-  challengeText: (score, total) => `დუელში გიწვევ! ეს არის ჩემი შედეგი საფეხბურთო ტოპ 5-ების გამოცნობაში: ${score}/${total}. სცადე, თუ მაჯობებ.`,
-  invited: (score, total) => `მეგობარმა დუელში გამოგიწვია. ${score === null ? "" : `მისი შედეგია ${score}/${total}. `}შენც იგივე 3 სია უნდა გამოიცნო.`,
+  challengeText: (score, total, h) => `დუელში გიწვევ! ეს არის ჩემი შედეგი საფეხბურთო ტოპ 5-ების გამოცნობაში: ${score}/${total}, ${HINTS(h)}. სცადე, თუ მაჯობებ.`,
+  invited: (score, total, h) => `მეგობარმა დუელში გამოგიწვია. ${score === null ? "" : `მისი შედეგია ${score}/${total}${h === null ? "" : `, ${HINTS(h)}`}. `}შენც იგივე 3 სია უნდა გამოიცნო.${h === null ? "" : " თუ ქულა გაგიტოლდათ, ნაკლები მინიშნება იგებს."}`,
   duelWon: "დუელი მოიგე! 🏆", duelDraw: "ფრეა! 🤝", duelLost: "ამჯერად მეგობარმა გაჯობა.",
-  duelScores: (mine, friend, total) => `შენ ${mine}/${total}, მეგობარი ${friend}/${total}`,
+  duelFewer: "ქულები ტოლია, თუმცა ნაკლები მინიშნება გამოიყენე.", duelMore: "ქულები ტოლია, თუმცა მეგობარმა ნაკლები მინიშნება გამოიყენა.",
+  duelYou: "შენ", duelFriend: "მეგობარი", withHints: HINTS,
   reply: "გაუგზავნე შედეგი მეგობარს",
-  replyText: (mine, friend, total) => `დუელი დასრულდა! მე ${mine}/${total}, შენ ${friend}/${total}. ${mine > friend ? "მოგიგე!" : mine < friend ? "მაჯობე!" : "ფრეა!"}`,
+  replyText: (mine, friend, result) => `დუელი დასრულდა! მე: ${mine}. შენ: ${friend}. ${result > 0 ? "მოგიგე!" : result < 0 ? "მაჯობე!" : "ფრეა!"}`,
   replySubject: "დუელი დასრულდა!",
   picture: { title: "გამოიცანი ტოპ 5", lines: (score, total) => ["დუელში გიწვევ!", `ჩემი შედეგი: ${score}/${total}`] },
 };
