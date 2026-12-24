@@ -45,10 +45,14 @@
     emailNote: "Your email app opens with the text ready. If it does not, use Copy.",
     emailSubject: () => "I challenge you to a duel!",
     challengeText: (score, total, h) => `I challenge you to a duel! This is my score in guessing the football Top 5s: ${score}/${total}, ${withHints(h)}. See if you can beat me.`,
-    invited: (score, total, h) => `A friend challenged you to a duel${score === null ? "" : ` and got ${score}/${total}`}${h === null ? "" : `, ${withHints(h)}`}. You get the same 3 lists.${h === null ? "" : " If the scores are equal, fewer hints win."}`,
+    invited: (score, total, h) => `A friend challenged you to a duel${score === null ? "" : ` and got ${score}/${total}`}${h === null ? "" : `, ${withHints(h)}`}. You get the same list.${h === null ? "" : " If the scores are equal, fewer hints win."}`,
     duelWon: "You won the duel! 🏆", duelDraw: "It's a draw! 🤝", duelLost: "Your friend won this duel.",
     duelFewer: "Same score, but you used fewer hints.", duelMore: "Same score, but your friend used fewer hints.",
     duelYou: "You", duelFriend: "Your friend", withHints,
+    duel: "Duel", duelTitle: "Duel with a friend",
+    duelRules: ["First you guess one list.", "Then you send the same list to a friend.", "More correct names wins. If it is equal, fewer hints wins."],
+    duelBest: (title) => `Your best list goes to the duel: ${title}`,
+    duelStart: "Let's start", duelOk: "Got it", duelOff: "Turn the duel off", close: "Close",
     reply: "Send the result to your friend",
     replyText: (mine, friend, result) => `The duel is over! Me: ${mine}. You: ${friend}. ${result > 0 ? "I won!" : result < 0 ? "You won!" : "It's a draw!"}`,
     replySubject: "The duel is over!",
@@ -57,6 +61,8 @@
   const LIVES = 3;
   const ROUNDS = Math.min(3, LISTS.length);
 
+  // Crossed swords (Lucide icons, ISC licence)
+  const SWORDS = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 17.5L3 6V3h3l11.5 11.5M13 19l6-6M16 16l4 4M19 21l2-2M14.5 6.5L18 3h3v3l-3.5 3.5M5 14l4 4M7 17l-3 3M3 19l2 2"/></svg>';
   root.innerHTML = `
     <main class="narrow">
       <div class="page-head"><div class="ph-text"><h1>${TEXT.h1}</h1><p class="intro" id="t5Intro">${TEXT.intro}</p></div><span class="pill" data-pill id="t5Kicker"></span></div>
@@ -72,7 +78,7 @@
         <div class="filters t5-filter" id="t5Filter"><div class="filter-group dd" id="t5Dd">
           <button class="dd-trigger" id="t5DdBtn" type="button" aria-haspopup="true" aria-expanded="false"><span class="filter-label">${TEXT.groupLabel}</span><span class="dd-value" id="t5DdValue"></span><span class="dd-caret" aria-hidden="true"></span></button>
           <div class="chips t5-groups" id="t5Groups" role="group" aria-label="${TEXT.ariaGroups}"></div>
-        </div></div>
+        </div><button id="t5DuelBtn" type="button" aria-haspopup="dialog" aria-pressed="false">${SWORDS}<span>${TEXT.duel}</span></button></div>
         <div class="t5-lives" id="t5Lives" aria-label="${TEXT.ariaLives}"></div>
         <form class="t5-form" id="t5Form" autocomplete="off">
           <input class="t5-input" id="t5Input" type="text" placeholder="${TEXT.placeholder}" enterkeyhint="go" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="${TEXT.ariaGuess}">
@@ -80,6 +86,7 @@
         </form>
         <p class="t5-msg" id="t5Msg" aria-live="polite"></p>
         <button class="primary t5-next" id="t5Next" type="button" hidden>${TEXT.next}</button>
+        <button class="t5-next" id="t5Send" type="button" hidden>${SWORDS}<span>${TEXT.challenge}</span></button>
         <div class="actions">
           <button id="t5Give" type="button">${TEXT.give}</button>
         </div>
@@ -97,12 +104,21 @@
         <p id="t5Duel" hidden></p>
         <ul class="t5-scores" id="t5Scores"></ul>
         <p class="win-perfect" id="t5Perfect" hidden>${TEXT.perfect}</p>
+        <p id="t5Best" hidden></p>
         <button class="primary" id="t5Share" type="button">${TEXT.challenge}</button>
         <div id="t5Invite" role="group" aria-label="${TEXT.inviteLabel}" hidden></div>
         <p class="share-note" id="t5ShareNote" role="status" hidden></p>
         <button id="t5Image" type="button"></button>
         <button id="t5Again" type="button">${TEXT.again}</button>
         <button class="t5-link" id="t5See" type="button">${TEXT.seeLast}</button>
+      </div>
+    </div>
+    <div class="t5-modal" id="t5DuelBox" hidden>
+      <div class="t5-modal-card" role="dialog" aria-modal="true" aria-labelledby="t5DuelTitle">
+        <h2 id="t5DuelTitle">${TEXT.duelTitle}</h2>
+        <ol>${TEXT.duelRules.map((r) => `<li>${r}</li>`).join("")}</ol>
+        <button class="primary" id="t5DuelGo" type="button"></button>
+        <button class="t5-link" id="t5DuelNo" type="button"></button>
       </div>
     </div>`;
 
@@ -112,8 +128,8 @@
   // On a computer it stays in the right-hand column.
   (function () {
     const card = root.querySelector(".t5-card"), side = root.querySelector(".t5-side"), board = $("t5Board"), head = root.querySelector(".page-head");
-    const onPhone = ["t5Form", "t5Msg", "t5Next"].map($);
-    const onComputer = ["t5Form", "t5Msg", "t5Next"].map($); // the hearts sit at the right end of the intro line instead
+    const onPhone = ["t5Form", "t5Msg", "t5Next", "t5Send"].map($);
+    const onComputer = ["t5Form", "t5Msg", "t5Next", "t5Send"].map($); // the hearts sit at the right end of the intro line instead
     const mq = matchMedia("(max-width: 640px)");
     // On a phone the "found" count and the hearts share one row (count on the left, hearts on the right), so the list title gets the whole line above.
     const count = $("t5Count"), lives = $("t5Lives"), headBox = root.querySelector(".t5-cardhead"), status = document.createElement("div");
@@ -159,21 +175,42 @@
   const topN = () => list.top || Math.max(...list.items.map((_, i) => rankOf(i))); // list.top = fixed size when the tie sits inside the five
 
   // ---- State ----
-  let run = [], round = 0, list, found, lives, hints = 0, over, done = 0, points = [], timer; // points = one {got, total} per finished list; done = lists found in full
+  let run = [], round = 0, list, found, lives, hints = 0, hintsBefore = 0, over, done = 0, points = [], timer; // points = one {i, got, total, hints} per finished list; done = lists found in full
   const wanted = window.TOP5_LIST || new URLSearchParams(location.search).get("list"); // the list's own page sets TOP5_LIST; ?list=laliga-scorers also opens one list first (for testing)
-  // A friend's challenge: ?play=ucl-scorers.pl-titles.wc-scorers opens exactly these 3 lists, in this order.
+  // A duel is one list. A friend's challenge: ?play=ucl-scorers opens exactly that list.
   // The names are the short English ids in both languages (Georgian lists carry them as "twin"), so the link stays short and works even if the order of the list file changes.
   const shortId = (l) => l.twin || l.id;
-  let invite = (new URLSearchParams(location.search).get("play") || "").split(".").map((id) => LISTS.findIndex((l) => shortId(l) === id));
-  if (invite.length !== ROUNDS || invite.includes(-1) || new Set(invite).size !== ROUNDS) invite = null; // a broken link opens a normal game
-  // &s=12&h=4 in the link is the friend's score and number of hints, so both can be compared at the end without a server. (It can be changed by hand in the link: fine between friends, not for prizes.)
-  const inviteTotal = invite ? invite.reduce((a, i) => a + LISTS[i].items.length, 0) : 0;
-  let friendScore = invite && /^\d{1,2}$/.test(new URLSearchParams(location.search).get("s") || "") ? Number(new URLSearchParams(location.search).get("s")) : null;
+  let invite = LISTS.findIndex((l) => shortId(l) === new URLSearchParams(location.search).get("play")); // -1 = no link or a broken one: a normal game
+  // &s=4&h=2 in the link is the friend's score and number of hints, so both can be compared at the end without a server. (It can be changed by hand in the link: fine between friends, not for prizes.)
+  const inviteTotal = invite >= 0 ? LISTS[invite].items.length : 0;
+  let friendScore = invite >= 0 && /^\d{1,2}$/.test(new URLSearchParams(location.search).get("s") || "") ? Number(new URLSearchParams(location.search).get("s")) : null;
   if (friendScore > inviteTotal) friendScore = null;
   let friendHints = friendScore !== null && /^\d{1,3}$/.test(new URLSearchParams(location.search).get("h") || "") ? Number(new URLSearchParams(location.search).get("h")) : null; // null = an older link without hints
   // Who won: more names first. Everybody can reach the full score with hints, so with equal scores fewer hints win. 1 = the player, -1 = the friend, 0 = a draw
-  const duelResult = () => Math.sign(score() - friendScore) || (friendHints === null ? 0 : Math.sign(friendHints - hints));
-  let invited = false; // true while the player is on the friend's lists
+  const duelResult = () => Math.sign(sent.got - friendScore) || (friendHints === null ? 0 : Math.sign(friendHints - sent.hints));
+  let invited = false; // true while the player is on the friend's list
+  // ---- Duel button ----
+  // It switches the duel on for the list on the screen: when that list ends, the "send to a friend" window opens by itself, and the normal game can go on after it.
+  let duelOn = false;
+  let sent = null; // the finished list that goes to the friend: one entry of points
+  function drawDuel() {
+    const on = !over && (duelOn || invited);
+    $("t5Kicker").textContent = duelOn || invited ? TEXT.duel : TEXT.kicker(round + 1, run.length, topN());
+    $("t5DuelBtn").setAttribute("aria-pressed", String(on));
+    $("t5DuelGo").textContent = on ? TEXT.duelOk : TEXT.duelStart;
+    $("t5DuelNo").textContent = duelOn ? TEXT.duelOff : TEXT.close;
+  }
+  const closeDuel = () => { $("t5DuelBox").hidden = true; drawDuel(); $("t5DuelBtn").focus(); };
+  $("t5DuelBtn").addEventListener("click", () => { drawDuel(); $("t5DuelBox").hidden = false; $("t5DuelGo").focus(); });
+  $("t5DuelGo").addEventListener("click", () => {
+    if (over) { duelOn = true; nextList(); } // this list is finished: the duel is on a new one
+    else if (!invited) duelOn = true;
+    closeDuel();
+  });
+  $("t5DuelNo").addEventListener("click", () => { duelOn = false; closeDuel(); });
+  $("t5DuelBox").addEventListener("click", (e) => { if (e.target === e.currentTarget) closeDuel(); });
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !$("t5DuelBox").hidden) closeDuel(); });
+
   // ---- ANALYTICS (Google Analytics events; see consent.js) ----
   // Every event carries: which game, which puzzle, which language. "began" makes game_start fire once per game, on the player's first real action.
   const track = (name, extra) => { if (window.kpTrack) kpTrack(name, Object.assign({ game: "top5", puzzle_id: (invited ? "challenge" : wanted || "random"), site_lang: document.documentElement.lang === "ka" ? "ka" : "en" }, extra)); };
@@ -236,8 +273,8 @@
     if (pool.length < ROUNDS) pool = LISTS.map((_, i) => i); // a group with too few lists: play from all lists
     let idx = shuffle(pool).sort((a, b) => (age(a) === age(b) ? 0 : age(b) > age(a) ? 1 : -1));
     if (w >= 0) idx = [w, ...idx.filter((i) => i !== w)];
-    invited = !!invite;
-    run = invite || idx.slice(0, ROUNDS); invite = null; useWanted = false; // the friend's lists are played once, "Play again" picks new ones
+    invited = invite >= 0;
+    run = invited ? [invite] : idx.slice(0, ROUNDS); invite = -1; useWanted = false; // the friend's list is played once, "Play again" picks new ones
     if (!invited) friendScore = friendHints = null;
     if (!invited && new URLSearchParams(location.search).has("play")) { try { const u = new URL(location.href); u.searchParams.delete("play"); u.searchParams.delete("s"); u.searchParams.delete("h"); history.replaceState(null, "", u); } catch (e) {} }
     $("t5Intro").textContent = invited ? TEXT.invited(friendScore, inviteTotal, friendHints) : TEXT.intro;
@@ -250,11 +287,11 @@
     saveSeen(l.id);
     list = l; list.items.forEach((it) => (it.shown = 0)); found = list.items.map(() => false); lives = LIVES; over = false; picked = -1;
     $("t5Game").hidden = false;
-    $("t5Kicker").textContent = TEXT.kicker(round + 1, ROUNDS, topN());
-    drawPips();
+    hintsBefore = hints;
+    drawDuel(); drawPips();
     $("t5Title").textContent = list.title;
     $("t5AsOf").textContent = TEXT.asOf(list.asOf);
-    $("t5Next").hidden = true; $("t5Form").hidden = false; root.querySelector(".t5-tip").hidden = false;
+    $("t5Next").hidden = $("t5Send").hidden = true; $("t5Form").hidden = false; root.querySelector(".t5-tip").hidden = false;
     $("t5Msg").textContent = ""; $("t5Msg").className = "t5-msg";
     $("t5Input").value = ""; $("t5Input").disabled = false;
     $("t5Give").disabled = false;
@@ -264,7 +301,7 @@
 
   function drawPips() {
     const box = $("t5Pips"); box.innerHTML = "";
-    for (let i = 0; i < ROUNDS; i++) {
+    for (let i = 0; i < run.length; i++) {
       const p = document.createElement("span");
       p.className = "t5-pip" + (i < points.length ? " done" : i === round ? " now" : "");
       box.appendChild(p);
@@ -387,49 +424,60 @@
     over = true;
     $("t5Input").disabled = true; $("t5Give").disabled = true;
     const got = found.filter(Boolean).length;
-    points.push({ got, total: list.items.length });
+    points.push({ i: run[round], got, total: list.items.length, hints: hints - hintsBefore });
     if (got === list.items.length) done++;
     drawBoard(true); drawPips();
     say(TEXT.listPoints(got), "good");
     $("t5Form").hidden = true; root.querySelector(".t5-tip").hidden = true;
-    if (round + 1 < ROUNDS) {
-      $("t5Next").hidden = false;
-      if (matchMedia("(pointer: fine)").matches) timer = setTimeout(() => $("t5Next").focus(), 300);
-    } else {
-      timer = setTimeout(modal, 1400);
-    }
+    const last = round + 1 >= run.length, duel = duelOn;
+    duelOn = false; drawDuel(); // a duel is one list: it ends here
+    if (last && began) track("game_complete", { result: score() === maxScore() ? "win" : "normal", score: score(), total: maxScore(), lists_done: done, hints_used: hints }); // no event if the player never touched the game
+    if (!last) $("t5Next").hidden = $("t5Send").hidden = false;
+    if (duel || last) timer = setTimeout(() => modal(duel || invited, duel || invited), 1400);
+    else if (matchMedia("(pointer: fine)").matches) timer = setTimeout(() => $("t5Next").focus(), 300);
+  }
+  function nextList() {
+    if (round + 1 < run.length) { clearTimeout(timer); round++; $("t5Modal").hidden = true; start(LISTS[run[round]]); } else newRun();
+    window.scrollTo(0, 0);
   }
   const score = () => points.reduce((a, p) => a + p.got, 0);
   const maxScore = () => points.reduce((a, p) => a + p.total, 0);
 
-  function modal() {
-    const s = score(), max = maxScore(), all = s === max;
-    if (began) track("game_complete", { result: all ? "win" : "normal", score: s, total: max, lists_done: done, hints_used: hints }); // no event if the player never touched the game
+  // The result window. one = only the list that has just ended (a duel); otherwise the whole game. open = the "send" panel is open from the start.
+  // Only one list goes to the friend: the one just played, or the best one when the window shows the whole game.
+  function modal(one, open) {
+    clearTimeout(timer);
+    sent = one ? points[points.length - 1] : points.slice().sort((a, b) => b.got / b.total - a.got / a.total || a.hints - b.hints)[0];
+    const s = one ? sent.got : score(), max = one ? sent.total : maxScore(), used = one ? sent.hints : hints;
     $("t5ModalTitle").textContent = `${s} / ${max}`;
-    $("t5ModalText").textContent = TEXT.resultText + (hints ? " " + TEXT.hintsUsed(hints) : "");
-    $("t5Scores").innerHTML = points.map((p, i) => `<li><span>${TEXT.listLabel(i + 1)}</span><b>${p.got} / ${p.total}</b></li>`).join("");
+    $("t5ModalText").textContent = TEXT.resultText + (used ? " " + TEXT.hintsUsed(used) : "");
+    $("t5Scores").innerHTML = one ? "" : points.map((p, i) => `<li><span>${TEXT.listLabel(i + 1)}</span><b>${p.got} / ${p.total}</b></li>`).join("");
+    $("t5Best").hidden = one; $("t5Best").textContent = TEXT.duelBest(LISTS[sent.i].title);
+    $("t5Again").textContent = round + 1 < run.length ? TEXT.next : TEXT.again;
+    $("t5See").textContent = one ? TEXT.close : TEXT.seeLast;
     const duel = friendScore !== null, box = $("t5Duel"); // the player came from a friend's link: show who won
     box.hidden = !duel;
     if (duel) {
       const won = duelResult();
-      const lines = [`${TEXT.duelYou}: ${resultLine(s, max, hints)}`, `${TEXT.duelFriend}: ${resultLine(friendScore, max, friendHints)}`];
+      const lines = [`${TEXT.duelYou}: ${resultLine(s, max, used)}`, `${TEXT.duelFriend}: ${resultLine(friendScore, max, friendHints)}`];
       if (won && s === friendScore) lines.unshift(won > 0 ? TEXT.duelFewer : TEXT.duelMore);
       box.innerHTML = `<b>${won > 0 ? TEXT.duelWon : won < 0 ? TEXT.duelLost : TEXT.duelDraw}</b>` + lines.map((l) => `<span>${l}</span>`).join("");
     }
     $("t5Share").textContent = duel ? TEXT.reply : TEXT.challenge;
-    $("t5Perfect").hidden = !(s > 0 && hints === 0);
+    $("t5Perfect").hidden = !(s > 0 && used === 0);
     $("t5ShareNote").hidden = true;
     $("t5Modal").hidden = false;
     $("t5Invite").hidden = true; $("t5Share").setAttribute("aria-expanded", "false");
     $("t5Share").focus();
+    if (open) { drawInvite(); $("t5Invite").hidden = false; $("t5Share").setAttribute("aria-expanded", "true"); }
     preparePicture();
   }
 
-  const resultLine = (s, max, h) => `${s}/${max}` + (h === null ? "" : `, ${TEXT.withHints(h)}`); // "12/15, 4 hints"
+  const resultLine = (s, max, h) => `${s}/${max}` + (h === null ? "" : `, ${TEXT.withHints(h)}`); // "4/5, 2 hints"
   const onPhone = () => matchMedia("(pointer: coarse)").matches;
-  // The link opens the same 3 lists for the friend. The utm_ parts let Google Analytics count visits that came from a challenge.
+  // The link opens the same list for the friend. The utm_ parts let Google Analytics count visits that came from a challenge.
   const challengeUrl = () => location.origin + (document.documentElement.lang === "ka" ? "/gamoicani-top5/" : "/top5/") +
-    "?play=" + run.map((i) => shortId(LISTS[i])).join(".") + "&s=" + score() + "&h=" + hints + "&utm_source=friend_challenge&utm_medium=share&utm_campaign=challenge";
+    "?play=" + shortId(LISTS[sent.i]) + "&s=" + sent.got + "&h=" + sent.hints + "&utm_source=friend_challenge&utm_medium=share&utm_campaign=challenge";
   function showNote(text) {
     const note = $("t5ShareNote");
     note.textContent = text; note.hidden = false;
@@ -453,10 +501,10 @@
     if (open) box.scrollIntoView({ block: "nearest" });
   }
   function drawInvite() {
-    // After a duel the message carries the result back to the friend, and its link opens a new game instead of the same lists
-    const s = score(), max = maxScore(), duel = friendScore !== null, enc = encodeURIComponent;
+    // After a duel the message carries the result back to the friend, and its link opens a new game instead of the same list
+    const s = sent.got, max = sent.total, duel = friendScore !== null, enc = encodeURIComponent;
     const url = duel ? challengeUrl().replace(/play=.*&utm_source/, "utm_source") : challengeUrl();
-    const full = `${duel ? TEXT.replyText(resultLine(s, max, hints), resultLine(friendScore, max, friendHints), duelResult()) : TEXT.challengeText(s, max, hints)}\n${url}`;
+    const full = `${duel ? TEXT.replyText(resultLine(s, max, sent.hints), resultLine(friendScore, max, friendHints), duelResult()) : TEXT.challengeText(s, max, sent.hints)}\n${url}`;
     const subject = duel ? TEXT.replySubject : TEXT.emailSubject(s, max);
     const box = $("t5Invite"); box.innerHTML = "";
     const copyAll = async (done) => { try { await navigator.clipboard.writeText(full); showNote(done); } catch (e) { showNote(full); } };
@@ -507,11 +555,11 @@
 
   async function drawPicture() {
     const INK = "#1c1a17", LAVENDER = "#ECE5FB", BLUE = "#0059FF", LIME = "#D5F577", LIGHT = "#F3F8EB";
-    const W = 1080, H = 1350, M = 72, s = score(), max = maxScore();
+    const W = 1080, H = 1350, M = 72, p = sent;
     // Georgian letters come from the Georgian title font, digits and Latin letters from Poppins (the Georgian font file has no digits)
     const font = (px) => `400 ${px}px "Poppins Title", "Georgian Title M", sans-serif`;
-    const lines = TEXT.picture.lines(s, max), titles = run.map((i) => LISTS[i].title);
-    await document.fonts.load(font(40), [TEXT.picture.title, TEXT.withHints(hints), ...lines, ...titles, "0123456789/?."].join(" "));
+    const lines = TEXT.picture.lines(p.got, p.total), title = LISTS[p.i].title;
+    await document.fonts.load(font(40), [TEXT.picture.title, TEXT.withHints(p.hints), ...lines, title, "0123456789/?."].join(" "));
     const logo = new Image(); logo.src = "/puzzles-logo-card-top5.svg"; await logo.decode();
 
     const c = document.createElement("canvas"); c.width = W; c.height = H;
@@ -536,25 +584,21 @@
     g.font = font(big);
     lines.forEach((t, i) => g.fillText(t, M, 350 + i * big * 1.2));
 
-    // the 3 lists: title + one dot per name
-    const top = 350 + big * 1.2 + 64, rowH = 208, pad = 44;
-    box(M, top, W - 2 * M, rowH * points.length + 40, 28, BLUE);
-    points.forEach((p, i) => {
-      const y = top + 20 + i * rowH;
-      g.textAlign = "right"; g.fillStyle = LIME; g.font = font(48);
-      g.fillText(`${p.got}/${p.total}`, W - M - pad, y + 172);
-      g.textAlign = "left"; g.fillStyle = LIGHT;
-      let size = 30, t; // a very long title gets smaller until it fits in 3 lines
-      do { g.font = font(size); t = wrap(titles[i], W - 2 * M - 2 * pad); } while (t.length > 3 && (size -= 2) >= 20);
-      t.forEach((line, n) => g.fillText(line, M + pad, y + [78, 58, 42][t.length - 1] + n * 36));
-      for (let d = 0; d < p.total; d++) {
-        g.beginPath(); g.arc(M + pad + 22 + d * 62, y + 156, d < p.got ? 22 : 20, 0, Math.PI * 2);
-        if (d < p.got) { g.fillStyle = LIME; g.fill(); } else { g.strokeStyle = LIGHT; g.lineWidth = 4; g.stroke(); } // full or empty, so colour is not the only sign
-      }
-    });
+    // the list: title + one big dot per name
+    const top = 350 + big * 1.2 + 64, h = H - 160 - top, pad = 56, inner = W - 2 * M - 2 * pad;
+    box(M, top, W - 2 * M, h, 28, BLUE);
+    g.fillStyle = LIGHT;
+    let size = 64, t; // a long title gets smaller until it fits in 4 lines
+    do { g.font = font(size); t = wrap(title, inner); } while ((t.length > 4 || t.some((l) => g.measureText(l).width > inner)) && (size -= 2) >= 30);
+    t.forEach((line, n) => g.fillText(line, M + pad, top + pad + size * (0.9 + n * 1.25)));
+    const step = Math.min(150, inner / p.total), rad = step * 0.36;
+    for (let d = 0; d < p.total; d++) {
+      g.beginPath(); g.arc(M + pad + rad + d * step, top + h - pad - rad, d < p.got ? rad : rad - 3, 0, Math.PI * 2);
+      if (d < p.got) { g.fillStyle = LIME; g.fill(); } else { g.strokeStyle = LIGHT; g.lineWidth = 6; g.stroke(); } // full or empty, so colour is not the only sign
+    }
 
     g.fillStyle = INK; g.font = font(40);
-    g.textAlign = "left"; g.fillText(TEXT.withHints(hints), M, H - 62);
+    g.textAlign = "left"; g.fillText(TEXT.withHints(p.hints), M, H - 62);
     g.textAlign = "right"; g.fillText("puzzles.ge", W - M, H - 62);
     const blob = await new Promise((ok, no) => c.toBlob((b) => (b ? ok(b) : no(new Error("no picture"))), "image/png"));
     return new File([blob], "puzzles-top5.png", { type: "image/png" });
@@ -564,7 +608,7 @@
     if (!picture) return;
     track("share", { method: "image" });
     if (canSharePicture()) {
-      try { await navigator.share({ files: [picture], text: `${TEXT.challengeText(score(), maxScore(), hints)}\n${challengeUrl()}` }); return; } catch (e) { if (e.name === "AbortError") return; }
+      try { await navigator.share({ files: [picture], text: `${TEXT.challengeText(sent.got, sent.total, sent.hints)}\n${challengeUrl()}` }); return; } catch (e) { if (e.name === "AbortError") return; }
     }
     const a = document.createElement("a"), href = URL.createObjectURL(picture); // computers: the picture is saved as a file
     a.href = href; a.download = picture.name; a.click();
@@ -578,10 +622,11 @@
     picked = -1; drawBoard();
   });
   $("t5Give").addEventListener("click", () => { if (!over) finish(); });
-  $("t5Next").addEventListener("click", () => { if (over && round + 1 < ROUNDS) { round++; start(LISTS[run[round]]); window.scrollTo(0, 0); } });
+  $("t5Next").addEventListener("click", () => { if (over) nextList(); });
+  $("t5Send").addEventListener("click", () => modal(true, true));
   $("t5Share").addEventListener("click", toggleInvite);
   $("t5Image").addEventListener("click", sharePicture);
-  $("t5Again").addEventListener("click", newRun);
+  $("t5Again").addEventListener("click", nextList);
   $("t5See").addEventListener("click", () => { $("t5Modal").hidden = true; });
   document.addEventListener("keydown", (e) => { if (e.key === "Escape") $("t5Modal").hidden = true; });
 
