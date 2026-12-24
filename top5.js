@@ -37,18 +37,27 @@
     hintsUsed: (h) => `You used ${h} letter hint${plural(h)}.`,
     perfect: "⭐ With no help!",
     groupLabel: "Topic", groupAll: "All", groups: { ucl: "Champions League", leagues: "Domestic leagues", wc: "World Cup" }, ariaGroups: "Choose lists",
-    share: "Share", again: "Play again", seeLast: "See the last list",
-    copied: "Copied! Paste it anywhere to share.",
-    shareTitle: "⚽ Guess the Top 5",
-    shareScore: (score, total, help) => `${score === total ? "🏆" : "✅"} ${score}/${total} points · ${help}`,
-    shareHelp: (h) => (h ? `${h} letter hint${plural(h)}` : "no help"),
+    challenge: "Challenge a friend", shareImage: "Share as a picture", saveImage: "Save the picture", again: "Play again", seeLast: "See the last list",
+    copied: "Copied! Send it to a friend.",
+    inviteLabel: "Send with", emailField: "Friend's email", emailSend: "Send", copy: "Copy", more: "More",
+    pasteInMessenger: "The text and link are copied. Paste them in the Messenger chat.",
+    emailNote: "Your email app opens with the text ready. If it does not, use Copy.",
+    emailSubject: () => "I challenge you to a duel!",
+    challengeText: (score, total) => `I challenge you to a duel! This is my score in guessing the football Top 5s: ${score}/${total}. See if you can beat me.`,
+    invited: (score, total) => `A friend challenged you to a duel${score === null ? "" : ` and got ${score}/${total}`}. You get the same 3 lists.`,
+    duelWon: "You won the duel! 🏆", duelDraw: "It's a draw! 🤝", duelLost: "Your friend won this duel.",
+    duelScores: (mine, friend, total) => `You ${mine}/${total}, your friend ${friend}/${total}`,
+    reply: "Send the result to your friend",
+    replyText: (mine, friend, total) => `The duel is over! Me: ${mine}/${total}, you: ${friend}/${total}. ${mine > friend ? "I won!" : mine < friend ? "You won!" : "It's a draw!"}`,
+    replySubject: "The duel is over!",
+    picture: { title: "Guess the Top 5", lines: (score, total) => ["Let's duel!", `My score: ${score}/${total}`] },
   }, window.TOP5_TEXT || {});
   const LIVES = 3;
   const ROUNDS = Math.min(3, LISTS.length);
 
   root.innerHTML = `
     <main class="narrow">
-      <div class="page-head"><div class="ph-text"><h1>${TEXT.h1}</h1><p class="intro">${TEXT.intro}</p></div><span class="pill" data-pill id="t5Kicker"></span></div>
+      <div class="page-head"><div class="ph-text"><h1>${TEXT.h1}</h1><p class="intro" id="t5Intro">${TEXT.intro}</p></div><span class="pill" data-pill id="t5Kicker"></span></div>
       <div class="t5-game" id="t5Game">
         <div class="t5-card">
           <div class="t5-pips" id="t5Pips" aria-label="${TEXT.ariaRound}"></div>
@@ -83,11 +92,14 @@
       <div class="t5-modal-card" role="dialog" aria-modal="true" aria-labelledby="t5ModalTitle">
         <h2 id="t5ModalTitle"></h2>
         <p id="t5ModalText"></p>
+        <p id="t5Duel" hidden><b></b><span></span></p>
         <ul class="t5-scores" id="t5Scores"></ul>
         <p class="win-perfect" id="t5Perfect" hidden>${TEXT.perfect}</p>
-        <button class="primary" id="t5Share" type="button">${TEXT.share}</button>
+        <button class="primary" id="t5Share" type="button">${TEXT.challenge}</button>
+        <div id="t5Invite" role="group" aria-label="${TEXT.inviteLabel}" hidden></div>
+        <p class="share-note" id="t5ShareNote" role="status" hidden></p>
+        <button id="t5Image" type="button"></button>
         <button id="t5Again" type="button">${TEXT.again}</button>
-        <p class="share-note" id="t5ShareNote" hidden></p>
         <button class="t5-link" id="t5See" type="button">${TEXT.seeLast}</button>
       </div>
     </div>`;
@@ -147,9 +159,19 @@
   // ---- State ----
   let run = [], round = 0, list, found, lives, hints = 0, over, done = 0, points = [], timer; // points = one {got, total} per finished list; done = lists found in full
   const wanted = window.TOP5_LIST || new URLSearchParams(location.search).get("list"); // the list's own page sets TOP5_LIST; ?list=laliga-scorers also opens one list first (for testing)
+  // A friend's challenge: ?play=ucl-scorers.pl-titles.wc-scorers opens exactly these 3 lists, in this order.
+  // The names are the short English ids in both languages (Georgian lists carry them as "twin"), so the link stays short and works even if the order of the list file changes.
+  const shortId = (l) => l.twin || l.id;
+  let invite = (new URLSearchParams(location.search).get("play") || "").split(".").map((id) => LISTS.findIndex((l) => shortId(l) === id));
+  if (invite.length !== ROUNDS || invite.includes(-1) || new Set(invite).size !== ROUNDS) invite = null; // a broken link opens a normal game
+  // &s=12 in the link is the friend's score, so both can be compared at the end without a server. (It can be changed by hand in the link: fine between friends, not for prizes.)
+  const inviteTotal = invite ? invite.reduce((a, i) => a + LISTS[i].items.length, 0) : 0;
+  let friendScore = invite && /^\d{1,2}$/.test(new URLSearchParams(location.search).get("s") || "") ? Number(new URLSearchParams(location.search).get("s")) : null;
+  if (friendScore > inviteTotal) friendScore = null;
+  let invited = false; // true while the player is on the friend's lists
   // ---- ANALYTICS (Google Analytics events; see consent.js) ----
   // Every event carries: which game, which puzzle, which language. "began" makes game_start fire once per game, on the player's first real action.
-  const track = (name, extra) => { if (window.kpTrack) kpTrack(name, Object.assign({ game: "top5", puzzle_id: (wanted || "random"), site_lang: document.documentElement.lang === "ka" ? "ka" : "en" }, extra)); };
+  const track = (name, extra) => { if (window.kpTrack) kpTrack(name, Object.assign({ game: "top5", puzzle_id: (invited ? "challenge" : wanted || "random"), site_lang: document.documentElement.lang === "ka" ? "ka" : "en" }, extra)); };
   let began = false;
   const begin = () => { if (!began) { began = true; track("game_start"); } };
 
@@ -209,7 +231,12 @@
     if (pool.length < ROUNDS) pool = LISTS.map((_, i) => i); // a group with too few lists: play from all lists
     let idx = shuffle(pool).sort((a, b) => (age(a) === age(b) ? 0 : age(b) > age(a) ? 1 : -1));
     if (w >= 0) idx = [w, ...idx.filter((i) => i !== w)];
-    run = idx.slice(0, ROUNDS); useWanted = false; round = 0; hints = 0; done = 0; points = []; began = false;
+    invited = !!invite;
+    run = invite || idx.slice(0, ROUNDS); invite = null; useWanted = false; // the friend's lists are played once, "Play again" picks new ones
+    if (!invited) friendScore = null;
+    if (!invited && new URLSearchParams(location.search).has("play")) { try { const u = new URL(location.href); u.searchParams.delete("play"); u.searchParams.delete("s"); history.replaceState(null, "", u); } catch (e) {} }
+    $("t5Intro").textContent = invited ? TEXT.invited(friendScore, inviteTotal) : TEXT.intro;
+    round = 0; hints = 0; done = 0; points = []; began = false;
     $("t5Modal").hidden = true;
     start(LISTS[run[0]]);
   }
@@ -376,29 +403,163 @@
     $("t5ModalTitle").textContent = `${s} / ${max}`;
     $("t5ModalText").textContent = TEXT.resultText + (hints ? " " + TEXT.hintsUsed(hints) : "");
     $("t5Scores").innerHTML = points.map((p, i) => `<li><span>${TEXT.listLabel(i + 1)}</span><b>${p.got} / ${p.total}</b></li>`).join("");
-    // All names found: Share is the main button. Otherwise "Play again" is the main button and Share comes second.
-    const share = $("t5Share"), again = $("t5Again");
-    share.className = all ? "primary" : ""; again.className = all ? "" : "primary";
-    share.style.order = all ? 1 : 2; again.style.order = all ? 2 : 1;
+    const duel = friendScore !== null, box = $("t5Duel"); // the player came from a friend's link: show who won
+    box.hidden = !duel;
+    if (duel) {
+      box.querySelector("b").textContent = s > friendScore ? TEXT.duelWon : s < friendScore ? TEXT.duelLost : TEXT.duelDraw;
+      box.querySelector("span").textContent = TEXT.duelScores(s, friendScore, max);
+    }
+    $("t5Share").textContent = duel ? TEXT.reply : TEXT.challenge;
     $("t5Perfect").hidden = !(s > 0 && hints === 0);
     $("t5ShareNote").hidden = true;
     $("t5Modal").hidden = false;
-    $("t5Again").focus();
+    $("t5Invite").hidden = true; $("t5Share").setAttribute("aria-expanded", "false");
+    $("t5Share").focus();
+    preparePicture();
   }
 
-  async function share() {
-    track("share", { method: "result" });
-    const url = location.origin + location.pathname + "?utm_source=share&utm_medium=social&utm_campaign=top5";
-    const text = `${TEXT.shareTitle}\n${TEXT.shareScore(score(), maxScore(), TEXT.shareHelp(hints))}`;
-    const full = `${text}\n${url}`;
+  const onPhone = () => matchMedia("(pointer: coarse)").matches;
+  // The link opens the same 3 lists for the friend. The utm_ parts let Google Analytics count visits that came from a challenge.
+  const challengeUrl = () => location.origin + (document.documentElement.lang === "ka" ? "/gamoicani-top5/" : "/top5/") +
+    "?play=" + run.map((i) => shortId(LISTS[i])).join(".") + "&s=" + score() + "&utm_source=friend_challenge&utm_medium=share&utm_campaign=challenge";
+  function showNote(text) {
     const note = $("t5ShareNote");
-    if (navigator.share && matchMedia("(pointer: coarse)").matches) {
-      try { await navigator.share({ text: full }); return; } catch (e) { if (e.name === "AbortError") return; }
-    }
-    if (window.KPShare) { KPShare.open({ anchor: $("t5Share"), text, url, note }); return; } // computers: WhatsApp / Facebook / X / Copy
-    try { await navigator.clipboard.writeText(full); note.textContent = TEXT.copied; } catch (e) { note.textContent = full; }
-    note.hidden = false;
+    note.textContent = text; note.hidden = false;
     clearTimeout(note._t); note._t = setTimeout(() => (note.hidden = true), 4000);
+  }
+
+  // "Challenge a friend" opens an email field and a row of icons. Each one opens that app with the message ready, the player only sends it.
+  // The picture has its own button, because on some phones the app keeps the picture and drops the link.
+  const svg = (d) => `<svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true">${d}</svg>`;
+  const LINE = 'fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"';
+  const ICONS = { // WhatsApp and Messenger logos: Simple Icons (CC0)
+    whatsapp: svg('<path fill="currentColor" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/>'),
+    messenger: svg('<path fill="currentColor" d="M12 0C5.24 0 0 4.952 0 11.64c0 3.499 1.434 6.521 3.769 8.61a.96.96 0 0 1 .323.683l.065 2.135a.96.96 0 0 0 1.347.85l2.381-1.053a.96.96 0 0 1 .641-.046A13 13 0 0 0 12 23.28c6.76 0 12-4.952 12-11.64S18.76 0 12 0m6.806 7.44c.522-.03.971.567.63 1.094l-4.178 6.457a.707.707 0 0 1-.977.208l-3.87-2.504a.44.44 0 0 0-.49.007l-4.363 3.01c-.637.438-1.415-.317-.995-.966l4.179-6.457a.706.706 0 0 1 .977-.21l3.87 2.505c.15.097.344.094.491-.007l4.362-3.008a.7.7 0 0 1 .364-.13"/>'),
+    copy: svg(`<g ${LINE}><rect x="8.5" y="8.5" width="12" height="12" rx="2.5"/><path d="M15.5 8.5V6A2.5 2.5 0 0 0 13 3.5H6A2.5 2.5 0 0 0 3.5 6v7A2.5 2.5 0 0 0 6 15.5h2.5"/></g>`),
+    more: svg('<g fill="currentColor"><circle cx="5" cy="12" r="2.2"/><circle cx="12" cy="12" r="2.2"/><circle cx="19" cy="12" r="2.2"/></g>'),
+  };
+  function toggleInvite() {
+    const box = $("t5Invite"), open = box.hidden;
+    if (open) drawInvite();
+    box.hidden = !open; $("t5Share").setAttribute("aria-expanded", String(open));
+    if (open) box.scrollIntoView({ block: "nearest" });
+  }
+  function drawInvite() {
+    // After a duel the message carries the result back to the friend, and its link opens a new game instead of the same lists
+    const s = score(), max = maxScore(), duel = friendScore !== null, enc = encodeURIComponent;
+    const url = duel ? challengeUrl().replace(/play=.*&utm_source/, "utm_source") : challengeUrl();
+    const full = `${duel ? TEXT.replyText(s, friendScore, max) : TEXT.challengeText(s, max)}\n${url}`;
+    const subject = duel ? TEXT.replySubject : TEXT.emailSubject(s, max);
+    const box = $("t5Invite"); box.innerHTML = "";
+    const copyAll = async (done) => { try { await navigator.clipboard.writeText(full); showNote(done); } catch (e) { showNote(full); } };
+    // The address goes straight into the player's own email app (mailto:). It is never saved and never sent to us or to Analytics.
+    const form = document.createElement("form");
+    form.innerHTML = `<input type="email" required autocomplete="off" placeholder="${TEXT.emailField}" aria-label="${TEXT.emailField}"><button type="submit">${TEXT.emailSend}</button>`;
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+      track("share", { method: "challenge_email" });
+      const a = document.createElement("a");
+      a.href = `mailto:${enc(form.querySelector("input").value.trim()).replace("%40", "@")}?subject=${enc(subject)}&body=${enc(full.replace("\n", "\r\n"))}`;
+      a.click(); showNote(TEXT.emailNote);
+    });
+    const row = document.createElement("div"); row.className = "t5-inv-row";
+    box.append(form, row);
+    const add = (id, name, href, onclick) => {
+      const el = document.createElement(href ? "a" : "button");
+      if (href) { el.href = href; if (href.startsWith("https:")) { el.target = "_blank"; el.rel = "noopener noreferrer"; } } else el.type = "button";
+      el.dataset.app = id;
+      el.innerHTML = `<span class="t5-inv-ic">${ICONS[id]}</span><span class="t5-inv-name">${name}</span>`;
+      el.addEventListener("click", () => { track("share", { method: "challenge_" + id }); if (onclick) onclick(); });
+      row.appendChild(el);
+    };
+    add("copy", TEXT.copy, "", () => copyAll(TEXT.copied));
+    // Messenger takes only the link, not the text, so the message is also copied for pasting. On a computer it has no share link without a Facebook app id: only the chats open.
+    if (onPhone()) add("messenger", "Messenger", "fb-messenger://share/?link=" + enc(url), () => copyAll(TEXT.pasteInMessenger));
+    else add("messenger", "Messenger", "https://www.facebook.com/messages/", () => copyAll(TEXT.pasteInMessenger));
+    add("whatsapp", "WhatsApp", "https://wa.me/?text=" + enc(full));
+    if (navigator.share && onPhone()) add("more", TEXT.more, "", () => { navigator.share({ text: full }).catch(() => {}); }); // Telegram, Viber, SMS...
+  }
+
+  // ---- The result picture ----
+  // Drawn here in the browser on a canvas (1080 x 1350), nothing is sent to a server. It shows the score and one dot per name (lime = found), never the answers.
+  // It is made as soon as the result opens: the phone's share menu only opens right after a tap, so the picture must be ready by then.
+  let picture = null, pictureJob = 0;
+  async function preparePicture() {
+    const job = ++pictureJob, btn = $("t5Image");
+    picture = null; btn.hidden = true;
+    try {
+      const file = await drawPicture();
+      if (job !== pictureJob) return; // a new game has started in the meantime
+      picture = file;
+      btn.textContent = canSharePicture() ? TEXT.shareImage : TEXT.saveImage;
+      btn.hidden = false;
+    } catch (e) { /* no picture in this browser: the challenge button is enough */ }
+  }
+  const canSharePicture = () => onPhone() && !!navigator.canShare && navigator.canShare({ files: [picture] });
+
+  async function drawPicture() {
+    const INK = "#1c1a17", LAVENDER = "#ECE5FB", BLUE = "#0059FF", LIME = "#D5F577", LIGHT = "#F3F8EB";
+    const W = 1080, H = 1350, M = 72, s = score(), max = maxScore();
+    // Georgian letters come from the Georgian title font, digits and Latin letters from Poppins (the Georgian font file has no digits)
+    const font = (px) => `400 ${px}px "Poppins Title", "Georgian Title M", sans-serif`;
+    const lines = TEXT.picture.lines(s, max), titles = run.map((i) => LISTS[i].title);
+    await document.fonts.load(font(40), [TEXT.picture.title, ...lines, ...titles, "0123456789/?."].join(" "));
+    const logo = new Image(); logo.src = "/puzzles-logo-card-top5.svg"; await logo.decode();
+
+    const c = document.createElement("canvas"); c.width = W; c.height = H;
+    const g = c.getContext("2d");
+    const box = (x, y, w, h, r, color) => { g.fillStyle = color; g.beginPath(); g.roundRect(x, y, w, h, r); g.fill(); };
+    // the biggest size (from px down) at which the text fits the width
+    const fit = (text, px, width) => { do { g.font = font(px); } while (g.measureText(text).width > width && (px -= 2) > 20); return px; };
+    const wrap = (text, width) => text.split(" ").reduce((out, word) => {
+      const last = out[out.length - 1], next = last ? last + " " + word : word;
+      if (last && g.measureText(next).width > width) out.push(word); else out[Math.max(0, out.length - 1)] = next;
+      return out;
+    }, []);
+
+    g.fillStyle = LAVENDER; g.fillRect(0, 0, W, H);
+    g.drawImage(logo, M, 60, 198, 150);
+    g.textBaseline = "alphabetic"; g.textAlign = "right"; g.fillStyle = INK;
+    fit(TEXT.picture.title, 44, W - 2 * M - 230); g.fillText(TEXT.picture.title, W - M, 152);
+
+    // the challenge itself, big
+    g.textAlign = "left"; g.fillStyle = BLUE;
+    const big = Math.min(...lines.map((t) => fit(t, 112, W - 2 * M)));
+    g.font = font(big);
+    lines.forEach((t, i) => g.fillText(t, M, 350 + i * big * 1.2));
+
+    // the 3 lists: title + one dot per name
+    const top = 350 + big * 1.2 + 64, rowH = 208, pad = 44;
+    box(M, top, W - 2 * M, rowH * points.length + 40, 28, BLUE);
+    points.forEach((p, i) => {
+      const y = top + 20 + i * rowH;
+      g.textAlign = "right"; g.fillStyle = LIME; g.font = font(48);
+      g.fillText(`${p.got}/${p.total}`, W - M - pad, y + 172);
+      g.textAlign = "left"; g.fillStyle = LIGHT;
+      let size = 30, t; // a very long title gets smaller until it fits in 3 lines
+      do { g.font = font(size); t = wrap(titles[i], W - 2 * M - 2 * pad); } while (t.length > 3 && (size -= 2) >= 20);
+      t.forEach((line, n) => g.fillText(line, M + pad, y + [78, 58, 42][t.length - 1] + n * 36));
+      for (let d = 0; d < p.total; d++) {
+        g.beginPath(); g.arc(M + pad + 22 + d * 62, y + 156, d < p.got ? 22 : 20, 0, Math.PI * 2);
+        if (d < p.got) { g.fillStyle = LIME; g.fill(); } else { g.strokeStyle = LIGHT; g.lineWidth = 4; g.stroke(); } // full or empty, so colour is not the only sign
+      }
+    });
+
+    g.textAlign = "center"; g.fillStyle = INK; g.font = font(48);
+    g.fillText("puzzles.ge", W / 2, H - 62);
+    const blob = await new Promise((ok, no) => c.toBlob((b) => (b ? ok(b) : no(new Error("no picture"))), "image/png"));
+    return new File([blob], "puzzles-top5.png", { type: "image/png" });
+  }
+
+  async function sharePicture() {
+    if (!picture) return;
+    track("share", { method: "image" });
+    if (canSharePicture()) {
+      try { await navigator.share({ files: [picture], text: `${TEXT.challengeText(score(), maxScore())}\n${challengeUrl()}` }); return; } catch (e) { if (e.name === "AbortError") return; }
+    }
+    const a = document.createElement("a"), href = URL.createObjectURL(picture); // computers: the picture is saved as a file
+    a.href = href; a.download = picture.name; a.click();
+    setTimeout(() => URL.revokeObjectURL(href), 10000);
   }
 
   $("t5Form").addEventListener("submit", guess);
@@ -409,7 +570,8 @@
   });
   $("t5Give").addEventListener("click", () => { if (!over) finish(); });
   $("t5Next").addEventListener("click", () => { if (over && round + 1 < ROUNDS) { round++; start(LISTS[run[round]]); window.scrollTo(0, 0); } });
-  $("t5Share").addEventListener("click", share);
+  $("t5Share").addEventListener("click", toggleInvite);
+  $("t5Image").addEventListener("click", sharePicture);
   $("t5Again").addEventListener("click", newRun);
   $("t5See").addEventListener("click", () => { $("t5Modal").hidden = true; });
   document.addEventListener("keydown", (e) => { if (e.key === "Escape") $("t5Modal").hidden = true; });
