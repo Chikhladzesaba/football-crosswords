@@ -59,7 +59,7 @@
       ready: "The room is ready!", readyText: "Tell your friend the room number or send the link.",
       invites: (name) => `${name} challenges you to a duel!`, welcome: "The duel room",
       full: "The room is already full.", missing: "This room no longer exists.", error: "The room did not open. Try again.", unsaved: "The result was not saved. Try again.",
-      retry: "Try again", solo: "Play without a room", back: "Back to the room", leave: "Leave the room", last: "Back to my last duel",
+      retry: "Try again", solo: "Play without a room", seeResult: "See the result", leave: "Leave the room", last: "Back to my last duel",
       rounds: "Rounds", topic: "Topic", hintLimit: "Hints per round", fewer: "Fewer", moreHints: "More", hintsLeft: (n) => (n ? `${n} hint${plural(n)} left` : "no hints left"),
       settings: (n, topic, h) => `${n} round${plural(n)}, ${h} hint${plural(h)} in each. Topic: ${topic}`, round: (n) => `Round ${n}`, roundOf: (n, total) => `Round ${n}/${total}`, next: "Next round",
       finished: "The rounds are over!", oneMore: "New duel", points: "Points", byPoints: (won) => (won ? "The rounds are tied, but you scored more points." : "The rounds are tied, but your friend scored more points."),
@@ -132,7 +132,7 @@
       </div>
     </div>
     <div class="t5-modal" id="t5DuelBox" hidden>
-      <div class="t5-modal-card" role="dialog" aria-modal="true" aria-labelledby="t5DuelTitle">
+      <div class="t5-modal-card" role="dialog" aria-modal="true" aria-labelledby="t5DuelTitle" tabindex="-1" style="outline: 0">
         <div class="t5-room-head"><h2 id="t5DuelTitle"></h2><button id="t5RoomX" type="button" aria-label="${TEXT.close}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
         <div class="t5-room-body">
         <div id="t5RoomTabs" role="group"><button type="button" data-tab="new">${TEXT.room.tabNew}</button><button type="button" data-tab="code">${TEXT.room.tabCode}</button></div>
@@ -311,7 +311,7 @@
     $("t5Game").hidden = false;
     hintsBefore = hints;
     drawDuel(); drawPips();
-    $("t5Send").querySelector("span").textContent = room ? TEXT.room.back : TEXT.challenge;
+    $("t5Send").querySelector("span").textContent = room ? TEXT.room.seeResult : TEXT.challenge;
     $("t5Title").textContent = list.title;
     $("t5AsOf").textContent = TEXT.asOf(list.asOf);
     $("t5Next").hidden = $("t5Send").hidden = true; $("t5Form").hidden = false; root.querySelector(".t5-tip").hidden = false;
@@ -779,10 +779,14 @@
     "?room=" + room.code + "&play=" + shortId(LISTS[roomList(1)]) + "&utm_source=friend_challenge&utm_medium=share&utm_campaign=room";
   const closeBox = () => { $("t5DuelBox").hidden = true; clearTimeout(poll); };
   // Closing the window before the first list: the list on the screen is a normal one, so the room is left (the duel button offers it again)
+  // The browser draws a dashed line round a focused button after any key press, Enter and Esc too. It helps only people who move with Tab, so only they get focus on a button.
+  let tabbing = false;
+  document.addEventListener("keydown", (e) => { if (e.key === "Tab") tabbing = true; }, true);
+  document.addEventListener("pointerdown", () => { tabbing = false; }, true);
   function dismiss() {
     closeBox();
     if (room && !room.started) { leaveRoom(); drawDuel(); }
-    $("t5DuelBtn").focus();
+    if (tabbing) $("t5DuelBtn").focus(); else if (document.activeElement) document.activeElement.blur();
   }
   const show = (m, note) => { mode = m; drawBox(note); };
   function openBox() { // the duel button, and the end of a round
@@ -878,7 +882,7 @@ const cell = (r, win, tie) => (r ? { win, text: `${r.score}/${r.total}`, hints: 
       drawInvite({ text: R.text(spaced(room.code)), url: roomUrl(), subject: TEXT.emailSubject() }, "room"); $("t5Invite").hidden = false;
     }
     box.hidden = false;
-    if (opening || note) { const f = focus.hidden || (focus.tagName === "INPUT" && onPhone()) ? $("t5RoomX") : focus; if (!f.hidden) f.focus({ preventScroll: true }); }
+    if (opening || note) { const f = focus.hidden || (focus.tagName === "INPUT" && onPhone()) ? $("t5RoomX") : focus; const to = f.tagName === "INPUT" || tabbing ? f : box.firstElementChild; if (!to.hidden) to.focus({ preventScroll: true }); }
   }
   function submitName() {
     const name = $("t5RoomName").value.replace(/\s+/g, " ").trim().slice(0, 15);
