@@ -97,11 +97,11 @@
   };
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", () => setTimeout(start, 0)); else setTimeout(start, 0);
 
-  // A floating card at the bottom of the screen (paper style: 2px ink border, small radius, offset shadow). Same look on every screen size; on phones the buttons go under the text.
+  // A floating card at the bottom of the screen (paper style: 2px ink border, small radius). Same look on every screen size; on phones the buttons go under the text.
   const COOKIE_SVG = '<svg width="38" height="38" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M18 3a15 15 0 1 0 15 15 6 6 0 0 1-6-6 6 6 0 0 1-6-6 6 6 0 0 1-3-3z"/><circle cx="12" cy="15" r="1.6" fill="currentColor"/><circle cx="19" cy="24" r="1.6" fill="currentColor"/><circle cx="11" cy="25" r="1.3" fill="currentColor"/><circle cx="24" cy="18" r="1.3" fill="currentColor"/></svg>';
   const CSS = `
 .kp-consent { position: fixed; left: 12px; right: 12px; bottom: calc(14px + env(safe-area-inset-bottom)); z-index: 9000; box-sizing: border-box; max-width: 720px; margin: 0 auto; padding: 14px;
-  background: var(--paper, #F0EFEC); color: var(--ink, #1c1a17); border: 2px solid var(--ink, #1c1a17); border-radius: 6px; box-shadow: 5px 5px 0 var(--ink, #1c1a17);
+  background: var(--paper, #F0EFEC); color: var(--ink, #1c1a17); border: 2px solid var(--ink, #1c1a17); border-radius: 6px;
   font-family: inherit; font-size: 15px; line-height: 1.45; display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
 .kp-consent-icon { flex: none; display: flex; }
 .kp-consent p { margin: 0; flex: 1 1 0; min-width: 0; }

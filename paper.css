@@ -85,7 +85,7 @@ html[data-skin]:not(:lang(ka)) .filter-label { text-transform: uppercase; letter
 html[data-skin] .list a, html[data-skin] .daily-card, html[data-skin] .next-card, html[data-skin] .stats-bar, html[data-skin] .clues section, html[data-skin] .empty, html[data-skin] .t5-card, html[data-skin] .t5-row, html[data-skin] .sc-game, html[data-skin] .sc-end, html[data-skin] .ws-grid,
 html[data-skin] .win-card, html[data-skin] .t5-modal-card, html[data-skin] .ws-modal-card, html[data-skin] .t5-input {
   background: var(--card); border: 1.5px solid var(--ink); border-radius: 6px 3px 7px 4px / 4px 7px 3px 6px; }
-@media (min-width: 641px) and (hover: hover){html[data-skin] .list a:hover, html[data-skin] .next-card:hover{ border-color: var(--ink); background: var(--card); transform: translate(-1px, -1px); box-shadow: 4px 4px 0 var(--ink); }}
+@media (min-width: 641px) and (hover: hover){html[data-skin] .list a:hover, html[data-skin] .next-card:hover{ border-color: var(--ink); background: var(--card); transform: translate(-1px, -1px); }}
 html[data-skin] .list a, html[data-skin] .next-card { transition: transform .12s, box-shadow .12s; }
 html[data-skin] .list .name, html[data-skin] .next-card .name, html[data-skin] .daily-card .name { font-family: var(--serif); }
 html[data-skin] .list .about, html[data-skin] .size, html[data-skin] .count, html[data-skin] .legend, html[data-skin] .shown { color: var(--muted); }
@@ -156,7 +156,7 @@ html[data-skin]:not(:lang(ka)) .clues h3 { text-transform: uppercase; }
 html[data-skin] .clues li { font-family: var(--serif); border-radius: 2px; }
 html[data-skin="bw"] .clues li { font-size: 13.5px; }
 @media (min-width: 641px) and (hover: hover){html[data-skin] .clues li:hover{ background: var(--grey); }}
-html[data-skin] .clues li.current { background: var(--hi); box-shadow: inset 3px 0 0 var(--ink); }
+html[data-skin] .clues li.current { background: var(--hi); }
 html[data-skin] .clues li.done .text { text-decoration-color: var(--ink); }
 html[data-skin] .result { background: var(--green); color: var(--ink); border: 1.5px solid var(--ink); border-radius: 6px 3px 7px 4px / 4px 7px 3px 6px; }
 html[data-skin] .result .share-note { color: var(--ink); }
@@ -166,11 +166,11 @@ html[data-skin] .howto summary, html[data-skin] .t5-rules summary, html[data-ski
 html[data-skin]:not(:lang(ka)) .howto summary, html[data-skin]:not(:lang(ka)) .t5-rules summary, html[data-skin]:not(:lang(ka)) .sc-rules summary, html[data-skin]:not(:lang(ka)) .ws-rules summary { font-size: 16px; }
 html[data-skin] .howto b { color: var(--ink); }
 html[data-skin] .more h2 { font-size: 22px; }
-html[data-skin] body.typing .clue-bar { box-shadow: 0 3px 0 var(--ink); border-radius: 0; }
+html[data-skin] body.typing .clue-bar { border-radius: 0; }
 
 /* win popups: a newspaper "stamp" card */
 html[data-skin] .win, html[data-skin] .t5-modal, html[data-skin] .ws-modal { background: rgba(28, 26, 23, .55); }
-html[data-skin] .win-card, html[data-skin] .t5-modal-card, html[data-skin] .ws-modal-card { border-width: 1.5px; box-shadow: 6px 6px 0 var(--ink); }
+html[data-skin] .win-card, html[data-skin] .t5-modal-card, html[data-skin] .ws-modal-card { border-width: 1.5px; }
 html[data-skin] .win-card h2, html[data-skin] .t5-modal-card h2, html[data-skin] .ws-modal-card h2, html[data-skin] .sc-end h2 { color: var(--ink); font-family: var(--display); }
 html[data-skin] .win-card .win-perfect, html[data-skin] .t5-modal-card .win-perfect, html[data-skin] .ws-modal-card .win-perfect, html[data-skin] .sc-end .win-perfect { background: var(--hi); color: var(--ink); border: 1.5px dashed var(--ink); }
 html[data-skin] .t5-modal-card button:not(.primary):not(.t5-link), html[data-skin] .ws-modal-card button:not(.primary):not(.ws-link), html[data-skin] .sc-end button:not(.primary) { border-color: var(--ink); color: var(--ink); }
@@ -199,7 +199,7 @@ html[data-skin] .t5-cardhead .count { color: var(--ink); }
 html[data-skin] .sc-slot { background: var(--card); border: 1.5px dashed var(--ink); border-radius: 4px; }
 html[data-skin] .sc-slot.filled { border-style: solid; }
 html[data-skin] .sc-slot.locked { background: var(--grey); }
-html[data-skin] .sc-tile { background: var(--card); border: 1.5px solid var(--ink); border-radius: 4px 7px 5px 8px / 7px 4px 8px 5px; box-shadow: 2px 3px 0 var(--ink); font-family: var(--display); font-weight: 400; color: var(--ink); }
+html[data-skin] .sc-tile { background: var(--card); border: 1.5px solid var(--ink); border-radius: 4px 7px 5px 8px / 7px 4px 8px 5px; font-family: var(--display); font-weight: 400; color: var(--ink); }
 @media (min-width: 641px) and (hover: hover){html[data-skin] .sc-tile:hover{ background: var(--hi); color: var(--ink); }}
 html[data-skin] .sc-tile.used { box-shadow: none; opacity: .3; }
 html[data-skin] .sc-slots.right .sc-slot { background: var(--green); border-color: var(--ink); color: var(--ink); }
@@ -209,7 +209,7 @@ html[data-skin] .sc-slot { font-family: var(--display); font-weight: 400; color:
 
 /* ============ Word search ============ */
 html[data-skin] .ws-grid { padding: 10px; gap: 0; border-radius: 6px 3px 7px 4px / 4px 7px 3px 6px; }
-html[data-skin] .ws-cell { background: transparent; color: var(--ink); border-radius: 0; font-family: var(--display); font-weight: 400; box-shadow: inset 0 0 0 1px var(--ink); }
+html[data-skin] .ws-cell { background: transparent; color: var(--ink); border-radius: 0; font-family: var(--display); font-weight: 400; }
 html[data-skin] .ws-cell.sel { background: var(--ink); color: var(--paper); font-weight: 400; }
 html[data-skin] .ws-cell.anchor { background: var(--hi); color: var(--ink); outline: 2px solid var(--ink); }
 html[data-skin] .ws-cell.nope { background: var(--red); color: var(--red-ink); }
@@ -485,7 +485,7 @@ html[data-skin] .filters .dd-trigger .dd-caret { flex: none; width: 8px; height:
 html[data-skin] .filters .filter-group.open .dd-trigger .dd-caret { transform: translateY(2px) rotate(-135deg); }
 html[data-skin] .filters .filter-group.open .dd-trigger{ background: var(--ink); color: var(--paper); }@media (min-width: 641px) and (hover: hover){html[data-skin] .filters .dd-trigger:hover{ background: var(--ink); color: var(--paper); }}
 html[data-skin] .filters .filter-group.open .dd-trigger .filter-label, html[data-skin] .filters .filter-group.open .dd-trigger .dd-value{ color: var(--paper); }@media (min-width: 641px) and (hover: hover){html[data-skin] .filters .dd-trigger:hover .filter-label, html[data-skin] .filters .dd-trigger:hover .dd-value{ color: var(--paper); }}
-html[data-skin] .filters .dd .chips { display: none; position: absolute; top: calc(100% + 8px); left: 0; min-width: 100%; width: max-content; max-width: 86vw; flex-direction: column; flex-wrap: nowrap; gap: 2px; padding: 8px; background: var(--card); border: 1.5px solid var(--ink); border-radius: 5px 10px 6px 11px / 10px 5px 11px 6px; box-shadow: 4px 4px 0 var(--ink); }
+html[data-skin] .filters .dd .chips { display: none; position: absolute; top: calc(100% + 8px); left: 0; min-width: 100%; width: max-content; max-width: 86vw; flex-direction: column; flex-wrap: nowrap; gap: 2px; padding: 8px; background: var(--card); border: 1.5px solid var(--ink); border-radius: 5px 10px 6px 11px / 10px 5px 11px 6px; }
 html[data-skin] .filters .dd.open .chips { display: flex; }
 html[data-skin] .filters .dd .chip { width: 100%; text-align: left; border: 0; border-radius: 3px; background: transparent; padding: 10px 14px; font-size: 15px; white-space: nowrap; }
 @media (min-width: 641px) and (hover: hover){html[data-skin] .filters .dd .chip:hover{ background: var(--hi); color: var(--ink); }}
@@ -1109,7 +1109,7 @@ html[data-skin][data-game][data-game][data-game] body:has(.t5-rules, .sc-rules, 
 
 /* BALL-ASK: the question after the masthead ball's first fall ("Play Ball Control?"). Added at the end on purpose; own class names, so no heavy specificity needed. */
 .kp-ballask { position: fixed; left: 50%; top: 38%; transform: translate(-50%, -50%); z-index: 100000; width: min(78vw, 340px); box-sizing: border-box; text-align: center;
-  background: var(--bg, #F0EFEC); color: var(--ink, #1c1a17); border: 1.5px solid var(--ink, #1c1a17); border-radius: 6px; padding: 18px; box-shadow: 5px 5px 0 var(--ink, #1c1a17); animation: kp-ballask-in .18s ease-out; }
+  background: var(--bg, #F0EFEC); color: var(--ink, #1c1a17); border: 1.5px solid var(--ink, #1c1a17); border-radius: 6px; padding: 18px; animation: kp-ballask-in .18s ease-out; }
 .kp-ballask p { margin: 0 0 14px; font: 400 20px/1.25 var(--display, system-ui, sans-serif); }
 .kp-ballask div { display: flex; gap: 10px; }
 .kp-ballask a, .kp-ballask button { flex: 1; display: block; box-sizing: border-box; font: 800 16px/1.2 var(--body, system-ui, sans-serif); text-align: center; text-decoration: none; cursor: pointer;
@@ -1230,7 +1230,7 @@ html[data-skin][data-game][data-game][data-game][data-game] body .actions .ibtn.
 /* Crossword grid: every line is 1.5px and centred on the square's edge (half inside, half outside).
    Squares keep their exact size, so shared lines overlap perfectly and the grid never breaks. */
 html[data-skin][data-game][data-game][data-game][data-game] body #grid { padding: .75px !important; }
-html[data-skin][data-game][data-game][data-game][data-game] body #grid .cell.open { border: 0 !important; margin: 0 !important; box-shadow: 0 0 0 .75px var(--ink), inset 0 0 0 .75px var(--ink) !important; }
+html[data-skin][data-game][data-game][data-game][data-game] body #grid .cell.open { border: 0 !important; margin: 0 !important; }
 /* clue numbers: same visual gap above and to the left of the digit */
 html[data-skin][data-game][data-game][data-game][data-game] body #grid .cell .num { top: 2.5px !important; left: 2.75px !important; }
 /* auto-check on: plain blue dot, no ring */
