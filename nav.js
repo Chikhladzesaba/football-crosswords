@@ -17,7 +17,7 @@
   window.__kpShow = () => { cssOk = true; tryShow(); };
   const FONTS = ka ? ["noto-sans-georgian-bold"] : ["poppins-400", "poppins-600"];
   document.write(FONTS.map((f) => '<link rel="preload" href="/fonts/paper/' + f + '.woff2" as="font" type="font/woff2" crossorigin>').join("") +
-    '<link rel="stylesheet" href="/paper.css?v=83" onload="__kpShow()" onerror="__kpShow()">');
+    '<link rel="stylesheet" href="/paper.css?v=84" onload="__kpShow()" onerror="__kpShow()">');
 })();
 (function () {
   const KA = document.documentElement.lang === "ka";
@@ -124,7 +124,7 @@
   // Cookie banner + Google Analytics (consent.js does nothing until it has a GA4 ID; see the top of that file).
   const cs = document.createElement("script");
   cs.async = true;
-  cs.src = root + "consent.js?v=6";
+  cs.src = root + "consent.js?v=7";
   document.head.appendChild(cs);
 
   // On a phone the on-screen keyboard would sit on top of the bar, so hide the bar while the keyboard is open.

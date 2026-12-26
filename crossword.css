@@ -232,7 +232,7 @@ html:lang(ka) .clues li { overflow-wrap: anywhere; }
 body.typing .back, body.typing h1, body.typing .intro, body.typing .legend { display: none; }
 body.typing .clue-bar {
   position: fixed; top: 0; left: 0; right: 0; z-index: 20; margin: 0;
-  border-radius: 0 0 14px 14px; box-shadow: 0 2px 10px rgba(0, 0, 0, .08);
+  border-radius: 0 0 14px 14px;
 }
 
 /* ---- Daily crossword card on the home page ---- */
@@ -240,7 +240,6 @@ body.typing .clue-bar {
   display: flex; flex-direction: column; gap: 6px; margin: 0 0 18px; padding: 16px;
   border: 1.5px solid var(--accent); border-radius: 16px; background: #fff; color: inherit; text-decoration: none;
 }
-@media (min-width: 641px) and (hover: hover){.daily-card:hover{ box-shadow: 0 2px 12px rgba(0, 106, 255, .12); }}
 .daily-card .kicker { font-size: 13px; font-weight: 500; color: #0057d1; }
 .daily-card .name { font-weight: 500; font-size: 19px; }
 .daily-card .meta-line { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
@@ -269,7 +268,7 @@ body.typing .below { display: none; }
   padding: 20px; background: rgba(26, 27, 34, .45); animation: win-fade .2s ease-out; }
 .win[hidden] { display: none; }
 .win-card { position: relative; width: 100%; max-width: 360px; background: var(--card); border-radius: 18px;
-  padding: 28px 22px 22px; text-align: center; box-shadow: 0 20px 60px rgba(0, 0, 0, .25); animation: win-pop .35s cubic-bezier(.2, 1.4, .4, 1); }
+  padding: 28px 22px 22px; text-align: center; animation: win-pop .35s cubic-bezier(.2, 1.4, .4, 1); }
 .win-cup { width: 64px; height: 64px; margin: 0 auto 12px; animation: win-bounce 1s ease-in-out .3s 2; }
 .win-card h2 { font-size: 26px; font-weight: 500; margin: 0 0 8px; }
 .win-card p { color: var(--muted); margin: 0 0 14px; line-height: 1.45; }
@@ -416,7 +415,7 @@ main.home .intro { font-size: 17px; margin: 0 0 20px; padding: 0; border: 0; }
   body.phone-play.typing .bar-back { display: flex; align-items: center; justify-content: center; flex: none; width: 34px; height: 34px; margin: -4px 0 0 -6px; border-radius: 50%; color: var(--accent); }
   body.phone-play.typing .bar-back:active { background: #cfe0f5; }
   #kb .kbr { display: flex; justify-content: center; gap: 6px; }
-  #kb button { flex: 1 1 0; max-width: 40px; height: 44px; padding: 0 0 2px; border: 0; border-radius: 6px; background: #fff; color: var(--ink); font: 400 21px/1 "FiraGO", system-ui, sans-serif; box-shadow: 0 1px 0 #9a9ca4; touch-action: manipulation; -webkit-tap-highlight-color: transparent; cursor: pointer; }
+  #kb button { flex: 1 1 0; max-width: 40px; height: 44px; padding: 0 0 2px; border: 0; border-radius: 6px; background: #fff; color: var(--ink); font: 400 21px/1 "FiraGO", system-ui, sans-serif; touch-action: manipulation; -webkit-tap-highlight-color: transparent; cursor: pointer; }
   #kb button:active { background: #d4d6dd; }
   #kb .fk { flex: 0 0 50px; max-width: 50px; display: flex; align-items: center; justify-content: center; padding: 0; }
   #kb .fk[aria-pressed="true"] { background: var(--ink); color: #fff; }
