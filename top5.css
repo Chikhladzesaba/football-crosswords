@@ -147,3 +147,78 @@ html[data-skin][data-game][data-game][data-game][data-game][data-game][data-game
 :is(html[data-skin][data-game][data-game][data-game][data-game][data-game][data-game][data-game][data-game] body #top5 #t5Send, html[data-skin][data-game][data-game][data-game][data-game][data-game][data-game][data-game][data-game] body #top5 #t5Send *) { color: #D5F577 !important; }
 #top5 #t5Best { margin: 0 0 12px; font-size: 15px; line-height: 1.4; }
 #top5 #t5Best[hidden], #top5 #t5Scores:empty { display: none; }
+/* ===== Duel room =====
+   Two looks, both from the design guide: every step of the room is a white card with a green title band (class t5-paper, like "How to play");
+   only a finished duel is the green result card. Fields, choices and dropdown are beige, the main button is green with lime text. */
+#top5 .t5-ic { width: 1em; height: 1em; vertical-align: -.12em; margin-right: 4px; }
+#top5 .t5-left { margin-left: 12px; white-space: nowrap; } /* hints left in this round */
+#top5 .t5-left .t5-ic { color: #058D69; }
+#top5 #t5DuelBox [hidden] { display: none !important; }
+#top5 #t5DuelBox .t5-modal-card { padding: 0 !important; border-radius: 16px !important; max-width: 400px; overflow: auto; }
+#top5 #t5DuelBox .t5-room-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 12px 14px 20px; min-height: 72px; box-sizing: border-box; background: #058D69; text-align: left; }
+#top5 #t5DuelTitle { margin: 0 !important; font-size: 20px !important; line-height: 1.25; }
+#top5 #t5DuelBox .t5-room-body { display: flex; flex-direction: column; padding: 18px 20px 14px; }
+#top5 #t5DuelBox .t5-modal-card:not(.t5-paper) .t5-room-body { padding-top: 4px; }
+html[data-skin][data-game][data-game][data-game][data-game][data-game][data-game][data-game][data-game][data-game] body #top5 .t5-paper { background: #fff !important; color: #1c1a17 !important; }
+html[data-skin][data-game][data-game][data-game][data-game][data-game][data-game][data-game][data-game][data-game] body #top5 .t5-paper :is(p, .share-note, ol, li, legend, output, .t5-room-row, .t5-link, .t5-inv-name) { color: #1c1a17 !important; }
+html[data-skin][data-game][data-game][data-game][data-game][data-game][data-game][data-game][data-game][data-game] body #top5 #t5DuelBox #t5RoomX { flex: none; display: flex; align-items: center; justify-content: center; width: 44px; height: 44px; min-height: 44px; margin: 0; padding: 0; border-radius: 50% !important; }
+html[data-skin][data-game][data-game][data-game][data-game][data-game][data-game][data-game][data-game][data-game] body #top5 #t5DuelBox #t5DuelGo { border-radius: 10px !important; margin: 6px 0 0; }
+html[data-skin][data-game][data-game][data-game][data-game][data-game][data-game][data-game][data-game][data-game] body #top5 .t5-paper #t5DuelGo { background: #058D69 !important; color: #D5F577 !important; }
+html[data-skin][data-game][data-game][data-game][data-game][data-game][data-game][data-game][data-game][data-game] body #top5 #t5DuelBox .t5-link { min-height: 44px; margin: 4px 0 0; }
+#top5 #t5RoomText { margin: 0 0 14px; font-size: 15px; line-height: 1.45; text-align: left; }
+/* steps of the rules: green number on lime, as in "How to play" (the list itself is styled above) */
+#top5 #t5DuelBox .t5-paper li::before { background: #D5F577; color: #058D69; }
+/* New room | I have a number: the same switch as 3x3 | 5x5 */
+#top5 #t5RoomTabs { display: flex; gap: 6px; margin: 0 0 16px; }
+html[data-skin][data-game][data-game][data-game][data-game][data-game][data-game][data-game][data-game][data-game] body #top5 #t5RoomTabs button { flex: 1 1 0; min-width: 0; min-height: 44px; margin: 0; padding: 0 6px; border-radius: 10px !important; background: #F3F8EB !important; color: #1c1a17 !important; font-size: 14px; }
+html[data-skin][data-game][data-game][data-game][data-game][data-game][data-game][data-game][data-game][data-game] body #top5 #t5RoomTabs button[aria-pressed="true"] { background: #058D69 !important; color: #D5F577 !important; }
+/* rounds, hints, topic */
+#top5 #t5RoomSet { display: flex; flex-direction: column; gap: 10px; margin: 0 0 10px; text-align: left; font-size: 15px; }
+#top5 #t5RoomSet fieldset, #top5 #t5RoomSet .t5-room-row { display: flex; align-items: center; gap: 6px; margin: 0; padding: 0; border: 0; }
+#top5 #t5RoomSet legend { float: left; margin: 0 auto 0 0; padding: 0; } /* float: only then a legend can sit in the row */
+#top5 #t5RoomSet .t5-room-row > span { margin-right: auto; line-height: 1.3; }
+#top5 #t5RoomSet fieldset label { position: relative; flex: none; cursor: pointer; }
+#top5 #t5RoomSet input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+#top5 #t5RoomSet input + span { display: flex; align-items: center; justify-content: center; width: 48px; height: 44px; border-radius: 10px; background: #F3F8EB; color: #1c1a17; font-size: 16px; font-weight: 600; }
+#top5 #t5RoomSet input:checked + span { background: #058D69; color: #D5F577; }
+#top5 #t5RoomSet input:checked + span::after { content: "✓"; margin-left: 4px; font-size: 13px; }
+html[data-skin][data-game][data-game][data-game][data-game][data-game][data-game][data-game][data-game][data-game] body #top5 #t5RoomSet .t5-room-row button { flex: none; width: 48px !important; height: 44px; min-height: 44px; margin: 0; padding: 0; border-radius: 10px !important; background: #F3F8EB !important; color: #1c1a17 !important; font-size: 22px; line-height: 1; }
+html[data-skin][data-game][data-game][data-game][data-game][data-game][data-game][data-game][data-game][data-game] body #top5 #t5RoomSet .t5-room-row button:disabled { opacity: .4; }
+#top5 #t5HintMax { width: 48px; text-align: center; font-size: 18px; font-weight: 600; }
+#top5 #t5RoomSet .t5-room-topic { position: relative; display: flex; align-items: center; min-height: 48px; border-radius: 12px; background: #F3F8EB; }
+#top5 #t5RoomSet .t5-room-topic > span { position: absolute; left: 12px; font-size: 13px; color: #058D69; pointer-events: none; }
+#top5 #t5RoomSet .t5-room-topic::after { content: ""; position: absolute; right: 12px; width: 8px; height: 8px; margin-top: -4px; border: solid #1c1a17; border-width: 0 1.5px 1.5px 0; transform: rotate(45deg); pointer-events: none; }
+#top5 #t5RoomTopic { -webkit-appearance: none; appearance: none; width: 100%; height: 48px; padding: 0 26px 0 54px; border: 0; border-radius: 12px; background: none; color: #1c1a17; font: inherit; font-size: 16px; text-overflow: ellipsis; }
+/* fields: beige, no outline anywhere (designer, 26 Dec). The field you type in turns lime instead of getting a ring. */
+#top5 #t5DuelBox :is(#t5RoomForm, #t5CodeForm) { margin: 0 0 4px; }
+#top5 #t5DuelBox #t5CodeForm { margin-bottom: 10px; }
+#top5 #t5DuelBox :is(#t5RoomName, #t5CodeInput) { width: 100%; min-height: 52px; box-sizing: border-box; padding: 0 16px; border: 0; border-radius: 12px; background: #F3F8EB; color: #1c1a17; font: inherit; font-size: 16px; }
+#top5 #t5DuelBox :is(#t5RoomName, #t5CodeInput)::placeholder { color: #8a8f80; opacity: 1; font-size: 16px; font-weight: 400; letter-spacing: 0; }
+#top5 #t5DuelBox #t5CodeInput { font-size: 20px; font-weight: 600; letter-spacing: .06em; }
+html[data-skin][data-game][data-game][data-game][data-game][data-game][data-game][data-game][data-game][data-game] body #top5 #t5DuelBox :is(#t5RoomName, #t5CodeInput, #t5RoomTopic) { border: 0 !important; outline: 0 !important; box-shadow: none !important; }
+html[data-skin][data-game][data-game][data-game][data-game][data-game][data-game][data-game][data-game][data-game] body #top5 #t5DuelBox :is(#t5RoomName, #t5CodeInput):focus { background: #D5F577 !important; }
+#top5 #t5RoomSet .t5-room-topic:focus-within { background: #D5F577; }
+#top5 #t5RoomSet input:focus-visible + span { outline: 2px solid #1c1a17; outline-offset: 2px; }
+/* room number and the ways to send it */
+#top5 #t5RoomNumber { margin: 0 0 4px; padding: 12px 14px; border-radius: 12px; background: #D5F577; text-align: center; }
+#top5 #t5RoomNumber :is(span, b) { display: block; color: #1c1a17 !important; }
+#top5 #t5RoomNumber span { font-size: 14px; }
+#top5 #t5RoomNumber b { font-size: 34px; line-height: 1.2; font-weight: 600; letter-spacing: .06em; user-select: all; }
+#top5 #t5RoomSend { margin: 0 0 10px; }
+#top5 .t5-paper #t5Invite .t5-inv-ic { background: #F3F8EB; color: #058D69; }
+/* score: plain lines, me | friend */
+#top5 #t5RoomScore { margin: 0 0 12px; }
+#top5 #t5RoomScore p { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 2px 12px; margin: 0; padding: 10px 2px; font-size: 15px; line-height: 1.35; text-align: left; }
+#top5 .t5-paper #t5RoomScore p { margin: 0 0 4px; padding: 10px 12px; border: 0; border-radius: 10px; background: #F3F8EB; }
+#top5 .t5-paper #t5RoomScore p.t5-names { padding-block: 2px; background: none; }
+#top5 #t5RoomScore :is(span, b) { overflow-wrap: anywhere; }
+html[data-skin][data-game][data-game][data-game][data-game][data-game][data-game][data-game][data-game][data-game] body #top5 #t5RoomScore b { margin-left: auto; font-size: 17px; font-weight: 600; color: #D5F577 !important; }
+html[data-skin][data-game][data-game][data-game][data-game][data-game][data-game][data-game][data-game][data-game] body #top5 .t5-paper #t5RoomScore b { color: #1c1a17 !important; }
+#top5 #t5RoomScore p.t5-cols { display: grid; grid-template-columns: 74px minmax(0, 1fr) minmax(0, 1fr); gap: 6px; }
+html[data-skin][data-game][data-game][data-game][data-game][data-game][data-game][data-game][data-game][data-game] body #top5 #t5RoomScore .t5-cols b { margin: 0; text-align: center; }
+html[data-skin][data-game][data-game][data-game][data-game][data-game][data-game][data-game][data-game][data-game] body #top5 #t5RoomScore .t5-names b { font-size: 13px; line-height: 20px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: inherit !important; }
+#top5 #t5RoomScore small { display: block; font-size: 13px; font-weight: 400; color: #fff; }
+#top5 .t5-paper #t5RoomScore small { color: #5b5446; }
+html[data-skin][data-game][data-game][data-game][data-game][data-game][data-game][data-game][data-game][data-game] body #top5 #t5RoomScore .t5-sum b { font-size: 22px; }
+/* the duel button while a duel is on: lime with green, the pair used for "chosen" on the site */
+html[data-skin][data-game][data-game][data-game][data-game][data-game][data-game][data-game][data-game][data-game] body #top5 #t5DuelBtn[aria-pressed="true"] { background: #D5F577 !important; color: #058D69 !important; }
