@@ -157,6 +157,24 @@
     sec.append(h, row); groups.appendChild(sec);
   }
 
+  // ---- 4. Dribbling (Dribble): three low cards in three colours, one per level: name on the left, drawing on the right (like Scout). Each opens the game on that level (#easy / #medium / #hard).
+  {
+    const DR = NEW.find((g) => g.id === "dribbling");
+    const sec = document.createElement("section"); sec.className = "topic-group kv-home dr-home"; sec.dataset.game = "dribbling";
+    const h = document.createElement("h2");
+    const ico = document.createElement("span"); ico.className = "kp-spot hub-ico"; ico.innerHTML = ((window.KPNav && window.KPNav.ICON.dribbling) || "").replace(/kpi-/g, "kph-");
+    const link = document.createElement("em"); link.className = "hub-name"; link.textContent = DR.name;
+    h.append(ico, link);
+    const row = document.createElement("div"); row.className = "kv-home-row";
+    ["Easy", "Medium", "Hard"].forEach((lv) => {
+      const a = document.createElement("a"), label = T.level[lv] || lv; a.className = "kv-home-b"; a.href = BASE + DR.path + "#" + lv.toLowerCase();
+      a.setAttribute("aria-label", DR.name + ", " + label);
+      a.innerHTML = '<span class="kv-home-art">' + drBoard(lv) + '</span><span class="kv-home-l">' + label + "</span>";
+      row.appendChild(a);
+    });
+    sec.append(h, row); groups.appendChild(sec);
+  }
+
   // Game card drawing for Kvadrati: 3x3 letter tiles spelling FOOTBALL / ფეხბურთი, top row orange with lime letters, last cell empty, no shadows
   function kvCard() {
     const L = KA ? ["ფ", "ე", "ხ", "ბ", "უ", "რ", "თ", "ი"] : ["F", "O", "O", "T", "B", "A", "L", "L"];
@@ -218,6 +236,12 @@
       g += '<rect x="' + x.toFixed(2) + '" y="' + y.toFixed(2) + '" width="' + t.toFixed(2) + '" height="' + t.toFixed(2) + '" rx="' + r + '" fill="' + (k < n ? "#FF6929" : "#fff") + '"/>';
     }
     return '<svg viewBox="-2 -2 104 104" aria-hidden="true">' + g + "</svg>";
+  }
+
+  // Dribbling level drawings: an off-white square with the blue ball and one thick route. Easy: straight, medium: one turn, hard: two turns (the game's icon).
+  function drBoard(lv) {
+    const d = { Easy: "M27 50H73", Medium: "M29 29H71V71", Hard: "M29 29H71V71H29" }[lv], y = lv === "Easy" ? 50 : 29, x = lv === "Easy" ? 27 : 29;
+    return '<svg viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" rx="16" fill="#F3F8EB"/><path d="' + d + '" fill="none" stroke="#0059FF" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/><circle cx="' + x + '" cy="' + y + '" r="12" fill="#0059FF"/></svg>';
   }
 
   // Scout level drawings: the same 2x2 letter board on all three. Easy: "CD" marked with a pink pill. Medium: no pill, a lime hint button with a green bulb half over the top right corner. Hard: no pill, no hint.

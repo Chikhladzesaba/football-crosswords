@@ -2261,6 +2261,24 @@ html[data-skin][lang="en"] .hub .kv-home-l { font-size: 20px; }
 }
 html[data-skin][data-game][data-game][data-game][data-game][data-game][data-game][data-game] body main.home.hub section.topic-group[data-game="kvadrati"] h2 .kp-spot.hub-ico.hub-ico { color: #FF6929 !important; }
 
+/* Dribbling (Dribble) section on the home page: three low cards (easy mint, medium lilac, hard blue), name left and drawing right, same height as the Scout cards (hub.js drBoard) */
+html[data-skin] .hub .dr-home .kv-home-row { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+html[data-skin] .hub .dr-home .kv-home-b { flex-direction: row-reverse; justify-content: space-between; gap: 12px; height: 175px; padding: 20px 28px 20px 22px; background: #8EE3D0; color: #0059FF; }
+html[data-skin] .hub .dr-home .kv-home-b:nth-child(2) { background: #BBBEFF; }
+html[data-skin] .hub .dr-home .kv-home-b:nth-child(3) { background: #0059FF; color: #8EE3D0; }
+html[data-skin] .hub .dr-home .kv-home-art { flex: none; }
+html[data-skin] .hub .dr-home .kv-home-art svg { width: 96px; height: 96px; }
+@media (max-width: 1023px) {
+  html[data-skin] .hub .dr-home .kv-home-b { padding: 18px 16px; }
+  html[data-skin] .hub .dr-home .kv-home-art svg { width: 72px; height: 72px; }
+}
+@media (max-width: 760px) {
+  html[data-skin] .hub .dr-home .kv-home-row { grid-template-columns: minmax(0, 1fr); }
+  html[data-skin] .hub .dr-home .kv-home-b { height: 126px; padding: 18px 28px 18px 18px; }
+  html[data-skin] .hub .dr-home .kv-home-art svg { width: 76px; height: 76px; }
+}
+html[data-skin][data-game][data-game][data-game][data-game][data-game][data-game][data-game] body main.home.hub section.topic-group[data-game="dribbling"] h2 .kp-spot.hub-ico.hub-ico { color: #0059FF !important; }
+
 /* Desktop clue box: the Across/Down tab row must keep its full height. The clue list below it is long and the side column is a fixed-height flex column, so without this the tab row was squeezed (to about 34px) and the list slid over the tab names. */
 html[data-skin][data-game] body .side .clue-tabs { flex-shrink: 0; }
 
